@@ -8024,6 +8024,13 @@ normalizeTables(document.querySelector('main'));
 const panel = document.getElementById('panel');
 const panelBody = document.getElementById('panel-body');
 const closeBtn = document.getElementById('panel-close');
+function resolveProblemImages(html, label) {
+  const fallbackAlt = ((label || '题目配图') + ' 配图').replace(/"/g, '&quot;');
+  const normalized = String(html || '').replace(/\\"/g, '"');
+  return normalized
+    .replace(/IMGREF:([^"'>\s]+)/g, (_, key) => IMGMAP[key] || '')
+    .replace(/<img\b(?![^>]*\balt=)/g, '<img alt="' + fallbackAlt + '"');
+}
 function showProblem(pid) {
   const p = PROBLEMS[pid];
   if (!p) return;
@@ -8033,9 +8040,9 @@ function showProblem(pid) {
   window.MathJax?.typesetClear?.([panelBody]);
   panelBody.innerHTML =
     '<h3 class="pq-title">' + kindTag + ' ' + p.title_clean + '</h3>' +
-    '<div class="pblock"><span class="plabel pl-q">题目</span><div class="pcontent">' + p.question + '</div></div>' +
-    '<div class="pblock"><span class="plabel">过程</span><div class="pcontent">' + p.solution + '</div></div>' +
-    '<div class="pblock"><span class="plabel pl-a">答案</span><div class="pcontent">' + p.answer + '</div></div>';
+    '<div class="pblock"><span class="plabel pl-q">题目</span><div class="pcontent">' + resolveProblemImages(p.question, p.title_clean) + '</div></div>' +
+    '<div class="pblock"><span class="plabel">过程</span><div class="pcontent">' + resolveProblemImages(p.solution, p.title_clean) + '</div></div>' +
+    '<div class="pblock"><span class="plabel pl-a">答案</span><div class="pcontent">' + resolveProblemImages(p.answer, p.title_clean) + '</div></div>';
   document.querySelectorAll('.prob-btn.active').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.prob-btn[data-pid="' + pid + '"]').forEach(b => b.classList.add('active'));
   hydrateImgs(panelBody, p.title_clean);
