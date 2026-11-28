@@ -5,10 +5,11 @@
 {% assign ui = site.data.ui[page.lang] | default: site.data.ui.en %}
 <header class="container text-center py-3" role="banner">
   <a href="{% if page.lang == 'zh-CN' %}/zh/{% else %}/{% endif %}" data-ui-aria="home_logo" aria-label="{{ ui.home_logo }}">
-    <img src="https://www.kcisec.site/assets/images/school-logo.svg"
+    <img src="{{ '/assets/img/school-logo.svg' | relative_url }}"
          data-ui-alt="school_logo" alt="{{ ui.school_logo }}"
          class="img-fluid mb-2"
-         style="max-width:120px;">
+         width="120" height="120" loading="eager" decoding="async" fetchpriority="high"
+         style="max-width:120px;height:auto;">
   </a>
   <h1 class="fs-2 display-5 mb-1">{{ include.title | default: "A-Level Homepage" }}</h1>
   {% if include.subtitle %}

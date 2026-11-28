@@ -214,7 +214,11 @@ html[data-bs-theme="dark"] {
 .seg-count {
   font-size: 0.76rem;
   font-weight: 500;
-  opacity: 0.75;
+  color: #475569;
+}
+
+html[data-bs-theme="dark"] .seg-count {
+  color: var(--tt-muted);
 }
 
 /* Secondary Tools (Subject & Search) */
@@ -469,6 +473,8 @@ html[data-bs-theme="dark"] .view-seg-btn.active {
 
 .exam-subject {
   font-weight: 700;
+  /* Override the shared .exam-subject accent color (style.css) for the ledger. */
+  color: var(--tt-ink);
 }
 
 .exam-paper-sep {
@@ -811,14 +817,20 @@ html[data-bs-theme="dark"] .upcoming-cta-btn:hover {
 
   .timetable-cohort-control {
     width: 100%;
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .cohort-seg-btn {
-    flex: 1;
+    min-width: 0;
     text-align: center;
-    padding: 0.35rem 0.4rem;
+    padding: 0.35rem 0.3rem;
     font-size: 0.78rem;
+    white-space: normal;
+  }
+
+  .cohort-seg-btn .seg-count {
+    display: block;
   }
 
   .timetable-view-control {
@@ -935,7 +947,6 @@ html[data-bs-theme="dark"] .upcoming-cta-btn:hover {
 }
 
 .cal-cell.is-other-month {
-  opacity: 0.35;
   background: var(--tt-subtle);
 }
 
@@ -972,7 +983,7 @@ html[data-bs-theme="dark"] .upcoming-cta-btn:hover {
   padding: 1px 5px;
   border-radius: 10px;
   background: rgba(14, 165, 233, 0.12);
-  color: #0284c7;
+  color: #075985;
   line-height: 1.2;
 }
 
@@ -1033,7 +1044,6 @@ html[data-bs-theme="dark"] .cal-day-count {
 
 .cal-chip-duration {
   font-size: 0.65rem;
-  opacity: 0.85;
 }
 
 .cal-chip-title {

@@ -82,7 +82,7 @@ html[lang="zh-CN"] :is(.news-tag, .archive-tag, .post-tag, .section-action,
   letter-spacing: 0.08em;
   font-size: 0.8rem;
   font-weight: 700;
-  color: rgba(var(--accent-page-rgb), 0.9);
+  color: var(--accent-page-text);
   margin: 0 0 0.35rem 0;
 }
 
@@ -116,7 +116,7 @@ html[lang="zh-CN"] :is(.news-tag, .archive-tag, .post-tag, .section-action,
   margin-bottom: 1.5rem;
   border-radius: 0.6rem;
   background: rgba(var(--accent-page-rgb), 0.08);
-  color: var(--accent-page);
+  color: var(--accent-page-text);
   font-weight: 600;
   font-size: 0.9rem;
   text-decoration: none;
@@ -449,7 +449,7 @@ html[data-bs-theme="light"] .dept-responsibilities li {
   display: block;
   text-align: center;
   font-size: 0.85rem;
-  color: var(--accent-page);
+  color: var(--accent-page-text);
   font-weight: 500;
   margin-bottom: 0.75rem;
 }
@@ -464,7 +464,7 @@ html[data-bs-theme="light"] .dept-responsibilities li {
   justify-content: center;
   gap: 0.5rem;
   font-size: 0.82rem;
-  color: var(--muted);
+  color: var(--muted-strong);
   margin-bottom: 0.75rem;
   background: rgba(var(--accent-page-rgb), 0.06);
   padding: 0.2rem 0.7rem;
@@ -515,7 +515,7 @@ html[data-bs-theme="light"] .dept-responsibilities li {
 }
 
 .role-text strong {
-  color: var(--role-color);
+  color: var(--text);
   font-weight: 600;
 }
 
@@ -654,7 +654,7 @@ html[data-bs-theme="light"] .dept-responsibilities li {
 .member-directory-count {
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--accent-page);
+  color: var(--accent-page-text);
   border: 1px solid rgba(var(--accent-page-rgb), 0.35);
   border-radius: 999px;
   padding: 0.28rem 0.62rem;
@@ -890,7 +890,7 @@ html[data-bs-theme="light"] .dept-responsibilities li {
 
 .contact-link:hover {
   border-color: var(--accent-page);
-  color: var(--accent-page);
+  color: var(--accent-page-text);
   transform: translateY(-2px);
 }
 
@@ -1125,7 +1125,7 @@ html[data-bs-theme="light"] .hero-title {
   height: 48px;
   background: rgba(var(--accent-page-rgb), 0.12);
   border-radius: 8px;
-  color: var(--accent-page);
+  color: var(--accent-page-text);
   flex-shrink: 0;
 }
 
@@ -1176,7 +1176,7 @@ html[data-bs-theme="light"] .hero-title {
 
 .read-more-link {
   margin-left: auto;
-  color: var(--accent-page);
+  color: var(--accent-page-text);
   font-weight: 500;
   display: flex;
   align-items: center;
@@ -1271,7 +1271,7 @@ html[data-bs-theme="light"] .hero-title {
   text-decoration: none;
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--accent-page);
+  color: var(--accent-page-text);
   padding: 0.4rem 0.7rem;
   border: 1px solid rgba(var(--accent-page-rgb), 0.22);
   border-radius: 999px;
@@ -1281,7 +1281,7 @@ html[data-bs-theme="light"] .hero-title {
 
 .section-action:hover {
   background: rgba(var(--accent-page-rgb), 0.14);
-  color: var(--accent-page);
+  color: var(--accent-page-text);
 }
 
 .news-tags {
@@ -1297,7 +1297,7 @@ html[data-bs-theme="light"] .hero-title {
   font-size: 0.72rem;
   font-weight: 600;
   line-height: 1;
-  color: var(--accent-page);
+  color: var(--accent-page-text);
   background: rgba(var(--accent-page-rgb), 0.12);
   border: 1px solid rgba(var(--accent-page-rgb), 0.2);
   border-radius: 999px;
@@ -1321,7 +1321,7 @@ html[data-bs-theme="light"] .hero-title {
 }
 
 .news-title-link:hover {
-  color: var(--accent-page);
+  color: var(--accent-page-text);
 }
 
 .read-more-link-inline {
@@ -1341,7 +1341,7 @@ html[data-bs-theme="light"] .hero-title {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
-  color: var(--accent-page);
+  color: var(--accent-page-text);
   background: rgba(var(--accent-page-rgb), 0.08);
   border: 1px solid rgba(var(--accent-page-rgb), 0.18);
   border-radius: 999px;
@@ -1352,7 +1352,7 @@ html[data-bs-theme="light"] .hero-title {
 
 .archive-tag:hover {
   background: rgba(var(--accent-page-rgb), 0.16);
-  color: var(--accent-page);
+  color: var(--accent-page-text);
 }
 
 .news-tag-link {
@@ -1376,7 +1376,7 @@ html[data-bs-theme="light"] .hero-title {
   margin: 0 0 1rem;
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--accent-page);
+  color: var(--accent-page-text);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -1409,7 +1409,7 @@ html[data-bs-theme="light"] .hero-title {
 }
 
 .tag-group-posts li a:hover {
-  color: var(--accent-page);
+  color: var(--accent-page-text);
 }
 
 .tag-group-posts li span {
@@ -1535,7 +1535,7 @@ html[data-bs-theme="light"] .hero-title {
 .executive-role {
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--accent-page);
+  color: var(--accent-page-text);
   margin: 0 0 0.15rem;
 }
 
@@ -1552,7 +1552,7 @@ html[data-bs-theme="light"] .hero-title {
 
 .leadership-card .executive-role {
   font-size: 1rem;
-  color: var(--accent-al);
+  color: var(--accent-al-text);
   font-weight: 700;
 }
 
@@ -1576,7 +1576,7 @@ html[data-bs-theme="light"] .hero-title {
   padding: 0.25rem 0.55rem;
   border-radius: 999px;
   background: rgba(var(--accent-page-rgb), 0.15);
-  color: var(--accent-page);
+  color: var(--accent-page-text);
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -1584,7 +1584,7 @@ html[data-bs-theme="light"] .hero-title {
 
 .grade-badge.graduated {
   background: rgba(var(--accent-al-rgb), 0.15);
-  color: var(--accent-al);
+  color: var(--accent-al-text);
   border: 1px solid rgba(var(--accent-al-rgb), 0.25);
 }
 

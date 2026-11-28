@@ -451,7 +451,7 @@ body.scheme-alevel .table tbody tr:hover {
   align-items: center;
   gap: 0.35rem;
   font-size: 0.85rem;
-  color: var(--accent-ig);
+  color: var(--accent-ig-text);
   margin-left: 0.4rem;
   animation: pdfPulse 1.6s ease-in-out infinite;
 }
@@ -802,7 +802,7 @@ div.highlight {
 .toc-active {
   position: relative;
   font-weight: 600;
-  color: var(--accent-ig) !important;
+  color: var(--accent-ig-text) !important;
 }
 
 .toc-active::before {
@@ -1129,14 +1129,13 @@ body:has(.site-search-dialog[open]) { overflow: hidden; }
   padding: 0.1rem 0.4rem;
   font-size: 0.7rem;
   font-family: var(--font-mono);
-  color: var(--muted);
+  color: var(--muted-strong);
   background: var(--surface-hover);
   border: 1px solid var(--border);
   border-radius: 0.25rem;
   line-height: 1.2;
   flex-shrink: 0;
   margin-left: 0.5rem;
-  opacity: 0.6;
 }
 
 /* Search Results Improvements */

@@ -10,6 +10,7 @@
   --border: rgba(15, 23, 42, 0.06);
   --border-hover: rgba(15, 23, 42, 0.12);
   --muted: #64748b;
+  --muted-strong: #475569;
   --text: #0f172a;
   --link-text: #0369a1;
   --link-hover: #075985;
@@ -24,6 +25,14 @@
   --accent-page: #3b82f6;
   --accent-page-rgb: 59, 130, 246;
   --info: #38bdf8;
+
+  /* Text-only accents: darker shades that reach WCAG 4.5:1 on light
+     surfaces. Fills, borders and icons keep the base accent tokens above. */
+  --accent-al-text: #15803d;
+  --accent-a2-text: #991b1b;
+  --accent-ig-text: #0369a1;
+  --accent-page-text: #1d4ed8;
+  --info-text: #0369a1;
 
   /* Hooking into Bootstrap variables for seamless integration */
   --bs-body-bg: var(--bg);
@@ -73,6 +82,7 @@
 body.scheme-a2 {
   --accent-al: var(--accent-a2);
   --accent-al-rgb: var(--accent-a2-rgb);
+  --accent-al-text: var(--accent-a2-text);
   --focus-ring: var(--accent-a2-rgb);
 }
 
@@ -84,11 +94,19 @@ html[data-bs-theme="dark"] {
   --border: rgba(255, 255, 255, 0.08);
   --border-hover: rgba(255, 255, 255, 0.15);
   --muted: #94a3b8;
+  --muted-strong: #cbd5e1;
   --text: #f8fafc;
   --link-text: #7dd3fc;
   --link-hover: #bae6fd;
   --accent-a2: #f87171;
   --accent-a2-rgb: 248, 113, 113;
+
+  /* Text-only accents: lighter shades for dark surfaces. */
+  --accent-al-text: #4ade80;
+  --accent-a2-text: #fca5a5;
+  --accent-ig-text: #7dd3fc;
+  --accent-page-text: #93c5fd;
+  --info-text: #7dd3fc;
 
   /* Bootstrap hook updates */
   --bs-body-bg: var(--bg);
