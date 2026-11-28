@@ -1,34 +1,60 @@
 ---
+layout: none
 permalink: /404.html
+lang: en
+title: Page not found
+description: The page you are looking for could not be found.
 ---
 
-<html>
+{% assign ui = site.data.ui[page.lang] | default: site.data.ui.en %}
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: 'en' }}">
 
 <head>
   {% include head.html %}
 </head>
 
-<body>
-  {% include banner.html %}
+<body class="error-page">
+  <a class="skip-link" href="#main-content" data-ui="skip_content">{{ ui.skip_content }}</a>
+  {% include nav.html %}
 
-  <div class="d-flex justify-content-center align-items-center vh-100">
-    <div class="text-center">
-      <p class="fs-1">404</p>
+  <main id="main-content" class="container error-page-main" tabindex="-1">
+    <div class="error-page-card">
+      <div class="error-page-visual" aria-hidden="true">
+        <i class="bi bi-compass"></i>
+        <span class="error-page-code">404</span>
+      </div>
 
-      <p><strong>Page not found :(</strong></p>
-
-      <p class="text-secondary">
-        The page you requested may not be available temporarily.
-        <br />
-        Please try refreshing the page later, or you can return to the <a href="/">index</a>.
-        <br />If you believe this is a bug, <a href="https://github.com/KCISEastCampus/Academic/issues">please report</a>.
+      <p class="error-page-eyebrow">Error 404</p>
+      <h1>Page not found</h1>
+      <p class="error-page-lead">
+        The page you requested may have been moved, renamed, or may not exist.
+        Check the address, or use one of the links below to get back on track.
       </p>
 
-      <img src="https://http.cat/404" alt="Cat illustrating a 404 page not found error" style="width: 500px;" />
-    </div>
-  </div>
+      <div class="error-page-actions">
+        <a class="error-page-btn error-page-btn-primary" href="{{ '/' | relative_url }}">
+          <i class="bi bi-house-door-fill" aria-hidden="true"></i>
+          <span>Back to home</span>
+        </a>
+        <button type="button" class="error-page-btn" data-open-search data-ui-aria="search">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <span>{{ ui.search }}</span>
+        </button>
+        <a class="error-page-btn" href="https://github.com/KCISEastCampus/Academic/issues">
+          <i class="bi bi-github" aria-hidden="true"></i>
+          <span>Report an issue</span>
+        </a>
+      </div>
 
-  {% include theme_button.html %}
+      <p class="error-page-hint">
+        You can also browse <a href="{{ '/alevel/' | relative_url }}">A-Level</a>
+        or <a href="{{ '/igcse/' | relative_url }}">IGCSE</a> study resources.
+      </p>
+    </div>
+  </main>
+
+  {% include footer.html %}
 </body>
 
 </html>

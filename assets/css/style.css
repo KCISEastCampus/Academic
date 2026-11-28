@@ -59,9 +59,10 @@ html[data-bs-theme="dark"] .site-nav {
   gap: 0.15rem;
   justify-content: center;
   flex: 1;
-  /* Let desktop links wrap within the space left by the brand and controls. */
+  /* Desktop keeps every link on one row; the narrowest desktop width is
+     handled by the compact link styles in the 1025–1199px query. */
   min-width: 0;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .site-nav-link {
@@ -177,10 +178,41 @@ html[data-bs-theme="dark"] .theme-icon-nav-moon {
   font-size: 1.2rem;
 }
 
+/* Desktop: reserve the final width of the JS-revealed search button and
+   language selector, so showing them cannot widen the actions block or
+   move the links (and cannot shift the page below the sticky nav). */
+@media (min-width: 1025px) {
+  .site-nav-actions {
+    min-width: 176px;
+    justify-content: flex-end;
+  }
+
+  .site-nav-preferences {
+    min-width: 134px;
+    justify-content: flex-end;
+  }
+
+  .site-nav-link {
+    padding-inline: 0.45rem;
+    font-size: 0.8rem;
+  }
+
+  /* If a reading page shows the contents control on desktop, keep it
+     compact so the one-row navigation still fits. */
+  .site-nav .toc-toggle {
+    width: 34px;
+    padding-inline: 0;
+  }
+
+  .site-nav .toc-toggle span { display: none; }
+}
+
 /* Keep the desktop row compact before the mobile disclosure takes over. */
 @media (min-width: 1025px) and (max-width: 1199px) {
-  .site-nav-inner { gap: 0.5rem; }
-  .site-nav-link { padding-inline: 0.2rem; }
+  .site-nav-inner { gap: 0.5rem; padding-inline: 0.8rem; }
+  .site-nav-brand { font-size: 0.9rem; }
+  .site-nav-links { gap: 0.1rem; }
+  .site-nav-link { padding: 0.35rem 0.28rem; font-size: 0.78rem; }
 }
 
 @media (max-width: 1024px) {
@@ -1659,3 +1691,157 @@ html[data-bs-theme="dark"] .site-breadcrumb .breadcrumb-home:hover {
 
 .site-search-dialog { font-family: var(--font-heading); }
 .search-result-section { display: block; color: var(--muted); margin-block: 0.2rem; }
+
+/* ========================================
+   404 / Error Page
+   ======================================== */
+.error-page-main {
+  max-width: 820px;
+  padding-block: clamp(2.5rem, 8vh, 5rem);
+}
+
+.error-page-card {
+  padding: clamp(1.75rem, 5vw, 3.5rem);
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.35);
+  box-shadow: var(--card-shadow);
+}
+
+.error-page-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 8rem;
+  height: 8rem;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  background: rgba(var(--accent-ig-rgb), 0.12);
+  color: var(--accent-ig-text);
+}
+
+.error-page-visual .bi {
+  font-size: 3.75rem;
+  line-height: 1;
+}
+
+.error-page-code {
+  position: absolute;
+  right: -0.65rem;
+  bottom: -0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.error-page-eyebrow {
+  margin: 0 0 0.4rem;
+  color: var(--muted);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.error-page-card h1 {
+  margin: 0 0 1rem;
+  color: var(--text);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  line-height: var(--line-height-heading);
+}
+
+.error-page-lead {
+  max-width: 34rem;
+  margin: 0 auto;
+  color: var(--muted-strong);
+  font-size: 1rem;
+}
+
+.error-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.error-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.1rem;
+  border: 1px solid var(--border-hover);
+  border-radius: 0.55rem;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.error-page-btn:hover {
+  border-color: var(--muted);
+  background: var(--surface-hover);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.error-page-btn:focus-visible {
+  outline: 2px solid var(--link-text);
+  outline-offset: 3px;
+}
+
+.error-page-btn-primary {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+.error-page-btn-primary:hover {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+  opacity: 0.9;
+}
+
+.error-page-hint {
+  margin: 1.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.error-page-hint a {
+  color: var(--link-text);
+  font-weight: 600;
+}
+
+@media (max-width: 520px) {
+  .error-page-visual {
+    width: 6.5rem;
+    height: 6.5rem;
+  }
+
+  .error-page-visual .bi {
+    font-size: 3rem;
+  }
+
+  .error-page-actions {
+    flex-direction: column;
+  }
+
+  .error-page-btn {
+    width: 100%;
+  }
+}

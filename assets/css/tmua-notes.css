@@ -80,3 +80,8 @@
 .tmua-notes figure.fig img { max-width: 100%; max-height: 420px; border: 1px solid var(--border-hover); border-radius: 8px; background: #fff; }
 .tmua-notes figcaption { font-size: 0.875rem; color: var(--muted); margin-top: 8px; }
 .tmua-notes img.qfig { display: block; max-width: 100%; max-height: 380px; margin: 12px auto; border: 1px solid var(--border-hover); border-radius: 8px; background: #fff; }
+
+/* Runtime semantics: figures promoted to list items and row headers inferred from data tables */
+.tmua-notes li.tmua-figure-item { list-style: none; }
+.tmua-notes table tbody th { padding: 1rem; font-weight: 600; text-align: left; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); transition: background-color 0.2s ease; }
+.tmua-notes table tbody th:last-child { border-right: none; }

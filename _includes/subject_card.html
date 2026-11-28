@@ -9,8 +9,34 @@
 {% endif %}
 {% assign course_accent = include.accent | default: 'al' %}
 {% if subject.stage == 'A2' %}{% assign course_accent = 'a2' %}{% endif %}
+{% comment %}
+  Map each subject to a discipline-specific Bootstrap Icon. Stage colours stay
+  on the card accent, while the icon identifies the subject; unknown subjects
+  fall back to a generic journal icon.
+{% endcomment %}
+{% assign subject_key = subject.id | append: ' ' | append: subject.name | downcase %}
+{% assign subject_icon = 'journal-bookmark' %}
+{% if subject_key contains 'fx-cg50' or subject_key contains 'casio' %}
+  {% assign subject_icon = 'calculator' %}
+{% elsif subject_key contains 'statistics' %}
+  {% assign subject_icon = 'bar-chart-line' %}
+{% elsif subject_key contains 'mechanics' %}
+  {% assign subject_icon = 'gear-wide-connected' %}
+{% elsif subject_key contains 'further' %}
+  {% assign subject_icon = 'infinity' %}
+{% elsif subject_key contains 'math' %}
+  {% assign subject_icon = 'plus-slash-minus' %}
+{% elsif subject_key contains 'physics' %}
+  {% assign subject_icon = 'lightning-charge' %}
+{% elsif subject_key contains 'chemistry' %}
+  {% assign subject_icon = 'eyedropper' %}
+{% elsif subject_key contains 'biology' %}
+  {% assign subject_icon = 'heart-pulse' %}
+{% elsif subject_key contains 'economics' %}
+  {% assign subject_icon = 'graph-up-arrow' %}
+{% endif %}
 <a href="{{ subject_path | relative_url }}" class="modern-subject-card" style="--accent-rgb: var(--accent-{{ course_accent }}-rgb); --accent-color: var(--accent-{{ course_accent }});" title="{{ ui.view_resources | replace: '%subject%', subject_name | escape }}" aria-label="{{ ui.view_resources | replace: '%subject%', subject_name | strip | escape }}">
-  <div class="card-icon" aria-hidden="true">{{ subject.icon }}</div>
+  <div class="card-icon" aria-hidden="true"><i class="bi bi-{{ subject_icon }}" aria-hidden="true"></i></div>
   <div class="card-content">
     <div class="card-title">{{ subject_name }}</div>
     <i class="bi bi-arrow-right hover-arrow" aria-hidden="true"></i>

@@ -9,6 +9,8 @@ reading_layout: true
 toc_headings: h2, h3
 ---
 
+<div lang="zh-CN">
 <p class="lesson-meta">Author: 余道宽</p>
 
 {% include study-methods-original.html %}
+</div>
