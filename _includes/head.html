@@ -60,7 +60,9 @@
 <link rel="preload" href="/assets/css/style.css" as="style">
 <!-- Preload MathJax for pages that need it -->
 {% if needs_mathjax %}
-  <link rel="preload" href="/assets/vendor/mathjax/3.2.2/es5/tex-chtml-full.js" as="script" crossorigin="anonymous">
+  {% assign mathjax_bundle = 'tex-chtml.js' %}
+  {% if page.mathjax_full %}{% assign mathjax_bundle = 'tex-chtml-full.js' %}{% endif %}
+  <link rel="preload" href="/assets/vendor/mathjax/3.2.2/es5/{{ mathjax_bundle }}" as="script" crossorigin="anonymous">
 {% endif %}
 {% if page.mathjax %}
   <!-- Preload critical MathJax fonts to avoid late rendering -->

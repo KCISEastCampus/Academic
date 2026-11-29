@@ -52,7 +52,10 @@
       displayMath: [['$$', '$$'], ['\\[', '\\]']],
       tags: 'ams',
       tagSide: 'right',
-      packages: {'[+]': ['base', 'ams', 'mhchem']},
+      // Both bundles ship base/ams; mhchem is always loaded explicitly.  The
+      // standard bundle keeps autoload so rare commands can pull their
+      // extension component from input/tex/extensions on first use.
+      packages: {'[+]': ['base', 'ams', 'mhchem'{% if include.full %}, 'extpfeil', 'mathtools'{% else %}, 'autoload'{% endif %}]},
       processEscapes: true,
       processEnvironments: true,
       macros: {
@@ -83,13 +86,19 @@
     }
   };
 </script>
-<!-- Load MathJax (full bundle with mhchem included): local first with CDN fallbacks -->
+<!-- Load MathJax (bundle choice with mhchem included): local first with CDN fallbacks -->
 <script>
   (function() {
+    // The "full" TeX bundle ships every extension whether a page needs it or
+    // not (1.30 MB vs 1.14 MB for the standard bundle).  Pages opt into the
+    // extra extensions with `mathjax_full: true` in front matter; everything
+    // else loads the standard bundle, which still covers base + ams + mhchem.
+    const full = {{ include.full | default: 'false' }};
+    const bundle = full ? 'tex-chtml-full.js' : 'tex-chtml.js';
     const sources = [
-      '/assets/vendor/mathjax/3.2.2/es5/tex-chtml-full.js',
-      'https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-chtml-full.js',
-      'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js'
+      '/assets/vendor/mathjax/3.2.2/es5/' + bundle,
+      'https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/' + bundle,
+      'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/' + bundle
     ];
 
     let index = 0;

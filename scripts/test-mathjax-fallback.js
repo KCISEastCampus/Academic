@@ -4,13 +4,14 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '../_includes/mathjax.html'), 'utf8');
-const sources = [
-  '/assets/vendor/mathjax/3.2.2/es5/tex-chtml-full.js',
-  'https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-chtml-full.js',
-  'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js'
+const bundleFor = full => full ? 'tex-chtml-full.js' : 'tex-chtml.js';
+const sourcesFor = full => [
+  '/assets/vendor/mathjax/3.2.2/es5/' + bundleFor(full),
+  'https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/' + bundleFor(full),
+  'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/' + bundleFor(full)
 ];
 
-function fixture({ lang = 'en', loading = false, mathml = false, content = true } = {}) {
+function fixture({ lang = 'en', loading = false, mathml = false, content = true, full = false } = {}) {
   const attempts = [];
   const notices = [];
   const listeners = [];
@@ -62,8 +63,11 @@ function fixture({ lang = 'en', loading = false, mathml = false, content = true 
     console: Object.fromEntries(Object.keys(logs).map(level => [level, (...args) => logs[level].push(args)]))
   });
   context.window = context;
-  const rendered = source.replace(/{% if include\.mathml %}([\s\S]*?){% endif %}/g,
-    (_, body) => mathml ? body : '');
+  const rendered = source
+    .replace(/{%-? if include\.mathml %}([\s\S]*?){%-? endif %}/g, (_, body) => mathml ? body : '')
+    .replace(/\{\{-? include\.full \| default: 'false' \}-?\}/g, String(full))
+    .replace('{% if include.full %}, \'extpfeil\', \'mathtools\'{% else %}, \'autoload\'{% endif %}',
+      full ? ", 'extpfeil', 'mathtools'" : ", 'autoload'");
   assert(!rendered.includes('{%'), 'All conditional configuration branches are handled');
   const scripts = [...rendered.matchAll(/<script>([\s\S]*?)<\/script>/g)];
   assert.equal(scripts.length, 2);
@@ -80,6 +84,7 @@ function fixture({ lang = 'en', loading = false, mathml = false, content = true 
 
 for (const failureCount of [0, 1, 2]) {
   const test = fixture();
+  const sources = sourcesFor(false);
   for (let index = 0; index < failureCount; index++) {
     const attempt = test.attempts[index];
     attempt.error();
@@ -108,6 +113,7 @@ for (const lang of ['en', 'zh-CN']) {
   for (const loading of [false, true]) {
     for (const content of [false, true]) {
       const test = fixture({ lang, loading, content });
+      const sources = sourcesFor(false);
       for (let index = 0; index < sources.length; index++) test.attempts[index].error();
       for (const attempt of test.attempts) { attempt.error(); attempt.load(); }
       assert.deepEqual(test.attempts.map(attempt => attempt.script.src), sources);
@@ -137,18 +143,24 @@ for (const lang of ['en', 'zh-CN']) {
 }
 
 for (const mathml of [false, true]) {
-  const test = fixture({ mathml });
-  const config = test.context.MathJax;
-  assert.deepEqual(Array.from(config.loader.load), mathml ? ['[tex]/mhchem', 'input/mml'] : ['[tex]/mhchem']);
-  assert.equal(config.startup.typeset, mathml ? false : undefined, 'Preserve TMUA manual typesetting');
-  assert.equal(config.loader.paths?.mathjax, mathml ? '/assets/vendor/mathjax/3.2.2/es5' : undefined);
-  assert.equal(config.chtml.fontURL, '/assets/vendor/mathjax/3.2.2/es5/output/chtml/fonts/woff-v2');
-  assert.equal(typeof config.startup.ready, 'function');
-  assert.equal(config.options.enableMenu, false);
-  const originalConfig = config;
-  test.attempts[0].error();
-  assert.equal(test.context.MathJax, originalConfig, 'Retry does not replace engine configuration');
-  test.attempts[1].load();
+  for (const full of [false, true]) {
+    const test = fixture({ mathml, full });
+    const config = test.context.MathJax;
+    assert.deepEqual(Array.from(config.loader.load), mathml ? ['[tex]/mhchem', 'input/mml'] : ['[tex]/mhchem']);
+    assert.equal(config.startup.typeset, mathml ? false : undefined, 'Preserve TMUA manual typesetting');
+    assert.equal(config.loader.paths?.mathjax, mathml ? '/assets/vendor/mathjax/3.2.2/es5' : undefined);
+    assert.equal(config.chtml.fontURL, '/assets/vendor/mathjax/3.2.2/es5/output/chtml/fonts/woff-v2');
+    assert.equal(typeof config.startup.ready, 'function');
+    assert.equal(config.options.enableMenu, false);
+    const expectedPackages = full
+      ? ['base', 'ams', 'mhchem', 'extpfeil', 'mathtools']
+      : ['base', 'ams', 'mhchem', 'autoload'];
+    assert.deepEqual(Array.from(config.tex.packages['[+]']), expectedPackages, `${full ? 'Full' : 'Standard'} bundle package list`);
+    const originalConfig = config;
+    test.attempts[0].error();
+    assert.equal(test.context.MathJax, originalConfig, 'Retry does not replace engine configuration');
+    test.attempts[1].load();
+  }
 }
 
 console.log('Passed: fresh MathJax retries, single settlement, stale events, localized notices, DOM readiness and TMUA configuration.');
