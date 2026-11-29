@@ -64,7 +64,7 @@ for (const [tag, url] of further.matchAll(/<img[^>]+src="([^"]*\/fx-cg50\/fm\/[^
   assert(/alt="[^"]+"/.test(tag), 'Further Mathematics image needs alt text');
   assert(fs.existsSync(path.join(root, '_site', url)), 'Missing Further Mathematics image ' + url);
 }
-assert(further.includes('<html lang="zh-CN">') && further.includes('tex-chtml-full.js'));
+assert(further.includes('<html lang="zh-CN">') && /rel="preload"[^>]*tex-chtml\.js/.test(further) && !/rel="preload"[^>]*tex-chtml-full\.js/.test(further));
 // Absolute-value bars in prose must not become Markdown table separators.
 assert.equal((further.match(/<table>/g) || []).length, 3, 'Unexpected Further Mathematics table');
 assert(/<p>距虚轴的距离是 \$\\lvert\\operatorname\{Re\}z\\rvert\$。比较上表/.test(further), 'Root distance formula must remain one paragraph');
@@ -87,7 +87,7 @@ for (const [url, html] of guidePages) {
   assert(!/https?:\/\/(?:drive|docs)\.google\.com\//.test(html), url + ': personal Drive link');
   const headingIds = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(headingIds).size, headingIds.length, url + ': duplicate ID');
-  assert(html.includes('<html lang="zh-CN">') && html.includes('tex-chtml-full.js'), url + ': language or MathJax missing');
+  assert(html.includes('<html lang="zh-CN">') && /rel="preload"[^>]*tex-chtml\.js/.test(html) && !/rel="preload"[^>]*tex-chtml-full\.js/.test(html), url + ': language or MathJax missing');
   assert(!/@@figure:|将继续补充|文字初稿|核对进度|后续工作|截图待补充|尚待同版本实机抽查|尚未在这台中文版实机验收|本轮选用|下一步请老师审阅|第 4–9 章已在/.test(html), url + ': editorial status must stay out of student pages');
   for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
     const destination = new URL(href, 'https://local.test' + url);
