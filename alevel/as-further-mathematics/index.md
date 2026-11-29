@@ -1,6 +1,7 @@
 ---
 title: AS Further Mathematics
 layout: subjects
+description: AS Further Mathematics (FM01/FM02) learning routes with lessons, practice and review.
 reading_layout: true
 mathjax: true
 grade: as

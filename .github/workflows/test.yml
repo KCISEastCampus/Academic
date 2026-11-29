@@ -126,6 +126,36 @@ jobs:
       - name: Run markdownlint
         run: markdownlint '**/*.md' --ignore vendor --ignore _site --ignore node_modules --ignore assets --ignore admin
 
+  frontend-audit:
+    name: Frontend audit (links, semantics, contrast)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build site
+        run: bundle exec jekyll build
+
+      - name: Audit internal links
+        run: node scripts/audit-links.mjs --site-dir=_site
+
+      - name: Audit image dimensions
+        run: node scripts/audit-images.mjs --site-dir=_site
+
+      - name: Check semantic HTML and color-token contrast
+        run: node scripts/test-semantic-html.js --site-dir=_site
+
   link-check:
     name: Link Check
     runs-on: ubuntu-latest

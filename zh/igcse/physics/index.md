@@ -1,6 +1,7 @@
 ---
 title: IGCSE 物理
 layout: subjects
+description: IGCSE 物理学习路线与参考笔记目录，正文笔记为英文。
 mathjax: true
 grade: igcse
 subject: igcse-physics

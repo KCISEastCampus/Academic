@@ -1,6 +1,7 @@
 ---
 title: A2 Pure Mathematics
 layout: subjects
+description: A2 Pure Mathematics (MA03) lessons and practice with worked examples and mixed review.
 mathjax: true
 grade: a2
 subject: a2-mathematics

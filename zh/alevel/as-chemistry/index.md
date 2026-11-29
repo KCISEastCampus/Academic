@@ -1,6 +1,7 @@
 ---
 title: AS 化学
 layout: subjects
+description: AS 化学完整学习路线（OxfordAQA 9620），含课程页、必做实验与综合复习。
 mathjax: true
 grade: as
 subject: as-chemistry

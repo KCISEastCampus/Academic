@@ -2,6 +2,7 @@
 layout: subjects
 title: AS Economics
 mathjax: true
+description: Links to AS Economics mindmap PDFs for the OxfordAQA units.
 grade: as
 subject: economics
 permalink: /alevel/as-economics/

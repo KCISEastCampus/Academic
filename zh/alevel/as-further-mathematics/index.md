@@ -1,6 +1,7 @@
 ---
 title: AS 高等数学
 layout: subjects
+description: AS 高等数学（FM01/FM02）学习路线，含课程页、练习与复习。
 reading_layout: true
 mathjax: true
 grade: as

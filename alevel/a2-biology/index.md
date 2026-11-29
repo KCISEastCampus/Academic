@@ -1,6 +1,7 @@
 ---
 title: "A2 Biology"
 layout: subjects
+description: A2 Biology (OxfordAQA 9610, BL03–BL05) lesson index with explanations, practice and mixed review.
 mathjax: true
 grade: a2
 subject: a2-biology

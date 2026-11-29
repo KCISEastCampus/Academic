@@ -1,6 +1,7 @@
 ---
 title: IGCSE 生物
 layout: subjects
+description: IGCSE 生物参考笔记目录，正文笔记为英文。
 mathjax: true
 grade: igcse
 subject: igcse-biology

@@ -1,6 +1,7 @@
 ---
 title: A2 物理
 layout: subjects
+description: A2 物理章节索引，覆盖 PH03 场及其影响与 PH04 热学。
 mathjax: true
 grade: a2
 subject: a2-physics

@@ -1,6 +1,7 @@
 ---
 title: AS Chemistry
 layout: subjects
+description: Complete AS Chemistry learning route for OxfordAQA 9620 with lessons, required practicals and mixed review.
 mathjax: true
 grade: as
 subject: as-chemistry

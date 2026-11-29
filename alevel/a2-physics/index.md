@@ -1,6 +1,7 @@
 ---
 title: A2 Physics
 layout: subjects
+description: A2 Physics lesson index covering PH03 fields and PH04 thermal physics.
 mathjax: true
 grade: a2
 subject: a2-physics

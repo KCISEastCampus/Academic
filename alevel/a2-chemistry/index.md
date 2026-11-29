@@ -1,6 +1,7 @@
 ---
 title: A2 Chemistry
 layout: subjects
+description: A2 Chemistry (CH03) lesson index covering inorganic and physical chemistry with worked examples and exam practice.
 mathjax: true
 lang: en
 grade: a2

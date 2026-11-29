@@ -2,6 +2,7 @@
 layout: subjects
 title: AS Mathematics
 mathjax: true
+description: AS Mathematics learning route covering pure maths, statistics and mechanics lessons.
 reading_layout: true
 grade: as
 subject: as-mathematics

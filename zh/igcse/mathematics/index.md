@@ -2,6 +2,7 @@
 layout: subjects
 title: IGCSE 数学
 mathjax: true
+description: IGCSE 数学 Extension 双语学习路线与练习。
 grade: igcse
 subject: igcse-mathematics
 permalink: /zh/igcse/mathematics/
