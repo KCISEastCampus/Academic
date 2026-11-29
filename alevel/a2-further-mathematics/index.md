@@ -1,6 +1,7 @@
 ---
 title: A2 Further Pure Mathematics
 layout: subjects
+description: A2 Further Pure Mathematics (FP2/FM03) lesson route following textbook chapters 17–28.
 mathjax: true
 grade: a2
 subject: a2-further-mathematics

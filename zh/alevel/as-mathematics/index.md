@@ -1,6 +1,7 @@
 ---
 title: AS 数学
 layout: subjects
+description: AS 数学学习路线，覆盖纯数学、统计学与力学课程页。
 mathjax: true
 reading_layout: true
 grade: as

@@ -1,6 +1,7 @@
 ---
 title: "A2 Further Statistics: course route"
 layout: subjects
+description: A2 Further Statistics (FM04) course route covering probability, sampling and estimation.
 mathjax: true
 grade: a2
 subject: a2-further-mathematics

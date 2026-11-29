@@ -1,6 +1,7 @@
 ---
 title: "A2 生物"
 layout: subjects
+description: A2 生物（OxfordAQA 9610，BL03–BL05）章节索引，含讲解、练习与综合回顾。
 mathjax: true
 grade: a2
 subject: a2-biology

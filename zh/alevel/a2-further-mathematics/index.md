@@ -1,6 +1,7 @@
 ---
 title: A2 高等纯数学
 layout: subjects
+description: A2 高等纯数学（FP2/FM03）课程路线，按教材第 17–28 章顺序编排。
 mathjax: true
 grade: a2
 subject: a2-further-mathematics

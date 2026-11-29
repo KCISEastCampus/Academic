@@ -2,6 +2,7 @@
 layout: subjects
 title: AS Physics
 mathjax: true
+description: AS Physics learning route covering OxfordAQA 9630 Units 1–2 with RP1–5 and mixed reviews.
 grade: as
 subject: as-physics
 permalink: /alevel/as-physics/

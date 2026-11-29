@@ -1,6 +1,7 @@
 ---
 title: A2 化学
 layout: subjects
+description: A2 化学（CH03）课程索引，覆盖无机化学与物理化学，含示范与真题练习。
 mathjax: true
 lang: zh-CN
 translation_of: /alevel/a2-chemistry/

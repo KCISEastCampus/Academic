@@ -1,6 +1,7 @@
 ---
 title: AS 物理
 layout: subjects
+description: AS 物理学习路线（OxfordAQA 9630 Unit 1–2），含 RP1–5 与综合复习。
 mathjax: true
 grade: as
 subject: as-physics

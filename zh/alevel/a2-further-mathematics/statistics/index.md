@@ -1,6 +1,7 @@
 ---
 title: "A2 高等统计：课程路线"
 layout: subjects
+description: A2 高等统计（FM04）课程路线，覆盖概率、抽样与估计。
 mathjax: true
 grade: a2
 subject: a2-further-mathematics

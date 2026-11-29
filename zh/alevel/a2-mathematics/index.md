@@ -1,6 +1,7 @@
 ---
 title: A2 纯数学
 layout: subjects
+description: A2 纯数学（MA03）学习页与练习，含完整例题示范与综合回顾。
 mathjax: true
 grade: a2
 subject: a2-mathematics

@@ -2,6 +2,7 @@
 lang: en
 layout: student_council_post
 title: Recruitment Event
+description: Recap of the A-level Student Council recruitment event.
 author: Eric Shi
 date: 2026-03-12
 permalink: /student-council/news/recruitment/

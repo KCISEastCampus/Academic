@@ -1,6 +1,7 @@
 ---
 title: AS Biology
 layout: subjects
+description: AS Biology Unit 2 (biological systems and disease) reference notes for OxfordAQA 9610.
 mathjax: true
 grade: as
 subject: as-biology

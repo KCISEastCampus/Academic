@@ -1,6 +1,7 @@
 ---
 lang: en
 title: "Logo Announcement"
+description: Announcement of the new A-level Student Council logo and its design.
 author: "Eric Shi"
 date: 2026-04-15
 tags:
