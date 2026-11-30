@@ -1,10 +1,12 @@
 <meta charset="UTF-8">
 {% assign needs_mathjax = false %}
-{% if page.mathjax %}
-  {% assign needs_mathjax = true %}
-{% elsif page.layout == 'subjects' %}
-  {% assign needs_mathjax = true %}
-{% endif %}
+{% unless page.tmua_landing %}
+  {% if page.mathjax %}
+    {% assign needs_mathjax = true %}
+  {% elsif page.layout == 'subjects' %}
+    {% assign needs_mathjax = true %}
+  {% endif %}
+{% endunless %}
 <!-- Immediately apply saved theme to avoid flash: reads localStorage before paint -->
 <script>
   (function () {
@@ -65,6 +67,7 @@
   <link rel="preload" href="/assets/vendor/mathjax/3.2.2/es5/{{ mathjax_bundle }}" as="script" crossorigin="anonymous">
 {% endif %}
 {% if page.mathjax %}
+  {% unless page.tmua_landing %}
   <!-- Preload critical MathJax fonts to avoid late rendering -->
   <link rel="preload" href="/assets/vendor/mathjax/3.2.2/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff" as="font" type="font/woff" crossorigin="anonymous">
   <link rel="preload" href="/assets/vendor/mathjax/3.2.2/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff" as="font" type="font/woff" crossorigin="anonymous">
@@ -73,6 +76,7 @@
   <link rel="preload" href="/assets/vendor/mathjax/3.2.2/es5/output/chtml/fonts/woff-v2/MathJax_Size2-Regular.woff" as="font" type="font/woff" crossorigin="anonymous">
   <link rel="preload" href="/assets/vendor/mathjax/3.2.2/es5/output/chtml/fonts/woff-v2/MathJax_Size3-Regular.woff" as="font" type="font/woff" crossorigin="anonymous">
   <link rel="preload" href="/assets/vendor/mathjax/3.2.2/es5/output/chtml/fonts/woff-v2/MathJax_Zero.woff" as="font" type="font/woff" crossorigin="anonymous">
+  {% endunless %}
 {% endif %}
 
 <!-- Bootstrap (Local with CDN fallback) -->

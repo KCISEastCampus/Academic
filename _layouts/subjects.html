@@ -7,7 +7,7 @@ layout: none
 
 <head>
   {% include head.html %}
-  {% include mathjax.html mathml=page.tmua_notes full=page.mathjax_full %}
+  {% unless page.tmua_landing %}{% include mathjax.html mathml=page.tmua_notes full=page.mathjax_full %}{% endunless %}
   {% if page.tmua_notes %}
   <script src="/assets/js/tmua-math.js"></script>
   <link rel="stylesheet" href="/assets/css/tmua-notes.css">
