@@ -62,6 +62,12 @@ module Academic
         chapter_page.content = "<main>#{chapter_content}</main>\n#{aside}\n#{footer}\n<script>#{chapter_script}</script>\n"
         site.pages << chapter_page
       end
+
+      # The landing page only embeds the introduction prose (no MathML/TeX) and
+      # chapter cards, so it should not request MathJax or its font preloads.
+      # Flag it explicitly after the chapter pages are duplicated so they keep
+      # the original page data (and therefore keep loading MathJax).
+      page.data["tmua_landing"] = true
     end
 
     private
