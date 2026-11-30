@@ -90,7 +90,9 @@
 <link href="/assets/css/gruvbox_dark_rouge.css" rel="stylesheet" media="(prefers-color-scheme: dark)">
 
 <!-- Fonts -->
+{% unless include.system_mono %}
 <link href="/assets/css/fonts/maplemono.css" rel="stylesheet">
+{% endunless %}
 <link href="/assets/css/fonts/chinese.css" rel="stylesheet">
 
 {% if page.content contains '```mermaid' or page.content contains 'language-mermaid' %}

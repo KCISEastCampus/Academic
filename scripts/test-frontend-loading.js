@@ -10,6 +10,7 @@ const mermaidScript = /<script\b[^>]*src="[^"]*mermaid\.min\.js"/;
 assert(!mermaidScript.test(home), 'Pages without diagrams do not download Mermaid');
 for (const file of ['index.html', 'zh/index.html']) {
   const html = read(file);
+  assert(!html.includes('/assets/css/fonts/maplemono.css'), `${file}: homepage uses local monospace fonts`);
   const notice = html.match(/<script\b[^>]*src="[^"]*pop_ups\.js"[^>]*>/)?.[0];
   assert(notice?.includes('async'), `${file}: optional notices do not block parsing or DOM readiness`);
 }
