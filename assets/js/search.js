@@ -244,7 +244,7 @@
   });
 
   let opener;
-  const launchers = Array.from(document.querySelectorAll('[data-open-search]'));
+  const launchers = dialog ? Array.from(document.querySelectorAll('[data-open-search]')) : [];
   const fallbackLauncher = () => launchers[0];
 
   function fitSearchViewport() {
