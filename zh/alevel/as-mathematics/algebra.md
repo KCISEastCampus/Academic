@@ -1,6 +1,7 @@
 ---
 layout: subjects
 title: "代数"
+description: "OxfordAQA AS 数学 P1 代数学习页。跟随中文例题学习指数与根式、二次不等式、多项式因式和图像变换，再独立完成英文练习并核对解答。"
 mathjax: true
 grade: as
 subject: as-mathematics
@@ -69,6 +70,7 @@ $$a^ma^n=a^{m+n},\qquad
 ### 完整示范：先换形式，再求值 {#l01-indices-example}
 
 **Question:** For $a>0$, write $\sqrt[3]{a^2}/a$ as a single power of $a$, then find its exact value when $a=8$.
+{: lang="en"}
 
 先认清这道题的三步。第一步，把分子的立方根写成分数指数；第二步，分母的 $a$ 就是 $a^1$，相除时减指数；第三步，负指数改写成倒数：
 
@@ -87,6 +89,7 @@ $$\frac{\sqrt[3]{a^2}}a
 ### 试一试：连接根式与幂 {#l01-scaffold}
 
 **Question:** For $x>0$, rewrite $\sqrt{x}/x^2$ as one power, then evaluate it at $x=4$.
+{: lang="en"}
 
 <details markdown="1">
 <summary>提示</summary>
@@ -128,6 +131,7 @@ $$\frac{\sqrt{x}}{x^2}=x^{1/2-2}=x^{-3/2},\qquad
 ### 完整示范：看出同类项，得到有理分母 {#l01-worked}
 
 **Question:** Simplify $\sqrt{50}-\sqrt8$ and rationalise $3/(\sqrt5+\sqrt2)$.
+{: lang="en"}
 
 先做减法：50 里面有平方数 25，8 里面有平方数 4。拆开后，两项都带着同一个根号，就像 5 个同样的东西减去 2 个，剩下 3 个：
 
@@ -153,13 +157,14 @@ $$\begin{aligned}
 
 ### 独立完成 {#l01-independent-start}
 
-收起示范，先做完两题，再打开帮助。若使用了提示，请记下来，以区分独立完成和借助支架完成。
+先不回看示范，独立尝试两道题。如果需要提示，请记下哪一题用到了提示。
 
 <div class="lesson-check" markdown="1">
 
 #### 任务 A {#l01-independent-indices}
 
 **Question:** For $x>0$, let $F(x)=x^{5/6}/\sqrt[3]{x^2}$. Find a constant $k$ such that $F(x)=x^k$ for every allowed $x$. Then find $x$ when $F(x)=2$, explaining why your value works.
+{: lang="en"}
 
 <details markdown="1">
 <summary>提示</summary>
@@ -186,6 +191,7 @@ $$F(x)=\frac{x^{5/6}}{x^{2/3}}=x^{5/6-4/6}=x^{1/6}.$$
 #### 任务 B {#l01-independent}
 
 **Question:** Without decimal approximations, decide which is larger: $1/(\sqrt{12}-2)$ or $(\sqrt3+1)/3$. Justify your answer.
+{: lang="en"}
 
 <details markdown="1">
 <summary>提示</summary>
@@ -225,6 +231,7 @@ $$\begin{aligned}
 #### 重试 A {#l01-retry-indices}
 
 **Question:** For $t>0$, simplify $\sqrt[4]{t^3}/t^{5/4}$ to one power. Find $t$ when the original expression equals $1/3$, and check your answer in that original expression.
+{: lang="en"}
 
 <details markdown="1">
 <summary>提示</summary>
@@ -250,6 +257,7 @@ $$\frac{\sqrt[4]{t^3}}{t^{5/4}}
 #### 重试 B {#l01-retry}
 
 **Question:** A student claims that $\sqrt{7+3}=\sqrt7+\sqrt3$. Decide whether this is correct, giving an exact reason. Then find an exact simplified form of $2/(\sqrt{28}-\sqrt{12})$ and check it by multiplication.
+{: lang="en"}
 
 <details markdown="1">
 <summary>提示</summary>
@@ -310,6 +318,7 @@ $$x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.$$
 ### 完整示范 {#l02-worked}
 
 **Question:** Solve $x^2-2x-3\le0$. Find the intersections of $y=x^2$ and $y=2x+3$.
+{: lang="en"}
 
 先找这个式子什么时候等于零。要找两个数，乘积为 −3、和为 −2，得到 $x^2-2x-3=(x-3)(x+1)$，根为 $-1,3$。在两根之间试 $x=0$，结果为 −3，所以这里是式子不大于零的一段。题目允许等号，端点也要保留：$-1\le x\le3$。
 
@@ -324,6 +333,7 @@ $$x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.$$
 ### 带支架尝试 {#l02-scaffold}
 
 **Question:** Complete the square for $x^2+4x+7$ and state its minimum.
+{: lang="en"}
 
 <details markdown="1">
 <summary>提示</summary>
@@ -346,6 +356,7 @@ $(x+2)^2+3$，所以最小值为 $3$，在 $x=-2$ 时取得。
 ### 独立任务 {#l02-independent}
 
 **Question:** The line $y=4x+k$ touches $y=x^2$. Find $k$ and the point of contact. Then solve $x^2<4x+k+1$.
+{: lang="en"}
 
 <details markdown="1">
 <summary>提示</summary>
@@ -367,13 +378,14 @@ $(x+2)^2+3$，所以最小值为 $3$，在 $x=-2$ 时取得。
 
 两个根只是边界，不是不等式的完整解。应测试根间与根外的值；判别式为零说明重根的前提是方程确为二次。
 
-如果区间符号选错，回看[二次式解释](#l02-concept)，关掉以后做[新的不等式](#l02-retry)。
+如果区间符号选错，先回看[二次式解释](#l02-concept)，然后独立尝试[两道新不等式](#l02-retry)，做完再回看解释。
 
 <div class="lesson-check" markdown="1">
 
 ### 再尝试 {#l02-retry}
 
-**Question:** Solve $-x^2+5x-6>0$ and $5-3x\ge11$.
+**Question:** Solve each inequality separately. (a) $-x^2+5x-6>0$ (b) $5-3x\ge11$.
+{: lang="en"}
 
 <details markdown="1">
 <summary>提示</summary>
@@ -385,7 +397,9 @@ $(x+2)^2+3$，所以最小值为 $3$，在 $x=-2$ 时取得。
 <details markdown="1">
 <summary>解答与核验</summary>
 
-$-(x-2)(x-3)>0$ 得 $2<x<3$。一次不等式得 $-3x\ge6$，故 $x\le-2$。
+(a) $-(x-2)(x-3)>0$ 在两根之间成立，故 $2<x<3$。
+
+(b) $-3x\ge6$ 两边同除以负数，不等号反向，故 $x\le-2$。
 
 </details>
 
@@ -416,6 +430,7 @@ $$f(x)=(x-a)q(x)+r.$$
 ### 完整示范 {#l03-worked}
 
 **Question:** Factorise $f(x)=x^3-3x+2$ and describe its real intercepts and end behaviour.
+{: lang="en"}
 
 先试 $x=1$：$f(1)=1-3+2=0$，所以 $x-1$ 是因式。剩下的因式要用除法找。把缺少的平方项也写出来，即用 $x^3+0x^2-3x+2$ 除以 $x-1$。每一步选一个商项，消去当前最高次项：
 
@@ -436,6 +451,7 @@ $$\begin{aligned}
 ### 带支架尝试 {#l03-scaffold}
 
 **Question:** Divide $x^3+2x^2+x+5$ by $x+2$. State the quotient and remainder.
+{: lang="en"}
 
 <details markdown="1">
 <summary>提示</summary>
@@ -458,6 +474,7 @@ $x^3+2x^2+x+5=(x+2)(x^2+1)+3$。商为 $x^2+1$，余式为 $3=f(-2)$。
 ### 独立任务 {#l03-independent}
 
 **Question:** The remainder when $x^3+kx+2$ is divided by $x+1$ is zero. Find $k$, factorise the cubic over the reals, and justify the number of real roots.
+{: lang="en"}
 
 <details markdown="1">
 <summary>提示</summary>
@@ -486,6 +503,7 @@ $-1-k+2=0$ 得 $k=1$。因式分解为 $(x+1)(x^2-x+2)$，二次因子的判别�
 ### 再尝试 {#l03-retry}
 
 **Question:** Expand $(x-2)^2(x+1)$. State the remainder on division by $x-1$ and say which root is a touching point.
+{: lang="en"}
 
 <details markdown="1">
 <summary>提示</summary>
@@ -508,6 +526,7 @@ $-1-k+2=0$ 得 $k=1$。因式分解为 $(x+1)(x^2-x+2)$，二次因子的判别�
 ### 再试一题 {#l03-retry-division}
 
 **Question:** Divide $x^3-2x^2-5x+6$ by $x+2$, showing the successive subtractions. State the quotient and remainder, and check by multiplying back.
+{: lang="en"}
 
 <details markdown="1">
 <summary>提示</summary>
@@ -554,6 +573,7 @@ $q=f(p)$ 只是说：输入 $p$，规则给出 $q$。要找点移到哪里，先
 ### 完整示范 {#l05-worked}
 
 **Question:** The graph $y=f(x)$ contains $(2,3)$. Locate its corresponding point on $y=f(2x)$ and on $y=-2f(x)$, describing each transformation.
+{: lang="en"}
 
 已知点告诉我们 $f(2)=3$。对 $y=f(2x)$，真正送进 f 的输入仍要等于 2，所以先解 $2x=2$，得 $x=1$。输出仍是 3，新点为 $(1,3)$。所有横向距离缩为一半，即水平方向伸缩，比例因子为 $1/2$。
 
@@ -566,6 +586,7 @@ $q=f(p)$ 只是说：输入 $p$，规则给出 $q$。要找点移到哪里，先
 ### 带支架尝试 {#l05-scaffold}
 
 **Question:** Translate $y=x^2$ by vector $(3,-2)$. State the new equation and vertex.
+{: lang="en"}
 
 <details markdown="1">
 <summary>提示</summary>
@@ -588,6 +609,7 @@ $y=(x-3)^2-2$，顶点为 $(3,-2)$。
 ### 独立任务 {#l05-independent}
 
 **Question:** A horizontal stretch maps $(2,5)$ on $y=f(x)$ to $(6,5)$. Write the transformed equation using $f$ and determine where $( -1,4)$ moves.
+{: lang="en"}
 
 <details markdown="1">
 <summary>提示</summary>
@@ -616,6 +638,7 @@ $y=(x-3)^2-2$，顶点为 $(3,-2)$。
 ### 再尝试 {#l05-retry}
 
 **Question:** Describe $y=f(x+4)$ and give the image of $(1,-2)$.
+{: lang="en"}
 
 <details markdown="1">
 <summary>提示</summary>
@@ -642,6 +665,7 @@ $y=(x-3)^2-2$，顶点为 $(3,-2)$。
 ### 回顾任务 {#l01-later-task}
 
 **Question:** Solve $x/\sqrt{x}=x-2$ over the real numbers. State the conditions on $x$ and explain why every retained answer satisfies the original equation.
+{: lang="en"}
 
 <details markdown="1">
 <summary>提示</summary>
@@ -680,11 +704,15 @@ $y=(x-3)^2-2$，顶点为 $(3,-2)$。
 <details class="lesson-notes" markdown="1">
 <summary>查看范围与评分材料</summary>
 
-按[当前 9660 官方大纲](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf)组织。配套评分材料用于核对作答证据；本页题目全部另行自拟，不能称为官方原题或官方评分标准。
+本课范围依据 [OxfordAQA 9660 大纲 v5.2 第 3.1 节 P1.1](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf)。本页题目和解答均为自拟。以下 2025 年 1 月试卷和配套最终评分标准列出了考试中用到这些方法的地方。
 
-OxfordAQA 9660 v5.2，§3.1 P1.1。精确形式部分实际参照 MA01 January 2025 Q1(a)(b) 及配套评分标准（QP 第 2–3 页；MS 第 4–5 页），保留指数改写与所用法则的证据；不把它的分值移植到自拟题。其余活动保留原 Q6／Q9 来源记录。
+- **指数。** MA01 Q1(a) 要求在化简负分数次幂后确定系数和指数。Q1(b) 的评分标准先把各项写成 3 的幂，再用同底数幂的除法法则。[Q1(a–b) 原卷第 2–3 页](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-question-paper.pdf#page=2) · [Q1 评分标准第 4–5 页](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-mark-scheme.pdf#page=4)
+- **根式。** MA01 Q5(a) 要求将分母有理化。评分标准先将分子、分母同乘分母的共轭式，再化简。[Q5(a) 原卷第 10 页](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-question-paper.pdf#page=10) · [Q5(a) 评分标准第 12 页](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-mark-scheme.pdf#page=12)
+- **二次式。** MA01 Q8(b) 要求将直线与抛物线的函数值设为相等，解所得的二次方程，再求另一个交点的坐标。本课另设的不等式练习考查 P1.1 的区间符号和端点取舍。[Q8(b) 原卷第 16–17 页](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-question-paper.pdf#page=16) · [Q8(b) 评分标准第 19 页](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-mark-scheme.pdf#page=19)
+- **多项式因式与草图。** MA01 Q4(a–d) 先用因式定理，求出二次因式，再说明实根个数，并在三次函数草图上标出截距。评分标准接受用判别式或配方法说明实根个数。[Q4 原卷第 8–9 页](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-question-paper.pdf#page=8) · [Q4 评分标准第 10–11 页](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-mark-scheme.pdf#page=10)
+- **图像变换。** MA02 Q3(b)(ii) 问怎样将一个圆变到另一个圆。评分标准给出变换名称“平移”和相应向量。本课的伸缩练习进一步使用 P1.1 的函数图像变换规律。[Q3(b)(ii) 原卷第 7 页](/assets/pdf/fx-cg50/references/oxfordaqa-ma02-2025-january-question-paper.pdf#page=7) · [Q3(b)(ii) 评分标准第 8 页](/assets/pdf/fx-cg50/references/oxfordaqa-ma02-2025-january-mark-scheme.pdf#page=8)
 
-[MA01 2025 年 1 月原卷](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-question-paper.pdf) · [配套 MS](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-mark-scheme.pdf) · [MA02 2025 年 1 月原卷](/assets/pdf/fx-cg50/references/oxfordaqa-ma02-2025-january-question-paper.pdf) · [配套 MS](/assets/pdf/fx-cg50/references/oxfordaqa-ma02-2025-january-mark-scheme.pdf)
+MA01 Q6(c) 用积的乘方法则，把已有的二项式近似值乘上相应倍数。Q9(a) 根据等比级数的收敛条件 $\lvert r\rvert<1$ 舍去 $r=6/5$。本课的混合回顾则要求在平方后把候选解代回原方程检验。[Q6(c) 原卷第 13 页](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-question-paper.pdf#page=13) · [Q6(c) 评分标准第 15 页](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-mark-scheme.pdf#page=15) · [Q9(a) 原卷第 20 页](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-question-paper.pdf#page=20) · [Q9(a) 评分标准第 21–22 页](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-mark-scheme.pdf#page=21)
 
 完成标准是能独立解释方法与检查条件，不是看完解答。未经过学生试用，不据此宣称学习效果已验证。
 

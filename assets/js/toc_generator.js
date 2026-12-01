@@ -193,7 +193,7 @@ function renderTOCTree(nodes, compact = false) {
         html += '<span class="toc-spacer" aria-hidden="true"></span>';
       }
 
-      html += `<a${hasChildren ? ` id="${branchId}-title"` : ''} data-toc-link href="#${node.id}">${escapeHtml(node.text)}</a>`;
+      html += `<a${hasChildren ? ` id="${branchId}-title"` : ''} data-toc-link href="#${escapeHtml(node.id)}">${escapeHtml(node.text)}</a>`;
       html += "</div>";
 
       if (hasChildren) {
@@ -416,7 +416,16 @@ function initTOCSearch(tocLinks, signal) {
           matchedItems.push(item);
         }
         if (searchTerm && searchPattern) {
-          link.innerHTML = originalText.replace(searchPattern, '<span class="toc-match">$1</span>');
+          const parts = [];
+          let start = 0;
+          for (const match of originalText.matchAll(searchPattern)) {
+            const mark = document.createElement('mark');
+            mark.className = 'toc-match';
+            mark.textContent = match[0];
+            parts.push(originalText.slice(start, match.index), mark);
+            start = match.index + match[0].length;
+          }
+          link.replaceChildren(...parts, originalText.slice(start));
         }
       } else {
         if (item) item.style.display = "none";
@@ -440,7 +449,13 @@ function initTOCSearch(tocLinks, signal) {
         const msg = document.createElement("div");
         msg.id = "tocNoResults";
         msg.className = "toc-no-results";
-        msg.innerHTML = '<i class="bi bi-search"></i> <span data-ui="no_matches">' + (window.siteLanguage ? window.siteLanguage.text('no_matches') : (document.documentElement.lang === 'zh-CN' ? '没有匹配的目录项' : 'No matches found')) + '</span>';
+        const icon = document.createElement('i');
+        icon.className = 'bi bi-search';
+        icon.setAttribute('aria-hidden', 'true');
+        const label = document.createElement('span');
+        label.dataset.ui = 'no_matches';
+        label.textContent = window.siteLanguage?.text?.('no_matches') || (document.documentElement.lang === 'zh-CN' ? '没有匹配的目录项' : 'No matches found');
+        msg.append(icon, ' ', label);
         tocContent.appendChild(msg);
       }
     } else if (noResultsMsg) {

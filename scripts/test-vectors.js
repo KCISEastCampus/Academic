@@ -85,7 +85,7 @@ for (const md of [source,chinese]) {
   }
   for(const id of ['check-plane','mixed-geometry','repair-direction','repair-lines','repair-angle','repair-foot','review-later','next-step']) assert(md.includes(`#${id}`));
 }
-const prompts=md=>taskBlocks(md).map(b=>b.split('<details')[0].replace(/^\s*### .+\n/m,'').trim().replace(/\s+/g,' '));
+const prompts=md=>taskBlocks(md).map(b=>b.split('<details')[0].replace(/^\s*### [^\r\n]+\r?\n/m,'').trim().replace(/\s+/g,' '));
 assert.deepEqual(prompts(source),prompts(chinese),'Bilingual task conditions must match');
 console.log('Vectors maths/source passed: original cases plus 2D operations, vertex angles, geometry, retries, and bilingual task conditions.');
 if (!process.argv.includes('--source-only')) {

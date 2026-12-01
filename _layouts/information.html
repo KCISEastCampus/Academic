@@ -1,0 +1,21 @@
+---
+layout: none
+---
+{% assign ui = site.data.ui[page.lang] | default: site.data.ui.en %}
+<!doctype html>
+<html lang="{{ page.lang }}">
+<head>
+  {% include head.html %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-ui="skip_content">{{ ui.skip_content }}</a>
+  {% include nav.html %}
+  <main class="container py-4" id="main-content" tabindex="-1" data-pagefind-body>
+    <article class="col-lg-8 mx-auto">
+      <h1>{{ page.title | escape }}</h1>
+      {{ content }}
+    </article>
+  </main>
+  {% include footer.html %}
+</body>
+</html>

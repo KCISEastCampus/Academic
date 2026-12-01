@@ -97,4 +97,29 @@ for (const theme of themes) {
   }
 }
 console.log(`semantic-html: ${checked} color-token contrast checks passed (WCAG AA 4.5:1)`);
+const sitemap = fs.readFileSync(path.join(site, 'sitemap.xml'), 'utf8');
+const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
+const uniqueLocations = new Set(locations);
+const origin = 'https://academic.kcisec.site';
+assert.equal(uniqueLocations.size, locations.length, 'sitemap locations are unique');
+for (const route of ['/', '/zh/', '/alevel/as-mathematics/algebra/', '/zh/alevel/as-mathematics/algebra/', '/privacy/', '/zh/privacy/']) {
+  const canonical = origin + route;
+  assert(uniqueLocations.has(canonical), `sitemap includes ${route}`);
+  const page = fs.readFileSync(path.join(site, route, 'index.html'), 'utf8');
+  assert(page.includes(`rel="canonical" href="${canonical}"`), `sitemap matches the canonical URL of ${route}`);
+}
+for (const location of locations) {
+  const url = new URL(location);
+  assert.equal(url.origin, origin);
+  assert(!url.search && !url.hash);
+  const filename = path.join(site, decodeURIComponent(url.pathname), url.pathname.endsWith('/') ? 'index.html' : '');
+  assert(fs.statSync(filename).isFile(), `sitemap entry exists: ${location}`);
+  if (filename.endsWith('.html')) {
+    const page = fs.readFileSync(filename, 'utf8');
+    assert.doesNotMatch(page, /<meta\b[^>]*(?:http-equiv="refresh"|name="robots"[^>]*content="[^"]*noindex)/i, `sitemap entry can be indexed: ${location}`);
+  }
+}
+assert(!uniqueLocations.has(origin + '/404.html'), 'exclude the error page from sitemap');
+assert(fs.readFileSync(path.join(site, 'robots.txt'), 'utf8').split(/\r?\n/).includes(`Sitemap: ${origin}/sitemap.xml`));
+console.log(`semantic-html: sitemap and robots.txt verified (${locations.length} locations)`);
 console.log('semantic-html: all checks passed');

@@ -1,4 +1,14 @@
 /* Home Page Specific Styles */
+@font-face {
+  font-family: 'Academic home icons';
+  src: url('../vendor/bootstrap-icons/font/home-icons.woff2') format('woff2');
+  font-display: swap;
+}
+
+.home-page .bi::before {
+  font-family: 'Academic home icons', bootstrap-icons !important;
+}
+
 .course-shortcuts {
   display: flex;
   justify-content: flex-start;

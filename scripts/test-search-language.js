@@ -34,12 +34,12 @@ async function search(lang, preferred, query = 'missing') {
       assert(results.children.length, 'Apply preferences after appending results');
       results.children.forEach(node => {
         if (node.getAttribute('data-ui') === 'no_matches') node.lang = preferred;
-        if (node.getAttribute('data-language-explicit') === null && node.href === '/alevel/math/' && preferred === 'zh-CN') node.href = '/zh/alevel/math/';
+        if (node.getAttribute('data-language-explicit') === null && node.href === 'https://academic.example/alevel/math/' && preferred === 'zh-CN') node.href = 'https://academic.example/zh/alevel/math/';
       });
     }
   } } : {};
   vm.runInNewContext(source, {
-    document, window,
+    document, window, URL, location: new URL('https://academic.example/'),
     fetch: async url => {
       assert.equal(url, '/assets/search.json');
       return { ok: true, json: async () => [{ title: 'Calculus lesson', content: 'Original English content', url: '/alevel/math/' }] };
@@ -67,7 +67,7 @@ async function search(lang, preferred, query = 'missing') {
     if (preferred) assert.equal(empty.lang, preferred);
   }
   const result = await search('en', 'zh-CN', 'calculus');
-  assert.equal(result.href, '/alevel/math/', 'Keep indexed titles and destinations in the same language');
+  assert.equal(result.href, 'https://academic.example/alevel/math/', 'Keep indexed titles and destinations in the same language');
   assert.equal(result.children[0].textContent, 'Calculus lesson', 'Do not relabel or translate the indexed content');
   assert.equal(result.children[1].textContent, 'Original English content');
   console.log('Search language passed: selected UI status, page-language fallback and matching indexed destinations.');

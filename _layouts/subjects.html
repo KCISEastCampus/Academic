@@ -14,9 +14,9 @@ layout: none
   {% endif %}
   <link rel="stylesheet" href="/assets/css/subject.css">
   {% if page.reading_layout %}<link rel="stylesheet" href="/assets/css/reading.css">{% endif %}
-  <script src="/assets/js/toc_generator.js"></script>
-  <script src="/assets/js/image_modal.js"></script>
-  <script src="/assets/js/table_wrapper.js"></script>
+  <script defer src="/assets/js/toc_generator.js"></script>
+  <script defer src="/assets/js/image_modal.js"></script>
+  <script defer src="/assets/js/table_wrapper.js"></script>
 </head>
 
 {% if page.tmua_notes %}
@@ -88,9 +88,11 @@ layout: none
 
   {% include footer.html %}
 
+  {% unless page.tmua_notes %}
   <script>
-    {% unless page.tmua_notes %}generateTOC();{% endunless %}
+    document.addEventListener('DOMContentLoaded', () => window.generateTOC?.(), { once: true });
   </script>
+  {% endunless %}
 
 </body>
 

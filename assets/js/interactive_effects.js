@@ -281,7 +281,7 @@
       loader.innerHTML = '<i class="bi bi-hourglass-split" aria-hidden="true"></i>';
       const text = document.createElement('span');
       text.setAttribute('data-ui', 'loading_pdf');
-      text.textContent = window.siteLanguage ? window.siteLanguage.text('loading_pdf') :
+      text.textContent = window.siteLanguage?.text?.('loading_pdf') ||
         (document.documentElement.lang === 'zh-CN' ? '加载中...' : 'Loading...');
       loader.appendChild(text);
       link.appendChild(loader);
@@ -373,7 +373,7 @@
             btn.setAttribute('aria-label', label);
             btn.setAttribute('data-ui-aria', 'copy_code');
             btn.setAttribute('data-ui-title', 'copy_clipboard');
-            if (window.siteLanguage) window.siteLanguage.apply();
+            window.siteLanguage?.apply?.();
             status.textContent = '';
             btn.disabled = false;
           }, 2000);
@@ -389,17 +389,12 @@
   const searchHighlight = {
     init: function() {
       const urlParams = new URLSearchParams(window.location.search);
-      const query = urlParams.get('highlight');
-      
-      if (!query) return;
-      
-      // 解码并清理查询词
-      const decodedQuery = decodeURIComponent(query).trim();
-      if (decodedQuery.length < 2) return;
+      const query = (urlParams.get('highlight') || '').trim();
+      if (query.length < 2) return;
       
       // 延迟执行以确保内容已加载
       setTimeout(() => {
-        this.highlightText(decodedQuery);
+        this.highlightText(query);
       }, 300);
     },
     
@@ -522,7 +517,7 @@
     loadingIndicator.init();
     keyboardNavigation.init();
     codeCopy.init();
-    if (window.siteLanguage) window.siteLanguage.apply();
+    window.siteLanguage?.apply?.();
     searchHighlight.init(); // 添加搜索高亮初始化
 
     if (CONFIG.ENABLE_DEBUG_LOGGING) {

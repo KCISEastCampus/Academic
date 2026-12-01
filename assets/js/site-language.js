@@ -1,8 +1,9 @@
+---
+layout: null
+---
 (function () {
   'use strict';
-  const data = document.getElementById('site-language-data');
-  if (!data) return;
-  const config = JSON.parse(data.textContent);
+  const config = {% include site-language-data.json %};
   const root = document.documentElement;
   const valid = language => language === 'en' || language === 'zh-CN';
   let language = root.lang === 'zh-CN' ? 'zh-CN' : 'en';

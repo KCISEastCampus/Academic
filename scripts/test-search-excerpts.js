@@ -47,7 +47,7 @@ async function search(mode, excerpt, section) {
   } : {};
 
   vm.runInNewContext(source, {
-    document, window,
+    document, window, URL, location: new URL('https://academic.example/'),
     fetch: async () => {
       requests++;
       return { ok: true, json: async () => [{
@@ -75,7 +75,7 @@ async function search(mode, excerpt, section) {
     const result = await search(mode,
       'Capacitor charges through a resistor. $V_C=V_s(1-e^{-t/RC})$. The voltage approaches the supply.');
     assert.equal(result.children[0].textContent, 'Capacitor lesson');
-    assert.equal(result.href, '/alevel/a2-physics/capacitor-charge-and-discharge/');
+    assert.equal(result.href, 'https://academic.example/alevel/a2-physics/capacitor-charge-and-discharge/');
     assert.match(result.children[1].textContent, /Capacitor charges through a resistor/);
     assert.match(result.children[1].textContent, /voltage approaches the supply/);
     assert.doesNotMatch(result.children[1].textContent, /[\\$^{}_]|\b[A-Za-z]\w*\s*=/);

@@ -1,0 +1,26 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": "./_site",
+      "url": [
+        "http://localhost/",
+        "http://localhost/alevel/as-mathematics/",
+        "http://localhost/alevel/as-mathematics/algebra/",
+        "http://localhost/zh/alevel/as-mathematics/algebra/"
+      ],
+      "numberOfRuns": 3,
+      "settings": {
+        "onlyCategories": ["accessibility", "performance"],
+        "blockedUrlPatterns": ["*://hitscounter.dev/*", "*://static.cloudflareinsights.com/*"]
+      }
+    },
+    "assert": {
+      "assertions": {
+        "link-name": ["error", {"minScore": 1, "aggregationMethod": "median"}],
+        "cumulative-layout-shift": ["error", {"maxNumericValue": 0.1, "aggregationMethod": "median"}],
+        "largest-contentful-paint": ["warn", {"maxNumericValue": 2500, "aggregationMethod": "median"}],
+        "total-blocking-time": ["warn", {"maxNumericValue": 200, "aggregationMethod": "median"}]
+      }
+    }
+  }
+}

@@ -9,8 +9,8 @@ const ids = html => [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1])
 const body = html => html.split('id="content-container"')[1].split('<div id="toc"')[0];
 const built = url => read(path.join('_site', decodeURI(url), url.endsWith('/') ? 'index.html' : ''));
 
+const languageScript = read('_site/assets/js/site-language.js');
 function languagePage(html, href) {
-  const config = JSON.parse(html.match(/<script id="site-language-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
   const links = [...body(html).matchAll(/<a\b([^>]*)>/g)].map(([, tag]) => {
     const attributes = Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, key, value]) => [key, value]));
     const link = { dataset: {}, getAttribute: key => attributes[key] ?? null, hasAttribute: key => Object.hasOwn(attributes, key) };
@@ -21,11 +21,11 @@ function languagePage(html, href) {
   const destinations = [];
   const document = {
     readyState: 'complete', documentElement: { lang: 'zh-CN', dataset: {} },
-    getElementById: id => ({ 'site-language-data': { textContent: JSON.stringify(config) }, siteLanguage: select })[id],
+    getElementById: id => id === 'siteLanguage' ? select : null,
     querySelectorAll: selector => selector === 'a[href]' ? links : []
   };
   const window = {};
-  vm.runInNewContext(read('assets/js/site-language.js'), {
+  vm.runInNewContext(languageScript, {
     URL, document, window,
     location: { href, pathname: new URL(href).pathname, origin: new URL(href).origin, assign: url => destinations.push(url) },
     localStorage: { getItem: () => 'zh-CN', setItem() {} }

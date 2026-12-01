@@ -32,7 +32,12 @@ const enIndex = read('alevel/as-mathematics/index.md');
 const zhIndex = read('zh/alevel/as-mathematics/index.md');
 for (const source of [enIndex, zhIndex]) {
   assert(source.includes('toc_headings: "#learning-route, #pure-foundations, #further-pure, #statistics, #mechanics, #how-to-study, #mixed-review, #later-review, #sources-and-scope, #legacy-reference"'), 'index TOC includes learner routes and review, excluding archived headings');
-  assert(source.includes('<details markdown="1">') && !/<details[^>]*\bopen\b/.test(source) && source.trim().endsWith('</details>'), 'old outline is archived in a closed panel');
+  const archive = source.split('{#legacy-reference}')[1];
+  assert(archive.includes('{% include legacy_reference_bookmark.html %}'), 'archive restores a bookmark on reload');
+  assert(archive.includes('<details data-legacy-reference="true" markdown="1">') && !/<details[^>]*\bopen\b/.test(source) && archive.trim().endsWith('</details>'), 'old outline is archived in a closed panel');
+  const levels = [...archive.matchAll(/^(?:(#{1,6}) |<h([1-6])\b)/gm)].map(([, markdown, html]) => markdown ? markdown.length : Number(html));
+  assert.equal(levels[0], 3, 'the archive starts one level below its H2');
+  assert(levels.every((level, index) => level >= 3 && (index === 0 || level <= levels[index - 1] + 1)), 'archive headings stay nested without skipped levels');
 }
 for (const id of ids(enIndex)) assert(ids(zhIndex).includes(id), `index anchor: ${id}`);
 assert(zhIndex.includes('开始第一课：代数') && enIndex.includes('Start the first lesson: Algebra'));
@@ -177,6 +182,15 @@ for (const prefix of ['', 'zh/']) {
   assert(l01.includes('](#l01-later)') && l01.includes('](#l02)'), 'initial continuation and later return');
   const l02 = source.split('{#l02}')[1].split('{#l03}')[0];
   assert(l02.includes('](#l01-later)'), 'quadratics explicitly returns to the mixed task');
+  const retry = l02.split('{#l02-retry}')[1];
+  assert.match(prompts(retry)[0], /Solve each inequality separately\. \(a\) .* \(b\) /, 'L02 asks for two independent solution sets');
+  const solution = retry.split('<details').at(-1).split('</details>')[0];
+  assert.match(solution, /\(a\)[^\n]*\$2<x<3\$/);
+  assert.match(solution, /\(b\)[^\n]*\$x\\le-2\$/);
+  if (prefix === 'zh/') {
+    const taggedPrompts = source.match(/^\*\*Question:\*\* .+\r?\n\{: lang="en"\}$/gm) || [];
+    assert.equal(taggedPrompts.length, prompts(source).length, 'every English question on the Chinese algebra page has a language tag');
+  }
   assert(source.includes('differentiation/#l06-scaffold'), 'later index application is reachable');
 }
 // Every local course link resolves to a source file and, if present, a stable anchor.

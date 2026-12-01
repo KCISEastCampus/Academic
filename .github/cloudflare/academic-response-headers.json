@@ -1,0 +1,26 @@
+{
+  "description": "Academic browser headers and report-only frame policy",
+  "expression": "(http.host eq \"academic.kcisec.site\")",
+  "action": "rewrite",
+  "enabled": false,
+  "action_parameters": {
+    "headers": {
+      "referrer-policy": {
+        "operation": "set",
+        "value": "strict-origin-when-cross-origin"
+      },
+      "permissions-policy": {
+        "operation": "set",
+        "value": "camera=(), microphone=(), geolocation=()"
+      },
+      "reporting-endpoints": {
+        "operation": "set",
+        "value": "academic-csp=\"https://reports.example.invalid/csp\""
+      },
+      "content-security-policy-report-only": {
+        "operation": "set",
+        "value": "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; report-to academic-csp"
+      }
+    }
+  }
+}

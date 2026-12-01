@@ -67,7 +67,7 @@ for (const md of [source, chinese]) {
   }
   for (const id of ['repair-trig','repair-area','repair-volume','review-later','next-step']) assert(md.includes(`#${id}`));
 }
-const prompts = md => taskBlocks(md).map(b => b.split('<details')[0].replace(/^\s*### .+\n/m,'').trim().replace(/\s+/g,' '));
+const prompts = md => taskBlocks(md).map(b => b.split('<details')[0].replace(/^\s*### [^\r\n]+\r?\n/m,'').trim().replace(/\s+/g,' '));
 assert.deepEqual(prompts(source), prompts(chinese), 'Bilingual task conditions must match');
 console.log('Integration applications maths/source passed: 8 derivatives, 16 definite results, bilingual task conditions and closed separate help.');
 if (!process.argv.includes('--source-only')) {

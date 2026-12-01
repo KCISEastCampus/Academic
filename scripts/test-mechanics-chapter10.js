@@ -192,10 +192,12 @@ for (const name of pages) {
     }
     assert.equal((html.match(/class="lesson-check"/g)||[]).length,(source.match(/class="lesson-check"/g)||[]).length,`${name}: source/rendered task boundaries agree`);
   }
+  const route = `/alevel/a2-mathematics/mechanics/${name ? name + '/' : ''}`;
   for (const [,url] of html.matchAll(/(?:href|src|data-src)="([/#][^" ]*)"/g)) {
     if(url.startsWith('//')) continue;
-    const [pathname,fragment]=url.split('#');
-    const target=pathname?path.join(root,'_site',pathname,pathname.endsWith('/')?'index.html':''):path.join(root,'_site/alevel/a2-mathematics/mechanics',name,'index.html');
+    const { pathname, hash } = new URL(url, 'https://local.test' + route);
+    const fragment = hash.slice(1);
+    const target = path.join(root, '_site', pathname, pathname.endsWith('/') ? 'index.html' : '');
     const file=fs.existsSync(target)&&fs.statSync(target).isFile()?target:path.join(target,'index.html');
     assert(fs.existsSync(file),`${name}: broken local link ${url}`);
     if(fragment&&file.endsWith('.html')) assert(fs.readFileSync(file,'utf8').includes(`id="${decodeURIComponent(fragment)}"`),`${name}: missing anchor ${url}`);
