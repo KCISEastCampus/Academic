@@ -50,7 +50,7 @@ for (const name of chapters) {
     assert(normalize(zhSource).includes(normalize(prompt)), name + ': English practice prompt changed');
   }
   assert(/<h2\b[^>]*class="contents-list"[^>]*>目录<\/h2>/.test(zh));
-  assert(zh.includes('placeholder="搜索目录…"'));
+  assert(zh.includes('placeholder="筛选本页标题"'));
   for (const [, href] of zhBody.matchAll(/href="([/#][^"]*)"/g)) {
     const [url, fragment] = href.split('#');
     const target = url ? built(url) : zh;
@@ -103,7 +103,7 @@ for (const subject of subjectIndexes) {
     if (fragment) assert(ids(target).includes(decodeURI(fragment)), `${subject}: broken link ${href}`);
   }
   assert(/<h2\b[^>]*class="contents-list"[^>]*>目录<\/h2>/.test(zh), `${subject}: Chinese contents`);
-  assert(zh.includes('placeholder="搜索目录…"'), `${subject}: Chinese search`);
+  assert(zh.includes('placeholder="筛选本页标题"'), `${subject}: Chinese search`);
   assert(zh.includes('aria-label="阅读此页英文版"'), `${subject}: Chinese switch label`);
   const translated = ['alevel/as-physics', 'igcse/physics'].includes(subject);
   const scope = ['alevel/as-mathematics', 'igcse/mathematics'].includes(subject) ? '中文页保留英文练习题，也可切换至英文课程。' : translated ? '本页为中文复习笔记' : '本页提供中文主题目录';
