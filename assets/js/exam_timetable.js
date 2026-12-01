@@ -36,9 +36,18 @@
   var searchTerm = '';
   var currentViewMode = window.innerWidth <= 768 ? 'list' : 'calendar';
   var selectedMobileDate = '2027-01-05'; // Default to first exam date
+  var mobileDateChosen = false;
 
   // DOM Elements
   var calendarContainer = root.querySelector('[data-timetable-calendar]');
+  var calendarGrid = root.querySelector('[data-calendar-grid]');
+  var mobileCalendar = root.querySelector('[data-calendar-mobile]');
+  var mobileMatrix = root.querySelector('[data-calendar-matrix]');
+  var mobileDayStatus = root.querySelector('[data-calendar-day-status]');
+  var agendaJump = root.querySelector('[data-agenda-jump]');
+  var agendaHeading = document.getElementById('timetable-agenda-date');
+  var agendaCount = root.querySelector('[data-agenda-count]');
+  var agendaCards = root.querySelector('[data-agenda-cards]');
   var daysContainer = root.querySelector('[data-timetable-days]');
   var cohortButtons = root.querySelectorAll('[data-cohort-filter]');
   var subjectSelect = root.querySelector('[data-subject-filter]');
@@ -258,12 +267,17 @@
     });
   }
 
+  function formatPaperCount(count) {
+    return count + ' ' + (count === 1 ? ui.paper : ui.papers);
+  }
+
   // Render Calendar View (Month Grid)
   function renderCalendarView(matched) {
     if (!calendarContainer) return;
 
+    mobileCalendar.hidden = !matched.length;
     if (!matched.length) {
-      calendarContainer.innerHTML = '<div class="timetable-empty"><h4>' + escapeHtml(ui.empty_title) + '</h4><p>' + escapeHtml(ui.empty_hint) + '</p></div>';
+      calendarGrid.innerHTML = '<div class="timetable-empty"><h4>' + escapeHtml(ui.empty_title) + '</h4><p>' + escapeHtml(ui.empty_hint) + '</p></div>';
       return;
     }
 
@@ -275,7 +289,7 @@
       examDateMap[exam.date].push(exam);
     });
 
-    if (!examDateMap[selectedMobileDate]) {
+    if (!mobileDateChosen && !examDateMap[selectedMobileDate]) {
       selectedMobileDate = Object.keys(examDateMap).sort()[0];
     }
 
@@ -392,19 +406,43 @@
 
       return [
         '<button type="button" class="' + dayClasses.join(' ') + '" data-mobile-date="' + escapeHtml(day.date) + '" aria-pressed="' + isSelected + '" aria-label="' +
-          escapeHtml(new Intl.DateTimeFormat(locale, { dateStyle: 'full' }).format(new Date(day.date + 'T12:00:00')) + ' · ' + dayExams.length + ' ' + ui.scheduled) + '" ' + (day.isOtherMonth ? 'disabled' : '') + '>',
+          escapeHtml(new Intl.DateTimeFormat(locale, { dateStyle: 'full' }).format(new Date(day.date + 'T12:00:00')) + ' · ' + formatPaperCount(dayExams.length)) + '" ' + (day.isOtherMonth ? 'disabled' : '') + '>',
           '<span class="cal-mobile-num">' + day.num + '</span>',
           dotsHtml,
         '</button>'
       ].join('');
     }).join('');
 
-    // Selected Day Agenda for Mobile
-    var selectedDateExams = examDateMap[selectedMobileDate] || [];
+    calendarGrid.innerHTML = headerHtml + desktopGridHtml;
+    mobileMatrix.innerHTML = weekdays.map(function (w) {
+      return '<div class="cal-mobile-weekday">' + escapeHtml(w) + '</div>';
+    }).join('') + mobileDaysHtml;
+    renderMobileAgenda(examDateMap[selectedMobileDate] || []);
+
+    mobileMatrix.querySelectorAll('.cal-mobile-day:not([disabled])').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var date = btn.getAttribute('data-mobile-date');
+        mobileDateChosen = true;
+        if (date === selectedMobileDate) return;
+
+        var previousDay = mobileMatrix.querySelector('[aria-pressed="true"]');
+        if (previousDay) {
+          previousDay.setAttribute('aria-pressed', 'false');
+          previousDay.classList.remove('is-selected');
+        }
+        selectedMobileDate = date;
+        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.add('is-selected');
+        renderMobileAgenda(examDateMap[date] || []);
+      });
+    });
+  }
+
+  function renderMobileAgenda(selectedDateExams) {
     var selectedDateObj = new Date(selectedMobileDate + 'T12:00:00');
     var selectedDateTitle = new Intl.DateTimeFormat(locale, {
       weekday: 'short',
-      day: '2-digit',
+      day: 'numeric',
       month: 'short',
       year: 'numeric'
     }).format(selectedDateObj);
@@ -430,46 +468,27 @@
       mobileCardsHtml = '<p class="text-muted small text-center my-3">' + escapeHtml(ui.no_exams) + '</p>';
     }
 
-    var mobileViewHtml = [
-      '<div class="cal-mobile-view">',
-        '<div class="cal-mobile-matrix">',
-          weekdays.map(function (w) { return '<div class="cal-mobile-weekday">' + escapeHtml(w) + '</div>'; }).join(''),
-          mobileDaysHtml,
-        '</div>',
-        '<div class="cal-mobile-agenda">',
-          '<div class="cal-agenda-header">',
-            '<h3 class="cal-agenda-date">' + selectedDateTitle + '</h3>',
-            '<span class="badge bg-body-secondary text-body-secondary border">' + selectedDateExams.length + ' ' + escapeHtml(ui.scheduled) + '</span>',
-          '</div>',
-          '<div class="cal-agenda-cards">',
-            mobileCardsHtml,
-          '</div>',
-        '</div>',
-      '</div>'
-    ].join('');
+    var paperCount = formatPaperCount(selectedDateExams.length);
+    var summary = selectedDateTitle + ' · ' + paperCount;
+    if (mobileDayStatus.textContent !== summary) mobileDayStatus.textContent = summary;
+    var shortDate = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' }).format(selectedDateObj);
+    agendaJump.textContent = ui.view_date_papers.replace('{date}', shortDate);
+    agendaHeading.textContent = selectedDateTitle;
+    agendaCount.textContent = paperCount;
+    agendaCards.innerHTML = mobileCardsHtml;
+  }
 
-    calendarContainer.innerHTML = headerHtml + desktopGridHtml + mobileViewHtml;
+  if (calendarContainer) {
+    calendarContainer.addEventListener('click', function (event) {
+      var chip = event.target.closest('.cal-exam-chip, .cal-agenda-card');
+      if (!chip) return;
 
-    // Attach exam chip click handlers
-    calendarContainer.querySelectorAll('.cal-exam-chip, .cal-agenda-card').forEach(function (chip) {
-      chip.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var examId = chip.getAttribute('data-exam-id');
-        var exam = findExamById(examId);
-        if (exam) openExamModal(exam);
-      });
+      var exam = findExamById(chip.getAttribute('data-exam-id'));
+      if (exam) openExamModal(exam);
     });
-
-    // Attach mobile date selector
-    calendarContainer.querySelectorAll('.cal-mobile-day').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var d = btn.getAttribute('data-mobile-date');
-        if (d) {
-          selectedMobileDate = d;
-          renderCalendarView(matched);
-          calendarContainer.querySelector('[data-mobile-date="' + d + '"]')?.focus();
-        }
-      });
+    agendaJump.addEventListener('click', function () {
+      agendaHeading.focus({ preventScroll: true });
+      agendaHeading.scrollIntoView({ block: 'start', behavior: 'instant' });
     });
   }
 
@@ -482,12 +501,12 @@
       button.setAttribute('aria-pressed', String(active));
     });
 
-    if (countDisplay) {
-      countDisplay.textContent = matched.length;
-    }
-
     renderCalendarView(matched);
     renderListView(matched);
+
+    if (countDisplay && countDisplay.textContent !== String(matched.length)) {
+      countDisplay.textContent = String(matched.length);
+    }
 
     // Toggle container display based on currentViewMode
     if (currentViewMode === 'calendar') {

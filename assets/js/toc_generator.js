@@ -372,7 +372,8 @@ function toggleTOC(show, focusOnOpen = true) {
 function initTOCSearch(tocLinks, signal) {
   const searchInput = document.getElementById("tocSearch");
   const searchClear = document.getElementById("tocSearchClear");
-  const tocContent = document.querySelector(".toc-content");
+  const status = document.getElementById("tocFilterStatus");
+  const actions = document.getElementById("tocFilterActions");
 
   if (!searchInput || !searchClear) return;
 
@@ -390,8 +391,8 @@ function initTOCSearch(tocLinks, signal) {
     };
   });
 
-  searchInput.addEventListener("input", function onInput() {
-    const searchTerm = this.value.toLowerCase().trim();
+  function updateFilter() {
+    const searchTerm = searchInput.value.toLowerCase().trim();
     searchClear.style.display = searchTerm ? "flex" : "none";
 
     let visibleCount = 0;
@@ -443,25 +444,21 @@ function initTOCSearch(tocLinks, signal) {
       });
     }
 
-    const noResultsMsg = document.getElementById("tocNoResults");
-    if (visibleCount === 0 && searchTerm) {
-      if (!noResultsMsg && tocContent) {
-        const msg = document.createElement("div");
-        msg.id = "tocNoResults";
-        msg.className = "toc-no-results";
-        const icon = document.createElement('i');
-        icon.className = 'bi bi-search';
-        icon.setAttribute('aria-hidden', 'true');
-        const label = document.createElement('span');
-        label.dataset.ui = 'no_matches';
-        label.textContent = window.siteLanguage?.text?.('no_matches') || (document.documentElement.lang === 'zh-CN' ? '没有匹配的目录项' : 'No matches found');
-        msg.append(icon, ' ', label);
-        tocContent.appendChild(msg);
-      }
-    } else if (noResultsMsg) {
-      noResultsMsg.remove();
+    if (status) {
+      const keys = visibleCount === 0 ? ['toc_no_headings', 'empty']
+        : visibleCount === 1 ? ['toc_one_heading', 'single'] : ['toc_heading_count', 'count'];
+      const message = window.siteLanguage?.text(keys[0]) || status.dataset[keys[1]];
+      const next = searchTerm ? message.replace('%count%', visibleCount) : '';
+      if (status.textContent !== next) status.textContent = next;
     }
+    if (actions) actions.hidden = !searchTerm || visibleCount !== 0;
+  }
+
+  searchInput.addEventListener("input", updateFilter, { signal });
+  document.getElementById("siteLanguage")?.addEventListener("change", () => {
+    if (searchInput.value) updateFilter();
   }, { signal });
+  if (searchInput.value) updateFilter();
 
   searchClear.addEventListener("click", () => {
     searchInput.value = "";

@@ -62,7 +62,8 @@ for (const subject of subjectIndexes) {
     if (fragment) assert(ids(target).includes(decodeURI(fragment)), `${subject}: broken link ${href}`);
   }
   assert(/<h2\b[^>]*class="contents-list"[^>]*>目录<\/h2>/.test(zh), `${subject}: Chinese contents`);
-  assert(zh.includes('placeholder="搜索目录…"'), `${subject}: Chinese search`);
+  assert(zh.includes('placeholder="筛选本页标题"'), `${subject}: the Chinese filter names its scope`);
+  assert.match(zh, /id="tocFilterStatus"[^>]+role="status"/, `${subject}: filter feedback can be announced`);
   assert(zh.includes('aria-label="阅读此页英文版"'), `${subject}: Chinese switch label`);
   const translated = translatedNotes.includes(subject);
   const learningCourse = ['alevel/as-mathematics', 'igcse/mathematics'].includes(subject);

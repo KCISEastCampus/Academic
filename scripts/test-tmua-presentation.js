@@ -66,3 +66,61 @@ assert.equal(refreshes, 2);
 assert.match(fs.readFileSync(path.join(root, 'assets/css/tmua-notes.css'), 'utf8'), /figure\.fig img, \.tmua-notes img\.qfig \{ height: auto; \}/);
 assert(!/\.tmua-notes table\s*\{/.test(fs.readFileSync(path.join(root, 'assets/css/tmua-notes.css'), 'utf8')), 'Use shared subjects table layout, not a block-level table');
 console.log('Passed: protected content unchanged, 431 figure sizes, lazy loading and shared headings in both modes.');
+
+// Pass the origin of a served Jekyll build to run the Chromium regression as well.
+async function checkProblemPanel(origin) {
+  const { chromium } = require('playwright');
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+    await page.goto(new URL('/admissions/tmua-esat/m2_number/', origin).href, { waitUntil: 'domcontentloaded' });
+    const question = page.locator('.ver-full [data-pid="m2-002"]');
+    const panel = page.locator('#panel');
+    const close = panel.getByRole('button', { name: '关闭', exact: true });
+    const focusIs = locator => locator.evaluate(element => document.activeElement === element);
+    await question.focus();
+    await page.keyboard.press('Enter');
+    await close.waitFor();
+    assert(await focusIs(close), 'Opening a problem focuses the close control');
+    for (const key of ['Shift+Tab', 'Tab', 'Tab', 'Shift+Tab']) {
+      await page.keyboard.press(key);
+      assert(await panel.evaluate(dialog => dialog.contains(document.activeElement)), `${key} must keep focus in the open phone panel`);
+    }
+    assert(await panel.evaluate(dialog => dialog.matches(':modal')), 'Phone presents a native modal');
+    assert(await panel.getByRole('heading').first().isVisible(), 'The dialog displays its problem title');
+    await panel.locator('img[src]').first().waitFor();
+    assert.equal(await panel.locator('img[data-fig]').count(), 0, 'Problem figures are hydrated');
+    await page.keyboard.press('Escape');
+    await panel.waitFor({ state: 'hidden' });
+    assert(await focusIs(question), 'Escape restores the exact question button');
+
+    await page.keyboard.press('Enter');
+    await close.waitFor();
+    const title = await panel.locator('#panel-title').textContent();
+    await page.setViewportSize({ width: 1600, height: 900 });
+    await page.waitForFunction(() => document.querySelector('#panel[open]:not(:modal)'));
+    assert.equal(await panel.locator('#panel-title').textContent(), title, 'Resize keeps the selected problem');
+    const chapterBounds = await page.locator('#content-container > main').boundingBox();
+    const panelBounds = await panel.boundingBox();
+    assert(chapterBounds.x + chapterBounds.width <= panelBounds.x, 'Wide panel occupies its own column');
+    await page.keyboard.press('Shift+Tab');
+    assert(await panel.evaluate(dialog => !dialog.contains(document.activeElement)), 'Wide panel lets focus return to the page');
+
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.waitForFunction(() => document.querySelector('#panel:modal'));
+    assert(await focusIs(close), 'Resizing to the modal brings outside focus into it');
+    await close.click();
+    await panel.waitFor({ state: 'hidden' });
+    assert(await focusIs(question), 'Close restores the question after resizing');
+    console.log('Passed: phone dialog keyboard focus and dismissal, problem figures, and non-overlapping wide panel across resize.');
+  } finally {
+    await browser.close();
+  }
+}
+
+if (process.argv[2]) {
+  checkProblemPanel(process.argv[2]).catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}

@@ -148,12 +148,13 @@
 
   let debounceTimer = null;
   let currentSearchId = 0;
+  let renderedQuery = '';
 
-  searchInput.addEventListener('input', function() {
-    const query = this.value.trim();
+  function runSearch(query, restore) {
     const searchId = ++currentSearchId;
 
     clearTimeout(debounceTimer);
+    renderedQuery = '';
     searchResults.style.display = 'none';
     if (status) status.textContent = '';
 
@@ -165,6 +166,7 @@
     // Debounce to avoid excessive searches while typing
     debounceTimer = setTimeout(async () => {
       try {
+        let results;
         const pf = await loadPagefind();
         if (pf) {
           const search = await pf.search(query);
@@ -173,39 +175,45 @@
             .map(result => result.data());
           const dataResults = await Promise.all(resultPromises);
 
-          if (searchId !== currentSearchId) {
-            return;
-          }
-
-          const results = dataResults.map(data => ({
+          results = dataResults.map(data => ({
             title: data.meta.title,
             url: data.url,
             section: data.meta.section,
             excerpt: data.meta.description || data.excerpt || ''
           }));
-          renderResults(results);
         } else {
-          // Pagefind unavailable: fall back to client-side filtering.
-          // Wait for the data to finish loading so an early keystroke doesn't
-          // render an empty result set just because search.json hadn't arrived.
           await loadSearchData();
-          if (searchId !== currentSearchId) return;
-          const results = fallbackSearch(query, searchData || []).map(item => ({
-            title: item.title,
-            url: item.url,
-            section: item.section,
-            excerpt: item.excerpt || ''
-          }));
-          renderResults(results);
+          results = fallbackSearch(query, searchData || []);
         }
+        if (searchId !== currentSearchId) return;
+        renderResults(results);
+        renderedQuery = query;
+        searchResults.scrollTop = 0;
+        if (restore && document.activeElement === searchInput) restoreResultPosition(restore);
       } catch (e) {
         console.error('Search error:', e);
         if (searchId !== currentSearchId) return;
         searchResults.style.display = 'none';
         announce('search_error');
       }
-    }, 200);
-  });
+    }, restore ? 0 : 200);
+  }
+
+  searchInput.addEventListener('input', () => runSearch(searchInput.value.trim()));
+
+  function restoreResultPosition({ href, scrollTop }) {
+    const link = Array.from(searchResults.querySelectorAll('a.list-group-item'))
+      .find(item => item.href === href);
+    link?.focus({ preventScroll: true });
+    searchResults.scrollTop = scrollTop;
+    if (link) {
+      const result = link.getBoundingClientRect();
+      const viewport = searchResults.getBoundingClientRect();
+      if (result.bottom <= viewport.top || result.top >= viewport.bottom) {
+        link.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      }
+    }
+  }
 
   // Links receive real focus so keyboard and assistive-technology users agree.
   searchInput.addEventListener('keydown', function(e) {
@@ -236,29 +244,90 @@
   });
 
   let opener;
+  const launchers = Array.from(document.querySelectorAll('[data-open-search]'));
+  const fallbackLauncher = () => launchers[0];
+
+  function fitSearchViewport() {
+    if (!dialog.open || !window.visualViewport) return;
+    dialog.style.setProperty('--search-viewport-height', `${window.visualViewport.height}px`);
+    dialog.style.setProperty('--search-viewport-top', `${window.visualViewport.offsetTop}px`);
+  }
+
   function openSearch(trigger) {
     opener = trigger;
-    if (dialog && !dialog.open) dialog.showModal();
+    if (!dialog.open) dialog.showModal();
+    fitSearchViewport();
     searchInput.focus();
     searchInput.select();
   }
+
+  function restoreSearch() {
+    const saved = history.state?.academicSearch;
+    if (!saved) return;
+    if (dialog.open && renderedQuery === saved.query) {
+      restoreResultPosition(saved);
+      return;
+    }
+    openSearch(launchers[saved.launcherIndex] || fallbackLauncher());
+    searchInput.value = saved.query;
+    runSearch(saved.query, saved);
+  }
+
   if (dialog) {
-    document.querySelectorAll('[data-open-search]').forEach(button => {
+    window.visualViewport?.addEventListener('resize', fitSearchViewport);
+    window.visualViewport?.addEventListener('scroll', fitSearchViewport);
+    window.addEventListener('pageshow', event => {
+      if (event.persisted || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
+        restoreSearch();
+      }
+    });
+    window.addEventListener('popstate', restoreSearch);
+    searchResults.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest('a.list-group-item');
+      if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download') || !renderedQuery) return;
+      const academicSearch = {
+        query: renderedQuery,
+        href: link.href,
+        scrollTop: searchResults.scrollTop,
+        launcherIndex: launchers.indexOf(opener)
+      };
+      history.replaceState({ ...history.state, academicSearch }, '');
+      const destination = new URL(link.href);
+      if (destination.pathname === location.pathname && destination.search === location.search && destination.hash !== location.hash) {
+        // Let the browser update the fragment before closing for this in-page navigation.
+        window.addEventListener('hashchange', () => dialog.close(), { once: true });
+      }
+    });
+    launchers.forEach(button => {
       button.hidden = false;
-      button.addEventListener('click', () => openSearch(button));
+      button.addEventListener('click', () => {
+        openSearch(button);
+        if (button.hasAttribute('data-search-from-toc')) {
+          searchInput.value = document.getElementById('tocSearch').value;
+          runSearch(searchInput.value.trim());
+        }
+      });
     });
     document.getElementById('search-close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
     dialog.addEventListener('close', () => {
       clearTimeout(debounceTimer);
       ++currentSearchId;
+      renderedQuery = '';
+      if (history.state?.academicSearch) {
+        const state = { ...history.state };
+        delete state.academicSearch;
+        history.replaceState(state, '');
+      }
       searchResults.style.display = 'none';
       if (status) status.textContent = '';
       searchInput.value = '';
       // A drawer can close while search is open, making its old focus target inert.
-      const target = opener?.getClientRects().length && !opener.closest('[inert]')
-        ? opener : document.querySelector('[data-open-search]');
-      target?.focus();
+      const available = opener?.getClientRects().length && !opener.closest('[inert]');
+      const fallback = opener?.hasAttribute?.('data-search-from-toc')
+        ? document.getElementById('tocToggle') : fallbackLauncher();
+      (available ? opener : fallback)?.focus();
     });
   }
 
@@ -266,7 +335,7 @@
   document.addEventListener('keydown', function(e) {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      if (!dialog?.open) openSearch(document.activeElement);
+      if (dialog && !dialog.open) openSearch(document.activeElement);
     }
   });
 })();

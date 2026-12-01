@@ -1101,8 +1101,38 @@ mark {
   box-shadow: var(--card-shadow-hover);
 }
 
-.site-search-dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
-body:has(.site-search-dialog[open]) { overflow: hidden; }
+.site-search-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.site-search-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.site-search-dialog > :first-child,
+.site-search-body > :not(#search-results) {
+  flex-shrink: 0;
+}
+
+.site-search-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+@media (max-width: 680px) {
+  .site-search-dialog {
+    --search-top-gap: 0.75rem;
+    top: var(--search-viewport-top, 0px);
+    margin-top: var(--search-top-gap);
+    max-height: calc(min(100dvh, var(--search-viewport-height, 100dvh)) - 2 * var(--search-top-gap));
+  }
+}
 
 #search-results a:focus-visible {
   outline: 3px solid var(--link-text);
@@ -1172,6 +1202,9 @@ body:has(.site-search-dialog[open]) { overflow: hidden; }
 
 /* Search Results Improvements */
 #search-results {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: rgba(155, 155, 155, 0.5) transparent;
 }
@@ -1687,6 +1720,51 @@ html[data-bs-theme="dark"] .site-breadcrumb .breadcrumb-home:hover {
 
 #languageSwitch[hidden], .site-language-select[hidden] {
   display: none;
+}
+
+.site-language-settings {
+  display: grid;
+  justify-items: start;
+  gap: 0.15rem;
+  margin-inline-end: auto;
+  color: var(--muted-strong);
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+
+.site-language-settings label {
+  font-weight: 600;
+}
+
+.site-language-settings:has(select[hidden]) {
+  visibility: hidden;
+}
+
+.site-language-settings select[hidden] {
+  display: block;
+}
+
+@media (min-width: 1025px) {
+  .site-language-settings {
+    gap: 0.1rem;
+  }
+
+  .site-language-settings select {
+    padding-block: 0.17rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .site-language-settings {
+    grid-template-columns: auto auto;
+    align-items: center;
+    column-gap: 0.45rem;
+    font-size: 0.82rem;
+  }
+
+  #siteLanguageScope {
+    grid-column: 1 / -1;
+  }
 }
 
 .site-search-dialog { font-family: var(--font-heading); }

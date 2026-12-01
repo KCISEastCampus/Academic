@@ -21,7 +21,7 @@ module Academic
     PROBLEMS_RE = /const PROBLEMS = (.*?);\r?\nconst IMGMAP/m.freeze
     IMGMAP_RE = /const IMGMAP = (.*?);\r?\nconst FIGURE_SIZES/m.freeze
     SCRIPT_RE = /<script>\s*(const PROBLEMS[\s\S]*?)<\/script>/m.freeze
-    ASIDE_RE = /<aside id="panel"[\s\S]*?<\/aside>/m.freeze
+    PANEL_RE = /<dialog id="panel"[\s\S]*?<\/dialog>/m.freeze
     FOOTER_RE = /<footer class="notes-credit">[\s\S]*?<\/footer>/m.freeze
 
     def generate(site)
@@ -31,9 +31,9 @@ module Academic
       content = page.content.to_s
       main_html = content[%r{<main\b[^>]*>([\s\S]*?)</main>}m, 1]
       script = content[SCRIPT_RE, 1]
-      aside = content[ASIDE_RE]
+      panel = content[PANEL_RE]
       footer = content[FOOTER_RE]
-      return unless main_html && script && aside && footer
+      return unless main_html && script && panel && footer
 
       problems = JSON.parse(content[PROBLEMS_RE, 1])
       imagenames = JSON.parse(content[IMGMAP_RE, 1])
@@ -59,7 +59,7 @@ module Academic
 
         chapter_page = Jekyll::PageWithoutAFile.new(site, site.source, "admissions/tmua-esat", "#{chapter[:slug]}.html")
         chapter_page.data = page_data
-        chapter_page.content = "<main>#{chapter_content}</main>\n#{aside}\n#{footer}\n<script>#{chapter_script}</script>\n"
+        chapter_page.content = "<main>#{chapter_content}</main>\n#{panel}\n#{footer}\n<script>#{chapter_script}</script>\n"
         site.pages << chapter_page
       end
 
