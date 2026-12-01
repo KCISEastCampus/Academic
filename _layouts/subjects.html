@@ -63,15 +63,22 @@ layout: none
         <div class="toc-search-container">
           <input type="text"
                  id="tocSearch"
-                 data-ui-placeholder="{% if page.cg50_stage %}guide_search_contents{% else %}search_contents{% endif %}"
-                 data-ui-aria="{% if page.cg50_stage %}guide_search_label{% else %}search_label{% endif %}"
+                 data-ui-placeholder="toc_filter_headings"
+                 data-ui-aria="toc_filter_headings"
                  class="toc-search-input"
-                 placeholder="{% if page.cg50_stage %}搜索本页目录…{% else %}{{ ui.search_contents }}{% endif %}"
-                 aria-label="{% if page.cg50_stage %}搜索本页目录{% else %}{{ ui.search_label }}{% endif %}">
+                 placeholder="{{ ui.toc_filter_headings }}"
+                 aria-label="{{ ui.toc_filter_headings }}">
           <button id="tocSearchClear" type="button" data-ui-aria="clear_search" class="toc-search-clear" aria-label="{{ ui.clear_search }}" style="display: none;">
 
             <i class="bi bi-x-circle" aria-hidden="true"></i>
           </button>
+        </div>
+
+        <p id="tocFilterStatus" class="toc-filter-status" role="status" aria-atomic="true"
+           data-empty="{{ ui.toc_no_headings | escape }}" data-single="{{ ui.toc_one_heading | escape }}" data-count="{{ ui.toc_heading_count | escape }}"></p>
+        <div id="tocFilterActions" class="toc-filter-actions" hidden>
+          <button type="button" class="toc-search-site" data-open-search data-search-from-toc data-ui="toc_search_site"
+                  aria-controls="siteSearchDialog" aria-haspopup="dialog" hidden>{{ ui.toc_search_site }}</button>
         </div>
 
         <!-- Reading Progress Bar -->

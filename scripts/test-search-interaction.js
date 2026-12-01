@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '../assets/js/search.js'), 'utf8')
   .replace("return import(/* webpackIgnore: true */ '/pagefind/pagefind.js')", 'return Promise.resolve(window.pagefind)');
 
-function setup({ fallback = false, lang = 'en' } = {}) {
+function setup({ fallback = false, lang = 'en', state = null } = {}) {
   const document = new EventTarget();
   function element(tag = 'div') {
     const node = new EventTarget();
@@ -21,7 +21,9 @@ function setup({ fallback = false, lang = 'en' } = {}) {
     node.querySelectorAll = () => node.children.filter(child => child.tagName === 'a');
     node.focus = () => { document.activeElement = node; };
     node.getClientRects = () => node.hidden ? [] : [{}];
-    node.closest = () => node.inert ? node : null;
+    node.getBoundingClientRect = () => ({ top: 0, bottom: 100 });
+    node.hasAttribute = key => Object.hasOwn(attrs, key);
+    node.closest = selector => selector === 'a.list-group-item' && node.tagName === 'a' ? node : node.inert ? node : null;
     node.select = () => {};
     Object.defineProperty(node, 'innerHTML', { set: () => { node.children = []; } });
     return node;
@@ -39,15 +41,17 @@ function setup({ fallback = false, lang = 'en' } = {}) {
   document.documentElement = { lang };
   let timer, failFetch = false, fetches = 0;
   const pending = new Map();
-  const window = {
+  const history = { state, replaceState(next) { this.state = next; } };
+  const window = Object.assign(new EventTarget(), {
     siteLanguage: {
       text: key => ({ search_count: '%count% results', no_matches: 'No matches', search_loading: 'Searching', search_error: 'Unavailable' })[key],
       apply() {}
     },
     pagefind: fallback ? null : { search: query => new Promise(resolve => pending.set(query, resolve)) }
-  };
+  });
   vm.runInNewContext(source, {
-    document, window, URL, location: new URL('https://academic.example/'), console: { error() {} }, setTimeout: fn => { timer = fn; }, clearTimeout() {},
+    document, window, history, performance: { getEntriesByType: () => [{ type: 'back_forward' }] },
+    URL, location: new URL('https://academic.example/'), console: { error() {} }, setTimeout: fn => { timer = fn; }, clearTimeout() {},
     fetch: async () => {
       fetches++;
       return { ok: !failFetch, json: async () => [
@@ -62,18 +66,21 @@ function setup({ fallback = false, lang = 'en' } = {}) {
     node.dispatchEvent(event);
     return event;
   }
-  async function start(query) {
-    input.value = query;
-    input.dispatchEvent(new Event('input'));
+  async function runTimer() {
     const done = timer();
     await Promise.resolve();
     await Promise.resolve();
     return { done };
   }
+  function start(query) {
+    input.value = query;
+    input.dispatchEvent(new Event('input'));
+    return runTimer();
+  }
   function finish(query, titles, urls = []) {
     pending.get(query)({ results: titles.map((title, index) => ({ data: async () => ({ meta: { title }, url: urls[index] ?? '/' + title + '/', excerpt: '' }) })) });
   }
-  return { document, input, results, status, dialog, trigger, close, key, start, finish, setFailure: value => { failFetch = value; }, fetches: () => fetches };
+  return { document, window, history, input, results, status, dialog, trigger, close, key, start, finish, runTimer, setFailure: value => { failFetch = value; }, fetches: () => fetches };
 }
 
 (async () => {
@@ -93,6 +100,31 @@ function setup({ fallback = false, lang = 'en' } = {}) {
   assert.equal(s.document.activeElement, s.input, 'End of results returns to the query');
   s.key(s.input, 'ArrowUp');
   assert.equal(s.document.activeElement, s.results.children[1]);
+
+  s.history.state = { unrelated: true };
+  s.results.scrollTop = 16;
+  const selected = s.results.children[1];
+  const activateResult = modifiers => {
+    const click = Object.assign(new Event('click'), { button: 0, ...modifiers });
+    Object.defineProperty(click, 'target', { value: selected });
+    s.results.dispatchEvent(click);
+  };
+  activateResult({ ctrlKey: true });
+  assert.equal(s.history.state.academicSearch, undefined, 'Opening another tab leaves the history entry alone');
+  activateResult();
+  assert.equal(s.history.state.unrelated, true);
+  const restored = setup({ state: s.history.state });
+  restored.window.dispatchEvent(new Event('pageshow'));
+  assert(restored.dialog.open);
+  assert.equal(restored.input.value, 'first');
+  const restore = await restored.runTimer();
+  restored.finish('first', ['one', 'two']);
+  await restore.done;
+  assert.equal(restored.document.activeElement, restored.results.children[1]);
+  assert.equal(restored.results.scrollTop, 16);
+  restored.close.dispatchEvent(new Event('click'));
+  assert.equal(restored.history.state.academicSearch, undefined, 'Dismissing the restored search clears its saved state');
+  assert.equal(restored.history.state.unrelated, true);
 
   const mixed = await s.start('routes');
   s.finish('routes', ['Lesson', 'Elsewhere', 'Missing', 'Broken'], ['/algebra/?unit=1#intro', 'https://other.example/lesson', '', 'http://[']);

@@ -510,7 +510,7 @@ html[data-bs-theme="dark"] .view-seg-btn.active {
   font-family: var(--tt-font-mono);
   font-size: 0.76rem;
   font-weight: 500;
-  color: var(--tt-muted);
+  color: var(--tt-ink);
   background: var(--tt-subtle);
   border: 1px solid var(--tt-border);
   padding: 0.2rem 0.55rem;
@@ -1079,8 +1079,36 @@ html[data-bs-theme="dark"] .cal-day-count {
     display: none;
   }
 
-  .cal-mobile-view {
+  .cal-mobile-view:not([hidden]) {
     display: block;
+  }
+
+  .cal-mobile-selection {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .cal-mobile-selection p {
+    margin: 0;
+    color: var(--tt-ink);
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .cal-agenda-jump {
+    --bs-btn-color: var(--tt-ink);
+    --bs-btn-border-color: var(--tt-muted);
+    --bs-btn-hover-color: var(--tt-ink);
+    --bs-btn-hover-bg: var(--tt-hover);
+    --bs-btn-hover-border-color: var(--tt-muted);
+    --bs-btn-active-color: var(--tt-ink);
+    --bs-btn-active-bg: var(--tt-hover);
+    --bs-btn-active-border-color: var(--tt-muted);
+    min-height: 44px;
   }
 
   .cal-mobile-matrix {
@@ -1179,6 +1207,7 @@ html[data-bs-theme="dark"] .cal-day-count {
     font-weight: 700;
     color: var(--tt-ink);
     margin: 0;
+    scroll-margin-top: 5rem;
   }
 
   .cal-agenda-cards {
@@ -1379,6 +1408,9 @@ html[data-bs-theme="dark"] .exam-modal-box {
 }
 
 .cal-exam-chip:focus-visible,
+.cal-mobile-day:focus-visible,
+.cal-agenda-jump:focus-visible,
+.cal-agenda-date:focus,
 .cal-agenda-card:focus-visible,
 .exam-details-trigger:focus-visible {
   outline: 2px solid var(--bs-primary);

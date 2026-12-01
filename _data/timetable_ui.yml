@@ -51,8 +51,8 @@ en:
   series_label: 1X27 Series
   weekdays: [Mon, Tue, Wed, Thu, Fri]
   count_suffix: p
-  no_exams: No examinations scheduled on this date.
-  scheduled: scheduled
+  no_exams: No papers to show on this date.
+  view_date_papers: View papers for {date}
 zh-CN:
   description: 康桥学校华东校区 OxfordAQA 国际 AS 与 A-Level 考试时间表，包含 2027 年 1 月考试日期、科目单元代码及考试时长。
   skip_content: 跳转到主要内容
@@ -106,5 +106,5 @@ zh-CN:
   series_label: 1X27 考季
   weekdays: [周一, 周二, 周三, 周四, 周五]
   count_suffix: 场
-  no_exams: 当天没有考试安排。
-  scheduled: 场考试
+  no_exams: 当天没有可显示的考试。
+  view_date_papers: 查看{date}的考试

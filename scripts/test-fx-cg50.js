@@ -121,7 +121,9 @@ for (const [url, html] of guidePages) {
   const breadcrumb = html.match(/<nav[^>]*class="site-breadcrumb"[^>]*>([\s\S]*?)<\/nav>/)[1];
   if (url !== '/alevel/fx-cg50/') assert(breadcrumb.includes('fx-CG50 指南'), url + ': guide breadcrumb missing');
   if (url.includes('/further-')) assert(breadcrumb.includes('href="/alevel/fx-cg50/#further-topics"'), url + ': stage breadcrumb missing');
-  assert(html.includes('本页目录') && html.includes('搜索本页目录'), url + ': page-local contents label missing');
+  assert(html.includes('本页目录') && html.includes('筛选本页标题'), url + ': page-local contents label missing');
+  assert.match(html, /<label for="siteLanguage"[^>]*>界面语言<\/label>/, url + ': language selector scope');
+  assert.match(html, /id="siteLanguageScope"[^>]*>本页没有英文版<\/span>/, url + ': translation availability');
   const nav = html.match(/<nav class="cg50-stage-nav"[^>]*>([\s\S]*?)<\/nav>/);
   assert(nav, url + ': learning-stage navigation missing');
   for (const destination of ['beginner/', 'advanced/', 'further-mathematics/']) {

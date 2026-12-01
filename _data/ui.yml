@@ -26,14 +26,20 @@ en:
   physics: A2 Physics
   contents: Contents
   toggle_contents: Toggle Table of Contents
-  search_contents: Search contents...
-  search_label: Search table of contents
+  toc_filter_headings: Filter page headings
+  toc_no_headings: No matching headings.
+  toc_one_heading: 1 matching heading.
+  toc_heading_count: '%count% matching headings.'
+  toc_search_site: Search the site
   clear_search: Clear search
   subject_index_intro: This page provides a Chinese topic index. The links below open the corresponding sections of the existing English notes. English exam terminology is retained alongside the Chinese topic names.
   read_full_notes: Read the full notes
   open_english_notes: Open English notes
   view_english_notes: View English notes
   choose_language: Choose language
+  interface_language: Interface language
+  no_english_version: No English version
+  no_chinese_version: No Chinese version
   back_to_top: Back to top
   collapse_section: Collapse or expand section
   no_matches: No matches found
@@ -41,8 +47,6 @@ en:
   copy_code: Copy code
   copy_clipboard: Copy to clipboard
   guide_contents: Contents for this page
-  guide_search_contents: Search this page's contents...
-  guide_search_label: Search this page's table of contents
   home_logo: Homepage
   search_topics: Search topics...
   search: Search
@@ -151,14 +155,20 @@ zh-CN:
   physics: A2 物理
   contents: 目录
   toggle_contents: 展开或收起目录
-  search_contents: 搜索目录…
-  search_label: 搜索目录
+  toc_filter_headings: 筛选本页标题
+  toc_no_headings: 没有匹配的标题。
+  toc_one_heading: 找到 1 个匹配的标题。
+  toc_heading_count: '找到 %count% 个匹配的标题。'
+  toc_search_site: 搜索全站
   clear_search: 清除搜索
   subject_index_intro: 本页提供中文主题目录；下方链接打开现有英文笔记的对应章节。英文考试术语保留在主题名称旁，方便对照复习。
   read_full_notes: 阅读完整笔记
   open_english_notes: 打开英文版
   view_english_notes: 查看英文笔记
   choose_language: 选择语言
+  interface_language: 界面语言
+  no_english_version: 本页没有英文版
+  no_chinese_version: 本页没有中文版
   back_to_top: 返回顶部
   collapse_section: 展开或收起本节
   no_matches: 没有找到匹配结果
@@ -166,8 +176,6 @@ zh-CN:
   copy_code: 复制代码
   copy_clipboard: 复制到剪贴板
   guide_contents: 本页目录
-  guide_search_contents: 搜索本页目录…
-  guide_search_label: 搜索本页目录
   home_logo: 首页
   search_topics: 搜索主题…
   search: 搜索

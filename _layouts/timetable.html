@@ -88,7 +88,7 @@ layout: none
       <!-- Active Filter Summary & View Switcher -->
       <div class="timetable-status-bar">
         <div class="timetable-status-meta">
-          <span>{{ t.showing }} <strong data-filter-count>{{ site.data.exam_timetable.exams.size | default: 41 }}</strong> {{ t.of }} {{ site.data.exam_timetable.exams.size | default: 41 }} {{ t.scheduled_papers }}</span>
+          <span role="status" aria-atomic="true">{{ t.showing }} <strong data-filter-count>{{ site.data.exam_timetable.exams.size | default: 41 }}</strong> {{ t.of }} {{ site.data.exam_timetable.exams.size | default: 41 }} {{ t.scheduled_papers }}</span>
           <span class="series-tag">{{ t.date_range }}</span>
         </div>
 
@@ -107,9 +107,25 @@ layout: none
 
       <!-- Calendar View (Default) -->
       <div class="timetable-calendar-container" data-timetable-calendar>
-        <div class="timetable-loading">
-          <div class="spinner-border spinner-border-sm text-secondary me-2" role="status"></div>
-          <span>{{ t.loading_calendar }}</span>
+        <div data-calendar-grid>
+          <div class="timetable-loading">
+            <div class="spinner-border spinner-border-sm text-secondary me-2" role="status"></div>
+            <span>{{ t.loading_calendar }}</span>
+          </div>
+        </div>
+        <div class="cal-mobile-view" data-calendar-mobile hidden>
+          <div class="cal-mobile-selection">
+            <p role="status" aria-atomic="true" data-calendar-day-status></p>
+            <button type="button" class="btn btn-sm cal-agenda-jump" aria-controls="timetable-day-agenda" data-agenda-jump></button>
+          </div>
+          <div class="cal-mobile-matrix" data-calendar-matrix></div>
+          <section id="timetable-day-agenda" class="cal-mobile-agenda" aria-labelledby="timetable-agenda-date">
+            <div class="cal-agenda-header">
+              <h2 id="timetable-agenda-date" class="cal-agenda-date" tabindex="-1"></h2>
+              <span class="badge bg-body-secondary text-body-secondary border" data-agenda-count></span>
+            </div>
+            <div class="cal-agenda-cards" data-agenda-cards></div>
+          </section>
         </div>
       </div>
 

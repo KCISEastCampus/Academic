@@ -41,6 +41,10 @@ for (const [page, lang, target] of [[html, 'en', '/zh/timetable/'], [zhHtml, 'zh
   assert.equal(ui.weekdays.length, 5);
   assert(page.includes(`<span>${ui.calendar}</span>`));
   assert(page.includes(`aria-label="${ui.details}"`));
+  assert.match(page, /<span role="status" aria-atomic="true">[^<]+<strong data-filter-count>41<\/strong>[^<]+<\/span>/);
+  assert.match(page, /<p role="status" aria-atomic="true" data-calendar-day-status><\/p>/);
+  assert.match(page, /<button type="button" [^>]+ aria-controls="timetable-day-agenda" data-agenda-jump>/);
+  assert.match(page, /<h2 id="timetable-agenda-date" [^>]+ tabindex="-1">/);
 }
 assert.deepEqual(JSON.parse(zhHtml.match(/<script id="exam-timetable-data"[^>]*>([\s\S]*?)<\/script>/)[1]), data, 'Both languages must share the same examination data');
 
@@ -63,39 +67,117 @@ for (const page of translatedPages) {
 console.log('Timetable data passed: 41 unique papers, valid dates/cohorts/durations, CH02 regression and official PDF link.');
 console.log(`Bilingual timetable and navigation passed on ${translatedPages.length} Chinese pages: paired switches, hreflang, active links, shared data and existing destinations.`);
 
-// Exercise responsive defaults and the calendar's accessible date controls.
+// Exercise the timetable's responsive defaults, live text updates and explicit agenda jump.
 const vm = require('node:vm');
-for (const width of [390, 1360]) {
-  const buttons = ['calendar', 'list'].map(mode => ({
-    attrs: { 'data-view-mode': mode },
-    classList: { toggle() {} },
-    getAttribute(key) { return this.attrs[key]; },
-    setAttribute(key, value) { this.attrs[key] = value; },
-    addEventListener(type, handler) { this[type] = handler; }
-  }));
-  const calendar = { style: {}, querySelectorAll: () => [] };
-  const rootNode = {
-    querySelector: selector => selector === '[data-timetable-calendar]' ? calendar : null,
-    querySelectorAll: selector => selector === '[data-view-mode]' ? buttons : []
+const script = read('assets/js/exam_timetable.js');
+for (const [page, lang, width] of [[html, 'en', 1360], [zhHtml, 'zh-CN', 375]]) {
+  let activeElement;
+  function control(attrs = {}) {
+    return {
+      attrs,
+      textContent: '',
+      classList: { add() {}, remove() {}, toggle() {} },
+      getAttribute(key) { return this.attrs[key]; },
+      setAttribute(key, value) { this.attrs[key] = value; },
+      addEventListener(type, handler) { this[type] = handler; },
+      focus() { activeElement = this; }
+    };
+  }
+  const viewButtons = ['calendar', 'list'].map(mode => control({ 'data-view-mode': mode }));
+  const calendar = { ...control(), style: {} };
+  const search = control();
+  const count = { textContent: '41' };
+  let dateButtons;
+  const matrix = {
+    set innerHTML(markup) {
+      this.markup = markup;
+      dateButtons = Array.from(markup.matchAll(/data-mobile-date="([^"]+)" aria-pressed="([^"]+)"/g),
+        ([, date, pressed]) => control({ 'data-mobile-date': date, 'aria-pressed': pressed }));
+    },
+    get innerHTML() { return this.markup; },
+    querySelectorAll: () => dateButtons,
+    querySelector: () => dateButtons.find(button => button.attrs['aria-pressed'] === 'true')
   };
-  const ui = JSON.parse(zhHtml.match(/<script id="exam-timetable-ui"[^>]*>([\s\S]*?)<\/script>/)[1]);
-  vm.runInNewContext(read('assets/js/exam_timetable.js'), {
+  const mobile = {};
+  const dayStatus = { textContent: '' };
+  const jump = control();
+  const heading = control();
+  let scrolls = 0;
+  heading.scrollIntoView = () => { scrolls++; };
+  const cards = {};
+  const rootNode = {
+    querySelector: selector => ({
+      '[data-timetable-calendar]': calendar,
+      '[data-calendar-grid]': {},
+      '[data-calendar-mobile]': mobile,
+      '[data-timetable-search]': search,
+      '[data-filter-count]': count,
+      '[data-calendar-matrix]': matrix,
+      '[data-calendar-day-status]': dayStatus,
+      '[data-agenda-jump]': jump,
+      '[data-agenda-count]': {},
+      '[data-agenda-cards]': cards
+    })[selector],
+    querySelectorAll: selector => selector === '[data-view-mode]' ? viewButtons : []
+  };
+  const ui = JSON.parse(page.match(/<script id="exam-timetable-ui"[^>]*>([\s\S]*?)<\/script>/)[1]);
+  vm.runInNewContext(script, {
     window: { innerWidth: width }, console, Intl, Date,
     document: {
-      documentElement: { lang: 'zh-CN' },
+      documentElement: { lang },
       querySelector: () => rootNode,
       getElementById: id => ({
         'exam-timetable-data': { textContent: JSON.stringify(data) },
-        'exam-timetable-ui': { textContent: JSON.stringify(ui) }
+        'exam-timetable-ui': { textContent: JSON.stringify(ui) },
+        'timetable-agenda-date': heading
       })[id],
       addEventListener() {}
     }
   });
-  assert.equal(calendar.style.display, width === 390 ? 'none' : 'block');
-  assert.equal(buttons[1].attrs['aria-pressed'], String(width === 390));
-  assert.match(calendar.innerHTML, /data-mobile-date="2027-01-05" aria-pressed="true" aria-label="[^"]*2027[^"]*4 场考试"/);
-  buttons[0].click();
-  assert.equal(calendar.style.display, 'block', 'The mobile default never prevents choosing the calendar');
-  assert.equal(buttons[0].attrs['aria-pressed'], 'true');
+  assert.equal(calendar.style.display, width === 375 ? 'none' : 'block');
+  assert.equal(viewButtons[1].attrs['aria-pressed'], String(width === 375));
+  assert.match(matrix.innerHTML, /data-mobile-date="2027-01-05" aria-pressed="true" aria-label="[^"]*2027[^"]*4 (?:场考试|papers)"/);
+  viewButtons[0].click();
+  assert.equal(calendar.style.display, 'block');
+  assert.equal(viewButtons[0].attrs['aria-pressed'], 'true');
+
+  search.focus();
+  search.value = 'PH03';
+  search.input();
+  assert.equal(count.textContent, '1');
+  assert(dayStatus.textContent.endsWith(`1 ${ui.paper}`));
+  assert.equal(activeElement, search);
+  search.value = 'no-matching-paper';
+  search.input();
+  assert.equal(count.textContent, '0');
+  assert.equal(mobile.hidden, true);
+  search.value = '';
+  search.input();
+  assert.equal(count.textContent, '41');
+  assert.equal(mobile.hidden, false);
+  assert.equal(activeElement, search);
+
+  const previousDay = matrix.querySelector();
+  const emptyDay = dateButtons.find(button => button.attrs['data-mobile-date'] === '2027-01-20');
+  emptyDay.focus();
+  emptyDay.click();
+  assert.equal(emptyDay.attrs['aria-pressed'], 'true');
+  assert.equal(previousDay.attrs['aria-pressed'], 'false');
+  assert(dayStatus.textContent.endsWith(`0 ${ui.papers}`));
+  assert(cards.innerHTML.includes(ui.no_exams));
+  const expectedDate = lang === 'en' ? '20 Jan' : '1月20日';
+  assert.equal(jump.textContent, ui.view_date_papers.replace('{date}', expectedDate));
+  assert.equal(activeElement, emptyDay);
+  assert.equal(scrolls, 0);
+  jump.click();
+  assert.equal(activeElement, heading);
+  assert.equal(scrolls, 1);
+
+  search.focus();
+  search.value = 'PH03';
+  search.input();
+  assert.equal(matrix.querySelector().attrs['data-mobile-date'], '2027-01-20');
+  assert.equal(activeElement, search);
+  assert.equal(scrolls, 1);
 }
-console.log('Timetable interaction passed: responsive default, view switching and complete date labels.');
+console.log('Timetable interaction passed in English and Chinese: view defaults, filter counts, date status, focus and agenda jump.');
