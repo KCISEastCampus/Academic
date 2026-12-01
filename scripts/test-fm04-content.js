@@ -12,6 +12,7 @@ const questions = s => s.match(/^\*\*Question:\*\* .+$/gm) || [];
 const displays = s => [...s.matchAll(/\$\$([\s\S]*?)\$\$/g)].map(m => m[1].replace(/\s+/g, ' ').trim());
 const ids = s => [...s.matchAll(/\{#([^}]+)\}|\bid="([^"]+)"/g)].map(m => m[1] || m[2]);
 const links = new Map();
+const origin = 'https://local.test';
 let tasks = 0;
 for (const slug of ['index', ...slugs]) {
   const en = read(base + slug + '.md'), zh = read('zh/' + base + slug + '.md');
@@ -43,16 +44,20 @@ for (const slug of ['index', ...slugs]) {
       assert(task.includes('Question:'), url + ': visible question');
       tasks++;
     }
-    for (const m of html.matchAll(/href="([^"?#]*)(?:\?[^"#]*)?(?:#([^"#]*))?"/g)) {
-      const href = m[1];
-      if (href && (!href.startsWith('/') || href.startsWith('//'))) continue;
-      const target = new URL((href || '/') + (m[2] ? '#' + m[2] : ''), 'https://local.test/' + url);
-      if (!href) target.pathname = '/' + url;
+    const destinations = new Set();
+    for (const [, href] of html.matchAll(/\bhref="([^"]+)"/g)) {
+      const target = new URL(href, origin + '/' + url);
+      if (target.origin !== origin) continue;
+      destinations.add(target.pathname);
       links.set(target.pathname + target.hash, target);
+    }
+    if (slug === 'index') {
+      for (const lesson of slugs) {
+        assert(destinations.has('/' + url + lesson + '/'), url + ': missing route to ' + lesson);
+      }
     }
   }
 }
-for (const slug of slugs) assert(read('_site/' + base + 'index.html').includes(base + slug + '/'), 'route: ' + slug);
 for (const url of links.values()) {
   const file = path.join(root, '_site', decodeURIComponent(url.pathname), url.pathname.endsWith('/') ? 'index.html' : '');
   assert(fs.existsSync(file), 'Missing local target: ' + url.pathname);

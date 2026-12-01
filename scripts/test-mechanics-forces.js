@@ -108,7 +108,7 @@ assert(source.includes('self-written'));
 // Literal absolute-value bars can turn a Markdown maths paragraph into a table.
 assert.equal((html.match(/<table\b/g)||[]).length,3,'Unexpected table: check absolute-value notation');
 for(const [,formula] of source.matchAll(/\$\$([\s\S]*?)\$\$/g))
-  assert(html.includes(formula),'A display formula was damaged during Markdown rendering');
+  assert(html.replaceAll('\r\n', '\n').includes(formula.replaceAll('\r\n', '\n')), 'A display formula was damaged during Markdown rendering');
 for(const [,url] of source.matchAll(/!\[[^\]]+\]\(([^)]+)\)/g))
   assert(fs.existsSync(path.join(root,url)),`Missing diagram: ${url}`);
 console.log('Forces lesson passed: resultants, string geometry, world-coordinate force balance, contact, both friction limits and 8 practice solutions.');
