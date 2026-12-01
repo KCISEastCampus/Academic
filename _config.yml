@@ -38,6 +38,7 @@ plugins:
   - jekyll-redirect-from
   - jekyll-seo-tag
   - jekyll-feed
+  - jekyll-sitemap
 
 # Exclude non-content files from the built site
 exclude:
@@ -46,6 +47,18 @@ exclude:
   - chars_site.txt
 
 defaults:
+  - scope:
+      path: "admin"
+    values:
+      sitemap: false
+  - scope:
+      path: "docs/agents"
+    values:
+      sitemap: false
+  - scope:
+      path: "tests"
+    values:
+      sitemap: false
   - scope:
       path: "student-council/news"
     values:

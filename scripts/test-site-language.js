@@ -1,10 +1,11 @@
 const assert = require('node:assert/strict');
+const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
 const root = path.join(__dirname, '..');
-const source = fs.readFileSync(path.join(root, 'assets/js/site-language.js'), 'utf8');
+const template = fs.readFileSync(path.join(root, 'assets/js/site-language.js'), 'utf8');
 const config = {
   ui: { en: { home: 'Home', search: 'Search', fallback: 'English fallback' }, 'zh-CN': { home: '首页', search: '搜索' } },
   pairs: [
@@ -14,8 +15,10 @@ const config = {
     { en: '/external-pair/', 'zh-CN': 'https://other.example/zh/' }
   ]
 };
+const fixtureScript = template.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '')
+  .replace('{% include site-language-data.json %}', () => JSON.stringify(config));
 
-function run({ lang = 'en', saved = null, blocked = false, href = 'https://academic.example/alevel/math/?paper=FP#task-2', loading = false, fallbackLink = true } = {}) {
+function run({ lang = 'en', saved = null, blocked = false, href = 'https://academic.example/alevel/math/?paper=FP#task-2', loading = false, fallbackLink = true, script = fixtureScript } = {}) {
   function element(attributes = {}) {
     const node = new EventTarget();
     node.dataset = {};
@@ -54,12 +57,12 @@ function run({ lang = 'en', saved = null, blocked = false, href = 'https://acade
   const document = new EventTarget();
   document.documentElement = { lang, dataset: {} };
   document.readyState = loading ? 'loading' : 'complete';
-  document.getElementById = id => ({ 'site-language-data': { textContent: JSON.stringify(config) }, siteLanguage: select, languageSwitch: fallbackLink ? fallback : null })[id];
+  document.getElementById = id => ({ siteLanguage: select, languageSwitch: fallbackLink ? fallback : null })[id];
   document.querySelectorAll = selector => selector === 'a[href]' ? links : [ui, label, search].filter(node => node.hasAttribute(selector.slice(1, -1)));
   const assigned = [];
   const writes = [];
   const window = {};
-  vm.runInNewContext(source, {
+  vm.runInNewContext(script, {
     URL, document, window,
     location: { href, pathname: new URL(href).pathname, origin: new URL(href).origin, assign: destination => assigned.push(destination) },
     localStorage: {
@@ -68,7 +71,7 @@ function run({ lang = 'en', saved = null, blocked = false, href = 'https://acade
     }
   });
   const choose = language => { select.value = language; select.dispatchEvent(new Event('change')); };
-  return { document, links, originals, ui, label, search, select, fallback, assigned, writes, window, choose };
+  return { document, links, originals, ui, label, search, select, fallback, assigned, writes, window, choose, element };
 }
 
 for (const lang of ['en', 'zh-CN']) {
@@ -136,13 +139,27 @@ blocked.choose('zh-CN');
 assert.equal(blocked.select.value, 'en', 'Until navigation completes the selector still describes the displayed content');
 assert.equal(blocked.assigned.length, 1, 'Session selection works even when persistence is blocked');
 assert.deepEqual(blocked.writes, []);
-vm.runInNewContext(source, { document: { getElementById: () => null } });
+
+const dynamic = run({ href: 'https://academic.example/guide/', saved: 'zh-CN' });
+const newLink = dynamic.element({ href: '/alevel/math/?paper=2#notes' });
+dynamic.links.push(newLink);
+dynamic.window.siteLanguage.apply();
+assert.equal(newLink.href, 'https://academic.example/zh/alevel/math/?paper=2#notes');
+dynamic.choose('en');
+assert.equal(newLink.href, 'https://academic.example/alevel/math/?paper=2#notes');
+
+if (process.argv.includes('--source-only')) {
+  console.log('Site language source checks passed.');
+  process.exit(0);
+}
 
 // Match alternate Jekyll destinations without consulting an older _site.
 const siteArg = process.argv.find(arg => arg.startsWith('--site-dir='));
 const site = path.resolve(root, siteArg ? siteArg.slice('--site-dir='.length) : '_site');
-assert.equal(fs.readFileSync(path.join(site, 'assets/js/site-language.js'), 'utf8'), source, 'Build the site before checking generated pages');
-let generated;
+const script = fs.readFileSync(path.join(site, 'assets/js/site-language.js'), 'utf8');
+const version = createHash('sha256').update(script).digest('hex').slice(0, 16);
+const scriptUrl = `/assets/js/site-language.js?v=${version}`;
+const generated = JSON.parse(script.match(/const config = (\{[\s\S]*?\n\})\s*;/)[1]);
 for (const [url, language, alternate] of [
   ['/', 'en', '/zh/'], ['/zh/', 'zh-CN', '/'],
   ['/alevel/', 'en', '/zh/alevel/'], ['/zh/alevel/', 'zh-CN', '/alevel/'],
@@ -154,11 +171,14 @@ for (const [url, language, alternate] of [
   assert(/<select\b[^>]*id="siteLanguage"[^>]*\bhidden/.test(html), `${url}: hide JavaScript-only controls until initialized`);
   assert(html.includes('href="/zh/alevel/"') && html.includes('href="/zh/igcse/"') || language === 'en', `${url}: static Chinese navigation`);
   assert(html.includes(language === 'zh-CN' ? 'Casio fx-CG50 使用指南' : 'Casio fx-CG50 Guide') || url.includes('igcse'), `${url}: preserve calculator entry title`);
-  const data = html.match(/<script id="site-language-data" type="application\/json">([\s\S]*?)<\/script>/);
-  assert(data, `${url}: generated pairing configuration`);
-  const parsed = JSON.parse(data[1]);
-  if (generated) assert.deepEqual(parsed, generated, `${url}: shared language configuration`);
-  generated = parsed;
+  assert(!html.includes('site-language-data') && !/"(?:pairs|ui)"\s*:/.test(html), `${url}: no page-wide dictionary or route table`);
+  assert(html.includes(`<script defer src="${scriptUrl}"></script>`), `${url}: shared deferred script keyed by its actual bytes`);
+  const href = `https://academic.example${url}?review=2#courses`;
+  const targetLanguage = language === 'en' ? 'zh-CN' : 'en';
+  const page = run({ script, lang: language, saved: targetLanguage, href });
+  assert.equal(page.select.value, language, `${url}: direct URL overrides saved preference`);
+  page.choose(targetLanguage);
+  assert.deepEqual(page.assigned, [`https://academic.example${alternate}?review=2#courses`]);
 }
 assert.deepEqual(Object.keys(generated.ui.en).sort(), Object.keys(generated.ui['zh-CN']).sort(), 'Both interface dictionaries must cover the same keys');
 const seen = new Set();

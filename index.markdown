@@ -2,5 +2,5 @@
 layout: index
 lang: en
 title: A-level Homepage
-description: A comprehensive platform for KCISEC A-Level and IGCSE students
+description: Browse KCISEC’s AS, A2 and IGCSE lessons in English and Chinese, find OxfordAQA exam timetables and practise with the Casio fx-CG50 guides.
 ---

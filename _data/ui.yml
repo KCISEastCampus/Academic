@@ -13,6 +13,8 @@ en:
   exam_topic_drafts: Opening this link changes filters and keeps your existing paper draft.
   main_navigation: Main navigation
   footer_navigation: Footer navigation
+  privacy: Privacy
+  page_views: Page views
   toggle_theme: Toggle theme
   dark_theme: Dark theme
   toggle_navigation: Toggle navigation menu
@@ -136,6 +138,8 @@ zh-CN:
   exam_topic_drafts: 打开链接只切换题目筛选，保留已有组卷草稿。
   main_navigation: 主导航
   footer_navigation: 页脚导航
+  privacy: 隐私说明
+  page_views: 页面访问次数
   toggle_theme: 切换明暗主题
   dark_theme: 深色主题
   toggle_navigation: 展开或收起导航菜单

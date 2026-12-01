@@ -1,6 +1,7 @@
 ---
 layout: subjects
 title: "Algebra"
+description: "Practise OxfordAQA AS Mathematics P1 algebra with worked examples on indices and surds, quadratic inequalities, polynomial factors and graph transformations."
 mathjax: true
 grade: as
 subject: as-mathematics
@@ -151,7 +152,7 @@ Check by reversing the operation: $(\sqrt5-\sqrt2)(\sqrt5+\sqrt2)=5-2=3$, the or
 
 ### Work independently {#l01-independent-start}
 
-Close the examples and try both tasks before opening help. Record if you used a hint; that distinguishes an independent attempt from a supported one.
+Try both tasks without looking back at the examples. If you need a hint, record which task you used it for.
 
 <div class="lesson-check" markdown="1">
 
@@ -365,13 +366,13 @@ The intersection equation is $x^2-4x-k=0$. Its discriminant $16+4k=0$ gives $k=-
 
 Two roots are boundary values, not an inequality solution. Test a point between them and one outside. A zero discriminant identifies repeated contact only after checking that the equation is genuinely quadratic.
 
-If the sign interval was wrong, revisit [the quadratic explanation](#l02-concept), then close it and try [the new inequality](#l02-retry).
+If you chose the wrong interval, revisit [the quadratic explanation](#l02-concept), then try [the new inequalities](#l02-retry) before looking back at the explanation.
 
 <div class="lesson-check" markdown="1">
 
 ### Try again {#l02-retry}
 
-**Question:** Solve $-x^2+5x-6>0$ and $5-3x\ge11$.
+**Question:** Solve each inequality separately. (a) $-x^2+5x-6>0$ (b) $5-3x\ge11$.
 
 <details markdown="1">
 <summary>Hint</summary>
@@ -383,7 +384,9 @@ For the first, check the opening direction; for the second, check the divisor si
 <details markdown="1">
 <summary>Solution and check</summary>
 
-$-(x-2)(x-3)>0$ gives $2<x<3$. The linear inequality gives $-3x\ge6$, hence $x\le-2$.
+(a) $-(x-2)(x-3)>0$ holds between the roots, so $2<x<3$.
+
+(b) Dividing both sides of $-3x\ge6$ by a negative number reverses the inequality, so $x\le-2$.
 
 </details>
 
@@ -678,11 +681,15 @@ After completing this route, try [the mixed task](/alevel/as-mathematics/#mixed-
 <details class="lesson-notes" markdown="1">
 <summary>View scope and marking sources</summary>
 
-Organised against the [current official 9660 specification](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf). Paired marking material informs the expected reasoning; every task here is separately self-written and is not an official question or official mark scheme.
+The [OxfordAQA 9660 specification v5.2, §3.1 P1.1](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf) sets the scope of this lesson. All tasks and solutions here are self-written. The January 2025 question papers (QP) and final mark schemes (MS) show how the following methods are used in an exam.
 
-OxfordAQA 9660 v5.2, §3.1 P1.1. For exact forms, MA01 January 2025 Q1(a)(b) and its paired mark scheme (QP pp. 2–3; MS pp. 4–5) inform the need to show index rewriting and the governing law. These are method-evidence references, not official marks for our tasks. Other groups retain their existing Q6/Q9 references.
+- **Indices.** In MA01 Q1(a) you identify the coefficient and exponent after applying a negative fractional power. In Q1(b) the mark scheme rewrites terms as powers of 3 and applies the quotient law. [Q1(a–b) QP pp. 2–3](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-question-paper.pdf#page=2) · [Q1 MS pp. 4–5](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-mark-scheme.pdf#page=4)
+- **Surds.** MA01 Q5(a) asks for a rational denominator. The mark scheme multiplies the numerator and denominator by the conjugate before simplifying. [Q5(a) QP p. 10](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-question-paper.pdf#page=10) · [Q5(a) MS p. 12](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-mark-scheme.pdf#page=12)
+- **Quadratics.** In MA01 Q8(b) you equate the line and the parabola, solve the resulting quadratic and find the second intersection. The separate inequality exercises here practise sign intervals and endpoints from P1.1. [Q8(b) QP pp. 16–17](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-question-paper.pdf#page=16) · [Q8(b) MS p. 19](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-mark-scheme.pdf#page=19)
+- **Polynomial factors and sketches.** MA01 Q4(a–d) uses the factor theorem, finds the quadratic factor, justifies the number of real roots and labels the intercepts on a cubic sketch. For the root count the mark scheme accepts a discriminant or a completed-square argument. [Q4 QP pp. 8–9](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-question-paper.pdf#page=8) · [Q4 MS pp. 10–11](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-mark-scheme.pdf#page=10)
+- **Graph transformations.** MA02 Q3(b)(ii) asks how one circle maps onto another. The mark scheme names the translation and gives its vector. The stretch exercises here apply the P1.1 rules for function graphs. [Q3(b)(ii) QP p. 7](/assets/pdf/fx-cg50/references/oxfordaqa-ma02-2025-january-question-paper.pdf#page=7) · [Q3(b)(ii) MS p. 8](/assets/pdf/fx-cg50/references/oxfordaqa-ma02-2025-january-mark-scheme.pdf#page=8)
 
-[MA01 January 2025 QP](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-question-paper.pdf) · [paired MS](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-mark-scheme.pdf) · [MA02 January 2025 QP](/assets/pdf/fx-cg50/references/oxfordaqa-ma02-2025-january-question-paper.pdf) · [paired MS](/assets/pdf/fx-cg50/references/oxfordaqa-ma02-2025-january-mark-scheme.pdf)
+MA01 Q6(c) uses the power of a product to scale a binomial estimate. In Q9(a), the convergence condition $\lvert r\rvert<1$ rules out $r=6/5$. In this lesson’s mixed review, you check candidates in the original equation after squaring. [Q6(c) QP p. 13](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-question-paper.pdf#page=13) · [Q6(c) MS p. 15](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-mark-scheme.pdf#page=15) · [Q9(a) QP p. 20](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-question-paper.pdf#page=20) · [Q9(a) MS pp. 21–22](/assets/pdf/fx-cg50/references/oxfordaqa-ma01-2025-january-mark-scheme.pdf#page=21)
 
 Success means independently explaining the method and checking its conditions, not just reading a solution. Student learning outcomes have not been trialled.
 

@@ -2,7 +2,7 @@
 layout: subjects
 title: AS Mathematics
 mathjax: true
-description: AS Mathematics learning route covering pure maths, statistics and mechanics lessons.
+description: Follow the OxfordAQA 9660 AS Mathematics route through MA01 pure maths and MA02 pure maths, statistics and mechanics, with bilingual lessons and mixed review tasks.
 reading_layout: true
 grade: as
 subject: as-mathematics
@@ -313,7 +313,9 @@ Conforming graphical calculators are permitted; this does not approve every CAS/
 
 Use the lessons above for current learning and practice. The old outline is retained here for reference and existing bookmarks.
 
-<details markdown="1">
+{% include legacy_reference_bookmark.html %}
+
+<details data-legacy-reference="true" markdown="1">
 <summary>Open the old English reference outline</summary>
 
 > **Qualification**: OxfordAQA International AS Mathematics (9660) · Modular<br>
@@ -324,7 +326,7 @@ AS Mathematics forms the first part of the A-Level Mathematics qualification. Th
 - **International AS Unit P1**: Pure Mathematics (50% of AS, 20% of A-Level)
 - **International AS Unit PSM1**: Pure Mathematics, Statistics and Mechanics (50% of AS, 20% of A-Level)
 
-## Assessment Structure
+### Assessment Structure
 
 
 | Unit | Duration | Marks | Calculator | Weighting |
@@ -336,13 +338,13 @@ AS Mathematics forms the first part of the A-Level Mathematics qualification. Th
 
 ---
 
-<h1 id="31-international-as-unit-p1-pure-maths">3.1 International AS Unit P1 (Pure Maths)</h1>
+<h3 id="31-international-as-unit-p1-pure-maths">3.1 International AS Unit P1 (Pure Maths)</h3>
 
 
-## P1.1: Algebra
+#### P1.1: Algebra
 
 
-### Surds and Indices
+##### Surds and Indices
 
 - **Surd Manipulation**: 
   - Simplification: $\sqrt{12} = 2\sqrt{3}$
@@ -353,7 +355,7 @@ AS Mathematics forms the first part of the A-Level Mathematics qualification. Th
   - $(a^m)^n = a^{mn}$
   - $a^0 = 1$, $a^{-n} = \frac{1}{a^n}$
 
-### Quadratic Functions
+##### Quadratic Functions
 
 - **Graph Characteristics**: Vertex, line of symmetry, intercepts
 - **Discriminant Analysis** ($\Delta = b^2 - 4ac$):
@@ -365,7 +367,7 @@ AS Mathematics forms the first part of the A-Level Mathematics qualification. Th
   - Completing square: $x^2 + 6x - 1 = (x + 3)^2 - 10$
   - Quadratic formula: $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$
 
-### Polynomials
+##### Polynomials
 
 - **Algebraic Division**: Division by linear terms $(x - a)$
   - Methods: Inspection, equating coefficients, formal division
@@ -373,12 +375,12 @@ AS Mathematics forms the first part of the A-Level Mathematics qualification. Th
 - **Factor Theorem**: If $f(a) = 0$, then $(x - a)$ is a factor
 - **Application**: Factorise cubics like $x^3 - 5x^2 + 7x - 3$
 
-### Inequalities and Simultaneous Equations
+##### Inequalities and Simultaneous Equations
 
 - **Quadratic Inequalities**: Solve $2x^2 + x \geq 6$
 - **Simultaneous Equations**: One linear, one quadratic - solve by substitution
 
-### Functions and Graphs
+##### Functions and Graphs
 
 - **Function Types**: Linear, quadratic, cubic
 - **Graph Sketching**: Interpret intersection points as equation solutions
@@ -389,10 +391,10 @@ AS Mathematics forms the first part of the A-Level Mathematics qualification. Th
   - $y = f(ax)$: Horizontal stretch scale factor $1/\lvert a\rvert $ for $a \ne 0$; also reflect in the y-axis if $a < 0$
   - If $a=0$, these become $y=0$ and $y=f(0)$ respectively (where defined), rather than stretches.
 
-## P1.2: Coordinate Geometry
+#### P1.2: Coordinate Geometry
 
 
-### Straight Lines
+##### Straight Lines
 
 - **Equation Forms**:
   - $y = mx + c$ (gradient-intercept)
@@ -403,16 +405,16 @@ AS Mathematics forms the first part of the A-Level Mathematics qualification. Th
   - Distance: $d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$
   - Midpoint: $\left(\frac{x_1 + x_2}{2}, \frac{y_1 + y_2}{2}\right)$
 
-### Line Relationships
+##### Line Relationships
 
 - **Parallel Lines**: $m_1 = m_2$ for lines with finite gradients; vertical lines are parallel to one another
 - **Perpendicular Lines**: $m_1m_2 = -1$ for finite gradients; a horizontal line is perpendicular to a vertical line
 - **Intersections**: Line with curve - interpret roots geometrically
 
-## P1.3: Differentiation
+#### P1.3: Differentiation
 
 
-### Fundamental Concepts
+##### Fundamental Concepts
 
 - **Derivative as Gradient**: $f'(x)$ = gradient of tangent at point
 - **Rate of Change**: Interpretation as instantaneous rate
@@ -421,7 +423,7 @@ AS Mathematics forms the first part of the A-Level Mathematics qualification. Th
   - $\frac{d}{dx}(ax^n) = anx^{n-1}$ ($n$ rational)
   - $\frac{d}{dx}[f(x) + g(x)] = f'(x) + g'(x)$
 
-### Applications
+##### Applications
 
 - **Tangents and Normals**:
   - Tangent: $y - y_1 = f'(x_1)(x - x_1)$
@@ -430,17 +432,17 @@ AS Mathematics forms the first part of the A-Level Mathematics qualification. Th
 - **Second Derivatives**: Determine nature of stationary points
 - **Optimisation**: Practical problems involving maxima/minima
 
-## P1.4: Integration
+#### P1.4: Integration
 
 
-### Basic Integration
+##### Basic Integration
 
 - **Reverse of Differentiation**: $\int f'(x) dx = f(x) + c$
 - **Standard Results**:
   - $\int ax^n dx = \frac{a}{n+1}x^{n+1} + c$ ($n \neq -1$)
   - $\int [f'(x) + g'(x)] dx = f(x) + g(x) + c$
 
-### Definite Integrals and Applications
+##### Definite Integrals and Applications
 
 - **Area Under Curve**: $A = \int_a^b y dx$ ($y \geq 0$)
 - **Signed Integral and Area**: If $y \leq 0$ on $[a,b]$, the integral is non-positive and the geometric area is $-\int_a^b y\,dx$. Extension beyond core P1 area questions: split the interval at sign changes to find total area.
@@ -448,15 +450,15 @@ AS Mathematics forms the first part of the A-Level Mathematics qualification. Th
 - **Trapezium Rule**: Approximation of area
   - Graphical interpretation of over/under-estimation
 
-## P1.5: Sequences and Series
+#### P1.5: Sequences and Series
 
 
-### Sequences
+##### Sequences
 
 - **nth Term**: Given by formula $u_n = f(n)$
 - **Iterative Sequences**: $x_{n+1} = f(x_n)$. If the sequence converges to $L$ and $f$ is continuous at $L$, then $L=f(L)$; convergence must be checked.
 
-### Series
+##### Series
 
 - **Arithmetic Series**:
   - $u_n = a + (n - 1)d$
@@ -471,13 +473,13 @@ AS Mathematics forms the first part of the A-Level Mathematics qualification. Th
 
 ---
 
-<h1 id="32-international-as-unit-psm1-pure-maths-statistics-and-mechanics">3.2 International AS Unit PSM1 (Pure Maths, Statistics and Mechanics)</h1>
+<h3 id="32-international-as-unit-psm1-pure-maths-statistics-and-mechanics">3.2 International AS Unit PSM1 (Pure Maths, Statistics and Mechanics)</h3>
 
 
-## PP1.1: Circles
+#### PP1.1: Circles
 
 
-### Circle Geometry
+##### Circle Geometry
 
 - **Standard Equation**: $(x - a)^2 + (y - b)^2 = r^2$
 - **Completing Square**: Convert to centre-radius form
@@ -487,10 +489,10 @@ AS Mathematics forms the first part of the A-Level Mathematics qualification. Th
   - Tangent perpendicular to radius at point of contact
 - **Tangents and Normals**: Find equations using geometry
 
-## PP1.2: Trigonometry
+#### PP1.2: Trigonometry
 
 
-### Trigonometric Fundamentals
+##### Trigonometric Fundamentals
 
 - **Sine/Cosine Rules**:
   - $\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C}$
@@ -501,7 +503,7 @@ AS Mathematics forms the first part of the A-Level Mathematics qualification. Th
   - Arc length: $l = r\theta$
   - Sector area: $A = \frac{1}{2}r^2\theta$
 
-### Trigonometric Functions and Equations
+##### Trigonometric Functions and Equations
 
 - **Graphs**: Sine, cosine, tangent - symmetry and periodicity
 - **Identities**:
@@ -509,15 +511,15 @@ AS Mathematics forms the first part of the A-Level Mathematics qualification. Th
   - $\sin^2\theta + \cos^2\theta = 1$
 - **Solving Equations**: In given intervals, up to difficulty of $2\sin^2\theta + 5\cos\theta = 4$
 
-## PP1.3: Exponentials and Logarithms
+#### PP1.3: Exponentials and Logarithms
 
 
-### Exponential Functions
+##### Exponential Functions
 
 - **Graph**: For $a>0$, $y=a^x$ is positive; it increases if $a>1$, decreases if $0<a<1$, and is constant if $a=1$
 - **Laws of Indices**: Applied where appropriate
 
-### Logarithmic Functions
+##### Logarithmic Functions
 
 - **Laws of Logarithms** ($a>0$, $a\ne1$, $x,y>0$):
   - $\log_a x + \log_a y = \log_a(xy)$
@@ -528,10 +530,10 @@ AS Mathematics forms the first part of the A-Level Mathematics qualification. Th
 
 ---
 
-## S1.1: Further Probability
+#### S1.1: Further Probability
 
 
-### Probability Fundamentals
+##### Probability Fundamentals
 
 - **Basic Concepts**: Random events, relative frequency, equally likely outcomes
 - **Set Notation**: Understanding but not essential for use
@@ -540,24 +542,24 @@ AS Mathematics forms the first part of the A-Level Mathematics qualification. Th
   - $P(A') = 1 - P(A)$
   - Mutually exclusive: $P(A \cup B) = P(A) + P(B)$
 
-### Conditional Probability and Independence
+##### Conditional Probability and Independence
 
 - **Multiplication Law**:
   - $P(A \cap B) = P(A) \times P(B\vert A) = P(B) \times P(A\vert B)$
   - Independent: $P(A \cap B) = P(A) \times P(B)$
 - **Application**: Direct application of probability laws, frequency tables
 
-## S1.2: Discrete Random Variables
+#### S1.2: Discrete Random Variables
 
 
-### Probability Distributions
+##### Probability Distributions
 
 - **Discrete Random Variables**: A finite or countably infinite set of possible values; this S1 section uses finite distributions in tabular or functional form
 - **Measures**:
   - Central tendency: Mean
   - Spread: Variance, standard deviation
 
-### Expectation and Variance
+##### Expectation and Variance
 
 - **Formulae**:
   - $E(X) = \mu = \sum x_i P_i$
@@ -570,17 +572,17 @@ AS Mathematics forms the first part of the A-Level Mathematics qualification. Th
   - $E(aX + bY) = aE(X) + bE(Y)$
   - $Var(aX + bY) = a^2Var(X) + b^2Var(Y)$ (independent)
 
-## S1.3: Bernoulli and Binomial Distributions
+#### S1.3: Bernoulli and Binomial Distributions
 
 
-### Bernoulli Distribution
+##### Bernoulli Distribution
 
 - **Conditions**: A single trial with success probability $p$; $X=1$ for success and $X=0$ for failure
 - **Mean and Variance**:
   - $E(X) = p$
   - $Var(X) = p(1-p)$
 
-### Binomial Distribution
+##### Binomial Distribution
 
 - **Definition**: Number of successes in a fixed number $n$ of independent Bernoulli trials, each with the same success probability $p$
 - **Probability**: $P(X = r) = \binom{n}{r}p^r(1-p)^{n-r}$
@@ -591,10 +593,10 @@ AS Mathematics forms the first part of the A-Level Mathematics qualification. Th
 
 ---
 
-## M1.1: Motion in a Straight Line with Constant Acceleration
+#### M1.1: Motion in a Straight Line with Constant Acceleration
 
 
-### Kinematics Fundamentals
+##### Kinematics Fundamentals
 
 - **Basic Quantities**:
   - Displacement vs distance
@@ -602,7 +604,7 @@ AS Mathematics forms the first part of the A-Level Mathematics qualification. Th
 - **Graphs**: Sketching and interpreting kinematics graphs
 - **Gradients and Areas**: Using graphs to solve problems
 
-### Constant Acceleration Equations
+##### Constant Acceleration Equations
 
 - **Standard Formulae**:
   - $v = u + at$
@@ -612,10 +614,10 @@ AS Mathematics forms the first part of the A-Level Mathematics qualification. Th
 - **Vertical Motion**: With upwards positive and air resistance neglected, $a=-g=-9.8\,\mathrm{m\,s^{-2}}$; with downwards positive, $a=+g$
 - **Average Speed**: Total distance $\div$ total time
 
-## M1.2: Motion in a Straight Line with Variable Acceleration
+#### M1.2: Motion in a Straight Line with Variable Acceleration
 
 
-### Calculus in Kinematics
+##### Calculus in Kinematics
 
 - **Relationships**:
   - $v = \frac{ds}{dt}$
@@ -625,10 +627,10 @@ AS Mathematics forms the first part of the A-Level Mathematics qualification. Th
   - Determine the constants from the initial position and velocity.
 - **Application**: Using P1 calculus techniques
 
-## M1.3: Forces and Newton's Laws
+#### M1.3: Forces and Newton's Laws
 
 
-### Forces and Equilibrium
+##### Forces and Equilibrium
 
 - **Common Forces**:
   - Weight: $W = mg$ ($g = 9.8 ms^{-2}$)
@@ -637,10 +639,10 @@ AS Mathematics forms the first part of the A-Level Mathematics qualification. Th
 - **Newton's Laws**: Applied to straight-line motion
 - **Connected Particles**: Light inextensible strings, smooth pulleys
 
-## M1.4: Momentum and Impulse
+#### M1.4: Momentum and Impulse
 
 
-### Momentum Principles
+##### Momentum Principles
 
 - **Momentum**: $p = mv$
 - **Conservation**: Total momentum is conserved when the resultant external impulse is zero; use signed velocities along one chosen axis

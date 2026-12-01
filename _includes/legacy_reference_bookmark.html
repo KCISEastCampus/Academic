@@ -1,0 +1,11 @@
+<script>
+  window.addEventListener('pageshow', () => {
+    // Reload can restore a closed outline even when the URL points to a heading inside it.
+    const target = document.querySelector(':target');
+    const archive = target?.closest('details[data-legacy-reference]');
+    if (archive && !archive.open) {
+      archive.open = true;
+      target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
+  });
+</script>

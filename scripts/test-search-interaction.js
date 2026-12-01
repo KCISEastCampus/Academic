@@ -47,7 +47,7 @@ function setup({ fallback = false, lang = 'en' } = {}) {
     pagefind: fallback ? null : { search: query => new Promise(resolve => pending.set(query, resolve)) }
   };
   vm.runInNewContext(source, {
-    document, window, console: { error() {} }, setTimeout: fn => { timer = fn; }, clearTimeout() {},
+    document, window, URL, location: new URL('https://academic.example/'), console: { error() {} }, setTimeout: fn => { timer = fn; }, clearTimeout() {},
     fetch: async () => {
       fetches++;
       return { ok: !failFetch, json: async () => [
@@ -70,8 +70,8 @@ function setup({ fallback = false, lang = 'en' } = {}) {
     await Promise.resolve();
     return { done };
   }
-  function finish(query, titles) {
-    pending.get(query)({ results: titles.map(title => ({ data: async () => ({ meta: { title }, url: '/' + title + '/', excerpt: '' }) })) });
+  function finish(query, titles, urls = []) {
+    pending.get(query)({ results: titles.map((title, index) => ({ data: async () => ({ meta: { title }, url: urls[index] ?? '/' + title + '/', excerpt: '' }) })) });
   }
   return { document, input, results, status, dialog, trigger, close, key, start, finish, setFailure: value => { failFetch = value; }, fetches: () => fetches };
 }
@@ -93,6 +93,17 @@ function setup({ fallback = false, lang = 'en' } = {}) {
   assert.equal(s.document.activeElement, s.input, 'End of results returns to the query');
   s.key(s.input, 'ArrowUp');
   assert.equal(s.document.activeElement, s.results.children[1]);
+
+  const mixed = await s.start('routes');
+  s.finish('routes', ['Lesson', 'Elsewhere', 'Missing', 'Broken'], ['/algebra/?unit=1#intro', 'https://other.example/lesson', '', 'http://[']);
+  await mixed.done;
+  assert.deepEqual(s.results.children.map(link => link.href), ['https://academic.example/algebra/?unit=1#intro']);
+  assert.equal(s.status.textContent, '1 results');
+  const empty = await s.start('outside');
+  s.finish('outside', ['Elsewhere'], ['https://other.example/']);
+  await empty.done;
+  assert.equal(s.results.children[0].getAttribute('data-ui'), 'no_matches');
+  assert.equal(s.status.textContent, 'No matches');
 
   const old = await s.start('old');
   const recent = await s.start('recent');
@@ -134,7 +145,7 @@ function setup({ fallback = false, lang = 'en' } = {}) {
     await (await f.start('energy')).done;
     assert.equal(f.fetches(), 2, 'A failed fallback download can be retried');
     assert.equal(f.results.children.length, 1, 'Fallback respects the document search language');
-    assert.equal(f.results.children[0].href, lang === 'en' ? '/energy/' : '/zh/energy/');
+    assert.equal(f.results.children[0].href, 'https://academic.example' + (lang === 'en' ? '/energy/' : '/zh/energy/'));
   }
   console.log('Search interaction passed: dialog focus, keyboard links, stale queries, close cancellation, fallback language and retry.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

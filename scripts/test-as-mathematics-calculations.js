@@ -46,7 +46,7 @@ close((9 ** 3) ** (1 / 4) / 9 ** (5 / 4), 1 / 3);
 const mixedCandidates = [1, 4]; // roots of the squared equation
 assert.deepEqual(mixedCandidates.filter(x => x > 0 && x / Math.sqrt(x) === x - 2), [4]);
 close(((Math.sqrt(3) + 1) / 3 - 1 / (Math.sqrt(12) - 2)), (Math.sqrt(3) + 1) / 12);
-for (const x of [-4, -1, 0, 1, 2, 3, 4]) {
+for (const x of [-4, -2, -1, 0, 1, 2, 2.5, 3, 4]) {
   assert.equal(x * x - 2 * x - 3 <= 0, x >= -1 && x <= 3);
   assert.equal(x * x < 4 * x - 3, x > 1 && x < 3);
   assert.equal(-x * x + 5 * x - 6 > 0, x > 2 && x < 3);

@@ -10,8 +10,12 @@
   const dialog = document.getElementById('siteSearchDialog');
   const status = document.getElementById('search-status');
   const pageLanguage = document.documentElement.lang === 'zh-CN' ? 'zh-CN' : 'en';
+  function message(key) {
+    return window.siteLanguage?.text?.(key) || status?.getAttribute('data-' + key) || '';
+  }
+
   function announce(key, count) {
-    if (status) status.textContent = window.siteLanguage.text(key).replace('%count%', count);
+    if (status) status.textContent = message(key).replace('%count%', count);
   }
 
   let pagefind = null;
@@ -63,23 +67,33 @@
     return summary;
   }
 
+  function resultUrl(value) {
+    if (typeof value !== 'string' || !value.trim()) return null;
+    try {
+      const url = new URL(value, location.origin);
+      if (url.origin === location.origin && (url.protocol === 'https:' || url.protocol === 'http:')) return url.href;
+    } catch { /* Ignore an unreadable address in the index. */ }
+    return null;
+  }
+
   function renderResults(results) {
     searchResults.innerHTML = '';
-    announce(results?.length ? 'search_count' : 'no_matches', results?.length || 0);
+    const matches = results.map(result => ({ ...result, url: resultUrl(result.url) })).filter(result => result.url);
+    announce(matches.length ? 'search_count' : 'no_matches', matches.length);
 
-    if (!results || results.length === 0) {
+    if (!matches.length) {
       searchResults.style.display = 'block';
       const noResult = document.createElement('div');
       noResult.classList.add('list-group-item');
       noResult.setAttribute('data-ui', 'no_matches');
-      noResult.textContent = window.siteLanguage ? window.siteLanguage.text('no_matches') : (document.documentElement.lang === 'zh-CN' ? '没有找到匹配结果' : 'No results found');
+      noResult.textContent = message('no_matches') || (pageLanguage === 'zh-CN' ? '没有找到匹配结果' : 'No results found');
       searchResults.appendChild(noResult);
-      if (window.siteLanguage) window.siteLanguage.apply();
+      window.siteLanguage?.apply?.();
       return;
     }
 
     searchResults.style.display = 'block';
-    results.forEach(result => {
+    matches.forEach(result => {
       const item = document.createElement('a');
       item.href = result.url;
       // Keep the title, excerpt and destination from the same indexed page.
@@ -108,7 +122,7 @@
 
       searchResults.appendChild(item);
     });
-    if (window.siteLanguage) window.siteLanguage.apply();
+    window.siteLanguage?.apply?.();
   }
 
   let searchData = null;

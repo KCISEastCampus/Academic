@@ -16,13 +16,15 @@ const parent = item();
 const child = item(parent);
 const sibling = item(parent);
 const links = [parent, child, sibling].map((entry, index) => ({
-  textContent: ['Parent', 'Child', 'Sibling'][index],
+  textContent: ['Parent', 'Child < 4 & child > 0', 'Sibling'][index],
+  replaceChildren(...nodes) { this.nodes = nodes; },
   getAttribute: () => '',
   closest: () => entry
 }));
 const content = { dataset: {}, querySelectorAll: () => [] };
 const toc = { contains: () => false };
 const document = new EventTarget();
+document.createElement = tagName => ({ tagName });
 document.getElementById = (id) => ({
   tocSearch: input, tocSearchClear: clear, 'content-container': content
 })[id];
@@ -38,6 +40,8 @@ assert.equal(globalSearchShortcut.defaultPrevented, false, 'TOC must not consume
 input.dispatchEvent(new Event('input'));
 assert.equal(parent.style.display, '', 'Matched children keep their ancestors visible');
 assert.equal(child.style.display, '');
+assert.deepEqual(links[1].nodes.map(node => typeof node === 'string' ? node : [node.tagName, node.textContent]),
+  ['', ['mark', 'Child'], ' < 4 & ', ['mark', 'child'], ' > 0']);
 assert.equal(sibling.style.display, 'none');
 input.value = '';
 input.dispatchEvent(new Event('input'));

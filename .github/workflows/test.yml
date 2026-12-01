@@ -25,6 +25,10 @@ jobs:
         run: |
           bundle exec jekyll build
           npx --yes pagefind --site _site
+      - name: Audit local pages with Lighthouse
+        run: |
+          npx --yes --package=@lhci/cli@0.15.1 lhci collect
+          npx --yes --package=@lhci/cli@0.15.1 lhci assert
       - name: Test shared frontend
         run: |
           node scripts/test-exam-topic-integration.js

@@ -1,4 +1,5 @@
 <meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 {% assign needs_mathjax = false %}
 {% unless page.tmua_landing %}
   {% if page.mathjax %}
@@ -18,18 +19,7 @@
     document.documentElement.setAttribute('data-bs-theme', theme);
   })();
 </script>
-<script id="site-language-data" type="application/json">
-{
-  "ui": {{ site.data.ui | jsonify }},
-  "pairs": [
-    {% assign paired_pages = site.pages | where_exp: 'item', 'item.translation_of' %}
-    {% for item in paired_pages %}
-    {"en": {{ item.translation_of | relative_url | jsonify }}, "zh-CN": {{ item.url | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}
-    {% endfor %}
-  ]
-}
-</script>
-<script defer src="{{ '/assets/js/site-language.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/site-language.js' | relative_url }}?v={{ site.data.site_language_version }}"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 {% seo %}
@@ -71,10 +61,6 @@
   <!-- Preload critical MathJax fonts to avoid late rendering -->
   <link rel="preload" href="/assets/vendor/mathjax/3.2.2/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff" as="font" type="font/woff" crossorigin="anonymous">
   <link rel="preload" href="/assets/vendor/mathjax/3.2.2/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff" as="font" type="font/woff" crossorigin="anonymous">
-  <link rel="preload" href="/assets/vendor/mathjax/3.2.2/es5/output/chtml/fonts/woff-v2/MathJax_AMS-Regular.woff" as="font" type="font/woff" crossorigin="anonymous">
-  <link rel="preload" href="/assets/vendor/mathjax/3.2.2/es5/output/chtml/fonts/woff-v2/MathJax_Size1-Regular.woff" as="font" type="font/woff" crossorigin="anonymous">
-  <link rel="preload" href="/assets/vendor/mathjax/3.2.2/es5/output/chtml/fonts/woff-v2/MathJax_Size2-Regular.woff" as="font" type="font/woff" crossorigin="anonymous">
-  <link rel="preload" href="/assets/vendor/mathjax/3.2.2/es5/output/chtml/fonts/woff-v2/MathJax_Size3-Regular.woff" as="font" type="font/woff" crossorigin="anonymous">
   <link rel="preload" href="/assets/vendor/mathjax/3.2.2/es5/output/chtml/fonts/woff-v2/MathJax_Zero.woff" as="font" type="font/woff" crossorigin="anonymous">
   {% endunless %}
 {% endif %}
@@ -97,7 +83,9 @@
 {% unless include.system_mono %}
 <link href="/assets/css/fonts/maplemono.css" rel="stylesheet">
 {% endunless %}
+{% unless page.url == '/' and page.lang != 'zh-CN' %}
 <link href="/assets/css/fonts/chinese.css" rel="stylesheet">
+{% endunless %}
 
 {% if page.content contains '```mermaid' or page.content contains 'language-mermaid' %}
 <script defer src="https://unpkg.com/mermaid@11.1.1/dist/mermaid.min.js"></script>
