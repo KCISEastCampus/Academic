@@ -16,7 +16,7 @@ toc_headings: "#learning-route, #pure-foundations, #further-pure, #statistics, #
 
 从代数与图像出发，逐步学习微积分、统计和力学。需要先具备分数、展开与因式分解的基础；第一次学习请按下方顺序，复习时可直接选择主题。
 
-**[开始第一课：代数](/zh/alevel/as-mathematics/algebra/)**
+<p><a class="lesson-start" href="/zh/alevel/as-mathematics/algebra/">开始第一课：代数</a></p>
 
 OxfordAQA AS 数学 9660：MA01（P1）与 MA02（PSM1）。中文页保留英文练习题，也可切换至英文课程。
 

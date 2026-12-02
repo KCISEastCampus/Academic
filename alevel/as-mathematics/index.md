@@ -17,7 +17,7 @@ redirect_from:
 
 Build from algebra and graphs towards calculus, statistics and mechanics. You will need fractions, expansion and factorisation. Follow the route below when learning for the first time, or choose a topic when revising.
 
-**[Start the first lesson: Algebra](/alevel/as-mathematics/algebra/)**
+<p><a class="lesson-start" href="/alevel/as-mathematics/algebra/">Start the first lesson: Algebra</a></p>
 
 OxfordAQA AS Mathematics 9660: MA01 (P1) and MA02 (PSM1). Lessons are available in English and Chinese, with the same English practice questions.
 
