@@ -5,6 +5,20 @@ require "digest"
 # Layouts need the cache key before the first page renders. Render the shared
 # script once, after generators have added their pages, and hash the bytes served.
 Jekyll::Hooks.register :site, :pre_render do |site, payload|
+  # Keep the HTML and the shared UI assets in sync when the CDN caches them separately.
+  frontend_paths = %w[
+    assets/css/style.css
+    assets/css/subject.css
+    assets/css/tmua-notes.css
+    assets/css/exam-timetable.css
+    assets/js/search.js
+    assets/js/toc_generator.js
+    assets/js/exam_timetable.js
+  ]
+  site.data["frontend_asset_versions"] = frontend_paths.to_h do |path|
+    [path, Digest::SHA256.file(File.join(site.source, path)).hexdigest[0, 16]]
+  end
+
   asset = site.pages.find { |page| page.relative_path == "assets/js/site-language.js" }
   next unless asset
 
