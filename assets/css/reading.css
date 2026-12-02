@@ -82,6 +82,36 @@
   line-height: 1.8;
 }
 
+.reading-layout #content-container a.lesson-start:any-link {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 48px;
+  max-width: 100%;
+  padding: var(--space-xs) var(--space-lg);
+  border-radius: 999px;
+  background: var(--accent-al-text);
+  color: var(--surface);
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.reading-layout #content-container a.lesson-start:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--accent-al-text) 88%, var(--text));
+}
+
+.reading-layout #content-container a.lesson-start:active {
+  background: color-mix(in srgb, var(--accent-al-text) 80%, var(--text));
+}
+
+.reading-layout #content-container a.lesson-start:focus-visible {
+  outline: 2px solid var(--accent-al-text);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
 .reading-layout #content-container .lesson-routes {
   padding-left: 0 !important;
   margin: 1.25rem 0;
@@ -149,10 +179,32 @@
 
 .reading-layout #content-container .lesson-check > details:not([open]) {
   display: inline-block;
-  max-width: 100%;
-  margin: 0.35rem 0.4rem 0 0;
-  padding: 0.5rem 0.75rem;
+  max-width: calc(100% - var(--space-xs));
+  margin: 0.35rem 0 0;
+  margin-inline-end: var(--space-xs);
+  padding: 0;
+  border: 0;
+  background: transparent;
   vertical-align: top;
+}
+
+.reading-layout #content-container .lesson-check > details:not([open]) > summary {
+  box-sizing: border-box;
+  min-height: 48px;
+  align-content: center;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--toc-divider-color);
+  border-radius: 0.4rem;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.reading-layout #content-container .lesson-check > details:not([open]) > summary:hover {
+  background: var(--bg);
+}
+
+.reading-layout #content-container .lesson-check > details:not([open]) > summary:focus-visible {
+  outline-offset: 2px;
 }
 
 .reading-layout #content-container .table-wrapper {

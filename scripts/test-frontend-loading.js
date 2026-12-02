@@ -68,7 +68,9 @@ for (const html of [lesson, tmuaChapter, tmuaLanding]) {
 const timetable = read('timetable/index.html');
 for (const [asset, pages] of [
   ['assets/css/style.css', [home, lesson, tmuaChapter, timetable]],
+  ['assets/css/home.css', [home, read('zh/index.html'), read('alevel/index.html'), read('zh/igcse/index.html')]],
   ['assets/css/subject.css', [lesson, tmuaChapter]],
+  ['assets/css/reading.css', [read('alevel/as-mathematics/index.html'), read('zh/alevel/as-mathematics/algebra/index.html')]],
   ['assets/css/tmua-notes.css', [tmuaLanding, tmuaChapter]],
   ['assets/css/exam-timetable.css', [home, timetable]],
   ['assets/js/search.js', [home, lesson, tmuaChapter, timetable]],

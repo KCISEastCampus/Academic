@@ -14,7 +14,7 @@ layout: none
   {% include head.html %}
   <meta name="keywords" content="KCISEC, {{ page.level | default: 'A-Level' }}, IGCSE, education, resources, academic, study materials">
   <meta name="author" content="EricStoneChina">
-  <link rel="stylesheet" href="/assets/css/home.css">
+  <link rel="stylesheet" href="/assets/css/home.css?v={{ site.data.frontend_asset_versions['assets/css/home.css'] }}">
 </head>
 <body class="home-page level-page">
   <a class="skip-link" href="#main-content" data-ui="skip_content">{{ ui.skip_content }}</a>
@@ -22,7 +22,7 @@ layout: none
   {% include site_header.html title=page.title subtitle=page.subtitle %}
   <main id="main-content" class="container" tabindex="-1">
     <nav class="course-shortcuts" data-ui-aria="browse_courses" aria-label="{{ ui.browse_courses }}">
-      <a href="{% if page.lang == 'zh-CN' %}/zh/{% else %}/{% endif %}" data-ui="back_home">{{ ui.back_home }}</a>
+      <a href="{% if page.lang == 'zh-CN' %}/zh/{% else %}/{% endif %}" data-ui="home" data-ui-aria="back_home" aria-label="{{ ui.back_home }}">{{ ui.home }}</a>
       {% if page.level == 'alevel' %}
       <a href="#as-courses">AS</a>
       <a href="#a2-courses">A2</a>
