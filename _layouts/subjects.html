@@ -10,11 +10,11 @@ layout: none
   {% unless page.tmua_landing %}{% include mathjax.html mathml=page.tmua_notes full=page.mathjax_full %}{% endunless %}
   {% if page.tmua_notes %}
   <script src="/assets/js/tmua-math.js"></script>
-  <link rel="stylesheet" href="/assets/css/tmua-notes.css">
+  <link rel="stylesheet" href="/assets/css/tmua-notes.css?v={{ site.data.frontend_asset_versions['assets/css/tmua-notes.css'] }}">
   {% endif %}
-  <link rel="stylesheet" href="/assets/css/subject.css">
+  <link rel="stylesheet" href="/assets/css/subject.css?v={{ site.data.frontend_asset_versions['assets/css/subject.css'] }}">
   {% if page.reading_layout %}<link rel="stylesheet" href="/assets/css/reading.css">{% endif %}
-  <script defer src="/assets/js/toc_generator.js"></script>
+  <script defer src="/assets/js/toc_generator.js?v={{ site.data.frontend_asset_versions['assets/js/toc_generator.js'] }}"></script>
   <script defer src="/assets/js/image_modal.js"></script>
   <script defer src="/assets/js/table_wrapper.js"></script>
 </head>

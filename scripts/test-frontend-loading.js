@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
@@ -57,10 +58,29 @@ for (const font of ['AMS-Regular', 'Size1-Regular', 'Size2-Regular', 'Size3-Regu
 }
 for (const html of [lesson, tmuaChapter, tmuaLanding]) {
   for (const name of ['toc_generator', 'image_modal', 'table_wrapper']) {
-    const tag = html.match(new RegExp(`<script\\b[^>]*src="/assets/js/${name}\\.js"[^>]*>`, 'g')) || [];
+    const tag = html.match(new RegExp(`<script\\b[^>]*src="/assets/js/${name}\\.js(?:\\?v=[a-f0-9]{16})?"[^>]*>`, 'g')) || [];
     assert.equal(tag.length, 1, `${name}: exactly one script`);
     assert.match(tag[0], /\bdefer\b/);
     assert.doesNotMatch(tag[0], /\basync\b/);
+  }
+}
+// Cached HTML must ask for the exact served bytes, including for the matching preload.
+const timetable = read('timetable/index.html');
+for (const [asset, pages] of [
+  ['assets/css/style.css', [home, lesson, tmuaChapter, timetable]],
+  ['assets/css/subject.css', [lesson, tmuaChapter]],
+  ['assets/css/tmua-notes.css', [tmuaLanding, tmuaChapter]],
+  ['assets/css/exam-timetable.css', [home, timetable]],
+  ['assets/js/search.js', [home, lesson, tmuaChapter, timetable]],
+  ['assets/js/toc_generator.js', [lesson, tmuaLanding, tmuaChapter]],
+  ['assets/js/exam_timetable.js', [timetable]]
+]) {
+  const hash = createHash('sha256').update(fs.readFileSync(path.join(root, '_site', asset))).digest('hex').slice(0, 16);
+  for (const html of pages) {
+    const urls = [...html.matchAll(/\b(?:href|src)="(\/assets\/[^"?]+)([^\"]*)"/g)]
+      .filter(([, file]) => file === '/' + asset);
+    assert.equal(urls.length, asset === 'assets/css/style.css' ? 2 : 1, `${asset}: expected tag count`);
+    for (const [, , query] of urls) assert.equal(query, `?v=${hash}`, `${asset}: the cache key matches the content`);
   }
 }
 // Run the layout's inline registration as the parser does, before the deferred script defines the function.

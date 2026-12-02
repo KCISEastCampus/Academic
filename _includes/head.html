@@ -49,7 +49,8 @@
 
 <!-- Preload critical resources -->
 <link rel="preload" href="/assets/vendor/bootstrap/5.3.3/css/bootstrap.min.css" as="style" crossorigin="anonymous">
-<link rel="preload" href="/assets/css/style.css" as="style">
+{% assign shared_style_url = '/assets/css/style.css?v=' | append: site.data.frontend_asset_versions['assets/css/style.css'] %}
+<link rel="preload" href="{{ shared_style_url }}" as="style">
 <!-- Preload MathJax for pages that need it -->
 {% if needs_mathjax %}
   {% assign mathjax_bundle = 'tex-chtml.js' %}
@@ -124,11 +125,11 @@
 
 <!-- Site styles & favicon -->
 <link rel="stylesheet" href="/assets/css/variables.css">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="{{ shared_style_url }}">
 <link rel="shortcut icon" href="/assets/favicon.ico">
 
 <script defer src="/assets/js/image_lazy_load.js"></script>
-<script defer src="/assets/js/search.js"></script>
+<script defer src="/assets/js/search.js?v={{ site.data.frontend_asset_versions['assets/js/search.js'] }}"></script>
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {

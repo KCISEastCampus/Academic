@@ -8,7 +8,7 @@ layout: none
   {% include head.html %}
   <title>{{ page.title | default: "Exam Timetable" }} | A-level Platform</title>
   <meta name="description" content="{{ t.description | escape }}">
-  <link rel="stylesheet" href="/assets/css/exam-timetable.css">
+  <link rel="stylesheet" href="/assets/css/exam-timetable.css?v={{ site.data.frontend_asset_versions['assets/css/exam-timetable.css'] }}">
 </head>
 <body>
   {% include nav.html %}
@@ -214,7 +214,7 @@ layout: none
   </script>
 
   <script id="exam-timetable-ui" type="application/json">{{ t | jsonify }}</script>
-  <script src="/assets/js/exam_timetable.js"></script>
+  <script src="/assets/js/exam_timetable.js?v={{ site.data.frontend_asset_versions['assets/js/exam_timetable.js'] }}"></script>
   {% include footer.html %}
 </body>
 </html>
