@@ -2,7 +2,7 @@
 lang: en
 layout: student_council
 title: A-level Student Council
-description: The A-level Student Council (ALSC) manages and serves for KCISEC A-level Students.
+description: Find activities, study resources and ways to reach the KCISEC A-level Student Council.
 permalink: /student-council/
 redirect_from:
   - /student_council/

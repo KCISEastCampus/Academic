@@ -1,0 +1,39 @@
+---
+layout: none
+---
+{% include student-council/context.html %}
+<!DOCTYPE html>
+<html lang="{{ council_lang }}">
+<head>
+  {% include head.html %}
+  <meta data-pagefind-meta="title[content]" content="{{ page.title | escape }}">
+  <link rel="stylesheet" href="/assets/css/student_council.css?v={{ site.data.frontend_asset_versions['assets/css/student_council.css'] }}">
+  <script defer src="/assets/js/council-portal.js?v={{ site.data.frontend_asset_versions['assets/js/council-portal.js'] }}"></script>
+</head>
+<body class="sc-site">
+  <a class="skip-link sr-only-focusable" href="#main-content">{{ ui.skip_content }}</a>
+  <template id="search-empty-links">
+    <a class="list-group-item list-group-item-action" href="{{ hub }}events/">{% if zh %}浏览学生会活动{% else %}Browse council events{% endif %} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    <a class="list-group-item list-group-item-action" href="{{ hub }}feedback/">{% if zh %}告诉我们你想找什么{% else %}Tell us what you’re looking for{% endif %} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+  </template>
+  {% include nav.html %}
+  <header class="sc-mast sc-width" data-pagefind-ignore>
+    <a href="{{ hub }}" class="sc-identity">
+      <span class="sc-mark"><img src="/assets/img/logo.png" width="38" height="40" alt=""></span>
+      <span>{{ sc.brand }}</span>
+    </a>
+    <nav class="sc-tabs" aria-label="{{ sc.brand }}">
+      {% assign paths = ',events/,news/,members/,feedback/' | split: ',' %}
+      {% assign keys = 'home,events,news,members,feedback' | split: ',' %}
+      {% for key in keys %}
+        {% assign target = hub | append: paths[forloop.index0] %}
+        <a href="{{ target }}"{% if target == page.url %} aria-current="page"{% elsif page.layout == 'student_council_post' and key == 'news' %} aria-current="location"{% elsif page.layout == 'student_council_alumni' and key == 'members' %} aria-current="location"{% endif %}>{{ sc[key] }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+  <main id="main-content" class="sc-width sc-main" tabindex="-1"{% unless page.layout == 'student_council_members' or page.layout == 'student_council_alumni' %} data-pagefind-body{% endunless %}>
+    {{ content }}
+  </main>
+  {% include footer.html %}
+</body>
+</html>

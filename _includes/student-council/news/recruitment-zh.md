@@ -1,14 +1,9 @@
-# A-level学生会面谈活动顺利举行
+有人想办一场活动，有人更喜欢整理资料、设计海报。新成员面谈时，报名的同学来到 3420 教室，和各组负责人聊了聊自己的兴趣和想尝试的工作。
 
-近日，AL学生会新成员面谈活动在3420教室顺利举行。本次活动吸引了众多同学积极参与，现场交流氛围热烈。
+{% include student-council/gallery.html set="meeting" %}
 
-面谈过程中，各工作组组长向同学们介绍了学生会的整体架构及各组别的主要职责，包括活动组织、学术支持与宣传工作等内容。同学们也结合自身兴趣与特长，与组长们进行了充分交流，分享想法并表达了对学生会工作的期待。
+## 从兴趣找到分工
 
-通过此次面谈，学生会进一步了解了报名同学的特点与意向，也为后续团队建设和工作分工奠定了基础。A-level学生会感谢各位同学的关注与支持。未来，学生会将继续秉持服务同学、促进交流的宗旨，与全体成员携手合作，共同推动各项活动与工作的顺利开展，营造更加丰富、多元的校园生活。
+活动组介绍了怎样策划和组织现场活动，学术组谈到学习资料的编写与整理，宣传组则介绍了通知、海报和活动记录的制作。报名同学也分享了他们对学生会的期待。
 
-A-level学生会
-
-<div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
-  <img src="/assets/img/student-council-news/recruitment/recruitment_1.jpg" alt="活动现场照片 1" style="width:400px; max-width:100%; height:auto;" />
-  <img src="/assets/img/student-council-news/recruitment/recruitment_2.jpg" alt="活动现场照片 2" style="width:400px; max-width:100%; height:auto;" />
-</div>
+如果你也在考虑加入，可以先[了解三个组的分工](/zh/student-council/members/)，再联系学生会询问下一次招新安排。

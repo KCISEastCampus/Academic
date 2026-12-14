@@ -144,6 +144,12 @@
 
     if (!matches.length) {
       searchResults.style.display = 'block';
+      const suggestions = document.getElementById('search-empty-links');
+      if (suggestions) {
+        // The live status already announces zero results. Offer the page's own next steps.
+        searchResults.appendChild(suggestions.content.cloneNode(true));
+        return;
+      }
       const noResult = document.createElement('div');
       noResult.classList.add('list-group-item');
       noResult.setAttribute('data-ui', 'no_matches');

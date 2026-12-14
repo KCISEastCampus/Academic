@@ -1,0 +1,7 @@
+<div class="sc-cover{% if post.cover == 'crest' %} sc-crest{% endif %}">
+  {% if post.cover == 'crest' or post.cover == nil %}
+    <img src="/assets/img/logo.png" alt="" loading="lazy">
+  {% else %}
+    <img src="/assets/img/council/{{ post.cover }}.webp" alt="" loading="lazy">
+  {% endif %}
+</div>

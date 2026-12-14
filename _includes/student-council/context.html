@@ -1,0 +1,15 @@
+{%- assign council_lang = page.lang | default: 'en' -%}
+{%- assign council_prefix = '' -%}
+{%- assign zh = false -%}
+{%- if council_lang == 'zh-CN' -%}
+  {%- assign council_prefix = '/zh' -%}
+  {%- assign zh = true -%}
+{%- endif -%}
+{%- assign sc = site.data.council_portal[council_lang] -%}
+{%- assign ui = site.data.ui[council_lang] -%}
+{%- assign council = site.data.student_council -%}
+{%- assign hub = council_prefix | append: '/student-council/' -%}
+{%- assign forum = site.data.council_portal.forum -%}
+{%- assign survey_url = forum.survey | absolute_url -%}
+{%- unless zh -%}{%- assign survey_url = survey_url | append: '?lang=en' -%}{%- endunless -%}
+{%- assign news_pages = site.pages | where: 'layout', 'student_council_post' | where: 'lang', council_lang | sort: 'date' | reverse -%}

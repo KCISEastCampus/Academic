@@ -1,8 +1,9 @@
 ---
 layout: student_council_post
 lang: zh-CN
-title: 全新 Logo 发布
-description: "A-level 学生会发布全新视觉标识，介绍设计理念、核心元素与应用。"
+title: "盾牌、书本和星星背后的故事"
+description: "翻开的书、盾牌和字母 A，分别代表了学生会的哪些想法？"
+cover: crest
 author: Eric Shi
 date: 2026-04-15
 tags:
