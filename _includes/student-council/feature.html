@@ -1,0 +1,22 @@
+{% assign last_day = forum.dates | last %}
+{% assign recap_url = forum.recap[council_lang] | default: '' | strip %}
+<section class="sc-feature" data-forum data-end="{{ last_day.until }}" data-first="{{ forum.first_deadline }}" data-status-url="{{ forum.survey }}api/state" aria-labelledby="feature-heading">
+  <div class="sc-intro">
+    <div class="sc-meta">
+      <span class="sc-state" role="status" data-available="{{ sc.available }}" data-unknown="{{ sc.checking }}" data-paused="{{ sc.paused }}" data-closed="{{ sc.closed }}" data-published="{{ sc.published }}">{{ sc.checking }}</span>
+      <span lang="en">Academic Forum</span>
+    </div>
+    <h1 id="feature-heading">{% if include.detail %}{% if zh %}一月大考午间答疑{% else %}January exam Q&amp;A{% endif %}{% elsif zh %}一月大考前，<br>你最想问<em>什么？</em>{% else %}What’s on your mind <br>before <em>January exams?</em>{% endif %}</h1>
+    <p data-pitch>{% if zh %}十、十一年级的同学，把你卡住的那一步告诉我们。我们会选出两个主题，邀请十二年级的学长学姐在午休时带大家一起练。{% else %}In Grade 10 or 11? Tell us where you get stuck. We’ll pick two topics for a lunchtime Q&amp;A with Grade 12 students.{% endif %}</p>
+    <p data-after hidden>{% if recap_url != '' %}{% if zh %}这次午间答疑的整理已经可以阅读，没能到场的同学也可以回顾。{% else %}Catch up on the lunchtime Q&amp;A or revisit the questions we discussed.{% endif %}{% elsif zh %}本次问题征集已结束。谢谢每一位分享备考困惑的同学，后续消息请留意班群。{% else %}Thanks for sharing your questions. Collection has ended. Check your class group for updates.{% endif %}</p>
+    <div class="sc-actions">
+      <a class="sc-button" data-ask href="{{ survey_url }}" hidden>{{ sc.ask }} <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+      {% if recap_url != '' %}<a class="sc-button" data-recap href="{{ recap_url | escape }}">{{ sc.recap }}</a>{% endif %}
+      <a class="sc-link" data-details href="{% if include.detail %}#schedule{% else %}{{ hub }}events/{% endif %}">{{ sc.more }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="sc-fine" data-info hidden><i class="bi bi-clock" aria-hidden="true"></i> {{ sc.duration }}<span data-first-note>{% if zh %}　·　首轮征题至 12 月 16 日放学前{% else %} · First round by the end of school on 16 Dec{% endif %}</span></div>
+    <p class="sc-fine" data-unavailable hidden>{% if zh %}暂时无法确认征题状态，{% else %}Status unavailable. {% endif %}<a href="{{ survey_url }}">{% if zh %}打开问卷查看{% else %}Check the survey{% endif %}</a></p>
+    <noscript><a href="{{ survey_url }}">{% if zh %}查看问卷状态{% else %}Check survey status{% endif %}</a></noscript>
+  </div>
+  <img class="sc-art" src="/assets/img/council/forum.webp" width="1120" height="747" fetchpriority="high" loading="eager" alt="">
+</section>

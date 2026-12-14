@@ -1,7 +1,8 @@
 ---
 lang: en
-title: "Logo Announcement"
-description: Announcement of the new A-level Student Council logo and its design.
+title: "The story behind our crest"
+description: "An open book, a shield and the letter A. Each detail says something about our council."
+cover: crest
 author: "Eric Shi"
 date: 2026-04-15
 tags:
@@ -14,51 +15,6 @@ redirect_from:
   - /student_council/news/logo-announcement.html
 ---
 
-> Note: This news is in **both** languages. [Click Here](#new-logo-announcement) to skip to the English version.
+<span id="new-logo-announcement"></span>
 
-<div lang="zh-CN" markdown="1">
-
-{% include student-council/news/logo-zh.md %}
-
-</div>
-
----
-
-# New Logo Announcement
-
-<img src="/assets/img/logo.png" alt="Logo IMG" class="white-bg" />
-
-A-level Student Council announced the launch of our new logo. The new logo is designed based on the core characteristics of the A-level curriculum, precisely integrating the mission of the organization and the aspirations of the students. This marks a new stage in our service system and brand development.
-
-## 1. Core Design Concept
-The new logo is centered around the **shield & book** visual structure, carrying dual core meanings:
-- The shield symbolizes responsibility and protection, representing the student council's commitment to prioritizing student rights and serving as a guardian of academic growth and campus life;
-- The book anchors the academic nature of the A-level curriculum, symbolizing the student council's commitment to supporting students in pursuing their dreams of attending world-renowned universities.
-
-## 2. Official Interpretation of Core Elements
-### 1. Upper Left Quadrant: Book and Star
-
-The star precisely corresponds to the **A\*** grade in the A-level grading system, combined with the open book:
-- It signifies all students striving for the A\* top grade, embodying the goal of academic excellence;
-- It highlights the student council's mission to help students achieve high scores and stand out in the international university admission process.
-
-### 2. Core Symbol: Letter "A"
-The capital "A" in the lower right quadrant of the shield represents three layers of meaning:
-- **Ace**: Reflecting students' core goal of striving for high scores and pursuing excellence;
-- **Ambition**: Encouraging students to set lofty ideals and aim for the global university stage;
-- **All for Students**: Clarifying that the fundamental purpose of all student council services is to serve the students.
-
-### 3. Other Elements
-- Diagonal stripes: Reflecting the international and diverse characteristics of the A-level curriculum, symbolizing students' enterprising growth posture;
-- Navy blue/black primary color: Symbolizing academic rigor and organizational credibility, fitting the professional attributes of A-level education.
-
-## 3. New Journey and Application
-The new logo will be comprehensively applied to the student council's official promotions, event materials and online platforms as the organization's exclusive visual identity. In the future, A-level Student Council will continue to optimize our core work and accompany every student on their academic journey, helping everyone open the doors to world-renowned universities and shine with youthful brilliance!
-
-A-level Student Council
-
-> Logo design: **Marcia Ma**
->
-> Logo feedback collection: **Marcia Ma**
->
-> Logo beautification: **Eric Shi**
+{% include student-council/news/logo-en.md %}

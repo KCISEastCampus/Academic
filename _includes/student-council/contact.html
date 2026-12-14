@@ -1,0 +1,11 @@
+<section data-pagefind-ignore class="sc-contact" id="contact" aria-labelledby="contact-title">
+  <div>
+    <h2 id="contact-title">{{ sc.contact }}</h2>
+    <p>{% if zh %}想加入学生会或合作办活动？请在邮件里介绍你感兴趣的方向。{% else %}Want to join the council or run an event together? Email us about what you’d like to do.{% endif %}</p>
+    <small><i class="bi bi-geo-alt" aria-hidden="true"></i> {% if zh %}{{ council.contact.location_zh }}{% else %}{{ council.contact.location }}{% endif %}</small>
+  </div>
+  <div class="sc-address">
+    <a href="mailto:{{ council.contact.email }}" class="sc-link"><i class="bi bi-envelope" aria-hidden="true"></i> {{ council.contact.email }}</a>
+    <button type="button" data-copy="{{ council.contact.email }}" data-copied="{{ sc.copied }}" data-manual="{{ sc.manual }}" hidden><i class="bi bi-copy" aria-hidden="true"></i> <span aria-live="polite">{{ sc.copy }}</span></button>
+  </div>
+</section>

@@ -33,7 +33,7 @@ for (const font of ['Sitka Text', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans C
   assert.ok(variables.includes(font), `Missing font fallback: ${font}`);
 }
 assert.match(variables, /:lang\(zh\)\s*\{\s*--line-height-body:\s*1\.8;/);
-for (const route of ['', 'members/', 'alumni/', 'news/', 'news/recruitment/', 'news/logo-announcement/', 'news/events-260417/']) {
+for (const route of ['', 'events/', 'feedback/', 'members/', 'alumni/', 'news/', 'news/recruitment/', 'news/logo-announcement/', 'news/events-260417/']) {
   for (const prefix of ['', 'zh/']) {
     const html = read(`_site/${prefix}student-council/${route}index.html`);
     assert.ok(html.includes('/assets/css/fonts/chinese.css'), `Missing downloadable Chinese font: ${route}`);
@@ -60,12 +60,14 @@ for (const [route, englishAnchor] of [
   ['events-260417', 'a-level-student-councils-first-series-of-fun-events-successfully-held-uniting-everyone-for-the-upcoming-official-exams'],
 ]) {
   const html = read(`_site/student-council/news/${route}/index.html`);
-  assert.match(html, /<div lang="zh-CN">\s*<h1/);
-  assert.match(html, /<div lang="zh-CN">[\s\S]*?<p>[\s\S]*?[\u4e00-\u9fff]/);
-  assert.ok(html.includes(`id="${englishAnchor}"`), `Broken English section anchor: ${route}`);
-  assert.ok(html.indexOf('</div>', html.indexOf('lang="zh-CN"')) < html.indexOf(`id="${englishAnchor}"`));
+  const chinese = read('_site/zh/student-council/news/' + route + '/index.html');
+  const body = page => page.match(/<article class="post-content">([\s\S]*?)<\/article>/)[1];
+  assert.match(body(chinese), /<div lang="zh-CN">[\s\S]*?<p>[\s\S]*?[\u4e00-\u9fff]/);
+  assert.doesNotMatch(body(html), /[\u4e00-\u9fff]/);
+  assert.match(body(html), /<p>[A-Za-z]/);
+  for (const text of [chinese, html]) assert.ok(text.includes('id="' + englishAnchor + '"'), 'Broken anchor: ' + route);
 }
 for (const route of ['zh/', 'zh/alevel/a2-mathematics/', 'alevel/fx-cg50/']) {
   assert.ok(read(`_site/${route}index.html`).includes('/assets/css/fonts/chinese.css'), `Missing Chinese font: ${route}`);
 }
-console.log('Chinese typography passed: CJK-only local and self-hosted faces, preserved English/math fonts, shared fonts on all 14 council pages, localized current names and Chinese alumni names, rendered bilingual sections and preserved English anchors.');
+console.log('Chinese typography passed: CJK-only local and self-hosted faces, preserved English/math fonts, shared fonts on all 18 council pages, localized current names and Chinese alumni names, localized article bodies and preserved English anchors.');

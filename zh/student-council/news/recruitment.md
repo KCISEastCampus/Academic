@@ -1,8 +1,9 @@
 ---
 layout: student_council_post
 lang: zh-CN
-title: 面谈活动顺利举行
-description: "近日，AL学生会新成员面谈活动在3420教室顺利举行。本次活动吸引了众多同学积极参与，现场交流氛围热烈。"
+title: "在 3420，聊聊你想做的事"
+description: "新成员面谈现场，同学们和三个组的负责人交流了自己的兴趣和想法。"
+cover: meeting
 author: Eric Shi
 date: 2026-03-12
 tags:

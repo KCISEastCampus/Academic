@@ -1,0 +1,93 @@
+forum:
+  survey: /academic-forum/
+  first_deadline: "2026-12-17T00:00:00+08:00"
+  dates:
+    - mask: 3
+      until: "2026-12-22T11:20:00+08:00"
+      zh-CN: "12 月 22 日（周二）"
+      en: "Tue 22 Dec"
+    - mask: 12
+      until: "2026-12-29T11:20:00+08:00"
+      zh-CN: "12 月 29 日（周二）"
+      en: "Tue 29 Dec"
+  # Set these to published, public notes only once the recap is available.
+  recap:
+    zh-CN: ""
+    en: ""
+
+zh-CN:
+  brand: A-level 学生会
+  home: 首页
+  events: 活动中心
+  news: 校园动态
+  members: 关于我们
+  feedback: 意见箱
+  contact: 联系我们
+  all: 全部
+  archived: 活动回顾
+  browse: 查看全部
+  available: 正在征题
+  checking: 午间答疑
+  paused: 暂停征题
+  closed: 征题已结束
+  published: 答疑整理已发布
+  ask: 匿名提问
+  recap: 阅读答疑整理
+  more: 查看活动安排
+  duration: 约 1 分钟
+  copy: 复制邮箱
+  copied: 已复制
+  manual: 请选中地址复制
+  compose: 写邮件
+  services: 常用服务
+  links:
+    - [journal-bookmark, 学习资料, 按学科找笔记, /zh/alevel/]
+    - [calendar3, 考试时间表, 查日期和科目, /zh/timetable/]
+    - [chat-square-heart, 意见箱, 提建议或报错, /zh/student-council/feedback/]
+    - [envelope, 联系我们, 邮箱与加入方式, "#contact"]
+  departments:
+    academic: 整理各科学习资料，收集备考问题，筹办午间答疑。
+    events: 把同学的活动点子变成现场的游戏、交流和体验。
+    publicity: 为活动做海报、写通知，记录现场和大家的反馈。
+  actions:
+    academic: 找学习资料
+    events: 提个活动点子
+    publicity: 阅读校园动态
+en:
+  brand: A-level Student Council
+  home: Home
+  events: Events
+  news: News
+  members: About us
+  feedback: Suggestion box
+  contact: Contact us
+  all: All
+  archived: Past events
+  browse: View all
+  available: Questions open
+  checking: Lunchtime Q&A
+  paused: Questions paused
+  closed: Questions closed
+  published: Recap available
+  ask: Ask anonymously
+  recap: Read the recap
+  more: Event details
+  duration: 1 min
+  copy: Copy address
+  copied: Copied
+  manual: Select the address to copy
+  compose: Write an email
+  services: Quick links
+  links:
+    - [journal-bookmark, Study resources, Browse by subject, /alevel/]
+    - [calendar3, Exam timetable, Dates and papers, /timetable/]
+    - [chat-square-heart, Suggestion box, Ideas and corrections, /student-council/feedback/]
+    - [envelope, Contact us, Email or get involved, "#contact"]
+  departments:
+    academic: We write study guides, collect revision questions and organise lunchtime Q&As.
+    events: We turn ideas from students into games, activities and meetups.
+    publicity: We make posters, write announcements and share stories from our events.
+  actions:
+    academic: Find study resources
+    events: Suggest an event
+    publicity: Read the news

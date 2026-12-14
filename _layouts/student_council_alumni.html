@@ -1,43 +1,12 @@
 ---
-layout: none
+layout: student_council_base
 ---
-{% assign council_lang = page.lang | default: 'en' %}
-{% assign ui = site.data.ui[council_lang] | default: site.data.ui.en %}
-{% assign council_prefix = '' %}
-{% if council_lang == 'zh-CN' %}{% assign council_prefix = '/zh' %}{% endif %}
-<!DOCTYPE html>
-<html lang="{{ council_lang }}">
+{% include student-council/context.html %}
+<header class="sc-title"><h1>{{ ui.sc_inaugural }}</h1><a class="sc-link" href="{{ hub }}members/">{{ ui.sc_view_members }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a></header>
+<p class="sc-lead">{{ ui.sc_inaugural_description }} {{ site.data.student_council_alumni.council.session }}</p>
 
-<head>
-  {% include head.html %}
-  <link href="/assets/css/student_council.css" rel="stylesheet">
-</head>
-
-<body>
-  {% include nav.html %}
-  <a class="skip-link sr-only-focusable" href="#main-content">{{ ui.skip_content }}</a>
-  <header class="council-hero" role="banner">
-    <div class="container hero-shell">
-      <a href="{{ council_prefix }}/student-council/" class="page-back" aria-label="{{ ui.sc_back }}">
-        <i class="bi bi-arrow-left"></i>
-        <span>{{ ui.sc_back }}</span>
-      </a>
-      <div class="hero-body">
-        <div class="hero-icon">
-          <i class="bi bi-people-fill"></i>
-        </div>
-        <div class="hero-text">
-          <p class="eyebrow">{{ ui.sc_alumni }}</p>
-          <h1 class="hero-title">{{ ui.sc_inaugural }}</h1>
-          <p class="hero-subtitle">{{ ui.sc_inaugural_description }} {{ site.data.student_council_alumni.council.session }}{% if council_lang == "zh-CN" %}。{% else %}.{% endif %}</p>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main id="main-content" class="container council-main" role="main">
     <!-- Session Info -->
-    <section class="members-page-summary fade-in" style="animation-delay: 0.05s;">
+    <section class="members-page-summary">
       {% assign leaders_count = 0 %}
       {% for group in site.data.student_council_alumni.groups %}
         {% if group.leader_name_cn %}
@@ -68,8 +37,8 @@ layout: none
     </section>
 
     <!-- Leadership Team (President & Vice President) -->
-    <section class="executives-section fade-in" style="animation-delay: 0.1s;">
-      <h2 class="section-title">
+    <section class="executives-section">
+      <h2 class="sc-subtitle">
         <i class="bi bi-star-fill"></i>
         {{ ui.sc_leadership }}
       </h2>
@@ -99,8 +68,8 @@ layout: none
     </section>
 
     <!-- Department Heads -->
-    <section class="executives-section fade-in" style="animation-delay: 0.12s;">
-      <h2 class="section-title">
+    <section class="executives-section">
+      <h2 class="sc-subtitle">
         <i class="bi bi-diagram-3-fill"></i>
         {{ ui.sc_heads }}
       </h2>
@@ -130,7 +99,7 @@ layout: none
     </section>
 
     <!-- Members by Department -->
-    <section class="members-page-grid fade-in" style="animation-delay: 0.15s;">
+    <section class="members-page-grid" id="directory">
       {% for group in site.data.student_council_alumni.groups %}
         {% assign group_members = site.data.student_council_alumni.members | where_exp: "member", "member.groups contains group.name" %}
         {% assign group_leader_display = group.leader_name_cn %}
@@ -174,7 +143,7 @@ layout: none
     </section>
 
     <!-- Legacy Note -->
-    <section class="legacy-note fade-in" style="animation-delay: 0.2s;">
+    <section class="legacy-note">
       <div class="legacy-note-content">
         <i class="bi bi-heart-fill"></i>
         <div>
@@ -183,9 +152,5 @@ layout: none
         </div>
       </div>
     </section>
-  </main>
 
-  {% include footer.html %}
-</body>
-
-</html>
+{% include student-council/contact.html %}

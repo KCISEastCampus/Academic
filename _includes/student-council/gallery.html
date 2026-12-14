@@ -1,0 +1,13 @@
+<div class="sc-gallery">
+{% for photo in site.data.council_photos[include.set] %}
+  {% assign preview = photo[0] | split: '/' | last | replace: '.jpg', '.webp' %}
+  {% assign caption = photo[2] %}
+  {% if page.lang == 'zh-CN' %}{% assign caption = photo[1] %}{% endif %}
+  <figure>
+    <a href="/assets/img/student-council-news/{{ photo[0] }}">
+      <img src="/assets/img/council/gallery/{{ preview }}" alt="{{ caption | escape }}" loading="lazy" decoding="async">
+    </a>
+    <figcaption aria-hidden="true">{{ caption | escape }}</figcaption>
+  </figure>
+{% endfor %}
+</div>

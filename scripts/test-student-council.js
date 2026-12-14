@@ -5,8 +5,9 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const site = path.join(root, '_site');
 const readPage = url => fs.readFileSync(path.join(site, url, 'index.html'), 'utf8');
+const searchIndex = JSON.parse(fs.readFileSync(path.join(site, 'assets/search.json'), 'utf8'));
 const matches = (html, regex) => [...html.matchAll(regex)].map(match => match[1].trim());
-const routes = ['', 'members/', 'alumni/', 'news/', 'news/recruitment/', 'news/logo-announcement/', 'news/events-260417/'];
+const routes = ['', 'events/', 'feedback/', 'members/', 'alumni/', 'news/', 'news/recruitment/', 'news/logo-announcement/', 'news/events-260417/'];
 const expectedNames = [
   'Eric Shi', 'James Wang', 'Leo Xie', 'Kathy Yue', 'Dada Du', 'Blanch Wang', 'Katniss Zhang', 'Rose Yang',
   'Jason Jiang', 'Henry Zhang', 'Alisa Liu', 'Jimmy Tang', 'Kevin Du', 'Mark Lin', 'Yoky Guo', 'Lucy Yang', 'Liberty Gong', 'Kevin Liu',
@@ -28,13 +29,38 @@ for (const prefix of ['', '/zh']) {
     assert(html.includes(`id="languageSwitch" href="${alternate}"`), `${url}: static language switch`);
     assert(html.includes(`hreflang="${prefix ? 'en' : 'zh-CN'}" href="https://academic.kcisec.site${alternate}"`), `${url}: reciprocal language metadata`);
     assert(html.includes(`href="${prefix}/student-council/"`), `${url}: static council navigation`);
+    assert.equal((html.match(/<h1\b/g) || []).length, 1, url + ': single title');
+    assert(html.includes('/assets/js/council-portal.js'), url + ': council behaviour');
+    const tabs = html.match(/<nav class="sc-tabs"[\s\S]*?<\/nav>/)[0];
+    assert.equal((tabs.match(/aria-current=/g) || []).length, 1, url + ': selected section');
+    assert(html.includes('id="search-empty-links"'), url + ': next steps after an empty search');
     const content = html.match(/<main\b[\s\S]*?<\/main>/)[0];
-    for (const href of matches(content, /href="([^"]*student-council[^"]*)"/g)) {
+    for (const href of matches(content, /href="([/#][^"]*)"/g)) {
       const link = new URL(href, `https://academic.kcisec.site${url}`);
+      if (link.pathname.startsWith('/assets/')) {
+        assert(fs.statSync(path.join(site, link.pathname)).isFile(), 'missing linked asset ' + href);
+        continue;
+      }
       const target = readPage(link.pathname);
       if (link.hash) assert(target.includes(`id="${decodeURIComponent(link.hash.slice(1))}"`), `${url}: tag/heading destination ${href}`);
     }
   }
+  const home = readPage(prefix + '/student-council/');
+  const events = readPage(prefix + '/student-council/events/');
+  const entry = searchIndex.find(item => item.url === prefix + '/student-council/events/');
+  assert(entry && entry.lang === lang && entry.title.includes('Academic Forum') && entry.section, lang + ': fallback search');
+  if (prefix) assert(entry.title.includes('午间答疑'));
+  for (const html of [home, events]) {
+    const survey = 'https://academic.kcisec.site/academic-forum/' + (prefix ? '' : '?lang=en');
+    assert(html.includes('data-ask href="' + survey + '" hidden'), lang + ': correct public survey');
+    assert(html.includes('data-status-url="/academic-forum/api/state"'));
+    assert(!/data-recap href="\s*"/.test(html), lang + ': empty recap must not replace the active survey');
+    assert(html.includes('data-pagefind-body'));
+    assert(!html.includes('academic-forum/admin'));
+  }
+  assert(home.includes('href="' + prefix + '/student-council/feedback/"'));
+  assert(events.includes('id="schedule"') && events.includes('11:30') && events.includes('11:42'));
+  assert(readPage(prefix + '/student-council/feedback/').includes('data-box hidden'));
   const members = readPage(`${prefix}/student-council/members/`);
   const names = [
     ...matches(members, new RegExp(`class="name" lang="${lang}">([^<]+)<`, 'g')),
@@ -69,8 +95,14 @@ for (const prefix of ['', '/zh']) {
       assert(readPage(`/student-council/${route}`).includes(`id="${anchor[0]}"`));
       assert(!content.includes('Note: This news') && !content.includes('Event Photo'), `${route}: Chinese article and image descriptions`);
     } else {
-      assert(content.includes('Click Here') && content.includes('lang="zh-CN"'), `${route}: original bilingual article preserved`);
+      assert(!content.includes('Click Here') && !/[\u4e00-\u9fff]/.test(content), route + ': English body opens directly');
     }
+    assert(!/<h1\b/.test(content) && /<p>/.test(content), route + ': substantive single-language article');
+    assert(!/alt="(?:Event Photo|活动现场照片) \d/.test(content), route + ': descriptive photo labels');
+    const images = matches(content, /<img src="(\/assets\/img\/council\/gallery\/[^"]+)"/g);
+    assert.equal(images.length, route.includes('260417') ? 6 : route.includes('recruitment') ? 2 : 0);
+    assert.equal(images.length, (content.match(/<figcaption/g) || []).length, route + ': visible photo captions');
+    for (const img of images) assert(fs.existsSync(path.join(site, img)), 'missing preview ' + img);
     const inline = matches(html, /<script>([\s\S]*?)<\/script>/g).find(script => script.includes('post-back-button'));
     for (const [query, referrer, archive] of [['', '', false], ['?from=news_archive', '', true], ['', `https://academic.kcisec.site${prefix}/student-council/news/`, true]]) {
       const attrs = {};
@@ -88,4 +120,4 @@ for (const prefix of ['', '/zh']) {
     }
   }
 }
-console.log('Student Council passed: 7 page pairs, 22 names in each language, localized executive and author names, department counts, historical records, unique news lists, anchors and localized return buttons.');
+console.log('Student Council passed: 9 page pairs, 22 names in each language, localized executive and author names, department counts, historical records, unique news lists, anchors and localized return buttons.');

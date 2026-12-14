@@ -1,0 +1,45 @@
+---
+layout: student_council_base
+---
+{% include student-council/context.html %}
+<header class="sc-title"><h1>{{ sc.feedback }}</h1></header>
+<div class="sc-lead">{{ content }}</div>
+<div class="sc-event-grid sc-feedback">
+  <section class="sc-form-card" aria-labelledby="box-title">
+    <h2 id="box-title">{% if zh %}匿名提建议{% else %}Send an anonymous suggestion{% endif %}</h2>
+    <p data-preview hidden>{% if zh %}本机预览 · 只用于测试，不会发给学生会。{% else %}Local preview · Test messages stay on this computer.{% endif %}</p>
+    <div data-offline hidden>
+      <p>{% if zh %}暂时无法连接匿名意见箱。你可以稍后再试，或另写邮件。{% else %}The anonymous box is unavailable. Try again later or email the council.{% endif %}</p>
+      <button type="button" class="sc-link" data-retry>{% if zh %}重新连接{% else %}Reconnect{% endif %}</button>
+    </div>
+    <noscript>{% if zh %}请启用 JavaScript 使用意见箱，或通过邮件联系我们。{% else %}Enable JavaScript to use the suggestion box, or email us.{% endif %}</noscript>
+    <form data-box hidden>
+      <label for="sc-kind">{% if zh %}你想聊什么？{% else %}Topic{% endif %}</label>
+      <select id="sc-kind" required>
+        <option value="events">{% if zh %}活动建议{% else %}Events{% endif %}</option>
+        <option value="academic">{% if zh %}学习资料{% else %}Study resources{% endif %}</option>
+        <option value="correction">{% if zh %}网站或公告纠错{% else %}Website or notice correction{% endif %}</option>
+        <option value="other">{% if zh %}其他建议{% else %}Other{% endif %}</option>
+      </select>
+      <label for="sc-message">{% if zh %}你的建议{% else %}Your suggestion{% endif %}</label>
+      <textarea id="sc-message" rows="6" maxlength="800" required aria-describedby="sc-privacy" placeholder="{% if zh %}例如，希望午间答疑也能讲讲怎么安排考前一周的复习。{% else %}For example, could we have a session on planning the last week of revision?{% endif %}"></textarea>
+      <div class="sc-privacy"><small id="sc-privacy">{% if zh %}请勿填写姓名、学号、个人联系方式或他人隐私。{% else %}Leave out names, student IDs, contact details and private information.{% endif %}</small><small data-count>0 / 800</small></div>
+      <button type="submit" class="sc-button">{% if zh %}匿名提交{% else %}Submit anonymously{% endif %}<i class="bi bi-send" aria-hidden="true"></i></button>
+    </form>
+    <div data-sent hidden>
+      <h3 tabindex="-1">{% if zh %}已收到，谢谢你的建议！{% else %}Thank you for your suggestion!{% endif %}</h3>
+      <button type="button" class="sc-link" data-again>{% if zh %}再写一条{% else %}Send another{% endif %}</button>
+    </div>
+    <p data-message role="status"></p>
+  </section>
+  <aside class="sc-aside">
+    <h2>{% if zh %}谁能看到？{% else %}Who can read it?{% endif %}</h2>
+    <p>{% if zh %}建议交给学生会负责人查看，原文不公开。无需登录，表单不要求个人信息，无法单独回复。{% else %}Council organisers can review your suggestion privately. You don’t need to sign in. We can’t reply to an anonymous message.{% endif %}</p>
+    <h2>{% if zh %}需要回复？{% else %}Need a reply?{% endif %}</h2>
+    <p>{% if zh %}需要跟进、咨询招新或洽谈合作，请写邮件。邮件会显示你的发件地址。{% else %}For follow-up, recruitment or collaboration, email us. Your sender address will be visible.{% endif %}</p>
+    <a class="sc-link" href="mailto:{{ council.contact.email }}">{{ sc.compose }} <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+    <h2>{% if zh %}想问一道题？{% else %}Have a revision question?{% endif %}</h2>
+    <a class="sc-link" href="{{ hub }}events/">Academic Forum <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+  </aside>
+</div>
+{% include student-council/contact.html %}
