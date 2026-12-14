@@ -1,0 +1,20 @@
+{% assign route = page.lesson_nav %}
+{% assign cn = false %}{% if page.lang == 'zh-CN' %}{% assign cn = true %}{% endif %}
+<nav class="lesson-nav" aria-label="{% if cn %}课程导航{% else %}Course navigation{% endif %}" data-pagefind-ignore>
+  <a class="lesson-home" href="{{ route.home }}">
+    <i class="bi bi-list-ol" aria-hidden="true"></i> {% if cn %}课程目录{% else %}Course{% endif %}
+    {% if route.number %}<span class="lesson-position">{% if route.unit %}<span>{{ route.unit | escape }} · </span>{% endif %}{{ route.number }} / {{ route.total }}</span>{% endif %}
+  </a>
+  {% if route.previous %}
+    <a rel="prev" href="{{ route.previous.url }}" title="{{ route.previous.title | escape }}">
+      <i class="bi bi-chevron-left" aria-hidden="true"></i> {% if cn %}上一课{% else %}Previous{% endif %}<span class="visually-hidden"> {{ route.previous.title | escape }}</span>
+    </a>
+  {% endif %}
+  {% if route.next %}
+    <a rel="next" href="{{ route.next.url }}" title="{{ route.next.title | escape }}">
+      {% if cn %}下一课{% else %}Next{% endif %}<span class="visually-hidden"> {{ route.next.title | escape }}</span> <i class="bi bi-chevron-right" aria-hidden="true"></i>
+    </a>
+  {% elsif route.first_lesson %}
+    <a href="{{ route.first_lesson }}">{% if cn %}第一课{% else %}First lesson{% endif %} <i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+  {% endif %}
+</nav>

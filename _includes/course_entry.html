@@ -1,0 +1,9 @@
+{% assign course = page.course_index %}
+<div class="course-meta">{{ course.label | escape }}</div>
+<nav class="course-actions" aria-label="{% if page.lang == 'zh-CN' %}课程快捷入口{% else %}Course shortcuts{% endif %}" data-pagefind-ignore>
+  <a class="lesson-start" href="{{ course.url | escape }}"{% if course.hreflang %} hreflang="{{ course.hreflang }}"{% endif %}>{{ course.start | escape }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+  {% for action in course.links %}
+    {% assign initial = action.url | slice: 0 %}
+    <a href="{{ action.url | escape }}"{% if course.hreflang %} hreflang="{{ course.hreflang }}"{% endif %}>{% unless initial == '#' %}<i class="bi bi-journal-text" aria-hidden="true"></i> {% endunless %}{{ action.text | escape }}{% if initial == '#' %} <i class="bi bi-arrow-down" aria-hidden="true"></i>{% endif %}</a>
+  {% endfor %}
+</nav>

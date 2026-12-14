@@ -11,61 +11,67 @@ study_page: true
 reading_layout: true
 redirect_from:
   - /alevel/chemistry/
+course_index:
+  label: "OxfordAQA 9620 · CH01 / CH02"
+  start: "Start chemistry"
+  links:
+    - text: "Organic"
+      url: "#organic-and-review"
+    - text: "AS review"
+      url: "/alevel/as-chemistry/as-review/"
 ---
-
-OxfordAQA International AS Chemistry: specification 9620, AS award 9621; CH01/CH02 are each 90 minutes, 70 marks and 50% of AS.
 
 <h2 id="start-here">Turn observations into testable chemical explanations</h2>
 
-Why does a white solid not identify an ion by itself? Why can one molecule give different products under changed conditions? Follow observation → particle/structure model → representation/equation → prediction → evidence evaluation. The Chinese route retains the same English questions, data and task requirements.
+Why does a white solid not identify an ion by itself? Why can one molecule give different products under changed conditions? Follow observation → particle/structure model → representation/equation → prediction → evidence evaluation.
+{: .course-guide}
 
-The route covers AS physical, inorganic and organic chemistry, with paper preparation and data analysis for RP1–5. Start with amounts below; use each lesson’s prerequisite links for recovery, or attempt its independent check first when revising.
+Start with amounts. Use the prerequisite links if you get stuck. For revision, try the independent check first.
+{: .course-guide}
 
 <h2 id="learning-route">Start with amounts and measurements</h2>
 
-| Learning topic | What you will do independently |
-| --- | --- |
-| [Amount and equations](/alevel/as-chemistry/amount-and-equations/) | Choose entities, balance, find limiting amounts |
-| [Formulae and gas evidence](/alevel/as-chemistry/formulae-and-gases/) | Infer ratios and test gas-model assumptions |
-| [Solutions and titration](/alevel/as-chemistry/solutions-and-titration/) | Prepare, select apparatus, analyse raw titres — RP1 |
-| [Quantitative review](/alevel/as-chemistry/quantitative-review/) | Select quantitative methods without a named recipe |
+1. [Amount and equations](/alevel/as-chemistry/amount-and-equations/) Choose entities, balance, find limiting amounts
+2. [Formulae and gas evidence](/alevel/as-chemistry/formulae-and-gases/) Infer ratios and test gas-model assumptions
+3. [Solutions and titration](/alevel/as-chemistry/solutions-and-titration/) Prepare, select apparatus, analyse raw titres — RP1
+4. [Quantitative review](/alevel/as-chemistry/quantitative-review/) Select quantitative methods without a named recipe
+{: .course-lessons role="list"}
 
 <h2 id="particles-and-energy">Connect particles, structure and energy</h2>
 
-| Learning topic | What you will do independently |
-| --- | --- |
-| [Atomic structure and evidence](/alevel/as-chemistry/atomic-structure/) | Read spectra, configurations and ionisation energies |
-| [Bonding, shape and polarity](/alevel/as-chemistry/bonding-and-shape/) | Represent pairs, build spatial shapes, test dipoles |
-| [Structure, forces and properties](/alevel/as-chemistry/structure-and-forces/) | Draw crystal fragments and explain material behaviour |
-| [Energetics and calorimetry](/alevel/as-chemistry/energetics-and-calorimetry/) | Choose a system, process temperature records — RP2 |
-| [Hess cycles and bond enthalpies](/alevel/as-chemistry/hess-and-bond-enthalpies/) | Build state-consistent cycles and assess estimates |
-| [Redox and balanced equations](/alevel/as-chemistry/redox-equations/) | Conserve atoms, charge and electrons |
+1. [Atomic structure and evidence](/alevel/as-chemistry/atomic-structure/) Read spectra, configurations and ionisation energies
+2. [Bonding, shape and polarity](/alevel/as-chemistry/bonding-and-shape/) Represent pairs, build spatial shapes, test dipoles
+3. [Structure, forces and properties](/alevel/as-chemistry/structure-and-forces/) Draw crystal fragments and explain material behaviour
+4. [Energetics and calorimetry](/alevel/as-chemistry/energetics-and-calorimetry/) Choose a system, process temperature records — RP2
+5. [Hess cycles and bond enthalpies](/alevel/as-chemistry/hess-and-bond-enthalpies/) Build state-consistent cycles and assess estimates
+6. [Redox and balanced equations](/alevel/as-chemistry/redox-equations/) Conserve atoms, charge and electrons
+{: .course-lessons role="list"}
 
 <h2 id="inorganic-and-physical">Compare evidence and changing conditions</h2>
 
-| Learning topic | What you will do independently |
-| --- | --- |
-| [Periodicity](/alevel/as-chemistry/periodicity/) | Explain trends using changing structure and electrons |
-| [Group 2](/alevel/as-chemistry/group-2/) | Distinguish reactivity, solubility and test evidence |
-| [Halogens](/alevel/as-chemistry/halogens/) | Connect redox, conditions and observations |
-| [Qualitative analysis](/alevel/as-chemistry/qualitative-analysis/) | Choose fresh portions, tests and controls — RP3 |
-| [Rates and energy distributions](/alevel/as-chemistry/kinetics/) | Read slopes and explain controlled comparisons |
-| [Dynamic equilibrium and Kc](/alevel/as-chemistry/equilibrium/) | Predict shifts, calculate equilibrium amounts and Kc |
+1. [Periodicity](/alevel/as-chemistry/periodicity/) Explain trends using changing structure and electrons
+2. [Group 2](/alevel/as-chemistry/group-2/) Distinguish reactivity, solubility and test evidence
+3. [Halogens](/alevel/as-chemistry/halogens/) Connect redox, conditions and observations
+4. [Qualitative analysis](/alevel/as-chemistry/qualitative-analysis/) Choose fresh portions, tests and controls — RP3
+5. [Rates and energy distributions](/alevel/as-chemistry/kinetics/) Read slopes and explain controlled comparisons
+6. [Dynamic equilibrium and Kc](/alevel/as-chemistry/equilibrium/) Predict shifts, calculate equilibrium amounts and Kc
+{: .course-lessons role="list"}
 
 <h2 id="organic-and-review">Build organic explanations, then mix the methods</h2>
 
-| Learning topic | What you will do independently |
-| --- | --- |
-| [Organic structures and isomerism](/alevel/as-chemistry/organic-foundations/) | Translate structures, name compounds, use E/Z priorities |
-| [Alkanes, fuels and radicals](/alevel/as-chemistry/alkanes/) | Explain processing, pollution and radical stages |
-| [Halogenoalkanes](/alevel/as-chemistry/halogenoalkanes/) | Choose conditions and draw substitution/elimination |
-| [Alkenes and polymers](/alevel/as-chemistry/alkenes/) | Track electron pairs, products and repeat units |
-| [Epoxyethane](/alevel/as-chemistry/epoxyethane/) | Explain manufacture, ring opening and uses |
-| [Alcohols and preparation](/alevel/as-chemistry/alcohols/) | Choose oxidation/dehydration conditions and apparatus — RP4 |
-| [Organic analysis](/alevel/as-chemistry/organic-analysis/) | Combine chemical tests, exact mass and IR — RP5 |
-| [Mixed AS review](/alevel/as-chemistry/as-review/) | Choose models, evaluate evidence and return after a gap |
+1. [Organic structures and isomerism](/alevel/as-chemistry/organic-foundations/) Translate structures, name compounds, use E/Z priorities
+2. [Alkanes, fuels and radicals](/alevel/as-chemistry/alkanes/) Explain processing, pollution and radical stages
+3. [Halogenoalkanes](/alevel/as-chemistry/halogenoalkanes/) Choose conditions and draw substitution/elimination
+4. [Alkenes and polymers](/alevel/as-chemistry/alkenes/) Track electron pairs, products and repeat units
+5. [Epoxyethane](/alevel/as-chemistry/epoxyethane/) Explain manufacture, ring opening and uses
+6. [Alcohols and preparation](/alevel/as-chemistry/alcohols/) Choose oxidation/dehydration conditions and apparatus — RP4
+7. [Organic analysis](/alevel/as-chemistry/organic-analysis/) Combine chemical tests, exact mass and IR — RP5
+8. [Mixed AS review](/alevel/as-chemistry/as-review/) Choose models, evaluate evidence and return after a gap
+{: .course-lessons role="list"}
 
 <h2 id="course-scope">Use the route and check the boundaries</h2>
+
+OxfordAQA 9620 · AS award 9621. CH01 and CH02 each carry 70 marks in 90 minutes and count for half of AS. The route covers AS physical, inorganic and organic chemistry, including preparation and data analysis for RP1–5. Both languages use the same English questions, data and task requirements.
 
 Keep hints and answers closed for a first attempt. Record support used, repair the cause and retry with changed conditions. After another topic, attempt the new mixed-review tasks to check retention and transfer. Actually draw structures and write English explanations; reading a solution is not completing the task.
 

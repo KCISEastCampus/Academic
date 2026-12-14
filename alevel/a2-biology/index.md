@@ -9,25 +9,37 @@ lang: en
 permalink: /alevel/a2-biology/
 toc_headings: h2
 study_page: true
+course_index:
+  label: "OxfordAQA 9610 · BL03 / BL04 / BL05"
+  start: "Start BL03"
+  links:
+    - text: "BL04 · Control"
+      url: "#paper-4"
+    - text: "BL05 · Skills"
+      url: "#paper-5"
 ---
 
-**OxfordAQA 9610 · BL03–BL05.** Choose a lesson below and follow the suggested order. Each lesson includes explanations, worked examples, practice, hints and solutions; attempt independent tasks before opening the feedback.
+Choose a lesson below and follow the suggested order. Each lesson includes explanations, worked examples, practice, hints and solutions; attempt independent tasks before opening the feedback.
+{: .course-guide}
 
 Use the [AS prerequisite bridge](/alevel/a2-biology/prerequisites/) to repair a gap in prior knowledge.
+{: .course-guide}
 
 <span id="start"></span>
 
 ## Paper 3: Populations and genes {#paper-3}
 
 Begin with an ecological problem, connect photosynthesis and respiration to production, then study cycles, inheritance and evolution.
+{: .course-guide}
 
-1. **[Ecology and populations](/alevel/a2-biology/ecology/)** — Choose sampling, interpret population patterns and justify a conservation decision
-2. **[Photosynthesis](/alevel/a2-biology/photosynthesis/)** — Trace electrons, protons and carbon; predict a limiting-factor change
-3. **[Respiration and measurement](/alevel/a2-biology/respiration/)** — Connect stages, interpret two respirometers and calculate a rate
-4. **[Energy and production](/alevel/a2-biology/energy-production/)** — Define the efficiency denominator and evaluate agricultural trade-offs
-5. **[Nutrient cycles](/alevel/a2-biology/nutrient-cycles/)** — Name the forms and microbial processes; explain eutrophication
-6. **[Inheritance](/alevel/a2-biology/inheritance/)** — Derive a ratio and judge whether counts support it
-7. **[Evolution and allele frequencies](/alevel/a2-biology/evolution/)** — Separate selection from drift and explain reproductive isolation
+1. [Ecology and populations](/alevel/a2-biology/ecology/) Choose sampling, interpret population patterns and justify a conservation decision
+2. [Photosynthesis](/alevel/a2-biology/photosynthesis/) Trace electrons, protons and carbon; predict a limiting-factor change
+3. [Respiration and measurement](/alevel/a2-biology/respiration/) Connect stages, interpret two respirometers and calculate a rate
+4. [Energy and production](/alevel/a2-biology/energy-production/) Define the efficiency denominator and evaluate agricultural trade-offs
+5. [Nutrient cycles](/alevel/a2-biology/nutrient-cycles/) Name the forms and microbial processes; explain eutrophication
+6. [Inheritance](/alevel/a2-biology/inheritance/) Derive a ratio and judge whether counts support it
+7. [Evolution and allele frequencies](/alevel/a2-biology/evolution/) Separate selection from drift and explain reproductive isolation
+{: .course-lessons role="list" data-unit="BL03"}
 
 [Unit diagnosis, transfer tasks and scope](/alevel/a2-biology/paper-3/).
 
@@ -35,13 +47,14 @@ Begin with an ecological problem, connect photosynthesis and respiration to prod
 
 Study detection, communication and response, then connect homeostasis, gene expression and gene technology.
 
-1. **[Receptors and behaviour](/alevel/a2-biology/receptors/)** — Reflexes, taxis/kinesis, pressure detection and visual sensitivity versus acuity
-2. **[Nervous communication](/alevel/a2-biology/nervous-communication/)** — Propagation, frequency coding, synapses, summation and inhibition
-3. **[Muscles](/alevel/a2-biology/muscles/)** — Sliding filaments, ATP roles, antagonists and fibre types
-4. **[Plant responses](/alevel/a2-biology/plant-responses/)** — Root/shoot curvature, IAA, ethene and ABA
-5. **[Homeostasis](/alevel/a2-biology/homeostasis/)** — Feedback, blood glucose pathways and control of heart rate
-6. **[Gene expression](/alevel/a2-biology/gene-expression/)** — Epigenetic effects, RNA interference, differentiation and stem cells
-7. **[Gene technology](/alevel/a2-biology/gene-technology/)** — PCR, recombinant DNA, transfer, selection and expression
+1. [Receptors and behaviour](/alevel/a2-biology/receptors/) Reflexes, taxis/kinesis, pressure detection and visual sensitivity versus acuity
+2. [Nervous communication](/alevel/a2-biology/nervous-communication/) Propagation, frequency coding, synapses, summation and inhibition
+3. [Muscles](/alevel/a2-biology/muscles/) Sliding filaments, ATP roles, antagonists and fibre types
+4. [Plant responses](/alevel/a2-biology/plant-responses/) Root/shoot curvature, IAA, ethene and ABA
+5. [Homeostasis](/alevel/a2-biology/homeostasis/) Feedback, blood glucose pathways and control of heart rate
+6. [Gene expression](/alevel/a2-biology/gene-expression/) Epigenetic effects, RNA interference, differentiation and stem cells
+7. [Gene technology](/alevel/a2-biology/gene-technology/) PCR, recombinant DNA, transfer, selection and expression
+{: .course-lessons role="list" data-unit="BL04"}
 
 [Unit diagnosis, transfer tasks and scope](/alevel/a2-biology/paper-4/).
 
@@ -49,9 +62,10 @@ Study detection, communication and response, then connect homeostasis, gene expr
 
 Combine Paper 3, Paper 4 and AS knowledge in experimental design, data analysis and synoptic writing.
 
-1. **[Experimental design · RP1–10](/alevel/a2-biology/experimental-design/)** — A method another student could follow and a justified evaluation
-2. **[Data and statistical skills](/alevel/a2-biology/data-skills/)** — A calculation with an interpretable conclusion and stated limits
-3. **[Synoptic scientific writing](/alevel/a2-biology/synoptic-writing/)** — A coherent English explanation using the question's conditions
+1. [Experimental design · RP1–10](/alevel/a2-biology/experimental-design/) A method another student could follow and a justified evaluation
+2. [Data and statistical skills](/alevel/a2-biology/data-skills/) A calculation with an interpretable conclusion and stated limits
+3. [Synoptic scientific writing](/alevel/a2-biology/synoptic-writing/) A coherent English explanation using the question's conditions
+{: .course-lessons role="list" data-unit="BL05"}
 
 [Unit diagnosis, transfer tasks and scope](/alevel/a2-biology/paper-5/).
 

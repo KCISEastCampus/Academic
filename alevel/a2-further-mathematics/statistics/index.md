@@ -10,57 +10,67 @@ permalink: /alevel/a2-further-mathematics/statistics/
 reading_layout: true
 study_page: true
 toc_headings: h2
+course_index:
+  label: "OxfordAQA 9665 · FM04 · FS2.1–4"
+  start: "Start FM04"
+  links:
+    - text: "Mixed review"
+      url: "#review"
+    - text: "Later review"
+      url: "#later-review"
 ---
-
-[All A2 Further Mathematics units](/alevel/a2-further-mathematics-overview/)
-{:.lesson-meta}
 
 ## Choose a starting point {#start}
 
-OxfordAQA 9665 · FM04 / Further Statistics 2. Start with a probability table, then learn how random samples support estimates and decisions. This route covers FS2.1–4. Examples and tasks here are self-written teaching data, not observations or official mark allocations.
+How can a random sample support an estimate or a decision? Begin with a probability table.
+{: .course-guide}
 
-New to MGFs? Start at [the first lesson](moment-generating-functions/). Ready for inference? Begin with [estimators](estimators/) after checking expectation, variance and [ordinary mean tests](/alevel/a2-mathematics/statistics/mean-tests/). Keep solutions closed until you have a written attempt.
+Start with MGFs. Check expectation, variance and [mean tests](/alevel/a2-mathematics/statistics/mean-tests/) before [estimators](estimators/). Try each task before opening help.
+{: .course-guide}
 
 ## What each lesson helps you do {#route}
 
-The lessons follow the textbook's A2 Statistics chapters 29–33 in book order. Section numbers and page ranges are printed book pages.
+A2 Further Statistics 2 follows textbook chapters 29–33. Page numbers refer to the printed book.
+{: .course-guide}
 
 ### Chapter 29: Moment Generating Functions {#chapter-29-moment-generating-functions}
 *29.1–29.3 · pp. 370–382*
 
-- [MGFs: mean and spread](moment-generating-functions/) (29.1) — Build a function from probabilities; distinguish independent copies from repeated use of one variable.
-
-- [Continuous and standard MGFs](standard-mgfs/) (29.2–29.3) — Derive Poisson, exponential and normal functions, check existence ranges, and identify sums.
+1. [MGFs: mean and spread](moment-generating-functions/) (29.1) — Build a function from probabilities; distinguish independent copies from repeated use of one variable.
+2. [Continuous and standard MGFs](standard-mgfs/) (29.2–29.3) — Derive Poisson, exponential and normal functions, check existence ranges, and identify sums.
+{: .course-lessons role="list"}
 
 ### Chapter 30: Estimators {#chapter-30-estimators}
 *30.1–30.2 · pp. 384–393*
 
-- [Compare estimation rules](estimators/) (30.1–30.2) — Separate bias, consistency and efficiency; justify a combined estimator.
+1. [Compare estimation rules](estimators/) (30.1–30.2) — Separate bias, consistency and efficiency; justify a combined estimator.
+{: .course-lessons role="list"}
 
 ### Chapter 31: Estimation {#chapter-31-estimation}
 *31.1–31.3 · pp. 398–412*
 
-- [Put uncertainty around a mean](confidence-intervals/) (31.1–31.3) — Choose z or t from the information, interpret the interval, and plan sample size.
+1. [Put uncertainty around a mean](confidence-intervals/) (31.1–31.3) — Choose z or t from the information, interpret the interval, and plan sample size.
+{: .course-lessons role="list"}
 
 ### Chapter 32: Further Hypothesis Testing 1: Means and Variances {#chapter-32-further-hypothesis-testing-1-means-and-variances}
 *32.1–32.4 · pp. 415–439*
 
-- [Will a test detect a change?](test-power/) (32.1) — Fix the rejection rule, then calculate misses under a specified alternative.
-
-- [Compare independent groups](comparing-means/) (32.2) — Choose a standard error and justify z or pooled t.
-
-- [Keep natural pairs together](paired-tests/) (32.3) — Use each pair to form one difference and test its mean.
-
-- [Compare variation](variance-tests/) (32.4) — Distinguish one variance from a ratio; align tails, numerator and degrees of freedom.
+1. [Will a test detect a change?](test-power/) (32.1) — Fix the rejection rule, then calculate misses under a specified alternative.
+2. [Compare independent groups](comparing-means/) (32.2) — Choose a standard error and justify z or pooled t.
+3. [Keep natural pairs together](paired-tests/) (32.3) — Use each pair to form one difference and test its mean.
+4. [Compare variation](variance-tests/) (32.4) — Distinguish one variance from a ratio; align tails, numerator and degrees of freedom.
+{: .course-lessons role="list"}
 
 ### Chapter 33: Further Hypothesis Testing 2: Goodness of Fit and No Association {#chapter-33-further-hypothesis-testing-2-goodness-of-fit-and-no-association}
 *33.1–33.2 · pp. 442–456*
 
-- [Does a probability model fit?](goodness-of-fit/) (33.1) — Turn discrete or continuous probabilities into expected counts, pool and account for fitted parameters.
-
-- [Are categories associated?](association-tests/) (33.2) — Calculate a contingency-table test, including Yates correction for a 2×2 table.
+1. [Does a probability model fit?](goodness-of-fit/) (33.1) — Turn discrete or continuous probabilities into expected counts, pool and account for fitted parameters.
+2. [Are categories associated?](association-tests/) (33.2) — Calculate a contingency-table test, including Yates correction for a 2×2 table.
+{: .course-lessons role="list"}
 
 ## Mix the methods after studying {#review}
+
+Examples and tasks here are self-written teaching data, not observations or official mark allocations.
 
 These tasks deliberately do not name the method. State the random units and conditions before calculating. If you need help, record that separately from an independent answer.
 

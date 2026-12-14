@@ -14,6 +14,7 @@ layout: none
   {% endif %}
   <link rel="stylesheet" href="/assets/css/subject.css?v={{ site.data.frontend_asset_versions['assets/css/subject.css'] }}">
   {% if page.reading_layout %}<link rel="stylesheet" href="/assets/css/reading.css?v={{ site.data.frontend_asset_versions['assets/css/reading.css'] }}">{% endif %}
+  {% if page.course_index or page.lesson_nav %}<link rel="stylesheet" href="/assets/css/course-navigation.css?v={{ site.data.frontend_asset_versions['assets/css/course-navigation.css'] }}">{% endif %}
   <script defer src="/assets/js/toc_generator.js?v={{ site.data.frontend_asset_versions['assets/js/toc_generator.js'] }}"></script>
   <script defer src="/assets/js/image_modal.js"></script>
   <script defer src="/assets/js/table_wrapper.js"></script>
@@ -36,6 +37,7 @@ layout: none
       <div class="subject-header-text">
         {% include breadcrumb.html skip_parent=page.breadcrumb_skip_parent %}
         <h1 class="subject-page-title" data-pagefind-body>{{ page.title | default: site.title }}</h1>
+        {% if page.lesson_nav %}{% include lesson_nav.html %}{% endif %}
         {% if page.tmua_notes %}
         <div class="notes-controls">
           <p class="sub">{{ page.subtitle | escape }}</p>
@@ -51,7 +53,8 @@ layout: none
   <div id="main-container"{% if page.reading_layout %} class="reading-layout"{% endif %}>
     {% unless page.tmua_notes %}{{ subject_header }}{% endunless %}
     {% if page.tmua_notes %}{% assign content_tag = 'div' %}{% else %}{% assign content_tag = 'main' %}{% endif %}
-    <{{ content_tag }} id="content-container" tabindex="-1" data-pagefind-body data-toc-headings="{{ page.toc_headings | default: 'h1, h2, h3, h4' }}"{% if page.reading_layout %} data-toc-compact="true"{% endif %}>
+    <{{ content_tag }} id="content-container" tabindex="-1" data-pagefind-body data-toc-headings="{{ page.toc_headings | default: 'h1, h2, h3, h4' }}"{% if page.reading_layout or page.lesson_nav or page.course_index %} data-toc-compact="true"{% endif %}>
+      {% if page.course_index %}{% include course_entry.html %}{% endif %}
       {% include lazy_content.html content=content %}
     </{{ content_tag }}>
     <div id="toc" class="table-of-contents" role="navigation" aria-labelledby="tocTitle" data-site-ui lang="{{ page.lang | default: 'en' }}">
@@ -61,6 +64,7 @@ layout: none
           <button type="button" class="inline-back-to-top" data-back-to-top hidden data-ui="back_to_top">{{ ui.back_to_top }}</button>
         </div>
 
+        {% if page.lesson_nav %}<div class="toc-jumps" hidden></div>{% endif %}
         <!-- TOC Search Bar -->
         <div class="toc-search-container">
           <input type="text"

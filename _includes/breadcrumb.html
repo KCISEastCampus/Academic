@@ -75,7 +75,7 @@
             {% comment %} Map directory names to readable labels {% endcomment %}
             {% case crumb %}
               {% when "alevel" %}
-                <a href="/alevel/">A-Level</a>
+                <a href="{{ language_prefix }}/alevel/">A-Level</a>
               {% when "igcse" %}
                 <a href="{{ language_prefix }}/igcse/">IGCSE</a>
               {% when "mathematics" %}
@@ -92,6 +92,8 @@
                 <a href="{% if page.lang == 'zh-CN' %}/zh{% endif %}/alevel/as-mathematics/">{% if page.lang == 'zh-CN' %}AS 数学{% else %}AS Mathematics{% endif %}</a>
               {% when "as-further-mathematics" %}
                 <a href="{% if page.lang == 'zh-CN' %}/zh{% endif %}/alevel/as-further-mathematics/">{% if page.lang == 'zh-CN' %}AS 高等数学{% else %}AS Further Mathematics{% endif %}</a>
+              {% when "as-chemistry" %}
+                <a href="{{ language_prefix }}/alevel/as-chemistry/">{% if page.lang == 'zh-CN' %}AS 化学{% else %}AS Chemistry{% endif %}</a>
               {% when "a2-chemistry" %}
                 <a href="{% if page.lang == 'zh-CN' %}/zh{% endif %}/alevel/a2-chemistry/">{% if page.lang == 'zh-CN' %}A2 化学{% else %}A2 Chemistry{% endif %}</a>
               {% when "a2-physics" %}

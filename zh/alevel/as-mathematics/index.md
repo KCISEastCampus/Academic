@@ -10,52 +10,64 @@ lang: zh-CN
 translation_of: /alevel/as-mathematics/
 permalink: /zh/alevel/as-mathematics/
 toc_headings: "#learning-route, #pure-foundations, #further-pure, #statistics, #mechanics, #how-to-study, #mixed-review, #later-review, #sources-and-scope, #legacy-reference"
+course_index:
+  label: "OxfordAQA 9660 · MA01 / MA02"
+  start: "开始第一课：代数"
+  links:
+    - text: "MA02 章节"
+      url: "#further-pure"
+    - text: "综合复习"
+      url: "#mixed-review"
 ---
 
 ## 从这里开始 {#learning-route}
 
 从代数与图像出发，逐步学习微积分、统计和力学。需要先具备分数、展开与因式分解的基础；第一次学习请按下方顺序，复习时可直接选择主题。
-
-<p><a class="lesson-start" href="/zh/alevel/as-mathematics/algebra/">开始第一课：代数</a></p>
-
-OxfordAQA AS 数学 9660：MA01（P1）与 MA02（PSM1）。中文页保留英文练习题，也可切换至英文课程。
+{: .course-guide}
 
 ## 纯数学基础 · MA01 {#pure-foundations}
 
 先学代数和坐标，再用它们理解微积分与数列。
+{: .course-guide}
 
-1. **[代数](/zh/alevel/as-mathematics/algebra/)** — 选择恰当的精确形式，解方程，并追踪图像变换。
-2. **[坐标几何](/zh/alevel/as-mathematics/coordinate-geometry/)** — 联系直线方程、斜率与交点。
-3. **[微分](/zh/alevel/as-mathematics/differentiation/)** — 求梯度和驻点，并说明函数如何变化。
-4. **[积分与近似](/zh/alevel/as-mathematics/integration/)** — 由导数还原函数，解释有向面积，并用梯形法近似。
-5. **[数列与级数](/zh/alevel/as-mathematics/sequences/)** — 选择等差或等比模型，说明求和方法与收敛条件。
+1. **[代数](/zh/alevel/as-mathematics/algebra/)** 选择恰当的精确形式，解方程，并追踪图像变换。
+2. **[坐标几何](/zh/alevel/as-mathematics/coordinate-geometry/)** 联系直线方程、斜率与交点。
+3. **[微分](/zh/alevel/as-mathematics/differentiation/)** 求梯度和驻点，并说明函数如何变化。
+4. **[积分与近似](/zh/alevel/as-mathematics/integration/)** 由导数还原函数，解释有向面积，并用梯形法近似。
+5. **[数列与级数](/zh/alevel/as-mathematics/sequences/)** 选择等差或等比模型，说明求和方法与收敛条件。
+{: .course-lessons role="list" data-unit="MA01"}
 
 ## 继续学习纯数学 · MA02 {#further-pure}
 
 把代数与图像方法用于圆、周期变化和指数关系。
 
-1. **[圆](/zh/alevel/as-mathematics/circles/)** — 把圆的方程与圆心、半径和切线联系起来。
-2. **[三角函数](/zh/alevel/as-mathematics/trigonometry/)** — 用弧度、恒等式和图像找全指定区间内的解。
-3. **[指数与对数](/zh/alevel/as-mathematics/exponentials-logarithms/)** — 解指数方程，并检查对数的适用条件。
+1. **[圆](/zh/alevel/as-mathematics/circles/)** 把圆的方程与圆心、半径和切线联系起来。
+2. **[三角函数](/zh/alevel/as-mathematics/trigonometry/)** 用弧度、恒等式和图像找全指定区间内的解。
+3. **[指数与对数](/zh/alevel/as-mathematics/exponentials-logarithms/)** 解指数方程，并检查对数的适用条件。
+{: .course-lessons role="list" data-unit="MA02"}
 
 ## 统计 · MA02 {#statistics}
 
 先描述事件，再建立随机变量和分布模型。
 
-1. **[概率](/zh/alevel/as-mathematics/probability/)** — 区分条件概率与独立性，选择恰当的概率关系。
-2. **[离散随机变量](/zh/alevel/as-mathematics/random-variables/)** — 建立概率分布，计算期望与方差。
-3. **[二项分布](/zh/alevel/as-mathematics/binomial/)** — 判断二项模型是否适用，并计算相应概率。
+1. **[概率](/zh/alevel/as-mathematics/probability/)** 区分条件概率与独立性，选择恰当的概率关系。
+2. **[离散随机变量](/zh/alevel/as-mathematics/random-variables/)** 建立概率分布，计算期望与方差。
+3. **[二项分布](/zh/alevel/as-mathematics/binomial/)** 判断二项模型是否适用，并计算相应概率。
+{: .course-lessons role="list" data-unit="MA02"}
 
 ## 力学 · MA02 {#mechanics}
 
 先描述运动，再解释运动为何改变。变加速运动需要微积分基础。
 
-1. **[匀加速直线运动](/zh/alevel/as-mathematics/constant-acceleration/)** — 约定正方向，把运动方程与图像联系起来。
-2. **[变加速直线运动](/zh/alevel/as-mathematics/variable-acceleration/)** — 用微积分联系位移、速度和加速度。
-3. **[力与牛顿运动定律](/zh/alevel/as-mathematics/forces/)** — 画受力图、选择研究对象，并建立运动方程。
-4. **[动量与冲量](/zh/alevel/as-mathematics/momentum/)** — 在明确的系统内使用有向动量与冲量。
+1. **[匀加速直线运动](/zh/alevel/as-mathematics/constant-acceleration/)** 约定正方向，把运动方程与图像联系起来。
+2. **[变加速直线运动](/zh/alevel/as-mathematics/variable-acceleration/)** 用微积分联系位移、速度和加速度。
+3. **[力与牛顿运动定律](/zh/alevel/as-mathematics/forces/)** 画受力图、选择研究对象，并建立运动方程。
+4. **[动量与冲量](/zh/alevel/as-mathematics/momentum/)** 在明确的系统内使用有向动量与冲量。
+{: .course-lessons role="list" data-unit="MA02"}
 
 ## 怎样学完一课 {#how-to-study}
+
+OxfordAQA AS 数学 9660：MA01（P1）与 MA02（PSM1）。中文页保留英文练习题，也可切换至英文课程。
 
 1. 阅读目标、概念与示范，理解为什么选择这个方法。
 2. 在纸上完成支架题；卡住时先展开提示，再看解答。

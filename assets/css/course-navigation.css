@@ -1,0 +1,321 @@
+/* Loaded only for course indexes, lessons and their supporting pages. */
+body {
+  --course-color: var(--accent-al-text);
+  --course-tint: var(--accent-al-rgb);
+}
+body.scheme-igcse {
+  --course-color: var(--accent-ig-text);
+  --course-tint: var(--accent-ig-rgb);
+}
+
+.course-meta {
+  color: var(--muted-strong);
+  font-size: 0.83rem;
+  margin-bottom: 0.6rem;
+}
+
+/* Course indexes share the lesson header and use one link per numbered row. */
+#main-container:has(.course-actions) > .subject-header {
+  border-bottom: 0;
+}
+
+#main-container:has(.course-actions) .subject-header-inner {
+  padding-bottom: 0;
+}
+
+#main-container:has(.course-actions) #content-container {
+  padding-top: var(--space-xxs) !important;
+}
+
+#content-container .course-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-lg);
+  padding-block: var(--space-xs) var(--space-lg);
+  border-bottom: 1px solid var(--border-hover);
+  font-size: 0.9375rem;
+}
+
+#content-container .course-actions a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+#content-container .course-actions a:not(.lesson-start) {
+  color: var(--course-color);
+  text-decoration: none;
+}
+
+#content-container .course-actions a:not(.lesson-start):is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+#content-container .course-actions a:focus-visible,
+#content-container .course-lessons li a:focus-visible::after {
+  outline: 2px solid var(--course-color);
+  outline-offset: 3px;
+}
+
+#content-container h2:has(+ .course-guide, + .course-lessons, + .course-topics, + p + .course-topics) {
+  margin-block: 1.75rem 0.6rem !important;
+  text-wrap: balance;
+}
+
+#content-container h3:has(+ p + .course-lessons) + p,
+#content-container .course-guide,
+#content-container .course-lessons li {
+  color: var(--muted-strong);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+#content-container ol.course-lessons {
+  padding-left: 0 !important;
+  list-style: none;
+  border-top: 1px solid var(--border-hover);
+}
+
+#content-container .course-lessons li {
+  position: relative;
+  padding: 0.875rem 1.75rem 0.875rem 2.25rem;
+  margin: 0 !important;
+  border-bottom: 1px solid var(--border-hover);
+}
+
+#content-container .course-lessons li::before {
+  position: absolute;
+  left: 0;
+  content: counter(list-item, decimal-leading-zero) / "";
+  font-variant-numeric: tabular-nums;
+  color: var(--course-color);
+  font-weight: 600;
+}
+
+#content-container .course-lessons li::after {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  width: 0.48rem;
+  height: 0.48rem;
+  content: "";
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-50%) rotate(-45deg);
+  pointer-events: none;
+}
+
+/* Legacy bookmarks point to the same row without adding a blank line. */
+.course-lessons li > span[id] {
+  position: absolute;
+  top: 0;
+}
+
+#content-container .course-lessons li a {
+  display: block;
+  margin-bottom: var(--space-xxs);
+  font-size: 1rem;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: none;
+  outline: none;
+}
+
+.course-lessons li a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0.25rem;
+}
+
+#content-container .course-lessons li:is(:hover, :focus-within) {
+  background: rgba(var(--course-tint), 0.04);
+}
+
+#content-container .course-lessons li a:is(:hover, :focus-visible) {
+  color: var(--course-color);
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  #content-container .course-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xxs);
+    padding-bottom: var(--space-xs);
+  }
+
+  #content-container .course-actions .lesson-start {
+    grid-column: 1 / -1;
+  }
+
+  #content-container .course-actions a:not(.lesson-start) {
+    gap: var(--space-xxs);
+    font-size: 0.875rem;
+  }
+
+  #content-container h2:lang(zh):has(+ p + .course-topics) {
+    font-size: clamp(1.125rem, 5.3vw, 1.375rem);
+    text-wrap: pretty;
+  }
+
+  #content-container .course-lessons li {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    padding-inline: 1.8rem 1.4rem;
+  }
+}
+
+/* Keep the same start action on indexes with and without the reading layout. */
+#content-container .course-actions a.lesson-start:any-link {
+  border-radius: 999px;
+  background: var(--course-color);
+  color: var(--surface);
+  text-decoration: none;
+  padding: var(--space-xs) var(--space-lg);
+  min-height: 48px;
+  box-shadow: none;
+}
+
+#content-container .course-actions a.lesson-start:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--course-color) 88%, var(--text));
+}
+
+#content-container .course-lessons li a[id] {
+  scroll-margin-top: 7rem;
+}
+
+#content-container .course-lessons li:has(a:target) {
+  box-shadow: inset 0 -2px var(--course-color);
+  background: rgba(var(--course-tint), 0.075);
+}
+
+.course-lessons small {
+  display: block;
+  margin-top: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Topic directories link to notes, with no invented lesson numbers. */
+#content-container .course-topics {
+  list-style: none;
+  padding-inline-start: 0 !important;
+  border-top: 1px solid var(--border-hover);
+}
+#content-container .course-topics li,
+#content-container h2.course-resource {
+  margin: 0 !important;
+  border-bottom: 1px solid var(--border-hover);
+  position: relative;
+}
+.course-topics li > span[id] { position: absolute; }
+#content-container :is(.course-topics li, h2.course-resource) a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  min-height: 48px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+#content-container :is(.course-topics li, h2.course-resource) a:is(:hover, :focus-visible) {
+  color: var(--course-color);
+  text-decoration: underline;
+}
+.course-topics a::after, .course-resource a::after {
+  content: "→" / "";
+  color: var(--course-color);
+  flex-shrink: 0;
+}
+.course-resource a::after { content: "PDF ↗"; font-size: 0.82rem; }
+
+/* The index link restores this row in the original language. */
+#main-container:has(.lesson-nav) .subject-header-inner { padding-bottom: 0.25rem; }
+.lesson-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.95rem;
+  margin-top: var(--space-xs);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.lesson-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  color: var(--course-color);
+  text-decoration: none;
+}
+.lesson-home { margin-right: auto; }
+.lesson-position {
+  color: var(--muted-strong);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+.lesson-nav a:is(:hover, :focus-visible) { color: var(--course-color); text-decoration: underline; }
+.lesson-nav a:focus-visible, .toc-jumps a:focus-visible, #content-container :is(.course-topics li, .course-resource) a:focus-visible {
+  outline: 2px solid var(--course-color);
+  outline-offset: 2px;
+}
+@media (max-width: 500px) {
+  .lesson-nav { gap: 0.7rem; }
+  .lesson-nav a { gap: 0.2rem; }
+  .lesson-position > span { display: none; }
+}
+@media (max-width: 365px) {
+  #content-container .course-actions a.lesson-start:any-link {
+    padding-inline: 0.5rem;
+    font-size: 0.885rem;
+    text-align: center;
+  }
+  #content-container .course-actions a:not(.lesson-start) {
+    font-size: 0.825rem;
+    text-align: center;
+  }
+  .lesson-nav { font-size: 0.81rem; gap: 0.45rem; }
+  .lesson-nav .lesson-home i { display: none; }
+}
+
+.toc-jumps:not([hidden]) {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+  margin-bottom: 0.45rem;
+}
+.toc-jumps a {
+  flex: 1;
+  padding: 0.35rem 0.15rem;
+  min-height: 36px;
+  display: grid;
+  place-content: center;
+  font-size: 0.77rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--course-color);
+  background: rgba(var(--course-tint), 0.07);
+  border-radius: 0.3rem;
+}
+.toc-jumps a:is(:hover, :focus-visible) {
+  color: var(--course-color);
+  text-decoration: underline;
+  background: rgba(var(--course-tint), 0.13);
+}
+@media (max-width: 1024px) {
+  .toc-jumps a { min-height: 44px; font-size: 0.875rem; }
+}

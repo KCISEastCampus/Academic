@@ -9,22 +9,29 @@ subject: a2-chemistry
 permalink: /alevel/a2-chemistry/
 toc_headings: h2, h3, h4
 study_page: true
+course_index:
+  label: "OxfordAQA · CH03 · Inorganic 2 and Physical 2"
+  start: "Start CH03"
+  links:
+    - text: "AS check"
+      url: "#prerequisites"
+    - text: "Resources"
+      url: "#resources"
 ---
 
 **CH03 — Unit 3: Inorganic 2 and Physical 2.** Choose a lesson below. Each lesson includes methods, worked examples, authentic exam practice, hints and marking checks. The examination is **90 minutes, 80 marks**; Paper 3 here means CH03.
+{: .course-guide}
 
 <span id="开始学习"></span>
 ## Start learning {#start-learning}
 
-| Order | Lesson | What you will be able to do | Textbook printed pages |
-| --- | --- | --- | --- |
-| 1 | [Thermodynamics](/alevel/a2-chemistry/thermodynamics/) | Construct Born–Haber cycles, distinguish hydration from solution, and assess feasibility | 264–283 |
-| 2 | [Electrode potentials and cells](/alevel/a2-chemistry/electrode-potentials/) | Draw standard electrodes, write cell notation, predict reactions and evaluate measurements | 308–321 |
-| 3 | [Acids, bases and buffers](/alevel/a2-chemistry/acids-bases-and-buffers/) | Calculate pH, interpret titration curves and neutralise before calculating buffer equilibria | 322–343 |
-| 4 | [Period 3](/alevel/a2-chemistry/period-3/) | Explain properties and reactions of oxides and chlorides using structure and bonding | 352–365 |
-| 5 | [Transition metals](/alevel/a2-chemistry/transition-metals/) | Explain coordination, shape, colour, ligand substitution, variable oxidation states and catalysis | 366–385; 391–393 |
-| 6 | [Reactions of ions in solution](/alevel/a2-chemistry/ions-in-solution/) | Distinguish acid–base reactions from ligand substitution and identify ions using observations and equations | 386–397 |
-{: .wide-table}
+1. [Thermodynamics](/alevel/a2-chemistry/thermodynamics/) Construct Born–Haber cycles, distinguish hydration from solution, and assess feasibility <small>Textbook pp. 264–283</small>
+2. [Electrode potentials and cells](/alevel/a2-chemistry/electrode-potentials/) Draw standard electrodes, write cell notation, predict reactions and evaluate measurements <small>Textbook pp. 308–321</small>
+3. [Acids, bases and buffers](/alevel/a2-chemistry/acids-bases-and-buffers/) Calculate pH, interpret titration curves and neutralise before calculating buffer equilibria <small>Textbook pp. 322–343</small>
+4. [Period 3](/alevel/a2-chemistry/period-3/) Explain properties and reactions of oxides and chlorides using structure and bonding <small>Textbook pp. 352–365</small>
+5. [Transition metals](/alevel/a2-chemistry/transition-metals/) Explain coordination, shape, colour, ligand substitution, variable oxidation states and catalysis <small>Textbook pp. 366–385; 391–393</small>
+6. [Reactions of ions in solution](/alevel/a2-chemistry/ions-in-solution/) Distinguish acid–base reactions from ligand substitution and identify ions using observations and equations <small>Textbook pp. 386–397</small>
+{: .course-lessons role="list"}
 
 <details markdown="1">
 <summary>Choose a learning route</summary>

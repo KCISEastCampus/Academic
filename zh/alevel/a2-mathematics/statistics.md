@@ -10,30 +10,41 @@ study_page: true
 toc_headings: "#start-learning, #learning-route, #mixed-review, #later-review, #reference-notes"
 lang: zh-CN
 translation_of: /alevel/a2-mathematics/statistics/
+course_index:
+  label: "OxfordAQA · MA04 · 统计学"
+  start: "开始学习 MA04"
+  links:
+    - text: "综合复习"
+      url: "#mixed-review"
+    - text: "参考笔记"
+      url: "#reference-notes"
 ---
-
-[全部 A2 数学单元](/zh/alevel/a2-mathematics-overview/)
-{:.lesson-meta}
 
 ## 从这里开始 {#start-learning}
 
-一次发生几件事、下一次要等多久、样本能不能支持某个说法——这些问题需要不同的统计模型。本课程先解释问题中的量是什么，再用概率、估计与检验作判断。
+事件发生几次？要等多久？样本能支持什么判断？先确定研究的量，再选概率模型、估计或检验方法。
+{: .course-guide}
 
-从[泊松分布](/zh/alevel/a2-mathematics/statistics/poisson-distribution/)开始。已有基础可从下方直接选课。先做题，再按需打开提示或解答；做错后沿具体回补链接重试。所有下列综合题为自拟题，无官方分值。
+从[泊松分布](/zh/alevel/a2-mathematics/statistics/poisson-distribution/)开始，已有基础可直接选课。先做题再看提示或解答，做错后按链接回补并重试。
+{: .course-guide}
 
 先修回补：[AS probability](/zh/alevel/as-mathematics/probability/#l18-concept) · [random variables](/zh/alevel/as-mathematics/random-variables/#l19-concept) · [binomial models](/zh/alevel/as-mathematics/binomial/#l21-concept) · [integration](/zh/alevel/a2-mathematics/integration/).
+{: .course-guide}
 
 ## 推荐学习顺序 {#learning-route}
 
-1. **[数一段时间内有几次](/zh/alevel/a2-mathematics/statistics/poisson-distribution/)** — 确定区间、检查假设，处理计数、独立相加与有条件的近似。
-2. **[用面积表示概率](/zh/alevel/a2-mathematics/statistics/continuous-random-variables/)** — 分清密度与概率，求累计概率、均值、方差及变换后的量。
-3. **[还要等多久](/zh/alevel/a2-mathematics/statistics/exponential-distribution/)** — 把没有事件发生与继续等待联系起来，求等待概率或时间界限。
-4. **[离平均值有多远](/zh/alevel/a2-mathematics/statistics/normal-distribution/)** — 用面积与标准化求概率，从概率反求参数，处理独立正态变量的和。
-5. **[用样本估计总体](/zh/alevel/a2-mathematics/statistics/estimation/)** — 区分一次测量与样本均值，估计离散程度，判断抽样模型是精确还是近似。
-6. **[检验次数与比例](/zh/alevel/a2-mathematics/statistics/hypothesis-testing/)** — 写假设、选择尾部，核验整数临界边界，再结合情境下结论。
-7. **[检验总体平均数](/zh/alevel/a2-mathematics/statistics/mean-tests/)** — 根据总体、样本量和方差信息选择均值检验，并解释结论的边界。
+1. [数一段时间内有几次](/zh/alevel/a2-mathematics/statistics/poisson-distribution/) 确定区间、检查假设，处理计数、独立相加与有条件的近似。
+2. [用面积表示概率](/zh/alevel/a2-mathematics/statistics/continuous-random-variables/) 分清密度与概率，求累计概率、均值、方差及变换后的量。
+3. [还要等多久](/zh/alevel/a2-mathematics/statistics/exponential-distribution/) 把没有事件发生与继续等待联系起来，求等待概率或时间界限。
+4. [离平均值有多远](/zh/alevel/a2-mathematics/statistics/normal-distribution/) 用面积与标准化求概率，从概率反求参数，处理独立正态变量的和。
+5. [用样本估计总体](/zh/alevel/a2-mathematics/statistics/estimation/) 区分一次测量与样本均值，估计离散程度，判断抽样模型是精确还是近似。
+6. [检验次数与比例](/zh/alevel/a2-mathematics/statistics/hypothesis-testing/) 写假设、选择尾部，核验整数临界边界，再结合情境下结论。
+7. [检验总体平均数](/zh/alevel/a2-mathematics/statistics/mean-tests/) 根据总体、样本量和方差信息选择均值检验，并解释结论的边界。
+{: .course-lessons role="list"}
 
 ## 学完后，混合使用 {#mixed-review}
+
+所有下列综合题为自拟题，无官方分值。
 
 下面不按分布名称分题。先写研究的量、模型和条件，再计算。需要提示也没关系，但请把「借助提示完成」和「独立完成」分开记录。
 

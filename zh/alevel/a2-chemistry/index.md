@@ -10,22 +10,29 @@ subject: a2-chemistry
 permalink: /zh/alevel/a2-chemistry/
 toc_headings: h2, h3, h4
 study_page: true
+course_index:
+  label: "OxfordAQA · CH03 · 无机与物理化学"
+  start: "开始学习 CH03"
+  links:
+    - text: "先修自测"
+      url: "#prerequisites"
+    - text: "课程资料"
+      url: "#resources"
 ---
 
 **CH03 — Unit 3: Inorganic 2 and Physical 2**。从下方选择课程，每课都有方法、示范、真题、提示和评分自查。考试为 **90 分钟、80 分**；这里的 Paper 3 指 CH03。
+{: .course-guide}
 
 <span id="开始学习"></span>
 ## 开始学习 {#start-learning}
 
-| 顺序 | 学习主题 | 学完后你能做什么 | 教材印刷页 |
-| --- | --- | --- | --- |
-| 1 | [热力学 Thermodynamics](/zh/alevel/a2-chemistry/thermodynamics/) | 建立 Born–Haber 循环，区分水合与溶解，判断反应可行性 | 264–283 |
-| 2 | [电极电势与电池 Electrode potentials](/zh/alevel/a2-chemistry/electrode-potentials/) | 画标准电极，写电池表示，预测反应与评价测量条件 | 308–321 |
-| 3 | [酸、碱与缓冲 Acids, bases and buffers](/zh/alevel/a2-chemistry/acids-bases-and-buffers/) | 计算 pH，读滴定曲线，先中和再计算缓冲体系 | 322–343 |
-| 4 | [第三周期 Period 3](/zh/alevel/a2-chemistry/period-3/) | 用结构与成键解释氧化物、氯化物的性质和反应 | 352–365 |
-| 5 | [过渡金属 Transition metals](/zh/alevel/a2-chemistry/transition-metals/) | 解释配位、形状、颜色、配体取代、变价和催化 | 366–385；391–393 |
-| 6 | [水溶液中的离子 Reactions of ions in solution](/zh/alevel/a2-chemistry/ions-in-solution/) | 区分酸碱反应与配体取代，用试剂、现象和方程式鉴别离子 | 386–397 |
-{: .wide-table}
+1. [热力学 Thermodynamics](/zh/alevel/a2-chemistry/thermodynamics/) 建立 Born–Haber 循环，区分水合与溶解，判断反应可行性 <small>教材第 264–283 页</small>
+2. [电极电势与电池 Electrode potentials](/zh/alevel/a2-chemistry/electrode-potentials/) 画标准电极，写电池表示，预测反应与评价测量条件 <small>教材第 308–321 页</small>
+3. [酸、碱与缓冲 Acids, bases and buffers](/zh/alevel/a2-chemistry/acids-bases-and-buffers/) 计算 pH，读滴定曲线，先中和再计算缓冲体系 <small>教材第 322–343 页</small>
+4. [第三周期 Period 3](/zh/alevel/a2-chemistry/period-3/) 用结构与成键解释氧化物、氯化物的性质和反应 <small>教材第 352–365 页</small>
+5. [过渡金属 Transition metals](/zh/alevel/a2-chemistry/transition-metals/) 解释配位、形状、颜色、配体取代、变价和催化 <small>教材第 366–385；391–393 页</small>
+6. [水溶液中的离子 Reactions of ions in solution](/zh/alevel/a2-chemistry/ions-in-solution/) 区分酸碱反应与配体取代，用试剂、现象和方程式鉴别离子 <small>教材第 386–397 页</small>
+{: .course-lessons role="list"}
 
 <details markdown="1">
 <summary>选择学习路径</summary>

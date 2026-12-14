@@ -11,57 +11,74 @@ study_page: true
 toc_headings: h2
 lang: zh-CN
 translation_of: /igcse/mathematics/
+course_index:
+  label: "OxfordAQA · 9260 · IGCSE"
+  start: "从数与运算开始"
+  url: "/zh/igcse/mathematics/number-operations/#start"
+  links:
+    - text: "代数与图像"
+      url: "#algebra-route"
+    - text: "综合复习"
+      url: "/zh/igcse/mathematics/mixed-review/"
 ---
 
 ## 从这里开始 {#learning-start}
 
 数学题里，先弄清“已知什么、要找什么”，再决定怎么算。第一次学可以从数与运算开始；想补某个薄弱点，直接进入相应主题。每课先讲清含义，再看完整示范，最后自己做题。提示和解答都默认收起。
+{: .course-guide}
 
 中文页保留英文练习题，也可切换至英文课程。
+{: .course-guide}
 
-[开始：数与运算](/zh/igcse/mathematics/number-operations/#start) · [从分数样章开始](/zh/igcse/mathematics/fractions-decimals-and-percentages/) · [综合与稍后回顾](/zh/igcse/mathematics/mixed-review/)
+也可从[分数样章](/zh/igcse/mathematics/fractions-decimals-and-percentages/)开始。
+{: .course-guide}
 
 ## 数与比例 {#number-route}
 
-- [数与运算](/zh/igcse/mathematics/number-operations/) — 比较大小，理解正负号、分数和数位，完成四则运算。
-- [分数、小数和百分数](/zh/igcse/mathematics/fractions-decimals-and-percentages/) — 理解三种写法，求数量、比较比例。
-- [幂、根与标准形式](/zh/igcse/mathematics/powers-roots-and-standard-form/) — 连接幂和根，理解分数指数并使用精确根式。
-- [精度与上下界](/zh/igcse/mathematics/accuracy-and-bounds/) — 会舍入和估算，判断测量值能支持什么结论。
-- [循环小数](/zh/igcse/mathematics/recurring-decimals/) — 解释循环小数为什么能化为精确分数。
-- [百分数变化](/zh/igcse/mathematics/percentage-change/) — 弄清每次比较的整体，处理折扣、利息和逆向问题。
-- [比与比例](/zh/igcse/mathematics/ratio-and-proportion/) — 按比分配，比较单位率，判断两种量如何一起变化。
+1. [数与运算](/zh/igcse/mathematics/number-operations/) 比较大小，理解正负号、分数和数位，完成四则运算。
+2. [分数、小数和百分数](/zh/igcse/mathematics/fractions-decimals-and-percentages/) 理解三种写法，求数量、比较比例。
+3. [幂、根与标准形式](/zh/igcse/mathematics/powers-roots-and-standard-form/) 连接幂和根，理解分数指数并使用精确根式。
+4. [精度与上下界](/zh/igcse/mathematics/accuracy-and-bounds/) 会舍入和估算，判断测量值能支持什么结论。
+5. [循环小数](/zh/igcse/mathematics/recurring-decimals/) 解释循环小数为什么能化为精确分数。
+6. [百分数变化](/zh/igcse/mathematics/percentage-change/) 弄清每次比较的整体，处理折扣、利息和逆向问题。
+7. [比与比例](/zh/igcse/mathematics/ratio-and-proportion/) 按比分配，比较单位率，判断两种量如何一起变化。
+{: .course-lessons role="list"}
 
 ## 代数与图像 {#algebra-route}
 
-- [式子与公式](/zh/igcse/mathematics/expressions-and-formulae/) — 把文字写成式子，在保持等价的前提下改变公式主项。
-- [代数分式与证明](/zh/igcse/mathematics/algebraic-fractions-and-proof/) — 说明分母条件，化简式子，用推理支持一般结论。
-- [方程与不等式](/zh/igcse/mathematics/equations-and-inequalities/) — 选择合理变形，完整表达解集。
-- [坐标与直线](/zh/igcse/mathematics/coordinates-and-lines/) — 联系点、斜率、截距和直线方程。
-- [二次关系与联立方程](/zh/igcse/mathematics/quadratics-and-simultaneous-equations/) — 联系因式、根、顶点和交点。
-- [函数与图像](/zh/igcse/mathematics/functions-and-graphs/) — 先理解输入和输出，再连接复合函数、反函数与图像。
-- [数列](/zh/igcse/mathematics/sequences/) — 从规律找到递推规则和第几项的表达式。
-- [斜率、运动与微分](/zh/igcse/mathematics/differentiation-and-motion/) — 解释运动图像，用导数研究切线和驻点。
+1. [式子与公式](/zh/igcse/mathematics/expressions-and-formulae/) 把文字写成式子，在保持等价的前提下改变公式主项。
+2. [代数分式与证明](/zh/igcse/mathematics/algebraic-fractions-and-proof/) 说明分母条件，化简式子，用推理支持一般结论。
+3. [方程与不等式](/zh/igcse/mathematics/equations-and-inequalities/) 选择合理变形，完整表达解集。
+4. [坐标与直线](/zh/igcse/mathematics/coordinates-and-lines/) 联系点、斜率、截距和直线方程。
+5. [二次关系与联立方程](/zh/igcse/mathematics/quadratics-and-simultaneous-equations/) 联系因式、根、顶点和交点。
+6. [函数与图像](/zh/igcse/mathematics/functions-and-graphs/) 先理解输入和输出，再连接复合函数、反函数与图像。
+7. [数列](/zh/igcse/mathematics/sequences/) 从规律找到递推规则和第几项的表达式。
+8. [斜率、运动与微分](/zh/igcse/mathematics/differentiation-and-motion/) 解释运动图像，用导数研究切线和驻点。
+{: .course-lessons role="list"}
 
 ## 图形、推理与作图 {#geometry-route}
 
-- [角与多边形](/zh/igcse/mathematics/angles-and-polygons/) — 根据图中条件解释角度和对称性。
-- [全等与相似](/zh/igcse/mathematics/congruence-and-similarity/) — 判断哪些量相等，放大缩小后哪些量改变。
-- [圆与几何证明](/zh/igcse/mathematics/circles-and-proof/) — 认清圆的各部分，把定理连接成完整论证。
-- [作图、轨迹与方位角](/zh/igcse/mathematics/constructions-loci-and-bearings/) — 根据条件完成尺规作图，读懂地图上的距离和方向。
+1. [角与多边形](/zh/igcse/mathematics/angles-and-polygons/) 根据图中条件解释角度和对称性。
+2. [全等与相似](/zh/igcse/mathematics/congruence-and-similarity/) 判断哪些量相等，放大缩小后哪些量改变。
+3. [圆与几何证明](/zh/igcse/mathematics/circles-and-proof/) 认清圆的各部分，把定理连接成完整论证。
+4. [作图、轨迹与方位角](/zh/igcse/mathematics/constructions-loci-and-bearings/) 根据条件完成尺规作图，读懂地图上的距离和方向。
+{: .course-lessons role="list"}
 
 ## 测量与变换 {#measure-route}
 
-- [单位、面积与体积](/zh/igcse/mathematics/units-area-and-volume/) — 选择单位、绘制视图，分清周长、表面积和体积。
-- [勾股定理与三角](/zh/igcse/mathematics/pythagoras-and-trigonometry/) — 先找对三角形，再根据已知条件选关系式。
-- [图形变换](/zh/igcse/mathematics/transformations/) — 完整描述移动或缩放，并用点的像核验。
-- [向量与矩阵](/zh/igcse/mathematics/vectors-and-matrices/) — 跟踪位移，进行矩阵乘法，核对变换次序。
+1. [单位、面积与体积](/zh/igcse/mathematics/units-area-and-volume/) 选择单位、绘制视图，分清周长、表面积和体积。
+2. [勾股定理与三角](/zh/igcse/mathematics/pythagoras-and-trigonometry/) 先找对三角形，再根据已知条件选关系式。
+3. [图形变换](/zh/igcse/mathematics/transformations/) 完整描述移动或缩放，并用点的像核验。
+4. [向量与矩阵](/zh/igcse/mathematics/vectors-and-matrices/) 跟踪位移，进行矩阵乘法，核对变换次序。
+{: .course-lessons role="list"}
 
 ## 数据与概率 {#data-route}
 
-- [数据与平均数](/zh/igcse/mathematics/data-and-averages/) — 选择合适的统计量，也说明它没有告诉我们什么。
-- [统计图表](/zh/igcse/mathematics/statistical-diagrams/) — 绘制和读取图表，用数据比较分布。
-- [集合与概率](/zh/igcse/mathematics/sets-and-probability/) — 先确定所有可能情况，再数符合条件的情况。
-- [组合事件与条件概率](/zh/igcse/mathematics/combined-and-conditional-probability/) — 判断第二件事发生时，可选情况有没有改变。
+1. [数据与平均数](/zh/igcse/mathematics/data-and-averages/) 选择合适的统计量，也说明它没有告诉我们什么。
+2. [统计图表](/zh/igcse/mathematics/statistical-diagrams/) 绘制和读取图表，用数据比较分布。
+3. [集合与概率](/zh/igcse/mathematics/sets-and-probability/) 先确定所有可能情况，再数符合条件的情况。
+4. [组合事件与条件概率](/zh/igcse/mathematics/combined-and-conditional-probability/) 判断第二件事发生时，可选情况有没有改变。
+{: .course-lessons role="list"}
 
 ## 把知识连起来 {#review-route}
 

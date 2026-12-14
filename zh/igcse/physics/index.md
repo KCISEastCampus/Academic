@@ -10,14 +10,23 @@ translation_of: /igcse/physics/
 permalink: /zh/igcse/physics/
 toc_headings: h2, h3, h4
 study_page: true
+course_index:
+  label: "OxfordAQA · 9203 · 4 节学习页与参考笔记"
+  start: "从运动开始"
+  links:
+    - text: "参考笔记"
+      url: "#reference-notes"
+    - text: "能量"
+      url: "#-unit-2-energy"
 ---
 
 <h2 id="start-learning">开始学习</h2>
 
-1. **[运动与运动图像](/zh/igcse/physics/motion-and-graphs/)** — 把运动过程与位置、速度图像联系起来，解释方向、斜率和面积。
-2. **[力与运动](/zh/igcse/physics/forces-and-motion/)** — 建立受力模型，解释加速度、动量、制动和终端速度。
-3. **[弹簧与胡克定律](/zh/igcse/physics/springs-and-hookes-law/)** — 区分长度与伸长量，检验比例范围，并作出弹簧实验的方法选择。
-4. **[质心、稳定性与力矩](/zh/igcse/physics/centre-of-mass-and-moments/)** — 定位质心，解释倾倒，并选择垂直力臂分析杠杆平衡。
+1. [运动与运动图像](/zh/igcse/physics/motion-and-graphs/) 把运动过程与位置、速度图像联系起来，解释方向、斜率和面积。
+2. [力与运动](/zh/igcse/physics/forces-and-motion/) 建立受力模型，解释加速度、动量、制动和终端速度。
+3. [弹簧与胡克定律](/zh/igcse/physics/springs-and-hookes-law/) 区分长度与伸长量，检验比例范围，并作出弹簧实验的方法选择。
+4. [质心、稳定性与力矩](/zh/igcse/physics/centre-of-mass-and-moments/) 定位质心，解释倾倒，并选择垂直力臂分析杠杆平衡。
+{: .course-lessons role="list"}
 
 先完成小任务，再阅读解释与示范；提示和完整解答分别展开，最后独立练习、诊断并重试。
 

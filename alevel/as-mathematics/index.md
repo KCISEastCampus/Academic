@@ -11,52 +11,64 @@ toc_headings: "#learning-route, #pure-foundations, #further-pure, #statistics, #
 redirect_from:
   - /alevel/mathematics/
   - /alevel/mathematics/index.html
+course_index:
+  label: "OxfordAQA 9660 · MA01 / MA02"
+  start: "Start the first lesson: Algebra"
+  links:
+    - text: "MA02 topics"
+      url: "#further-pure"
+    - text: "Mixed review"
+      url: "#mixed-review"
 ---
 
 ## Start here {#learning-route}
 
 Build from algebra and graphs towards calculus, statistics and mechanics. You will need fractions, expansion and factorisation. Follow the route below when learning for the first time, or choose a topic when revising.
-
-<p><a class="lesson-start" href="/alevel/as-mathematics/algebra/">Start the first lesson: Algebra</a></p>
-
-OxfordAQA AS Mathematics 9660: MA01 (P1) and MA02 (PSM1). Lessons are available in English and Chinese, with the same English practice questions.
+{: .course-guide}
 
 ## Pure mathematics foundations · MA01 {#pure-foundations}
 
 Start with algebra and coordinates, then apply them to calculus and series.
+{: .course-guide}
 
-1. **[Algebra](/alevel/as-mathematics/algebra/)** — Choose exact forms, solve equations and track graph transformations.
-2. **[Coordinate geometry](/alevel/as-mathematics/coordinate-geometry/)** — Connect straight-line equations, gradients and intersections.
-3. **[Differentiation](/alevel/as-mathematics/differentiation/)** — Find gradients and stationary points, and justify how a function changes.
-4. **[Integration and approximation](/alevel/as-mathematics/integration/)** — Recover functions, interpret signed areas and use the trapezium rule.
-5. **[Sequences and series](/alevel/as-mathematics/sequences/)** — Choose arithmetic or geometric models and justify sums and convergence.
+1. **[Algebra](/alevel/as-mathematics/algebra/)** Choose exact forms, solve equations and track graph transformations.
+2. **[Coordinate geometry](/alevel/as-mathematics/coordinate-geometry/)** Connect straight-line equations, gradients and intersections.
+3. **[Differentiation](/alevel/as-mathematics/differentiation/)** Find gradients and stationary points, and justify how a function changes.
+4. **[Integration and approximation](/alevel/as-mathematics/integration/)** Recover functions, interpret signed areas and use the trapezium rule.
+5. **[Sequences and series](/alevel/as-mathematics/sequences/)** Choose arithmetic or geometric models and justify sums and convergence.
+{: .course-lessons role="list" data-unit="MA01"}
 
 ## Further pure mathematics · MA02 {#further-pure}
 
 Apply algebra and graphs to circles, periodic change and exponential relationships.
 
-1. **[Circles](/alevel/as-mathematics/circles/)** — Connect circle equations with centres, radii, tangents and normals.
-2. **[Trigonometry](/alevel/as-mathematics/trigonometry/)** — Use radians, identities and graphs to find every solution in an interval.
-3. **[Exponentials and logarithms](/alevel/as-mathematics/exponentials-logarithms/)** — Solve exponential equations and check logarithm conditions.
+1. **[Circles](/alevel/as-mathematics/circles/)** Connect circle equations with centres, radii, tangents and normals.
+2. **[Trigonometry](/alevel/as-mathematics/trigonometry/)** Use radians, identities and graphs to find every solution in an interval.
+3. **[Exponentials and logarithms](/alevel/as-mathematics/exponentials-logarithms/)** Solve exponential equations and check logarithm conditions.
+{: .course-lessons role="list" data-unit="MA02"}
 
 ## Statistics · MA02 {#statistics}
 
 Move from events to random variables and distribution models.
 
-1. **[Probability](/alevel/as-mathematics/probability/)** — Distinguish conditional probability from independence.
-2. **[Discrete random variables](/alevel/as-mathematics/random-variables/)** — Build distributions and find expectation and variance.
-3. **[Binomial distributions](/alevel/as-mathematics/binomial/)** — Check a binomial model and calculate probabilities.
+1. **[Probability](/alevel/as-mathematics/probability/)** Distinguish conditional probability from independence.
+2. **[Discrete random variables](/alevel/as-mathematics/random-variables/)** Build distributions and find expectation and variance.
+3. **[Binomial distributions](/alevel/as-mathematics/binomial/)** Check a binomial model and calculate probabilities.
+{: .course-lessons role="list" data-unit="MA02"}
 
 ## Mechanics · MA02 {#mechanics}
 
 Describe motion before explaining why it changes. Variable acceleration needs calculus.
 
-1. **[Constant acceleration](/alevel/as-mathematics/constant-acceleration/)** — Set a positive direction and connect motion equations with graphs.
-2. **[Variable acceleration](/alevel/as-mathematics/variable-acceleration/)** — Connect displacement, velocity and acceleration using calculus.
-3. **[Forces and Newton’s laws](/alevel/as-mathematics/forces/)** — Draw force diagrams, choose systems and form equations of motion.
-4. **[Momentum and impulse](/alevel/as-mathematics/momentum/)** — Use signed momentum and impulse within a clearly defined system.
+1. **[Constant acceleration](/alevel/as-mathematics/constant-acceleration/)** Set a positive direction and connect motion equations with graphs.
+2. **[Variable acceleration](/alevel/as-mathematics/variable-acceleration/)** Connect displacement, velocity and acceleration using calculus.
+3. **[Forces and Newton’s laws](/alevel/as-mathematics/forces/)** Draw force diagrams, choose systems and form equations of motion.
+4. **[Momentum and impulse](/alevel/as-mathematics/momentum/)** Use signed momentum and impulse within a clearly defined system.
+{: .course-lessons role="list" data-unit="MA02"}
 
 ## How to complete a lesson {#how-to-study}
+
+OxfordAQA AS Mathematics 9660: MA01 (P1) and MA02 (PSM1). Lessons are available in English and Chinese, with the same English practice questions.
 
 1. Read the goal, explanation and worked example. Understand why the method fits.
 2. Attempt the supported question on paper. Open a hint before a solution if stuck.

@@ -8,55 +8,71 @@ permalink: /igcse/mathematics/
 reading_layout: true
 study_page: true
 toc_headings: h2
+course_index:
+  label: "OxfordAQA · 9260 · IGCSE"
+  start: "Start with numbers"
+  url: "/igcse/mathematics/number-operations/#start"
+  links:
+    - text: "Algebra"
+      url: "#algebra-route"
+    - text: "Mixed review"
+      url: "/igcse/mathematics/mixed-review/"
 ---
 
 ## Start here {#learning-start}
 
 First ask what you know and what you need to find. Then choose a method. If you are new to the course, begin with number operations; if one topic feels shaky, go straight to it. Each lesson explains the meaning, shows a complete example and then gives you your own questions. Hints and solutions stay closed until you choose them.
+{: .course-guide}
 
-[Begin: number operations](/igcse/mathematics/number-operations/#start) · [Start with the fractions sample](/igcse/mathematics/fractions-decimals-and-percentages/) · [Mixed and later review](/igcse/mathematics/mixed-review/)
+You can also start with the [fractions sample](/igcse/mathematics/fractions-decimals-and-percentages/).
+{: .course-guide}
 
 ## Number and proportion {#number-route}
 
-- [Number operations](/igcse/mathematics/number-operations/) — Order numbers and calculate with signs, fractions and place value.
-- [Fractions, decimals and percentages](/igcse/mathematics/fractions-decimals-and-percentages/) — Connect the three forms, find an amount and compare shares.
-- [Powers, roots and standard form](/igcse/mathematics/powers-roots-and-standard-form/) — Connect powers and roots, including fractional powers and exact surds.
-- [Accuracy and bounds](/igcse/mathematics/accuracy-and-bounds/) — Round and estimate; use limits to judge what a measurement can tell us.
-- [Recurring decimals](/igcse/mathematics/recurring-decimals/) — Explain how a repeating decimal becomes an exact fraction.
-- [Percentage change](/igcse/mathematics/percentage-change/) — Follow the reference amount through discounts, interest and reverse problems.
-- [Ratio and proportion](/igcse/mathematics/ratio-and-proportion/) — Share a total, compare rates and decide how two quantities vary.
+1. [Number operations](/igcse/mathematics/number-operations/) Order numbers and calculate with signs, fractions and place value.
+2. [Fractions, decimals and percentages](/igcse/mathematics/fractions-decimals-and-percentages/) Connect the three forms, find an amount and compare shares.
+3. [Powers, roots and standard form](/igcse/mathematics/powers-roots-and-standard-form/) Connect powers and roots, including fractional powers and exact surds.
+4. [Accuracy and bounds](/igcse/mathematics/accuracy-and-bounds/) Round and estimate; use limits to judge what a measurement can tell us.
+5. [Recurring decimals](/igcse/mathematics/recurring-decimals/) Explain how a repeating decimal becomes an exact fraction.
+6. [Percentage change](/igcse/mathematics/percentage-change/) Follow the reference amount through discounts, interest and reverse problems.
+7. [Ratio and proportion](/igcse/mathematics/ratio-and-proportion/) Share a total, compare rates and decide how two quantities vary.
+{: .course-lessons role="list"}
 
 ## Algebra and graphs {#algebra-route}
 
-- [Expressions and formulae](/igcse/mathematics/expressions-and-formulae/) — Translate words into symbols and change the subject without changing meaning.
-- [Algebraic fractions and proof](/igcse/mathematics/algebraic-fractions-and-proof/) — Simplify with conditions and justify claims for every allowed value.
-- [Equations and inequalities](/igcse/mathematics/equations-and-inequalities/) — Choose transformations and describe every permitted solution.
-- [Coordinates and straight lines](/igcse/mathematics/coordinates-and-lines/) — Connect points, gradients, intercepts and line equations.
-- [Quadratics and simultaneous equations](/igcse/mathematics/quadratics-and-simultaneous-equations/) — Connect factors, roots, turning points and intersections.
-- [Functions and graphs](/igcse/mathematics/functions-and-graphs/) — Connect inputs and outputs to composition, inverses and graphs.
-- [Sequences](/igcse/mathematics/sequences/) — Move between a pattern, a term rule and a position rule.
-- [Gradients, motion and differentiation](/igcse/mathematics/differentiation-and-motion/) — Interpret motion graphs and use derivatives for tangents and stationary points.
+1. [Expressions and formulae](/igcse/mathematics/expressions-and-formulae/) Translate words into symbols and change the subject without changing meaning.
+2. [Algebraic fractions and proof](/igcse/mathematics/algebraic-fractions-and-proof/) Simplify with conditions and justify claims for every allowed value.
+3. [Equations and inequalities](/igcse/mathematics/equations-and-inequalities/) Choose transformations and describe every permitted solution.
+4. [Coordinates and straight lines](/igcse/mathematics/coordinates-and-lines/) Connect points, gradients, intercepts and line equations.
+5. [Quadratics and simultaneous equations](/igcse/mathematics/quadratics-and-simultaneous-equations/) Connect factors, roots, turning points and intersections.
+6. [Functions and graphs](/igcse/mathematics/functions-and-graphs/) Connect inputs and outputs to composition, inverses and graphs.
+7. [Sequences](/igcse/mathematics/sequences/) Move between a pattern, a term rule and a position rule.
+8. [Gradients, motion and differentiation](/igcse/mathematics/differentiation-and-motion/) Interpret motion graphs and use derivatives for tangents and stationary points.
+{: .course-lessons role="list"}
 
 ## Shapes, reasoning and construction {#geometry-route}
 
-- [Angles and polygons](/igcse/mathematics/angles-and-polygons/) — Use marked facts to explain angle and symmetry conclusions.
-- [Congruence and similarity](/igcse/mathematics/congruence-and-similarity/) — Decide what stays equal and what changes in a scaled figure.
-- [Circles and proof](/igcse/mathematics/circles-and-proof/) — Connect circle parts and theorems into complete arguments.
-- [Constructions, loci and bearings](/igcse/mathematics/constructions-loci-and-bearings/) — Construct from conditions and read distances and directions on a plan.
+1. [Angles and polygons](/igcse/mathematics/angles-and-polygons/) Use marked facts to explain angle and symmetry conclusions.
+2. [Congruence and similarity](/igcse/mathematics/congruence-and-similarity/) Decide what stays equal and what changes in a scaled figure.
+3. [Circles and proof](/igcse/mathematics/circles-and-proof/) Connect circle parts and theorems into complete arguments.
+4. [Constructions, loci and bearings](/igcse/mathematics/constructions-loci-and-bearings/) Construct from conditions and read distances and directions on a plan.
+{: .course-lessons role="list"}
 
 ## Measurement and transformations {#measure-route}
 
-- [Units, area and volume](/igcse/mathematics/units-area-and-volume/) — Choose units, draw views and separate boundary, surface and volume.
-- [Pythagoras and trigonometry](/igcse/mathematics/pythagoras-and-trigonometry/) — Identify the triangle and choose a relationship that fits its information.
-- [Transformations](/igcse/mathematics/transformations/) — Describe a movement or scaling fully and check its effect on points.
-- [Vectors and matrices](/igcse/mathematics/vectors-and-matrices/) — Track displacements, multiply matrices and check transformation order.
+1. [Units, area and volume](/igcse/mathematics/units-area-and-volume/) Choose units, draw views and separate boundary, surface and volume.
+2. [Pythagoras and trigonometry](/igcse/mathematics/pythagoras-and-trigonometry/) Identify the triangle and choose a relationship that fits its information.
+3. [Transformations](/igcse/mathematics/transformations/) Describe a movement or scaling fully and check its effect on points.
+4. [Vectors and matrices](/igcse/mathematics/vectors-and-matrices/) Track displacements, multiply matrices and check transformation order.
+{: .course-lessons role="list"}
 
 ## Data and probability {#data-route}
 
-- [Data and averages](/igcse/mathematics/data-and-averages/) — Choose a useful summary and explain what it hides.
-- [Statistical diagrams](/igcse/mathematics/statistical-diagrams/) — Draw and read displays, then compare distributions with evidence.
-- [Sets and probability](/igcse/mathematics/sets-and-probability/) — Define the possible outcomes before counting favourable ones.
-- [Combined and conditional probability](/igcse/mathematics/combined-and-conditional-probability/) — Decide whether the second event changes what is possible.
+1. [Data and averages](/igcse/mathematics/data-and-averages/) Choose a useful summary and explain what it hides.
+2. [Statistical diagrams](/igcse/mathematics/statistical-diagrams/) Draw and read displays, then compare distributions with evidence.
+3. [Sets and probability](/igcse/mathematics/sets-and-probability/) Define the possible outcomes before counting favourable ones.
+4. [Combined and conditional probability](/igcse/mathematics/combined-and-conditional-probability/) Decide whether the second event changes what is possible.
+{: .course-lessons role="list"}
 
 ## Connect the ideas {#review-route}
 

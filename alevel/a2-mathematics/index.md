@@ -12,22 +12,23 @@ reading_layout: true
 redirect_from:
   - /alevel/a2mathematics/
   - /alevel/a2mathematics/index.html
+course_index:
+  label: "OxfordAQA · MA03 · Pure Mathematics"
+  start: "Start MA03"
+  links:
+    - text: "Mixed review"
+      url: "#mixed-review"
+    - text: "Reference"
+      url: "/alevel/a2-mathematics/quick-reference/"
 ---
-
-[All A2 Mathematics units](/alevel/a2-mathematics-overview/)
-{:.lesson-meta}
-
-This is MA03, the Pure Mathematics unit of A2 Mathematics. Each lesson explains the idea, shows a complete example, then lets you try. If a word or step is unfamiliar, follow its recovery link and return when you are ready.
-{: .lesson-lead}
 
 ## Start Here {#start-here}
 
-Start with [Functions](/alevel/a2-mathematics/functions/) and follow the topics below. You do not need to understand every term in the list yet: the lessons explain them as you go. If a step in an example is unclear, pause and use the recovery link on that page. When revising, try the questions first, read the explanation for any error, then close it and try a new retry question.
+Start with functions and follow the four groups below. Use the lesson links to revisit a missing step. For revision, try a problem unaided, check your reasoning, then close the solution and try a new problem.
+{: .course-guide}
 
-- **Learn:** follow the four groups below.
-- **Connect:** attempt the [course tasks](#mixed-review) after the relevant lessons.
-- **Return later:** revisit [return tasks](#later-review) after studying other topics.
-{: .lesson-routes}
+Try the [mixed tasks](#mixed-review) after the relevant topics, then revisit the [return tasks](#later-review) after other lessons.
+{: .course-guide}
 
 <span id="study-a-topic"></span>
 <span id="partial-fractions"></span>
@@ -37,34 +38,38 @@ Start with [Functions](/alevel/a2-mathematics/functions/) and follow the topics 
 
 ## Algebra and Functions
 
-1. <span id="p21-algebra-and-functions"></span>**[Functions](/alevel/a2-mathematics/functions/)** — Find which inputs are allowed and which outputs they give; then use two functions in order and learn to undo them.
-2. **[Modulus Functions and Transformations](/alevel/a2-mathematics/modulus-and-transformations/)** — Understand absolute value as distance from zero, move graphs and solve equations.
-3. **[Algebraic Fractions and Algebraic Division](/alevel/a2-mathematics/algebraic-fractions-and-division/)** — Work with fractions containing letters, then understand division and remainders for polynomials.
-4. **[Partial Fractions](/alevel/a2-mathematics/partial-fractions/)** — Split a complicated fraction into simpler ones for calculation or integration.
-5. <span id="p22-sequences-and-series"></span>**[Binomial Series](/alevel/a2-mathematics/binomial-series/)** — Write an expression as a series of powers and decide when it gives a useful estimate.
+1. <span id="p21-algebra-and-functions"></span>[Functions](/alevel/a2-mathematics/functions/) Find which inputs are allowed and which outputs they give; then use two functions in order and learn to undo them.
+2. [Modulus Functions and Transformations](/alevel/a2-mathematics/modulus-and-transformations/) Understand absolute value as distance from zero, move graphs and solve equations.
+3. [Algebraic Fractions and Algebraic Division](/alevel/a2-mathematics/algebraic-fractions-and-division/) Work with fractions containing letters, then understand division and remainders for polynomials.
+4. [Partial Fractions](/alevel/a2-mathematics/partial-fractions/) Split a complicated fraction into simpler ones for calculation or integration.
+5. <span id="p22-sequences-and-series"></span>[Binomial Series](/alevel/a2-mathematics/binomial-series/) Write an expression as a series of powers and decide when it gives a useful estimate.
+{: .course-lessons role="list"}
 
 ## Trigonometry, Exponentials and Logarithms
 
 Use AS trigonometric graphs and exponential laws first; the pages provide recovery links.
 
-- <span id="p24-trigonometry"></span>**[Trigonometric Functions and Formulae](/alevel/a2-mathematics/trigonometric-functions-and-formulae/)** — Explain why two trigonometric expressions are equal, then find all angles in a given interval.
-- <span id="p25-exponentials-and-logarithms"></span>**[Exponential and Logarithmic Functions](/alevel/a2-mathematics/exponential-and-logarithmic-functions/)** — Use logarithms to find unknown exponents and explain how the numbers in a formula affect growth or decay.
+1. <span id="p24-trigonometry"></span>[Trigonometric Functions and Formulae](/alevel/a2-mathematics/trigonometric-functions-and-formulae/) Explain why two trigonometric expressions are equal, then find all angles in a given interval.
+2. <span id="p25-exponentials-and-logarithms"></span>[Exponential and Logarithmic Functions](/alevel/a2-mathematics/exponential-and-logarithmic-functions/) Use logarithms to find unknown exponents and explain how the numbers in a formula affect growth or decay.
+{: .course-lessons role="list"}
 
 ## Calculus
 
 Differentiation asks how fast something changes. Integration adds up changes and can work backwards to find a function. Learn differentiation first, then parametric curves and integration, before solving differential equations.
 
-1. <span id="p26-differentiation"></span>**[Differentiation](/alevel/a2-mathematics/differentiation/)** — Choose a rule by looking at the function, then use its slope to study a curve.
-2. <span id="p23-coordinate-geometry"></span>**[Parametric Equations](/alevel/a2-mathematics/parametric-equations/)** — Use one number to give both coordinates, then connect the two rules to describe a curve.
-3. <span id="p27-integration"></span>**[Integration — Choosing a Method](/alevel/a2-mathematics/integration/)** — Work backwards from differentiation, learn how to choose an integration method and check the answer.
-4. **[Integration — Trigonometric Integrals and Applications](/alevel/a2-mathematics/integration-applications/)** — Rewrite trigonometric expressions so they are easier to integrate, then calculate areas and volumes of rotation.
-5. <span id="p28-differential-equations"></span>**[Differential Equations](/alevel/a2-mathematics/differential-equations/)** — Turn a rule for change into an equation, then find a function that also fits the starting information.
+1. <span id="p26-differentiation"></span>[Differentiation](/alevel/a2-mathematics/differentiation/) Choose a rule by looking at the function, then use its slope to study a curve.
+2. <span id="p23-coordinate-geometry"></span>[Parametric Equations](/alevel/a2-mathematics/parametric-equations/) Use one number to give both coordinates, then connect the two rules to describe a curve.
+3. <span id="p27-integration"></span>[Integration — Choosing a Method](/alevel/a2-mathematics/integration/) Work backwards from differentiation, learn how to choose an integration method and check the answer.
+4. [Integration — Trigonometric Integrals and Applications](/alevel/a2-mathematics/integration-applications/) Rewrite trigonometric expressions so they are easier to integrate, then calculate areas and volumes of rotation.
+5. <span id="p28-differential-equations"></span>[Differential Equations](/alevel/a2-mathematics/differential-equations/) Turn a rule for change into an equation, then find a function that also fits the starting information.
+{: .course-lessons role="list"}
 
 ## Numerical Methods, Vectors and Proof
 
-- <span id="p29-numerical-methods"></span>**[Numerical Methods](/alevel/a2-mathematics/numerical-methods/)** — Use repeated calculations to find approximations and explain how reliable they are.
-- <span id="p210-vectors"></span>**[Vectors](/alevel/a2-mathematics/vectors/)** — Describe points and lines with directed movements, then find intersections, angles and distances.
-- **[Mathematical Proof](/alevel/a2-mathematics/mathematical-proof/)** — Explain why a statement always holds, or use a counterexample to show that it does not.
+1. <span id="p29-numerical-methods"></span>[Numerical Methods](/alevel/a2-mathematics/numerical-methods/) Use repeated calculations to find approximations and explain how reliable they are.
+2. <span id="p210-vectors"></span>[Vectors](/alevel/a2-mathematics/vectors/) Describe points and lines with directed movements, then find intersections, angles and distances.
+3. [Mathematical Proof](/alevel/a2-mathematics/mathematical-proof/) Explain why a statement always holds, or use a counterexample to show that it does not.
+{: .course-lessons role="list"}
 
 ## Connect the Lessons {#mixed-review}
 

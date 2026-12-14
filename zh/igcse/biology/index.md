@@ -9,6 +9,16 @@ lang: zh-CN
 translation_of: /igcse/biology/
 permalink: /zh/igcse/biology/
 toc_headings: h2
+course_index:
+  label: "OxfordAQA · 9201 · 中文目录与英文笔记"
+  start: "阅读第 1 单元英文笔记"
+  hreflang: en
+  url: "/igcse/biology/#-unit-1-organisation"
+  links:
+    - text: "遗传"
+      url: "/igcse/biology/#-unit-5-inheritance"
+    - text: "实验技能"
+      url: "/igcse/biology/#practical-skills-checklist"
 ---
 
 {% assign ui = site.data.ui[page.lang] %}
@@ -26,6 +36,7 @@ toc_headings: h2
 - <span id="-14-plant-tissues-organs-and-systems"></span><a href="/igcse/biology/#-14-plant-tissues-organs-and-systems" hreflang="en">1.4 植物的组织、器官与系统（1.4 Plant tissues, organs and systems）</a>
 - <span id="-15-transport-in-cells"></span><a href="/igcse/biology/#-15-transport-in-cells" hreflang="en">1.5 细胞中的物质运输（1.5 Transport in cells）</a>
 - <span id="-unit-1-quick-check"></span><a href="/igcse/biology/#-unit-1-quick-check" hreflang="en">单元 1：快速自测（Unit 1 Quick Check）</a>
+{: .course-topics role="list"}
 
 <h2 id="-unit-2-bioenergetics">单元 2：生物能量学</h2>
 
@@ -38,6 +49,7 @@ toc_headings: h2
 - <span id="-25-breathing"></span><a href="/igcse/biology/#-25-breathing" hreflang="en">2.5 呼吸过程（2.5 Breathing）</a>
 - <span id="-26-respiration"></span><a href="/igcse/biology/#-26-respiration" hreflang="en">2.6 细胞呼吸（2.6 Respiration）</a>
 - <span id="-unit-2-quick-check"></span><a href="/igcse/biology/#-unit-2-quick-check" hreflang="en">单元 2：快速自测（Unit 2 Quick Check）</a>
+{: .course-topics role="list"}
 
 <h2 id="-unit-3-ecology">单元 3：生态学</h2>
 
@@ -48,6 +60,7 @@ toc_headings: h2
 - <span id="-33-decay-and-the-carbon-cycle"></span><a href="/igcse/biology/#-33-decay-and-the-carbon-cycle" hreflang="en">3.3 分解与碳循环（3.3 Decay and the carbon cycle）</a>
 - <span id="-34-humans-and-their-effects-on-the-environment"></span><a href="/igcse/biology/#-34-humans-and-their-effects-on-the-environment" hreflang="en">3.4 人类及其对环境的影响（3.4 Humans and their effects on the environment）</a>
 - <span id="-unit-3-quick-check"></span><a href="/igcse/biology/#-unit-3-quick-check" hreflang="en">单元 3：快速自测（Unit 3 Quick Check）</a>
+{: .course-topics role="list"}
 
 <h2 id="-unit-4-organisms-interaction-with-the-environment">单元 4：生物与环境的相互作用</h2>
 
@@ -61,6 +74,7 @@ toc_headings: h2
 - <span id="-46-behaviour"></span><a href="/igcse/biology/#-46-behaviour" hreflang="en">4.6 行为（4.6 Behaviour）</a>
 - <span id="-47-infection-and-response"></span><a href="/igcse/biology/#-47-infection-and-response" hreflang="en">4.7 感染与免疫应答（4.7 Infection and response）</a>
 - <span id="-unit-4-quick-check"></span><a href="/igcse/biology/#-unit-4-quick-check" hreflang="en">单元 4：快速自测（Unit 4 Quick Check）</a>
+{: .course-topics role="list"}
 
 <h2 id="-unit-5-inheritance">单元 5：遗传</h2>
 
@@ -70,6 +84,7 @@ toc_headings: h2
 - <span id="-53-genetic-variation"></span><a href="/igcse/biology/#-53-genetic-variation" hreflang="en">5.3 遗传变异（5.3 Genetic variation）</a>
 - <span id="-54-genetic-disorders--55-genetic-manipulation"></span><a href="/igcse/biology/#-54-genetic-disorders--55-genetic-manipulation" hreflang="en">5.4 遗传疾病与 5.5 遗传工程（5.4 Genetic disorders &amp; 5.5 Genetic manipulation）</a>
 - <span id="-unit-5-quick-check"></span><a href="/igcse/biology/#-unit-5-quick-check" hreflang="en">单元 5：快速自测（Unit 5 Quick Check）</a>
+{: .course-topics role="list"}
 
 <h2 id="-unit-6-variation-and-evolution">单元 6：变异与进化</h2>
 
@@ -78,6 +93,7 @@ toc_headings: h2
 - <span id="-61-continuous-and-discontinuous-variation"></span><a href="/igcse/biology/#-61-continuous-and-discontinuous-variation" hreflang="en">6.1 连续变异与不连续变异（6.1 Continuous and discontinuous variation）</a>
 - <span id="-62-natural-selection"></span><a href="/igcse/biology/#-62-natural-selection" hreflang="en">6.2 自然选择（6.2 Natural selection）</a>
 - <span id="-unit-6-quick-check"></span><a href="/igcse/biology/#-unit-6-quick-check" hreflang="en">单元 6：快速自测（Unit 6 Quick Check）</a>
+{: .course-topics role="list"}
 
 <h2 id="practical-skills-checklist">实验技能清单</h2>
 

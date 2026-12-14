@@ -8,30 +8,41 @@ permalink: /alevel/a2-mathematics/statistics/
 reading_layout: true
 study_page: true
 toc_headings: "#start-learning, #learning-route, #mixed-review, #later-review, #reference-notes"
+course_index:
+  label: "OxfordAQA · MA04 · Statistics"
+  start: "Start MA04"
+  links:
+    - text: "Mixed review"
+      url: "#mixed-review"
+    - text: "Notes"
+      url: "#reference-notes"
 ---
-
-[All A2 Mathematics units](/alevel/a2-mathematics-overview/)
-{:.lesson-meta}
 
 ## Start learning {#start-learning}
 
-How many events occur, how long must we wait, and what can a sample tell us? These questions call for different statistical models. We first identify the quantity, then use probability, estimation or testing to make a careful judgment.
+How many events occur? How long is the wait? What can a sample tell us? Identify the quantity before choosing a probability model, an estimate or a test.
+{: .course-guide}
 
-Start with [Poisson counts](/alevel/a2-mathematics/statistics/poisson-distribution/), or choose a topic below if you have the prerequisites. Attempt tasks before opening help; use the specific recovery links and try again. All course-review tasks below are self-written, with no official marks.
+Start with [Poisson counts](/alevel/a2-mathematics/statistics/poisson-distribution/) or choose a familiar topic. Attempt tasks before opening help. Follow the recovery links and retry.
+{: .course-guide}
 
 Prerequisite recovery: [AS probability](/alevel/as-mathematics/probability/#l18-concept) · [random variables](/alevel/as-mathematics/random-variables/#l19-concept) · [binomial models](/alevel/as-mathematics/binomial/#l21-concept) · [integration](/alevel/a2-mathematics/integration/).
+{: .course-guide}
 
 ## Learning route {#learning-route}
 
-1. **[Count events](/alevel/a2-mathematics/statistics/poisson-distribution/)** — Choose an interval, check the assumptions and handle counts or a justified approximation.
-2. **[Probability as area](/alevel/a2-mathematics/statistics/continuous-random-variables/)** — Read density and cumulative probability, then calculate averages, spread and transformed quantities.
-3. **[Waiting time](/alevel/a2-mathematics/statistics/exponential-distribution/)** — Connect no arrivals with waiting longer, and find intervals or time cut-offs.
-4. **[The normal model](/alevel/a2-mathematics/statistics/normal-distribution/)** — Use areas and standardisation, work backwards from probabilities and combine independent normal variables.
-5. **[Learn from a sample](/alevel/a2-mathematics/statistics/estimation/)** — Distinguish a measurement from a sample mean, estimate spread and choose exact or approximate sampling models.
-6. **[Test counts and proportions](/alevel/a2-mathematics/statistics/hypothesis-testing/)** — Set hypotheses, choose a tail and check integer critical boundaries before making a contextual decision.
-7. **[Test a population mean](/alevel/a2-mathematics/statistics/mean-tests/)** — Choose a mean test from the population, sample size and variance information, then explain its limits.
+1. [Count events](/alevel/a2-mathematics/statistics/poisson-distribution/) Choose an interval, check the assumptions and handle counts or a justified approximation.
+2. [Probability as area](/alevel/a2-mathematics/statistics/continuous-random-variables/) Read density and cumulative probability, then calculate averages, spread and transformed quantities.
+3. [Waiting time](/alevel/a2-mathematics/statistics/exponential-distribution/) Connect no arrivals with waiting longer, and find intervals or time cut-offs.
+4. [The normal model](/alevel/a2-mathematics/statistics/normal-distribution/) Use areas and standardisation, work backwards from probabilities and combine independent normal variables.
+5. [Learn from a sample](/alevel/a2-mathematics/statistics/estimation/) Distinguish a measurement from a sample mean, estimate spread and choose exact or approximate sampling models.
+6. [Test counts and proportions](/alevel/a2-mathematics/statistics/hypothesis-testing/) Set hypotheses, choose a tail and check integer critical boundaries before making a contextual decision.
+7. [Test a population mean](/alevel/a2-mathematics/statistics/mean-tests/) Choose a mean test from the population, sample size and variance information, then explain its limits.
+{: .course-lessons role="list"}
 
 ## Put the ideas together {#mixed-review}
+
+All course-review tasks below are self-written, with no official marks.
 
 These tasks are not labelled by method. Define the quantity, model and conditions before calculating. Record whether you needed a hint; completion with help is different from independent work.
 
