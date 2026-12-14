@@ -1,22 +1,16 @@
-<!-- _includes/site_header.html -->
-<!-- Site header with logo and title -->
-<!-- Usage: include site_header.html with title="Page Title" subtitle="Page subtitle" parameters -->
-
 {% assign ui = site.data.ui[page.lang] | default: site.data.ui.en %}
+{% if include.home %}
+<header class="container resource-header" role="banner">
+  <div>
+    <h1>{{ include.title }}</h1>
+    <p>{{ include.subtitle }}</p>
+  </div>
+{% else %}
 <header class="container text-center py-3" role="banner">
-  <a href="{% if page.lang == 'zh-CN' %}/zh/{% else %}/{% endif %}" data-ui-aria="home_logo" aria-label="{{ ui.home_logo }}">
-    <img src="{{ '/assets/img/school-logo.svg' | relative_url }}"
-         data-ui-alt="school_logo" alt="{{ ui.school_logo }}"
-         class="img-fluid mb-2"
-         width="120" height="120" loading="eager" decoding="async" fetchpriority="high"
-         style="max-width:120px;height:auto;">
-  </a>
-  <h1 class="fs-2 display-5 mb-1">{{ include.title | default: "A-Level Homepage" }}</h1>
-  {% if include.subtitle %}
-  <p class="lead text-muted fs-6 mb-2">{{ include.subtitle }}</p>
-  {% endif %}
-
-  <button type="button" class="search-wrapper search-launch d-inline-flex align-items-center mt-2 mx-auto px-3 py-2"
+  <h1 class="fs-2 mb-1">{{ include.title }}</h1>
+  {% if include.subtitle %}<p class="text-muted mb-2">{{ include.subtitle }}</p>{% endif %}
+{% endif %}
+  <button type="button" class="search-wrapper search-launch d-inline-flex align-items-center px-3 py-2"
           data-open-search aria-controls="siteSearchDialog" aria-haspopup="dialog" hidden>
     <i class="bi bi-search me-2" aria-hidden="true"></i>
     <span class="flex-grow-1 text-start" data-ui="search_topics">{{ ui.search_topics }}</span>

@@ -83,7 +83,15 @@ expanded(false);
 assert.equal(document.activeElement, toggle, 'Escape restores focus to the opener');
 assert.equal(document.body.style.overflow, '');
 
+const current = new Element();
+current.setAttribute('aria-current', 'location');
+current.getClientRects = () => [{}];
+current.scrollIntoView = options => { current.position = options.block; };
+toc.querySelectorAll = () => [hiddenLink, firstLink, current];
 toggle.dispatchEvent(new Event('click'));
+assert.equal(document.activeElement, current, 'Reopen a long drawer at the current lesson section');
+assert.equal(current.position, 'nearest');
+toc.querySelectorAll = () => [hiddenLink, firstLink];
 const outside = new Element();
 outside.focus();
 // Dispatch with an outside target to represent Tab leaving the drawer.
@@ -149,7 +157,7 @@ for (const skip of [true, false]) {
   let prevented = false, scrolled = false;
   const link = { classList: { contains: () => skip }, getAttribute: () => '#content-container', hasAttribute: () => false };
   const smoothScroll = vm.runInNewContext(`(${smoothComponent})`, {
-    document: { getElementById: () => ({}) },
+    document: { getElementById: () => ({ focus() {} }) },
     history: { pushState() {} },
     utils: { smoothScrollTo() { scrolled = true; } }
   });

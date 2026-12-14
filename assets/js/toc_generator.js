@@ -43,7 +43,7 @@ function generateTOC() {
 
   let isProgrammaticScroll = false;
   let currentActiveId = null;
-  let lastSyncAt = 0;
+  let syncPending = false;
 
   tocContent.addEventListener("click", (event) => {
     if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -80,20 +80,17 @@ function generateTOC() {
 
   }, { signal });
 
+  // Keep the final scroll after fonts and equations settle at a deep link.
   window.addEventListener("scroll", () => {
-    if (isProgrammaticScroll) return;
-
-    const now = Date.now();
-    if (now - lastSyncAt < 80) return;
-    lastSyncAt = now;
-
-    const activeHeading = findActiveHeading(headings);
-    if (!activeHeading) return;
-
-    const activeLink = tocLinkMap.get(activeHeading.id);
-    if (activeLink) {
-      setActiveLink(activeLink, true);
-    }
+    if (isProgrammaticScroll || syncPending) return;
+    syncPending = true;
+    window.requestAnimationFrame(() => {
+      syncPending = false;
+      if (signal.aborted || isProgrammaticScroll) return;
+      const activeHeading = findActiveHeading(headings);
+      const activeLink = tocLinkMap.get(activeHeading.id);
+      if (activeLink) setActiveLink(activeLink, true);
+    });
   }, { passive: true, signal });
 
   currentActiveId = setActiveFromHashOrTop(headings, tocLinkMap);
@@ -352,9 +349,12 @@ function toggleTOC(show, focusOnOpen = true) {
       document.body.style.overflow = "hidden";
       document.body.classList.add("toc-open");
       if (focusOnOpen && !wasOpen) {
-        const firstLink = Array.from(toc.querySelectorAll("a[data-toc-link]"))
-          .find(link => link.getClientRects().length > 0);
-        (firstLink || document.getElementById("tocSearch") || tocToggle).focus({ preventScroll: true });
+        const links = Array.from(toc.querySelectorAll("a[data-toc-link]"));
+        const visibleLink = link => link.getClientRects().length > 0;
+        const current = links.find(link => link.getAttribute("aria-current") === "location" && visibleLink(link));
+        const target = current || links.find(visibleLink) || document.getElementById("tocSearch") || tocToggle;
+        target.focus({ preventScroll: true });
+        current?.scrollIntoView({ block: "nearest", behavior: "instant" });
       }
     }
   } else {

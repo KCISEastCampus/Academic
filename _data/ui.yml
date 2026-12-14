@@ -1,5 +1,5 @@
 en:
-  site_title: A-level Homepage
+  site_title: KCISEC Academic
   home: Home
   timetable: Timetable
   student_council: Student Council
@@ -48,24 +48,25 @@ en:
   copy_clipboard: Copy to clipboard
   guide_contents: Contents for this page
   home_logo: Homepage
-  search_topics: Search topics...
+  search_topics: Search topics or unit codes…
   search: Search
   close_search: Close search
-  search_language: 'Search language:'
+  search_language: Search in English or Chinese by topic or unit code.
   search_loading: Searching…
-  search_count: '%count% results. Use the arrow keys or Tab to browse.'
+  search_count: 'Results: %count%. Use the arrow keys or Tab to browse.'
   search_error: Search is unavailable. Please try again.
   browse_courses: Browse courses
   school_logo: KangChiao International School East Campus Logo
-  homepage_title: A-level Homepage
-  homepage_subtitle: A platform for A-level Students in KCISEC
+  jump_to: Jump to
+  homepage_title: Study resources
+  homepage_subtitle: A-level and IGCSE lessons in English and Chinese
   skip_content: Skip to main content
   admissions_notes: TMUA & ESAT mathematics and physics notes
   admissions_description: University admissions mathematics & physics notes
   student_council_description: Student organization and activities
   contributors_title: Meet our contributors
   contributors_description: Meet the team behind these resources
-  alevel_description: OxfordAQA International A level
+  alevel_description: OxfordAQA International A-level
   igcse_description: OxfordAQA International GCSE
   alevel_badge: Advanced Level
   igcse_badge: GCSE Level
@@ -128,7 +129,7 @@ en:
   sc_tags: {"Administrative": "Administrative", "Academic": "Academic", "Events": "Events", "Publicity": "Publicity"}
   sc_legacy_intro: "This page honors the first session of the A-level Student Council"
 zh-CN:
-  site_title: A-level 学习资源
+  site_title: KCISEC Academic
   home: 首页
   timetable: 考试时间表
   student_council: 学生会
@@ -177,25 +178,26 @@ zh-CN:
   copy_clipboard: 复制到剪贴板
   guide_contents: 本页目录
   home_logo: 首页
-  search_topics: 搜索主题…
+  search_topics: 搜索知识点或单元代码…
   search: 搜索
   close_search: 关闭搜索
-  search_language: 搜索语言：
+  search_language: 可用中英文关键词或单元代码搜索。
   search_loading: 正在搜索…
   search_count: '找到 %count% 条结果。使用方向键或 Tab 浏览。'
   search_error: 搜索暂时不可用，请重试。
   browse_courses: 按课程阶段浏览
   school_logo: 昆山康桥学校校徽
-  homepage_title: A-level 学习资源
-  homepage_subtitle: 昆山康桥学校 A-Level 与 IGCSE 学习资源
+  jump_to: 快速跳转
+  homepage_title: 学习资源
+  homepage_subtitle: 昆山康桥学校 A-level 与 IGCSE 双语课程
   skip_content: 跳到主要内容
   admissions_notes: TMUA 与 ESAT 数学及物理笔记
   admissions_description: 大学入学考试数学与物理笔记
   student_council_description: 学生组织与校园活动
   contributors_title: 认识贡献者
   contributors_description: 认识参与建设这些资源的同学
-  alevel_description: OxfordAQA 国际 A-Level 学习资源
-  igcse_description: OxfordAQA 国际 GCSE 学习资源
+  alevel_description: OxfordAQA 国际 A-level
+  igcse_description: OxfordAQA 国际 GCSE
   alevel_badge: A-Level 课程
   igcse_badge: GCSE 课程
   study_materials: 学习资料

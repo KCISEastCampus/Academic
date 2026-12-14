@@ -13,6 +13,8 @@ function harness() {
   const tocClicks = [];
   const scrolls = [];
   const historyCalls = [];
+  const frames = [];
+  let scrollListener;
   let reduced = false;
   const document = {
     readyState: 'complete', activeElement: null,
@@ -26,7 +28,7 @@ function harness() {
   function heading(id, top) {
     const attributes = new Map();
     return {
-      id, tagName: 'H2', textContent: id,
+      id, tabIndex: -1, tagName: 'H2', textContent: id,
       getBoundingClientRect: () => ({ top }),
       hasAttribute: key => attributes.has(key),
       setAttribute: (key, value) => attributes.set(key, value),
@@ -41,6 +43,7 @@ function harness() {
     const values = { href: '#' + id, ...attributes };
     const item = { classList: classes(), parentElement: null };
     return {
+      getBoundingClientRect: () => ({ top: 100, bottom: 130 }),
       classList: classes(), target: values.target || '', href: 'https://example.test/#' + id,
       getAttribute: key => values[key] ?? null,
       hasAttribute: key => Object.hasOwn(values, key),
@@ -57,12 +60,15 @@ function harness() {
   const content = { dataset: {}, querySelectorAll: () => [first, chapter] };
   const toc = {
     contains: () => false, querySelectorAll: () => links,
+    getBoundingClientRect: () => ({ top: 0, bottom: 600 }),
     addEventListener(type, handler) { if (type === 'click') tocClicks.push(handler); }
   };
   const window = {
     location: { pathname: '/', search: '', hash: '' }, innerWidth: 1280,
     pageYOffset: 30, IntersectionObserver: function() {},
-    matchMedia: () => ({ matches: reduced }), addEventListener() {},
+    matchMedia: () => ({ matches: reduced }),
+    addEventListener(type, handler) { if (type === 'scroll') scrollListener = handler; },
+    requestAnimationFrame(handler) { frames.push(handler); },
     scrollTo: options => scrolls.push({ kind: 'window', ...options })
   };
   const context = vm.createContext({
@@ -84,7 +90,19 @@ function harness() {
     clicks.forEach(handler => handler(event));
     return event;
   }
-  return { activate, link, links, chapter, document, scrolls, historyCalls, setReduced: value => { reduced = value; } };
+  return { activate, link, links, chapter, document, scrolls, historyCalls,
+    scroll: () => scrollListener(), frame: () => frames.shift()(),
+    setReduced: value => { reduced = value; } };
+}
+
+{
+  const h = harness();
+  h.scroll();
+  h.frame();
+  h.chapter.getBoundingClientRect = () => ({ top: 80 });
+  h.scroll();
+  h.frame();
+  assert.equal(h.links[1].getAttribute('aria-current'), 'location', 'Final fragment scroll updates the contents highlight');
 }
 
 for (const reduced of [false, true]) {
@@ -113,6 +131,14 @@ for (const reduced of [false, true]) {
   assert.equal(regular.scrolls[0].top, 450, 'Keep existing 80px sticky-header offset');
   assert.equal(regular.historyCalls.length, 1);
   assert.equal(regular.historyCalls[0][0], 'push');
+  assert.equal(regular.document.activeElement, regular.chapter);
+  assert.equal(regular.chapter.getAttribute('tabindex'), '-1');
+  assert.equal(regular.chapter.focusOptions.preventScroll, true);
+
+  const focusable = harness();
+  focusable.chapter.tabIndex = 0;
+  focusable.activate(focusable.link());
+  assert.equal(focusable.chapter.hasAttribute('tabindex'), false, 'Preserve native Tab order');
 }
 
 for (const inToc of [false, true]) {

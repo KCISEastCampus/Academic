@@ -51,6 +51,11 @@ defaults:
       path: "admin"
     values:
       sitemap: false
+      search_exclude: true
+  - scope:
+      path: "docs"
+    values:
+      search_exclude: true
   - scope:
       path: "docs/agents"
     values:
@@ -59,6 +64,7 @@ defaults:
       path: "tests"
     values:
       sitemap: false
+      search_exclude: true
   - scope:
       path: "student-council/news"
     values:

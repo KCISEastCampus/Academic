@@ -74,6 +74,7 @@ for (const [asset, pages] of [
   ['assets/css/tmua-notes.css', [tmuaLanding, tmuaChapter]],
   ['assets/css/exam-timetable.css', [home, timetable]],
   ['assets/js/search.js', [home, lesson, tmuaChapter, timetable]],
+  ['assets/js/interactive_effects.js', [home, lesson, tmuaChapter, timetable]],
   ['assets/js/toc_generator.js', [lesson, tmuaLanding, tmuaChapter]],
   ['assets/js/exam_timetable.js', [timetable]]
 ]) {

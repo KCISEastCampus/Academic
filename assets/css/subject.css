@@ -1401,6 +1401,18 @@ html[data-bs-theme="dark"] {
   letter-spacing: 0 !important;
 }
 
+@media (max-width: 1299px) {
+  .toc-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .toc-title-row .contents-list { margin-bottom: 0 !important; }
+}
+
 .table-of-contents .contents-list::before {
   content: none !important;
 }
@@ -1563,6 +1575,9 @@ body.scheme-a2 .toc-match {
 }
 
 @media (max-width: 1024px) {
+  /* Locking scroll for the drawer must not reflow a long lesson. */
+  html { scrollbar-gutter: stable; }
+
   body.toc-open::after {
     content: "";
     position: fixed;

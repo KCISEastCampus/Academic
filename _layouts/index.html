@@ -17,12 +17,13 @@ layout: none
 <body class="home-page">
   <a class="skip-link" href="#main-content" data-ui="skip_content">{{ ui.skip_content }}</a>
   {% include nav.html %}
-  {% include site_header.html
+  {% include site_header.html home=true
      title=ui.homepage_title
      subtitle=ui.homepage_subtitle %}
 
   <main id="main-content" class="container" tabindex="-1">
     <nav class="course-shortcuts" data-ui-aria="browse_courses" aria-label="{{ ui.browse_courses }}">
+      <span class="shortcut-label" data-ui="jump_to">{{ ui.jump_to }}</span>
       <a href="#as-courses">AS</a>
       <a href="#a2-courses">A2</a>
       <a href="#igcse-courses">IGCSE</a>
@@ -34,7 +35,7 @@ layout: none
         <div class="header-content">
           <h2 class="section-title">
             <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
-            A-Level
+            A-level
           </h2>
           <p class="section-subtitle" data-ui="alevel_description">{{ ui.alevel_description }}</p>
         </div>
