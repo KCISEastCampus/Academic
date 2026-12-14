@@ -7,8 +7,8 @@ layout: none
 <head>
   {% include head.html %}
   <meta data-pagefind-meta="title[content]" content="{{ page.title | escape }}">
-  <link rel="stylesheet" href="/assets/css/student_council.css">
-  <script defer src="/assets/js/council-portal.js"></script>
+  <link rel="stylesheet" href="/assets/css/student_council.css?v={{ site.data.frontend_asset_versions['assets/css/student_council.css'] }}">
+  <script defer src="/assets/js/council-portal.js?v={{ site.data.frontend_asset_versions['assets/js/council-portal.js'] }}"></script>
 </head>
 <body class="sc-site">
   <a class="skip-link sr-only-focusable" href="#main-content">{{ ui.skip_content }}</a>

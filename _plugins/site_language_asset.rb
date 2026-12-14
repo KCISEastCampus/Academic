@@ -14,6 +14,8 @@ Jekyll::Hooks.register :site, :pre_render do |site, payload|
     assets/css/course-navigation.css
     assets/css/tmua-notes.css
     assets/css/exam-timetable.css
+    assets/css/student_council.css
+    assets/js/council-portal.js
     assets/js/search.js
     assets/js/interactive_effects.js
     assets/js/toc_generator.js

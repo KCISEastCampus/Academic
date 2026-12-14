@@ -2,8 +2,13 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const { createHash } = require('node:crypto');
 const root = path.resolve(__dirname, '..');
 const site = path.join(root, '_site');
+const versionedAssets = ['/assets/css/student_council.css', '/assets/js/council-portal.js'].map(file => {
+  const hash = createHash('sha256').update(fs.readFileSync(path.join(site, file))).digest('hex').slice(0, 16);
+  return file + '?v=' + hash;
+});
 const readPage = url => fs.readFileSync(path.join(site, url, 'index.html'), 'utf8');
 const searchIndex = JSON.parse(fs.readFileSync(path.join(site, 'assets/search.json'), 'utf8'));
 const matches = (html, regex) => [...html.matchAll(regex)].map(match => match[1].trim());
@@ -30,7 +35,7 @@ for (const prefix of ['', '/zh']) {
     assert(html.includes(`hreflang="${prefix ? 'en' : 'zh-CN'}" href="https://academic.kcisec.site${alternate}"`), `${url}: reciprocal language metadata`);
     assert(html.includes(`href="${prefix}/student-council/"`), `${url}: static council navigation`);
     assert.equal((html.match(/<h1\b/g) || []).length, 1, url + ': single title');
-    assert(html.includes('/assets/js/council-portal.js'), url + ': council behaviour');
+    for (const asset of versionedAssets) assert(html.includes(asset), url + ': current asset ' + asset);
     const tabs = html.match(/<nav class="sc-tabs"[\s\S]*?<\/nav>/)[0];
     assert.equal((tabs.match(/aria-current=/g) || []).length, 1, url + ': selected section');
     assert(html.includes('id="search-empty-links"'), url + ': next steps after an empty search');

@@ -10,7 +10,7 @@ npx pagefind --site _site
 node scripts/council-feedback/preview.mjs
 ```
 
-- 打开 [中文版](http://127.0.0.1:4317/zh/student-council/) 或 [English](http://127.0.0.1:4317/student-council/)，按 Ctrl+C 退出。
+- 中文版在 `http://127.0.0.1:4317/zh/student-council/`，英文版在 `http://127.0.0.1:4317/student-council/`。按 Ctrl+C 退出。
 - 预览服务只监听本机。意见箱在内存数据库中运行，重启清空。不要填写真实学生信息。
 - 本地预览通过 curl 读取现有 Academic Forum 的公开状态，提问按钮会打开正式问卷。做界面测试时不要提交正式问卷。
 
