@@ -45,7 +45,11 @@ function generateTOC() {
   let currentActiveId = null;
   let syncPending = false;
 
-  tocContent.addEventListener("click", (event) => {
+  renderLessonJumps(contentContainer, headings);
+  tocContent.addEventListener("click", navigateOutline, { signal });
+  document.querySelector(".toc-jumps")?.addEventListener("click", navigateOutline, { signal });
+
+  function navigateOutline(event) {
     if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const collapseBtn = event.target.closest(".toc-collapse");
     if (collapseBtn) {
@@ -54,7 +58,8 @@ function generateTOC() {
       return;
     }
 
-    const link = event.target.closest("a[data-toc-link]");
+    const link = event.target.closest("a[data-toc-link], a[data-toc-jump]");
+    const jump = link?.getAttribute("data-toc-jump");
     if (!link || link.hasAttribute('download') ||
         (link.target && link.target.toLowerCase() !== '_self')) return;
 
@@ -63,13 +68,15 @@ function generateTOC() {
     if (!targetElement) return;
     event.preventDefault();
 
+    if (jump && document.getElementById("tocSearch")?.value) document.getElementById("tocSearchClear")?.click();
     if (window.innerWidth <= 1024) toggleTOC(false);
 
     isProgrammaticScroll = true;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     targetElement.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
     history.replaceState(null, "", `#${targetId}`);
-    setActiveLink(link, false);
+    const activeLink = jump ? tocLinkMap.get(jump) : link;
+    if (activeLink) setActiveLink(activeLink, false);
 
     if (!targetElement.hasAttribute("tabindex")) targetElement.setAttribute("tabindex", "-1");
     targetElement.focus({ preventScroll: true });
@@ -77,8 +84,7 @@ function generateTOC() {
     setTimeout(() => {
       isProgrammaticScroll = false;
     }, 700);
-
-  }, { signal });
+  }
 
   // Keep the final scroll after fonts and equations settle at a deep link.
   window.addEventListener("scroll", () => {
@@ -137,6 +143,41 @@ function generateTOC() {
       behavior: "auto"
     });
   }
+}
+
+// A compact outline may omit a task heading (for example AS Maths uses h2).
+// Jump to the actual task while highlighting its enclosing outline section.
+function renderLessonJumps(content, outline) {
+  const shortcuts = document.querySelector(".toc-jumps");
+  if (!shortcuts) return;
+
+  const cn = document.documentElement.lang === "zh-CN";
+  const headings = Array.from(content.querySelectorAll("h2[id], h3[id], h4[id]"))
+    .filter(h => !h.closest("details, [hidden]"));
+  // Prefer a dedicated exercise section to the first check within a lesson.
+  const practice = /^(practice|independent-practice|independent|independent-design|mixed-tasks|mixed-a|l\d+-independent(?:-start)?)$/;
+  const check = /^(?!(entry|after|later|retry|review)-)(check-[\w-]+|[\w-]+-(check|task))$/;
+  const destinations = [
+    [practice, "Practice", "练习", check],
+    [/^((diagnose-and-|repair-and-)?retry|retry-[\w-]+|l\d+-retry)$/, "Retry", "重试"],
+    [/^quick-reference$/, "Reference", "速查"],
+    [/^(later-review|later-check|l\d+-later(?:-task)?)$/, "Review", "回顾"]
+  ];
+  shortcuts.replaceChildren();
+  for (const [match, en, zh, fallback] of destinations) {
+    const heading = headings.find(h => match.test(h.id)) || (fallback && headings.find(h => fallback.test(h.id)));
+    if (!heading) continue;
+    const link = document.createElement("a");
+    link.href = "#" + heading.id;
+    const section = outline.findLast(h => h === heading ||
+      (h.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING));
+    link.dataset.tocJump = section?.id || heading.id;
+    link.textContent = cn ? zh : en;
+    link.title = heading.textContent.trim();
+    shortcuts.append(link);
+    if (shortcuts.childElementCount === 3) break;
+  }
+  shortcuts.hidden = !shortcuts.childElementCount;
 }
 
 function buildTOCTree(headings) {

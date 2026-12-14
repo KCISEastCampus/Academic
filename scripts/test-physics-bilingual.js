@@ -2,7 +2,9 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const slugs = ['index', 'circular-motion', 'simple-harmonic-motion', 'gravitational-fields-and-satellites', 'electric-fields', 'capacitance', 'capacitor-charge-and-discharge', 'radioactive-decay', 'magnetic-fields-and-moving-charges', 'electromagnetic-induction', 'alternating-current', 'transformers-and-power-transmission', 'quick-reference', 'thermal-physics', 'nuclear-radius', 'mass-and-binding-energy'];
+const ph03 = ['circular-motion', 'simple-harmonic-motion', 'gravitational-fields-and-satellites', 'electric-fields', 'capacitance', 'capacitor-charge-and-discharge', 'radioactive-decay', 'magnetic-fields-and-moving-charges', 'electromagnetic-induction', 'alternating-current', 'transformers-and-power-transmission'];
+const ph04 = ['thermal-physics', 'nuclear-radius', 'mass-and-binding-energy'];
+const slugs = ['index', ...ph03, 'quick-reference', ...ph04];
 const math = /\$\$[\s\S]*?\$\$|\$[^$\n]+\$/g;
 const read = file => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 const ids = html => [...html.matchAll(/<h[1-4]\b[^>]*id="([^"]+)"/g)].map(m => m[1]);
@@ -16,6 +18,26 @@ for (const slug of slugs) {
   assert.match(zhHtml, /<html[^>]*lang="zh-CN"/);
   assert.match(zhHtml, /hreflang="en"/); assert.match(enHtml, /hreflang="zh-CN"/);
   assert(zhHtml.includes(`href="${url}"`) && enHtml.includes(`href="/zh${url}"`), slug + ': language switches');
+  if (slug === 'index') {
+    const bookmarks = html => Array.from(html.matchAll(/<span id="([^"]+)"/g), m => m[1]);
+    assert.deepEqual(bookmarks(zhHtml), bookmarks(enHtml), "Preserve PH03 bookmarks across languages");
+    const links = html => Array.from(html.matchAll(/<a\b[^>]*href="([^"]+)"/g), m => m[1]);
+    for (const [html, prefix] of [[enHtml, ''], [zhHtml, '/zh']]) {
+      const course = prefix + url;
+      const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+      const shortcuts = main.split('<h2')[0].match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/);
+      assert(shortcuts, course + ': shortcuts before lesson lists');
+      assert.deepEqual(links(shortcuts[1]), [course + ph03[0] + '/', '#ph04-thermal-physics', course + 'quick-reference/']);
+      assert.deepEqual(ids(main), ['start-learning', 'ph03-topics', 'ph04-thermal-physics', 'course-reference']);
+      assert(main.includes(`href="${prefix}/alevel/as-physics/"`), course + ': localized prerequisites');
+      for (const [id, lessons] of [['start-learning', ph03], ['ph04-thermal-physics', ph04]]) {
+        const section = main.split(`id="${id}"`)[1].split('<h2')[0];
+        const list = section.match(/<ol\b[^>]*>([\s\S]*?)<\/ol>/);
+        assert(list, course + id + ': ordered lessons');
+        assert.deepEqual(links(list[1]), lessons.map(name => course + name + '/'), course + id + ': lesson route');
+      }
+    }
+  }
   assert.deepEqual(zh.match(math), en.match(math), slug + ': formulas');
   assert.deepEqual(ids(zhHtml), ids(enHtml), slug + ': heading anchors');
   assert.equal((zh.match(/<details/g) || []).length, (en.match(/<details/g) || []).length, slug + ': disclosures');

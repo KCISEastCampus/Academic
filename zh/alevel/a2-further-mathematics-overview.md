@@ -10,6 +10,15 @@ study_page: true
 toc_headings: h2
 search_section: "A2 高等数学"
 translation_of: /alevel/a2-further-mathematics-overview/
+course_index:
+  label: "OxfordAQA · FM03 / FM04"
+  start: "FM03 高等纯数学"
+  url: "/zh/alevel/a2-further-mathematics/"
+  links:
+    - text: "FM04 高等统计"
+      url: "/zh/alevel/a2-further-mathematics/statistics/"
+    - text: "先修要求"
+      url: "#prerequisites"
 ---
 
 在下面选择单元。纯数学、统计学与力学是同一学科下并列的部分，统计和力学不是纯数的子章节。每个已提供单元都有自己的起点、练习与回顾路线。

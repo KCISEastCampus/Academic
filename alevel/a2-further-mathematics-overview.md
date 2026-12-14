@@ -9,6 +9,15 @@ reading_layout: true
 study_page: true
 toc_headings: h2
 search_section: "A2 Further Mathematics"
+course_index:
+  label: "OxfordAQA · FM03 / FM04"
+  start: "FM03 · Pure"
+  url: "/alevel/a2-further-mathematics/"
+  links:
+    - text: "FM04 · Stats"
+      url: "/alevel/a2-further-mathematics/statistics/"
+    - text: "Prerequisites"
+      url: "#prerequisites"
 ---
 
 Choose a unit below. Pure mathematics, statistics and mechanics are parallel parts of the subject; statistics and mechanics are not subsections of the pure course. Each available unit has its own starting point, practice and review route.

@@ -83,6 +83,7 @@ for (const file of ['docs/universal_math_guide.html', 'tests/test.html']) {
 for (const prefix of ['', '/zh']) {
   const unit = index.find(item => item.url === prefix + '/alevel/a2-physics/');
   const heat = index.find(item => item.url === prefix + '/alevel/a2-physics/thermal-physics/');
+  assert.deepEqual(unit.topics['start-learning'].terms, [['PH03']]);
   assert.deepEqual(unit.topics['ph04-thermal-physics'].terms, [['PH04']]);
   assert.equal(heat.unit, 'PH04');
   assert(heat.topics['specific-heat-and-latent-heat'].terms.some(([zh, en]) => zh === '比热容' && en === 'specific heat capacity'));

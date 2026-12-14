@@ -9,80 +9,96 @@ permalink: /alevel/a2-further-mathematics/
 toc_headings: "#start-here, #course-outline, #mixed-review, #later-review"
 reading_layout: true
 study_page: true
+course_index:
+  label: "OxfordAQA 9665 · FM03 · FP2"
+  start: "Start FM03"
+  links:
+    - text: "Outline"
+      url: "#course-outline"
+    - text: "Mixed review"
+      url: "#mixed-review"
 ---
-
-[All A2 Further Mathematics units](/alevel/a2-further-mathematics-overview/)
-{:.lesson-meta}
-
-OxfordAQA 9665 · A2 Further Pure Mathematics · FP2 / FM03. The lessons follow the textbook’s A2 Pure chapters 17–28 in book order. Each lesson starts by explaining what the new idea means, then shows how to use it. Start with roots and polynomials, or return to the [mixed tasks](#mixed-review) if you have already studied the topics.
 
 ## Start Here
 
-The twelve chapters below are the A2 Pure part of the textbook, in book order. Section numbers and page ranges are printed book pages.
+Follow textbook chapters 17–28. Each lesson introduces the concept, then shows how to apply it. Sections and page ranges refer to the printed book.
+{: .course-guide}
 
 ### Chapter 17: Roots and Polynomials {#chapter-17-roots-and-polynomials}
 *17.1–17.2 · pp. 198–206*
 
-[Roots and Polynomials](/alevel/a2-further-mathematics/roots-and-polynomials/) — Use roots and coefficients, find complex roots and decide how many roots are real.
+1. [Roots and Polynomials](/alevel/a2-further-mathematics/roots-and-polynomials/) Use roots and coefficients, find complex roots and decide how many roots are real.
+{: .course-lessons role="list"}
 
 ### Chapter 18: Proof by Induction and Finite Series {#chapter-18-proof-by-induction-and-finite-series}
 *18.1–18.2 · pp. 208–217*
 
-- [Proof by Induction](/alevel/a2-further-mathematics/proof-by-induction/) (18.1) — Prove statements about series, sequences, divisibility, powers and derivatives.
-- [Finite Series](/alevel/a2-further-mathematics/finite-series/) (18.2) — Use partial fractions and differencing to find exact sums.
+1. [Proof by Induction](/alevel/a2-further-mathematics/proof-by-induction/) (18.1) — Prove statements about series, sequences, divisibility, powers and derivatives.
+2. [Finite Series](/alevel/a2-further-mathematics/finite-series/) (18.2) — Use partial fractions and differencing to find exact sums.
+{: .course-lessons role="list"}
 
 ### Chapter 19: Series and Limits {#chapter-19-series-and-limits}
 *19.1–19.4 · pp. 220–231*
 
-[Series and Limits](/alevel/a2-further-mathematics/series-and-limits/) — Expand functions, find limits and evaluate improper integrals.
+1. [Series and Limits](/alevel/a2-further-mathematics/series-and-limits/) Expand functions, find limits and evaluate improper integrals.
+{: .course-lessons role="list"}
 
 ### Chapter 20: De Moivre's Theorem {#chapter-20-de-moivres-theorem}
 *20.1–20.3 · pp. 234–253*
 
-[De Moivre's Theorem](/alevel/a2-further-mathematics/de-moivres-theorem/) — Find complex powers and roots, derive trigonometric identities and use them in integration.
+1. [De Moivre's Theorem](/alevel/a2-further-mathematics/de-moivres-theorem/) Find complex powers and roots, derive trigonometric identities and use them in integration.
+{: .course-lessons role="list"}
 
 ### Chapter 21: Polar Coordinates {#chapter-21-polar-coordinates}
 *21.1–21.3 · pp. 256–267*
 
-[Polar Coordinates](/alevel/a2-further-mathematics/polar-coordinates/) — Convert coordinates, sketch curves and calculate areas with the correct angular limits.
+1. [Polar Coordinates](/alevel/a2-further-mathematics/polar-coordinates/) Convert coordinates, sketch curves and calculate areas with the correct angular limits.
+{: .course-lessons role="list"}
 
 ### Chapter 22: The Calculus of Inverse Trigonometric Functions {#chapter-22-the-calculus-of-inverse-trigonometric-functions}
 *22.1–22.2 · pp. 270–281*
 
-[Calculus of Inverse Trigonometric Functions](/alevel/a2-further-mathematics/inverse-trigonometric-functions/) — Choose principal values, differentiate inverse functions and find exact integrals.
+1. [Calculus of Inverse Trigonometric Functions](/alevel/a2-further-mathematics/inverse-trigonometric-functions/) Choose principal values, differentiate inverse functions and find exact integrals.
+{: .course-lessons role="list"}
 
 ### Chapter 23: Arc Length and Area of Surface of Revolution {#chapter-23-arc-length-and-area-of-surface-of-revolution}
 *23.1–23.2 · pp. 282–287*
 
-[Arc Length and Surface Area](/alevel/a2-further-mathematics/arc-length-and-surface-area/) — Find curve lengths and curved surface areas from Cartesian or parametric equations.
+1. [Arc Length and Surface Area](/alevel/a2-further-mathematics/arc-length-and-surface-area/) Find curve lengths and curved surface areas from Cartesian or parametric equations.
+{: .course-lessons role="list"}
 
 ### Chapter 24: Hyperbolic Functions {#chapter-24-hyperbolic-functions}
 *24.1–24.3 · pp. 288–305*
 
-[Hyperbolic Functions](/alevel/a2-further-mathematics/hyperbolic-functions/) — Use exponential definitions, prove identities and apply inverse functions in calculus.
+1. [Hyperbolic Functions](/alevel/a2-further-mathematics/hyperbolic-functions/) Use exponential definitions, prove identities and apply inverse functions in calculus.
+{: .course-lessons role="list"}
 
 ### Chapter 25: Differential Equations of First and Second Order {#chapter-25-differential-equations-of-first-and-second-order}
 *25.1–25.3 · pp. 306–319*
 
-- [First-order Differential Equations](/alevel/a2-further-mathematics/first-order-differential-equations/) (25.1 and 25.3) — Use an integrating factor or a complementary function and particular integral, then apply the given condition.
-- [Second-order Differential Equations](/alevel/a2-further-mathematics/second-order-differential-equations/) (25.2) — Use the auxiliary equation and a particular integral, then apply initial or boundary conditions.
+1. [First-order Differential Equations](/alevel/a2-further-mathematics/first-order-differential-equations/) (25.1 and 25.3) — Use an integrating factor or a complementary function and particular integral, then apply the given condition.
+2. [Second-order Differential Equations](/alevel/a2-further-mathematics/second-order-differential-equations/) (25.2) — Use the auxiliary equation and a particular integral, then apply initial or boundary conditions.
+{: .course-lessons role="list"}
 
 ### Chapter 26: Vectors and Three-Dimensional Coordinate Geometry {#chapter-26-vectors-and-three-dimensional-coordinate-geometry}
 *26.1–26.6 · pp. 320–344*
 
-- [Vector Products and Coplanarity](/alevel/a2-further-mathematics/vector-products-and-coplanarity/) (26.1–26.2 and 26.6) — Connect perpendicular directions, areas, volumes and coplanarity.
-- [Lines and Planes](/alevel/a2-further-mathematics/lines-and-planes/) (26.3–26.5) — Write the same line or plane in different ways; find where objects meet, and calculate angles and distances.
+1. [Vector Products and Coplanarity](/alevel/a2-further-mathematics/vector-products-and-coplanarity/) (26.1–26.2 and 26.6) — Connect perpendicular directions, areas, volumes and coplanarity.
+2. [Lines and Planes](/alevel/a2-further-mathematics/lines-and-planes/) (26.3–26.5) — Write the same line or plane in different ways; find where objects meet, and calculate angles and distances.
+{: .course-lessons role="list"}
 
 ### Chapter 27: Solutions of Linear Equations {#chapter-27-solutions-of-linear-equations}
 *27.1–27.2 · pp. 346–352*
 
-[Linear Equations and Three Planes](/alevel/a2-further-mathematics/linear-equations/) — Decide whether planes share one point, many points or none, including special parameter values.
+1. [Linear Equations and Three Planes](/alevel/a2-further-mathematics/linear-equations/) Decide whether planes share one point, many points or none, including special parameter values.
+{: .course-lessons role="list"}
 
 ### Chapter 28: Matrix Algebra {#chapter-28-matrix-algebra}
 *28.1–28.3 · pp. 354–368*
 
-- [Matrix Algebra](/alevel/a2-further-mathematics/matrix-algebra/) (28.1–28.2) — Calculate how coordinates change, find when the change can be undone, and identify fixed points and lines mapped onto themselves.
-- [Eigenvalues and Eigenvectors](/alevel/a2-further-mathematics/eigenvalues-and-eigenvectors/) (28.3) — Find vectors that a matrix multiplies by a single number, and explain what that number tells you.
+1. [Matrix Algebra](/alevel/a2-further-mathematics/matrix-algebra/) (28.1–28.2) — Calculate how coordinates change, find when the change can be undone, and identify fixed points and lines mapped onto themselves.
+2. [Eigenvalues and Eigenvectors](/alevel/a2-further-mathematics/eigenvalues-and-eigenvectors/) (28.3) — Find vectors that a matrix multiplies by a single number, and explain what that number tells you.
+{: .course-lessons role="list"}
 
 Follow the chapters in book order, or use a chapter heading to jump to the topic you need. Together the lessons cover all fourteen syllabus topics FP2.1–FP2.14; chapters 18, 25, 26 and 28 need two lessons each.
 

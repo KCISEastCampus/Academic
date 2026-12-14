@@ -10,25 +10,37 @@ translation_of: /alevel/a2-biology/
 permalink: /zh/alevel/a2-biology/
 toc_headings: h2
 study_page: true
+course_index:
+  label: "OxfordAQA 9610 · BL03 / BL04 / BL05"
+  start: "开始学习 BL03"
+  links:
+    - text: "BL04 控制"
+      url: "#paper-4"
+    - text: "BL05 实验技能"
+      url: "#paper-5"
 ---
 
-**OxfordAQA 9610 · BL03–BL05。**按下列顺序选择章节。每章包含概念讲解、示范、练习、提示与解答；独立题先作答，再展开反馈。
+按下列顺序选择章节。每章包含概念讲解、示范、练习、提示与解答；独立题先作答，再展开反馈。
+{: .course-guide}
 
 需要回补基础时，使用[AS 先修桥接](/zh/alevel/a2-biology/prerequisites/)。
+{: .course-guide}
 
 <span id="start"></span>
 
 ## Paper 3：种群与基因 {#paper-3}
 
 先从生态问题出发，用光合作用和呼吸解释生产，再连接物质循环、遗传与进化。
+{: .course-guide}
 
-1. **[生态与种群](/zh/alevel/a2-biology/ecology/)** — 选择抽样方法，解释种群变化，并论证保护决策
-2. **[光合作用](/zh/alevel/a2-biology/photosynthesis/)** — 追踪电子、质子和碳，预测限制因素改变的结果
-3. **[呼吸与测量](/zh/alevel/a2-biology/respiration/)** — 连接各阶段，解释两套呼吸装置并计算速率
-4. **[能量与生产](/zh/alevel/a2-biology/energy-production/)** — 明确效率分母，权衡农业生产的收益与代价
-5. **[物质循环](/zh/alevel/a2-biology/nutrient-cycles/)** — 写清化学形式与微生物过程，解释富营养化
-6. **[遗传](/zh/alevel/a2-biology/inheritance/)** — 推导比例，再判断观察计数是否支持它
-7. **[进化与等位基因频率](/zh/alevel/a2-biology/evolution/)** — 区分选择与漂变，解释生殖隔离
+1. [生态与种群](/zh/alevel/a2-biology/ecology/) 选择抽样方法，解释种群变化，并论证保护决策
+2. [光合作用](/zh/alevel/a2-biology/photosynthesis/) 追踪电子、质子和碳，预测限制因素改变的结果
+3. [呼吸与测量](/zh/alevel/a2-biology/respiration/) 连接各阶段，解释两套呼吸装置并计算速率
+4. [能量与生产](/zh/alevel/a2-biology/energy-production/) 明确效率分母，权衡农业生产的收益与代价
+5. [物质循环](/zh/alevel/a2-biology/nutrient-cycles/) 写清化学形式与微生物过程，解释富营养化
+6. [遗传](/zh/alevel/a2-biology/inheritance/) 推导比例，再判断观察计数是否支持它
+7. [进化与等位基因频率](/zh/alevel/a2-biology/evolution/) 区分选择与漂变，解释生殖隔离
+{: .course-lessons role="list" data-unit="BL03"}
 
 [单元诊断、综合任务与范围说明](/zh/alevel/a2-biology/paper-3/)。
 
@@ -36,13 +48,14 @@ study_page: true
 
 按感知、信息传递和响应的顺序学习，再连接稳态、基因表达与基因技术。
 
-1. **[受体与行为](/zh/alevel/a2-biology/receptors/)** — 反射、趋性与动性、压力感受、视觉灵敏度与分辨率
-2. **[神经传递](/zh/alevel/a2-biology/nervous-communication/)** — 传播、频率编码、突触、总和与抑制
-3. **[肌肉](/zh/alevel/a2-biology/muscles/)** — 肌丝滑动、ATP 的作用、拮抗和纤维类型
-4. **[植物响应](/zh/alevel/a2-biology/plant-responses/)** — 根茎弯曲、IAA、乙烯和 ABA
-5. **[稳态](/zh/alevel/a2-biology/homeostasis/)** — 反馈、血糖代谢途径和心率控制
-6. **[基因表达](/zh/alevel/a2-biology/gene-expression/)** — 表观调控、RNA 干扰、分化与干细胞
-7. **[基因技术](/zh/alevel/a2-biology/gene-technology/)** — PCR、重组 DNA、转入、筛选和表达
+1. [受体与行为](/zh/alevel/a2-biology/receptors/) 反射、趋性与动性、压力感受、视觉灵敏度与分辨率
+2. [神经传递](/zh/alevel/a2-biology/nervous-communication/) 传播、频率编码、突触、总和与抑制
+3. [肌肉](/zh/alevel/a2-biology/muscles/) 肌丝滑动、ATP 的作用、拮抗和纤维类型
+4. [植物响应](/zh/alevel/a2-biology/plant-responses/) 根茎弯曲、IAA、乙烯和 ABA
+5. [稳态](/zh/alevel/a2-biology/homeostasis/) 反馈、血糖代谢途径和心率控制
+6. [基因表达](/zh/alevel/a2-biology/gene-expression/) 表观调控、RNA 干扰、分化与干细胞
+7. [基因技术](/zh/alevel/a2-biology/gene-technology/) PCR、重组 DNA、转入、筛选和表达
+{: .course-lessons role="list" data-unit="BL04"}
 
 [单元诊断、综合任务与范围说明](/zh/alevel/a2-biology/paper-4/)。
 
@@ -50,9 +63,10 @@ study_page: true
 
 结合 Paper 3、4 与 AS 知识练习实验设计、数据分析及综合论述。
 
-1. **[实验设计 · RP1–10](/zh/alevel/a2-biology/experimental-design/)** — 他人能执行的方法，以及有依据的评价
-2. **[数据与统计技能](/zh/alevel/a2-biology/data-skills/)** — 可解释的计算结果和有边界的结论
-3. **[综合科学论述](/zh/alevel/a2-biology/synoptic-writing/)** — 使用题目条件的连贯英文解释
+1. [实验设计 · RP1–10](/zh/alevel/a2-biology/experimental-design/) 他人能执行的方法，以及有依据的评价
+2. [数据与统计技能](/zh/alevel/a2-biology/data-skills/) 可解释的计算结果和有边界的结论
+3. [综合科学论述](/zh/alevel/a2-biology/synoptic-writing/) 使用题目条件的连贯英文解释
+{: .course-lessons role="list" data-unit="BL05"}
 
 [单元诊断、综合任务与范围说明](/zh/alevel/a2-biology/paper-5/)。
 

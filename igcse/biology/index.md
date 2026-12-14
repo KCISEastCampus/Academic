@@ -5,8 +5,24 @@ title: IG Biology
 mathjax: true
 subject: igcse-biology
 permalink: /igcse/biology/
+course_index:
+  label: "OxfordAQA · 9201 · Revision notes"
+  start: "Start Unit 1"
+  url: "#-unit-1-organisation"
+  links:
+    - text: "Genetics"
+      url: "#-unit-5-inheritance"
+    - text: "Practicals"
+      url: "#practical-skills-checklist"
 ---
 
+1. [Unit 1: Organisation](#-unit-1-organisation)
+2. [Unit 2: Bioenergetics](#-unit-2-bioenergetics)
+3. [Unit 3: Ecology](#-unit-3-ecology)
+4. [Unit 4: Organisms’ interaction with the environment](#-unit-4-organisms-interaction-with-the-environment)
+5. [Unit 5: Inheritance](#-unit-5-inheritance)
+6. [Unit 6: Variation and evolution](#-unit-6-variation-and-evolution)
+{: .course-topics role="list"}
 
 > **Exam info**: OxfordAQA 9201 · Linear qualification · 2 papers (1h 30m each, 90 marks each) · 9-point grading (1–9)
 >

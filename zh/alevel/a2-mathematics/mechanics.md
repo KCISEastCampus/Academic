@@ -10,44 +10,51 @@ permalink: /zh/alevel/a2-mathematics/mechanics/
 toc_headings: h2
 study_page: true
 reading_layout: true
+course_index:
+  label: "OxfordAQA · MA05 · 力学"
+  start: "开始学习 MA05"
+  links:
+    - text: "综合练习"
+      url: "#mixed-problems"
+    - text: "公式速查"
+      url: "/zh/alevel/a2-mathematics/mechanics/quick-reference/"
 ---
 
-[全部 A2 数学单元](/zh/alevel/a2-mathematics-overview/)
-{:.lesson-meta}
+物体为什么保持平衡，又为什么改变运动？先选研究对象、找出受力，再把图、方向与方程联系起来。
+{: .course-guide}
 
-力学研究两件常见的事：物体为什么保持平衡，又为什么改变运动？这套 MA05 课程从“先看哪个物体、有哪些力”开始，再一步步连接图、方向和方程。
-
-**第一次学：**从[数学建模](mathematical-modelling/)开始，按下面的顺序走。已有基础时，可以直接进入相应主题的练习，再按错误回看讲解。
-
-**学完一段：**做[综合题](#mixed-problems)；完成全单元后，隔开一段学习再做[稍后回顾](#later-review)。每题先自己作答，再按需要打开提示和解答。中文课保留英文题干。
-
-**只想查公式：**使用[中文速查](quick-reference/)，查完可返回对应学习页。
+初学从数学建模开始。复习时先独立做[综合题](#mixed-problems)，再看提示与解答，按错因复习，隔一段时间再[回顾](#later-review)。中文课保留英文题干。
+{: .course-guide}
 
 <span id="study-a-topic"></span>
 
 ## 建模与运动学 {#modelling-and-kinematics}
 
 先说明模型保留和省略了什么，再用位置随时间的变化描述运动。
+{: .course-guide}
 
-1. <span id="m21-mathematical-modelling"></span><span id="mathematical-modelling"></span>[数学建模](/zh/alevel/a2-mathematics/mechanics/mathematical-modelling/)：假设、分体受力图与模型限制。
-2. <span id="m22-kinematics"></span><span id="vectors-and-kinematics"></span>[向量与运动学](/zh/alevel/a2-mathematics/mechanics/vectors-and-kinematics/)：位置、速度、加速度和路径。
+1. <span id="m21-mathematical-modelling"></span><span id="mathematical-modelling"></span>[数学建模](/zh/alevel/a2-mathematics/mechanics/mathematical-modelling/) 假设、分体受力图与模型限制。
+2. <span id="m22-kinematics"></span><span id="vectors-and-kinematics"></span>[向量与运动学](/zh/alevel/a2-mathematics/mechanics/vectors-and-kinematics/) 位置、速度、加速度和路径。
+{: .course-lessons role="list"}
 
 ## 力与平衡 {#forces-and-equilibrium}
 
 先掌握力的分解，再学习力矩和重心。
 
-1. <span id="m23-statics-and-forces"></span><span id="forces-equilibrium-and-friction"></span>[力、平衡与摩擦](/zh/alevel/a2-mathematics/mechanics/forces-equilibrium-and-friction/)：合力、平衡、极限摩擦及独立纠错。
-2. <span id="moments-and-rigid-objects-in-equilibrium"></span>[力矩与刚体平衡](/zh/alevel/a2-mathematics/mechanics/moments-and-rigid-objects/)：梁、倾倒、梯子与铰接杆。
-3. <span id="centres-of-mass"></span>[重心](/zh/alevel/a2-mathematics/mechanics/centres-of-mass/)：质点系、组合体与悬挂。
+1. <span id="m23-statics-and-forces"></span><span id="forces-equilibrium-and-friction"></span>[力、平衡与摩擦](/zh/alevel/a2-mathematics/mechanics/forces-equilibrium-and-friction/) 合力、平衡、极限摩擦及独立纠错。
+2. <span id="moments-and-rigid-objects-in-equilibrium"></span>[力矩与刚体平衡](/zh/alevel/a2-mathematics/mechanics/moments-and-rigid-objects/) 梁、倾倒、梯子与铰接杆。
+3. <span id="centres-of-mass"></span>[重心](/zh/alevel/a2-mathematics/mechanics/centres-of-mass/) 质点系、组合体与悬挂。
+{: .course-lessons role="list"}
 
 ## 运动与能量 {#motion-and-energy}
 
 用力方程研究加速度，用能量关系研究速率和距离。进入碰撞能量题前，先做[AS 动量诊断与桥接](/zh/alevel/a2-mathematics/mechanics/momentum-bridge/)，检查方向、系统外冲量及动能变化。
 
-1. <span id="m24-newtons-laws-of-motion"></span><span id="newtons-laws-of-motion"></span>[牛顿运动定律](/zh/alevel/a2-mathematics/mechanics/newtons-laws-of-motion/)：斜面、连接体与变力。
-2. <span id="m25-projectiles"></span><span id="projectiles"></span>[抛体](/zh/alevel/a2-mathematics/mechanics/projectiles/)：飞行时间、最大高度、射程与轨迹。
-3. <span id="m26-work-and-energy"></span><span id="work-and-energy"></span>[功与能](/zh/alevel/a2-mathematics/mechanics/work-and-energy/)：功、功率与机械能。
-4. <span id="m27-uniform-circular-motion"></span><span id="uniform-circular-motion"></span>[匀速圆周运动](/zh/alevel/a2-mathematics/mechanics/uniform-circular-motion/)：角速度、径向加速度与圆锥摆。
+1. <span id="m24-newtons-laws-of-motion"></span><span id="newtons-laws-of-motion"></span>[牛顿运动定律](/zh/alevel/a2-mathematics/mechanics/newtons-laws-of-motion/) 斜面、连接体与变力。
+2. <span id="m25-projectiles"></span><span id="projectiles"></span>[抛体](/zh/alevel/a2-mathematics/mechanics/projectiles/) 飞行时间、最大高度、射程与轨迹。
+3. <span id="m26-work-and-energy"></span><span id="work-and-energy"></span>[功与能](/zh/alevel/a2-mathematics/mechanics/work-and-energy/) 功、功率与机械能。
+4. <span id="m27-uniform-circular-motion"></span><span id="uniform-circular-motion"></span>[匀速圆周运动](/zh/alevel/a2-mathematics/mechanics/uniform-circular-motion/) 角速度、径向加速度与圆锥摆。
+{: .course-lessons role="list"}
 
 ## 综合题 {#mixed-problems}
 

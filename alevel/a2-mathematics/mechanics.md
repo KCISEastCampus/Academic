@@ -8,35 +8,41 @@ permalink: /alevel/a2-mathematics/mechanics/
 toc_headings: h2
 study_page: true
 reading_layout: true
+course_index:
+  label: "OxfordAQA · MA05 · Mechanics"
+  start: "Start MA05"
+  links:
+    - text: "Mixed practice"
+      url: "#mixed-problems"
+    - text: "Reference"
+      url: "/alevel/a2-mathematics/mechanics/quick-reference/"
 ---
 
-[All A2 Mathematics units](/alevel/a2-mathematics-overview/)
-{:.lesson-meta}
+Why does an object stay balanced or change its motion? Choose the object and identify the forces on it, then connect the diagram, directions and equations.
+{: .course-guide}
 
-Mechanics asks why an object stays balanced or changes its motion. This MA05 course starts by choosing an object and identifying the forces on it, then connects the diagram, directions and equations.
-
-**New to the topic?** Start with [Mathematical Modelling](mathematical-modelling/) and follow the route below. If you already know a topic, try its practice first and use your errors to choose what to revisit.
-
-**After studying:** try the [mixed problems](#mixed-problems). After completing the unit, leave a gap before the [later review](#later-review). Attempt each question before opening its hint or solution.
-
-**Looking up a formula?** Use [Quick Reference](quick-reference/) and follow its links back to the lessons.
+Start with modelling. For revision, try the [mixed problems](#mixed-problems) before opening help. Use mistakes to guide revision and [review later](#later-review).
+{: .course-guide}
 
 <span id="study-a-topic"></span>
 
 ## Modelling and Kinematics
 
 First learn what a model leaves out, then describe how position changes with time.
+{: .course-guide}
 
-1. <span id="m21-mathematical-modelling"></span><span id="mathematical-modelling"></span>**[Mathematical Modelling](/alevel/a2-mathematics/mechanics/mathematical-modelling/)** — Assumptions, force diagrams and the limits of a model.
-2. <span id="m22-kinematics"></span><span id="vectors-and-kinematics"></span>**[Vectors and Kinematics](/alevel/a2-mathematics/mechanics/vectors-and-kinematics/)** — Position, velocity, acceleration and paths.
+1. <span id="m21-mathematical-modelling"></span><span id="mathematical-modelling"></span>[Mathematical Modelling](/alevel/a2-mathematics/mechanics/mathematical-modelling/) Assumptions, force diagrams and the limits of a model.
+2. <span id="m22-kinematics"></span><span id="vectors-and-kinematics"></span>[Vectors and Kinematics](/alevel/a2-mathematics/mechanics/vectors-and-kinematics/) Position, velocity, acceleration and paths.
+{: .course-lessons role="list"}
 
 ## Forces and Equilibrium
 
 Learn to resolve forces before working with moments and centres of mass.
 
-1. <span id="m23-statics-and-forces"></span><span id="forces-equilibrium-and-friction"></span>**[Forces, Equilibrium and Friction](/alevel/a2-mathematics/mechanics/forces-equilibrium-and-friction/)** — Resultants, equilibrium and limiting friction.
-2. <span id="moments-and-rigid-objects-in-equilibrium"></span>**[Moments and Rigid Objects in Equilibrium](/alevel/a2-mathematics/mechanics/moments-and-rigid-objects/)** — Beams, tipping, ladders and hinged rods.
-3. <span id="centres-of-mass"></span>**[Centres of Mass](/alevel/a2-mathematics/mechanics/centres-of-mass/)** — Particles, composite bodies and suspension.
+1. <span id="m23-statics-and-forces"></span><span id="forces-equilibrium-and-friction"></span>[Forces, Equilibrium and Friction](/alevel/a2-mathematics/mechanics/forces-equilibrium-and-friction/) Resultants, equilibrium and limiting friction.
+2. <span id="moments-and-rigid-objects-in-equilibrium"></span>[Moments and Rigid Objects in Equilibrium](/alevel/a2-mathematics/mechanics/moments-and-rigid-objects/) Beams, tipping, ladders and hinged rods.
+3. <span id="centres-of-mass"></span>[Centres of Mass](/alevel/a2-mathematics/mechanics/centres-of-mass/) Particles, composite bodies and suspension.
+{: .course-lessons role="list"}
 
 ## Motion and Energy
 
@@ -44,10 +50,11 @@ Use force equations to find acceleration, and energy equations to find speeds an
 
 Before collision-energy problems, try the [AS Momentum Bridge](/alevel/a2-mathematics/mechanics/momentum-bridge/): diagnose signed momentum, external impulse, direction branches and kinetic-energy changes. No coefficient of restitution is required.
 
-1. <span id="m24-newtons-laws-of-motion"></span><span id="newtons-laws-of-motion"></span>**[Newton's Laws of Motion](/alevel/a2-mathematics/mechanics/newtons-laws-of-motion/)** — Motion on planes, connected particles and variable forces.
-2. <span id="m25-projectiles"></span><span id="projectiles"></span>**[Projectiles](/alevel/a2-mathematics/mechanics/projectiles/)** — Flight time, greatest height, range and trajectories.
-3. <span id="m26-work-and-energy"></span><span id="work-and-energy"></span>**[Work and Energy](/alevel/a2-mathematics/mechanics/work-and-energy/)** — Work done, power and conservation of mechanical energy.
-4. <span id="m27-uniform-circular-motion"></span><span id="uniform-circular-motion"></span>**[Uniform Circular Motion](/alevel/a2-mathematics/mechanics/uniform-circular-motion/)** — Angular speed, radial acceleration and conical pendulums.
+1. <span id="m24-newtons-laws-of-motion"></span><span id="newtons-laws-of-motion"></span>[Newton's Laws of Motion](/alevel/a2-mathematics/mechanics/newtons-laws-of-motion/) Motion on planes, connected particles and variable forces.
+2. <span id="m25-projectiles"></span><span id="projectiles"></span>[Projectiles](/alevel/a2-mathematics/mechanics/projectiles/) Flight time, greatest height, range and trajectories.
+3. <span id="m26-work-and-energy"></span><span id="work-and-energy"></span>[Work and Energy](/alevel/a2-mathematics/mechanics/work-and-energy/) Work done, power and conservation of mechanical energy.
+4. <span id="m27-uniform-circular-motion"></span><span id="uniform-circular-motion"></span>[Uniform Circular Motion](/alevel/a2-mathematics/mechanics/uniform-circular-motion/) Angular speed, radial acceleration and conical pendulums.
+{: .course-lessons role="list"}
 
 ## Mixed problems {#mixed-problems}
 

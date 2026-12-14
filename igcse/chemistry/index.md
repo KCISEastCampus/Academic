@@ -5,8 +5,28 @@ title: IG Chemistry
 mathjax: true
 subject: igcse-chemistry
 permalink: /igcse/chemistry/
+course_index:
+  label: "OxfordAQA · 9202 · Revision notes"
+  start: "Start Unit 1"
+  url: "#️-unit-1-atomic-structure-and-the-periodic-table"
+  links:
+    - text: "Organic"
+      url: "#-unit-10-organic-chemistry"
+    - text: "Equations"
+      url: "#key-equations-summary"
 ---
 
+1. [Unit 1: Atomic structure and the periodic table](#️-unit-1-atomic-structure-and-the-periodic-table)
+2. [Unit 2: Structure, bonding and the properties of matter](#-unit-2-structure-bonding-and-the-properties-of-matter)
+3. [Unit 3: Chemical changes](#️-unit-3-chemical-changes)
+4. [Unit 4: Chemical analysis](#-unit-4-chemical-analysis)
+5. [Unit 5: Acids, bases and salts](#-unit-5-acids-bases-and-salts)
+6. [Unit 6: Quantitative chemistry](#️-unit-6-quantitative-chemistry)
+7. [Unit 7: Trends within the periodic table](#-unit-7-trends-within-the-periodic-table)
+8. [Unit 8: The rate and extent of chemical change](#️-unit-8-the-rate-and-extent-of-chemical-change)
+9. [Unit 9: Energy changes](#-unit-9-energy-changes)
+10. [Unit 10: Organic chemistry](#-unit-10-organic-chemistry)
+{: .course-topics role="list"}
 
 > **Exam info**: OxfordAQA 9202 · Linear qualification · 2 papers (1h 30m each, 90 marks each) · 9-point grading (1–9)
 >

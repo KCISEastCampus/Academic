@@ -123,6 +123,13 @@ for (const reduced of [false, true]) {
   assert.equal(h.links[1].getAttribute('aria-current'), 'location');
   assert.equal(h.links[0].getAttribute('aria-current'), null);
 
+  const jump = harness();
+  const shortcut = jump.link('chapter', { 'data-toc-jump': 'chapter' });
+  jump.activate(shortcut, { detail: 0 }, true);
+  assert.equal(jump.scrolls.length, 1);
+  assert.equal(jump.document.activeElement, jump.chapter);
+  assert.equal(jump.links[1].getAttribute('aria-current'), 'location', 'Shortcut highlights the real outline entry');
+
   const regular = harness();
   regular.setReduced(reduced);
   regular.activate(regular.link(), { detail: 0 });
@@ -139,6 +146,40 @@ for (const reduced of [false, true]) {
   focusable.chapter.tabIndex = 0;
   focusable.activate(focusable.link());
   assert.equal(focusable.chapter.hasAttribute('tabindex'), false, 'Preserve native Tab order');
+}
+
+{
+  const buttons = [];
+  const shortcuts = {
+    replaceChildren() { buttons.length = 0; },
+    append(link) { buttons.push(link); },
+    get childElementCount() { return buttons.length; }
+  };
+  const document = {
+    documentElement: { lang: 'zh-CN' },
+    querySelector: selector => selector === '.toc-jumps' ? shortcuts : null,
+    createElement: () => ({ dataset: {} })
+  };
+  const context = vm.createContext({ document, Node: { DOCUMENT_POSITION_FOLLOWING: 4 } });
+  vm.runInContext(source('toc_generator.js'), context);
+  const heading = (id, hidden = false) => ({
+    id, textContent: id, closest: () => hidden,
+    compareDocumentPosition(other) { return entries.indexOf(other) > entries.indexOf(this) ? 4 : 2; }
+  });
+  const entries = [heading('l21'), heading('practice', true), heading('first-check'),
+    heading('l21-independent'), heading('l21-retry'), heading('later-review')];
+  const content = { querySelectorAll: () => entries };
+  context.renderLessonJumps(content, [entries[0], entries.at(-1)]);
+  assert.deepEqual(buttons.map(a => [a.textContent, a.href, a.dataset.tocJump]), [
+    ['练习', '#l21-independent', 'l21'], ['重试', '#l21-retry', 'l21'], ['回顾', '#later-review', 'later-review']
+  ]);
+  document.documentElement.lang = 'en';
+  entries.splice(3);
+  context.renderLessonJumps(content, [entries[0]]);
+  assert.deepEqual(buttons.map(a => a.href), ['#first-check']);
+  entries.splice(2);
+  context.renderLessonJumps(content, [entries[0]]);
+  assert(shortcuts.hidden, 'Hidden solutions cannot add a shortcut');
 }
 
 for (const inToc of [false, true]) {

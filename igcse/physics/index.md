@@ -7,14 +7,23 @@ subject: igcse-physics
 permalink: /igcse/physics/
 toc_headings: h2, h3, h4
 study_page: true
+course_index:
+  label: "OxfordAQA · 9203 · Four lessons and reference notes"
+  start: "Start with motion"
+  links:
+    - text: "All notes"
+      url: "#reference-notes"
+    - text: "Energy"
+      url: "#-unit-2-energy"
 ---
 
 <h2 id="start-learning">Start learning</h2>
 
-1. **[Motion and Motion Graphs](/igcse/physics/motion-and-graphs/)** — Connect a journey to position and velocity graphs; explain direction, gradients and areas.
-2. **[Forces and Motion](/igcse/physics/forces-and-motion/)** — Build force models and explain acceleration, momentum, braking and terminal velocity.
-3. **[Springs and Hooke’s Law](/igcse/physics/springs-and-hookes-law/)** — Separate length from extension, test the proportional model and evaluate a spring practical.
-4. **[Centre of Mass, Stability and Moments](/igcse/physics/centre-of-mass-and-moments/)** — Locate a centre of mass, explain toppling and choose moment arms to balance levers.
+1. [Motion and Motion Graphs](/igcse/physics/motion-and-graphs/) Connect a journey to position and velocity graphs; explain direction, gradients and areas.
+2. [Forces and Motion](/igcse/physics/forces-and-motion/) Build force models and explain acceleration, momentum, braking and terminal velocity.
+3. [Springs and Hooke’s Law](/igcse/physics/springs-and-hookes-law/) Separate length from extension, test the proportional model and evaluate a spring practical.
+4. [Centre of Mass, Stability and Moments](/igcse/physics/centre-of-mass-and-moments/) Locate a centre of mass, explain toppling and choose moment arms to balance levers.
+{: .course-lessons role="list"}
 
 Try a short task, then work through explanations and examples. Open hints and solutions separately; finish with independent practice, diagnosis and a retry.
 

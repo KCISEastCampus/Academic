@@ -10,6 +10,15 @@ study_page: true
 toc_headings: h2
 search_section: "A2 数学"
 translation_of: /alevel/a2-mathematics-overview/
+course_index:
+  label: "OxfordAQA · MA03 / MA04 / MA05"
+  start: "MA03 纯数学"
+  url: "/zh/alevel/a2-mathematics/"
+  links:
+    - text: "MA04 统计学"
+      url: "/zh/alevel/a2-mathematics/statistics/"
+    - text: "MA05 力学"
+      url: "/zh/alevel/a2-mathematics/mechanics/"
 ---
 
 在下面选择单元。纯数学、统计学与力学是同一学科下并列的部分，统计和力学不是纯数的子章节。每个已提供单元都有自己的起点、练习与回顾路线。

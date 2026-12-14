@@ -11,55 +11,68 @@ toc_headings: "#learning-route, #entry-diagnosis, #route-a, #route-b, #route-s, 
 redirect_from:
   - /alevel/asfm/
   - /alevel/asfm/index.html
+course_index:
+  label: "OxfordAQA 9665 · FM01 / FM02"
+  start: "Start FM01"
+  links:
+    - text: "FM02 topics"
+      url: "#route-b"
+    - text: "Entry check"
+      url: "#entry-diagnosis"
 ---
 
 ## Start here {#learning-route}
 
-This course builds on ordinary AS Mathematics and covers OxfordAQA **9665 FM01 and FM02**. New to the course? Start with [rational functions](/alevel/as-further-mathematics/rational-functions/). If you have already studied part of it, choose a branch below.
+Start with rational functions or choose a branch. Unsure of your AS Mathematics prerequisites? Try the [entry check](#entry-diagnosis).
+{: .course-guide}
 
-Each lesson builds the idea, shows complete reasoning, then gives you a turn. Hints and solutions open separately; record a hinted attempt as supported work. Use the feedback to repair an error, then attempt its matching retry.
-
-Use the [entry diagnosis](#entry-diagnosis) if unsure about prerequisites, and the [mixed and later review](#exit-check) after a branch. The [old reference notes](#reference-notes) remain at the end for lookup.
+Study the example, try independently and record any hints used. Use feedback to retry, then tackle the [mixed and later review](#exit-check). Keep the [old notes](#reference-notes) for lookup.
+{: .course-guide}
 
 ### FM01 · Pure mathematics {#route-a}
 
 Follow the order below. Complex numbers use trigonometry and quadratics; series uses factorisation; calculus builds on AS differentiation and integration.
+{: .course-guide}
 
-- [Rational functions](/alevel/as-further-mathematics/rational-functions/) — Sketch, solve inequalities and justify a range.
-- [Conics and loci](/alevel/as-further-mathematics/conics-and-loci/) — Connect distance conditions, equations and tangency.
-- [Trigonometric equations](/alevel/as-further-mathematics/trigonometric-solutions/) — Give all solutions and explain their completeness.
-- [Complex numbers and roots](/alevel/as-further-mathematics/complex-numbers-and-roots/) — Connect arithmetic, Argand geometry and transformed roots.
-- [Series](/alevel/as-further-mathematics/series/) — Choose a summation method and test an infinite limit.
-- [Rates and approximations](/alevel/as-further-mathematics/rates-and-approximations/) — Build a derivative, connect rates and check a small-change estimate.
-- [Improper integrals](/alevel/as-further-mathematics/improper-integrals/) — Replace a singular endpoint by the correct limit.
+1. [Rational functions](/alevel/as-further-mathematics/rational-functions/) Sketch, solve inequalities and justify a range.
+2. [Conics and loci](/alevel/as-further-mathematics/conics-and-loci/) Connect distance conditions, equations and tangency.
+3. [Trigonometric equations](/alevel/as-further-mathematics/trigonometric-solutions/) Give all solutions and explain their completeness.
+4. [Complex numbers and roots](/alevel/as-further-mathematics/complex-numbers-and-roots/) Connect arithmetic, Argand geometry and transformed roots.
+5. [Series](/alevel/as-further-mathematics/series/) Choose a summation method and test an infinite limit.
+6. [Rates and approximations](/alevel/as-further-mathematics/rates-and-approximations/) Build a derivative, connect rates and check a small-change estimate.
+7. [Improper integrals](/alevel/as-further-mathematics/improper-integrals/) Replace a singular endpoint by the correct limit.
+{: .course-lessons role="list" data-unit="FM01"}
 
 ### FM02 · Pure mathematics {#route-b}
 
 Study matrices before transformations. Linearisation needs logarithms. Study rates before numerical roots, then Euler.
 
-- [Matrix algebra](/alevel/as-further-mathematics/matrix-algebra/) — Check dimensions, inverses and multiplication order.
-- [Plane transformations](/alevel/as-further-mathematics/transformations/) — Describe compositions, area and complete invariant lines.
-- [Linearisation](/alevel/as-further-mathematics/linearisation/) — Choose axes, plot transformed data and estimate constants.
-- [Numerical roots](/alevel/as-further-mathematics/numerical-roots/) — Trace each update and justify the precision claimed.
-- [Euler’s method](/alevel/as-further-mathematics/euler-method/) — Use the old-point gradient and interpret the approximation.
+1. [Matrix algebra](/alevel/as-further-mathematics/matrix-algebra/) Check dimensions, inverses and multiplication order.
+2. [Plane transformations](/alevel/as-further-mathematics/transformations/) Describe compositions, area and complete invariant lines.
+3. [Linearisation](/alevel/as-further-mathematics/linearisation/) Choose axes, plot transformed data and estimate constants.
+4. [Numerical roots](/alevel/as-further-mathematics/numerical-roots/) Trace each update and justify the precision claimed.
+5. [Euler’s method](/alevel/as-further-mathematics/euler-method/) Use the old-point gradient and interpret the approximation.
+{: .course-lessons role="list" data-unit="FM02"}
 
 ### FM02 · Statistics {#route-s}
 
 Start with Bayes, then the two distributions. Derive their moments before PGFs, then study linear combinations.
 
-- [Bayes’ theorem](/alevel/as-further-mathematics/bayes/) — Build the tree and change the conditioning sample space.
-- [Discrete uniform distribution](/alevel/as-further-mathematics/discrete-uniform/) — Check equal probabilities and derive both moments.
-- [Geometric distribution](/alevel/as-further-mathematics/geometric-distribution/) — Define what is counted, calculate tails and derive moments.
-- [Probability generating functions](/alevel/as-further-mathematics/generating-functions/) — Derive PGFs, extract probabilities and combine independent variables.
-- [Linear combinations](/alevel/as-further-mathematics/linear-combinations/) — Handle negative coefficients, covariance and correlation.
+1. [Bayes’ theorem](/alevel/as-further-mathematics/bayes/) Build the tree and change the conditioning sample space.
+2. [Discrete uniform distribution](/alevel/as-further-mathematics/discrete-uniform/) Check equal probabilities and derive both moments.
+3. [Geometric distribution](/alevel/as-further-mathematics/geometric-distribution/) Define what is counted, calculate tails and derive moments.
+4. [Probability generating functions](/alevel/as-further-mathematics/generating-functions/) Derive PGFs, extract probabilities and combine independent variables.
+5. [Linear combinations](/alevel/as-further-mathematics/linear-combinations/) Handle negative coefficients, covariance and correlation.
+{: .course-lessons role="list" data-unit="FM02"}
 
 ### FM02 · Mechanics {#route-m}
 
 Relative motion introduces two-dimensional vectors; dimensions checks equations; collisions also needs signed momentum from ordinary AS.
 
-- [Relative motion](/alevel/as-further-mathematics/relative-motion/) — Model interception and closest approach with vectors and geometry.
-- [Dimensional analysis](/alevel/as-further-mathematics/dimensions/) — Find units and exponents, then explain what dimensions cannot establish.
-- [Impulse and collisions](/alevel/as-further-mathematics/impulse-and-collisions/) — Choose the system and direction before applying impulse or collision laws.
+1. [Relative motion](/alevel/as-further-mathematics/relative-motion/) Model interception and closest approach with vectors and geometry.
+2. [Dimensional analysis](/alevel/as-further-mathematics/dimensions/) Find units and exponents, then explain what dimensions cannot establish.
+3. [Impulse and collisions](/alevel/as-further-mathematics/impulse-and-collisions/) Choose the system and direction before applying impulse or collision laws.
+{: .course-lessons role="list" data-unit="FM02"}
 
 ### Entry diagnosis and recovery {#entry-diagnosis}
 

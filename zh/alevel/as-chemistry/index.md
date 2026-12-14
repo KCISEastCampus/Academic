@@ -11,61 +11,67 @@ permalink: /zh/alevel/as-chemistry/
 toc_headings: h2, h3
 study_page: true
 reading_layout: true
+course_index:
+  label: "OxfordAQA 9620 · CH01 / CH02"
+  start: "从物质的量开始"
+  links:
+    - text: "有机化学"
+      url: "#organic-and-review"
+    - text: "AS 综合复习"
+      url: "/zh/alevel/as-chemistry/as-review/"
 ---
-
-OxfordAQA International AS Chemistry：9620 大纲，AS award 9621；CH01／CH02 各90分钟、70分，各占AS的50%。
 
 <h2 id="start-here">从观察走向可检验的化学解释</h2>
 
-为什么一种白色固体不能单独证明离子身份？同一个分子又为什么会因条件不同而形成不同产物？沿着“观察 → 粒子或结构模型 → 符号和方程 → 预测 → 证据评价”学习。中文解释概念与反馈，英文题干、数据和任务与英文版一致。
+为什么一种白色固体不能单独证明离子身份？同一个分子又为什么会因条件不同而形成不同产物？沿着“观察 → 粒子或结构模型 → 符号和方程 → 预测 → 证据评价”学习。
+{: .course-guide}
 
-路线覆盖 AS 物理、无机、有机与 RP1–5 的纸面准备和数据分析。首次学习从下方定量起点开始；先修不足时用每页回补链接，复习时可先做本页独立检查。
+初学从物质的量开始，遇到困难可用课内先修链接回补。复习时先做独立检查。
+{: .course-guide}
 
 <h2 id="learning-route">从物质的量与测量开始</h2>
 
-| 学习主题 | 你将独立完成什么 |
-| --- | --- |
-| [物质的量与反应计量](/zh/alevel/as-chemistry/amount-and-equations/) | 明确实体、配平、判断限制物 |
-| [化学式与气体证据](/zh/alevel/as-chemistry/formulae-and-gases/) | 从组成反推比例、核对气体模型 |
-| [溶液与滴定](/zh/alevel/as-chemistry/solutions-and-titration/) | 选择仪器、定容配制、分析原始滴定读数——RP1 |
-| [定量化学综合](/zh/alevel/as-chemistry/quantitative-review/) | 撤去方法提示后连接定量方法 |
+1. [物质的量与反应计量](/zh/alevel/as-chemistry/amount-and-equations/) 明确实体、配平、判断限制物
+2. [化学式与气体证据](/zh/alevel/as-chemistry/formulae-and-gases/) 从组成反推比例、核对气体模型
+3. [溶液与滴定](/zh/alevel/as-chemistry/solutions-and-titration/) 选择仪器、定容配制、分析原始滴定读数——RP1
+4. [定量化学综合](/zh/alevel/as-chemistry/quantitative-review/) 撤去方法提示后连接定量方法
+{: .course-lessons role="list"}
 
 <h2 id="particles-and-energy">连接粒子、结构与能量</h2>
 
-| 学习主题 | 你将独立完成什么 |
-| --- | --- |
-| [原子结构与测量证据](/zh/alevel/as-chemistry/atomic-structure/) | 解释质谱、电子排布与电离能 |
-| [化学键、形状与极性](/zh/alevel/as-chemistry/bonding-and-shape/) | 画电子对、空间形状并判断偶极 |
-| [结构、作用力与物性](/zh/alevel/as-chemistry/structure-and-forces/) | 画晶体片段，用结构解释性质 |
-| [能量与量热法](/zh/alevel/as-chemistry/energetics-and-calorimetry/) | 确定系统，处理原始温度记录——RP2 |
-| [Hess循环与键焓](/zh/alevel/as-chemistry/hess-and-bond-enthalpies/) | 建立状态一致的循环，评价键焓估算 |
-| [氧化还原与方程式](/zh/alevel/as-chemistry/redox-equations/) | 同时守恒原子、电荷与电子 |
+1. [原子结构与测量证据](/zh/alevel/as-chemistry/atomic-structure/) 解释质谱、电子排布与电离能
+2. [化学键、形状与极性](/zh/alevel/as-chemistry/bonding-and-shape/) 画电子对、空间形状并判断偶极
+3. [结构、作用力与物性](/zh/alevel/as-chemistry/structure-and-forces/) 画晶体片段，用结构解释性质
+4. [能量与量热法](/zh/alevel/as-chemistry/energetics-and-calorimetry/) 确定系统，处理原始温度记录——RP2
+5. [Hess循环与键焓](/zh/alevel/as-chemistry/hess-and-bond-enthalpies/) 建立状态一致的循环，评价键焓估算
+6. [氧化还原与方程式](/zh/alevel/as-chemistry/redox-equations/) 同时守恒原子、电荷与电子
+{: .course-lessons role="list"}
 
 <h2 id="inorganic-and-physical">比较证据与变化的条件</h2>
 
-| 学习主题 | 你将独立完成什么 |
-| --- | --- |
-| [周期性](/zh/alevel/as-chemistry/periodicity/) | 用结构转变与电子解释趋势 |
-| [第2族](/zh/alevel/as-chemistry/group-2/) | 区分反应性、溶解性与检验证据 |
-| [卤素](/zh/alevel/as-chemistry/halogens/) | 连接氧化还原、条件与观察 |
-| [无机离子鉴别](/zh/alevel/as-chemistry/qualitative-analysis/) | 选择分份、试剂、顺序与对照——RP3 |
-| [速率与能量分布](/zh/alevel/as-chemistry/kinetics/) | 读斜率、解释能量分布及受控比较 |
-| [动态平衡与Kc](/zh/alevel/as-chemistry/equilibrium/) | 预测移动，由平衡量计算Kc |
+1. [周期性](/zh/alevel/as-chemistry/periodicity/) 用结构转变与电子解释趋势
+2. [第2族](/zh/alevel/as-chemistry/group-2/) 区分反应性、溶解性与检验证据
+3. [卤素](/zh/alevel/as-chemistry/halogens/) 连接氧化还原、条件与观察
+4. [无机离子鉴别](/zh/alevel/as-chemistry/qualitative-analysis/) 选择分份、试剂、顺序与对照——RP3
+5. [速率与能量分布](/zh/alevel/as-chemistry/kinetics/) 读斜率、解释能量分布及受控比较
+6. [动态平衡与Kc](/zh/alevel/as-chemistry/equilibrium/) 预测移动，由平衡量计算Kc
+{: .course-lessons role="list"}
 
 <h2 id="organic-and-review">建立有机解释，再跨主题选法</h2>
 
-| 学习主题 | 你将独立完成什么 |
-| --- | --- |
-| [有机结构与异构](/zh/alevel/as-chemistry/organic-foundations/) | 转换表征、命名及判断E/Z优先级 |
-| [烷烃、燃料与自由基](/zh/alevel/as-chemistry/alkanes/) | 解释加工、污染与自由基各步 |
-| [卤代烷](/zh/alevel/as-chemistry/halogenoalkanes/) | 选择条件，完整画取代／消去 |
-| [烯烃与聚合物](/zh/alevel/as-chemistry/alkenes/) | 追踪电子对、产物与重复单元 |
-| [环氧乙烷](/zh/alevel/as-chemistry/epoxyethane/) | 解释工业制备、开环与用途 |
-| [醇与有机制备](/zh/alevel/as-chemistry/alcohols/) | 选择氧化／脱水条件及装置——RP4 |
-| [有机分析](/zh/alevel/as-chemistry/organic-analysis/) | 综合化学检验、精确质量与红外——RP5 |
-| [AS跨主题综合](/zh/alevel/as-chemistry/as-review/) | 独立选模型、评价证据、间隔后再试 |
+1. [有机结构与异构](/zh/alevel/as-chemistry/organic-foundations/) 转换表征、命名及判断E/Z优先级
+2. [烷烃、燃料与自由基](/zh/alevel/as-chemistry/alkanes/) 解释加工、污染与自由基各步
+3. [卤代烷](/zh/alevel/as-chemistry/halogenoalkanes/) 选择条件，完整画取代／消去
+4. [烯烃与聚合物](/zh/alevel/as-chemistry/alkenes/) 追踪电子对、产物与重复单元
+5. [环氧乙烷](/zh/alevel/as-chemistry/epoxyethane/) 解释工业制备、开环与用途
+6. [醇与有机制备](/zh/alevel/as-chemistry/alcohols/) 选择氧化／脱水条件及装置——RP4
+7. [有机分析](/zh/alevel/as-chemistry/organic-analysis/) 综合化学检验、精确质量与红外——RP5
+8. [AS跨主题综合](/zh/alevel/as-chemistry/as-review/) 独立选模型、评价证据、间隔后再试
+{: .course-lessons role="list"}
 
 <h2 id="course-scope">怎样使用这条路线</h2>
+
+OxfordAQA 9620 · AS 9621。CH01 与 CH02 各 90 分钟、70 分，各占 AS 的 50%。课程涵盖 AS 物理化学、无机化学和有机化学，包括 RP1–5 的实验准备与数据分析。中文解释概念与反馈，英文题干、数据和任务与英文版一致。
 
 提示与答案分别收起，先自己作答；开过提示就记录为“借助帮助”，修复后再做改变条件的重试。学过另一主题后完成综合页的新任务，检查能否保留并使用。绘图和英文解释需要实际写出，读过答案不等于完成。
 

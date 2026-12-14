@@ -9,6 +9,15 @@ reading_layout: true
 study_page: true
 toc_headings: h2
 search_section: "A2 Mathematics"
+course_index:
+  label: "OxfordAQA · MA03 / MA04 / MA05"
+  start: "MA03 · Pure"
+  url: "/alevel/a2-mathematics/"
+  links:
+    - text: "MA04 · Stats"
+      url: "/alevel/a2-mathematics/statistics/"
+    - text: "MA05 · Mech."
+      url: "/alevel/a2-mathematics/mechanics/"
 ---
 
 Choose a unit below. Pure mathematics, statistics and mechanics are parallel parts of the subject; statistics and mechanics are not subsections of the pure course. Each available unit has its own starting point, practice and review route.

@@ -10,55 +10,68 @@ lang: zh-CN
 translation_of: /alevel/as-further-mathematics/
 permalink: /zh/alevel/as-further-mathematics/
 toc_headings: "#learning-route, #entry-diagnosis, #route-a, #route-b, #route-s, #route-m, #exit-check, #course-sources, #reference-notes"
+course_index:
+  label: "OxfordAQA 9665 · FM01 / FM02"
+  start: "开始学习 FM01"
+  links:
+    - text: "FM02 章节"
+      url: "#route-b"
+    - text: "先修自测"
+      url: "#entry-diagnosis"
 ---
 
 ## 从这里开始 {#learning-route}
 
-这门课衔接普通 AS 数学，学习 OxfordAQA **9665 的 FM01 与 FM02**。第一次学习，从[有理函数](/zh/alevel/as-further-mathematics/rational-functions/)开始；已经学过部分内容，可以直接选择下方分支。
+从有理函数开始，或直接选择分支。普通 AS 数学基础不稳时，先做[入口诊断](#entry-diagnosis)。
+{: .course-guide}
 
-每课先建立概念并看完整示范，再自己作答。提示和解答分别收起；用过提示就记作“借助提示完成”。出错后按反馈回补，再做对应重试。
-
-先修不确定时用[入口诊断](#entry-diagnosis)定位回补。学完一个分支后做[综合与延后回顾](#exit-check)。旧笔记放在页末[参考区](#reference-notes)，无需先读。
+先看示范，再独立尝试。记录用过的提示，根据反馈重试。学完一个分支后做[综合与延后回顾](#exit-check)，[旧笔记](#reference-notes)留作速查。
+{: .course-guide}
 
 ### FM01 · 纯数 {#route-a}
 
 按下列顺序学习；复数调用三角与二次理论，级数调用因式分解，微积分部分调用普通 AS 导数与积分。
+{: .course-guide}
 
-- [有理函数](/zh/alevel/as-further-mathematics/rational-functions/) — 画出草图、解不等式，并论证值域。
-- [圆锥曲线与轨迹](/zh/alevel/as-further-mathematics/conics-and-loci/) — 把距离条件、方程和相切联系起来。
-- [三角方程](/zh/alevel/as-further-mathematics/trigonometric-solutions/) — 给出全部解并说明没有遗漏。
-- [复数与二次根](/zh/alevel/as-further-mathematics/complex-numbers-and-roots/) — 联系复数运算、Argand 几何与根的变换。
-- [级数](/zh/alevel/as-further-mathematics/series/) — 选择求和方法并检查部分和极限。
-- [变化率与近似](/zh/alevel/as-further-mathematics/rates-and-approximations/) — 建立导数、连接变化率并检查微小变化估计。
-- [反常积分](/zh/alevel/as-further-mathematics/improper-integrals/) — 用正确极限处理无穷端点与奇点。
+1. [有理函数](/zh/alevel/as-further-mathematics/rational-functions/) 画出草图、解不等式，并论证值域。
+2. [圆锥曲线与轨迹](/zh/alevel/as-further-mathematics/conics-and-loci/) 把距离条件、方程和相切联系起来。
+3. [三角方程](/zh/alevel/as-further-mathematics/trigonometric-solutions/) 给出全部解并说明没有遗漏。
+4. [复数与二次根](/zh/alevel/as-further-mathematics/complex-numbers-and-roots/) 联系复数运算、Argand 几何与根的变换。
+5. [级数](/zh/alevel/as-further-mathematics/series/) 选择求和方法并检查部分和极限。
+6. [变化率与近似](/zh/alevel/as-further-mathematics/rates-and-approximations/) 建立导数、连接变化率并检查微小变化估计。
+7. [反常积分](/zh/alevel/as-further-mathematics/improper-integrals/) 用正确极限处理无穷端点与奇点。
+{: .course-lessons role="list" data-unit="FM01"}
 
 ### FM02 · 纯数 {#route-b}
 
 先矩阵，再平面变换；线性化需要对数。变化率之后学习数值求根，再进 Euler。
 
-- [矩阵运算](/zh/alevel/as-further-mathematics/matrix-algebra/) — 核对维数、逆与运算次序。
-- [平面变换](/zh/alevel/as-further-mathematics/transformations/) — 解释组合、面积及一般不变直线。
-- [线性化](/zh/alevel/as-further-mathematics/linearisation/) — 选择坐标、实际作图并估计常数。
-- [数值求根](/zh/alevel/as-further-mathematics/numerical-roots/) — 追踪更新过程，说明精度的依据。
-- [Euler 方法](/zh/alevel/as-further-mathematics/euler-method/) — 用旧点斜率更新并解释近似的局限。
+1. [矩阵运算](/zh/alevel/as-further-mathematics/matrix-algebra/) 核对维数、逆与运算次序。
+2. [平面变换](/zh/alevel/as-further-mathematics/transformations/) 解释组合、面积及一般不变直线。
+3. [线性化](/zh/alevel/as-further-mathematics/linearisation/) 选择坐标、实际作图并估计常数。
+4. [数值求根](/zh/alevel/as-further-mathematics/numerical-roots/) 追踪更新过程，说明精度的依据。
+5. [Euler 方法](/zh/alevel/as-further-mathematics/euler-method/) 用旧点斜率更新并解释近似的局限。
+{: .course-lessons role="list" data-unit="FM02"}
 
 ### FM02 · 统计 {#route-s}
 
 先贝叶斯，再学习两个分布；推导过均值和方差后学习 PGF，最后做线性组合。
 
-- [贝叶斯定理](/zh/alevel/as-further-mathematics/bayes/) — 构造概率树，改变条件样本空间。
-- [离散均匀分布](/zh/alevel/as-further-mathematics/discrete-uniform/) — 检查等可能条件并推导均值、方差。
-- [几何分布](/zh/alevel/as-further-mathematics/geometric-distribution/) — 定义计数对象，计算尾概率并推导两矩。
-- [概率生成函数](/zh/alevel/as-further-mathematics/generating-functions/) — 推导 PGF、提取概率并组合独立变量。
-- [随机变量线性组合](/zh/alevel/as-further-mathematics/linear-combinations/) — 处理负系数、协方差及相关的条件。
+1. [贝叶斯定理](/zh/alevel/as-further-mathematics/bayes/) 构造概率树，改变条件样本空间。
+2. [离散均匀分布](/zh/alevel/as-further-mathematics/discrete-uniform/) 检查等可能条件并推导均值、方差。
+3. [几何分布](/zh/alevel/as-further-mathematics/geometric-distribution/) 定义计数对象，计算尾概率并推导两矩。
+4. [概率生成函数](/zh/alevel/as-further-mathematics/generating-functions/) 推导 PGF、提取概率并组合独立变量。
+5. [随机变量线性组合](/zh/alevel/as-further-mathematics/linear-combinations/) 处理负系数、协方差及相关的条件。
+{: .course-lessons role="list" data-unit="FM02"}
 
 ### FM02 · 力学 {#route-m}
 
 相对运动建立二维向量记号；量纲帮助检查方程；碰撞还需要普通 AS 的带符号动量。
 
-- [相对运动](/zh/alevel/as-further-mathematics/relative-motion/) — 用向量和几何建立拦截与最近距离模型。
-- [量纲分析](/zh/alevel/as-further-mathematics/dimensions/) — 求单位与指数，解释量纲无法确定什么。
-- [冲量与碰撞](/zh/alevel/as-further-mathematics/impulse-and-collisions/) — 先选系统与方向，再使用冲量或碰撞规律。
+1. [相对运动](/zh/alevel/as-further-mathematics/relative-motion/) 用向量和几何建立拦截与最近距离模型。
+2. [量纲分析](/zh/alevel/as-further-mathematics/dimensions/) 求单位与指数，解释量纲无法确定什么。
+3. [冲量与碰撞](/zh/alevel/as-further-mathematics/impulse-and-collisions/) 先选系统与方向，再使用冲量或碰撞规律。
+{: .course-lessons role="list" data-unit="FM02"}
 
 ### 入口诊断与回补 {#entry-diagnosis}
 

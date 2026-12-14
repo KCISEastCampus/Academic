@@ -11,80 +11,96 @@ permalink: /zh/alevel/a2-further-mathematics/
 toc_headings: "#start-here, #course-outline, #mixed-review, #later-review"
 reading_layout: true
 study_page: true
+course_index:
+  label: "OxfordAQA 9665 · FM03 · FP2"
+  start: "开始学习 FM03"
+  links:
+    - text: "课程提纲"
+      url: "#course-outline"
+    - text: "综合复习"
+      url: "#mixed-review"
 ---
-
-[全部 A2 高数单元](/zh/alevel/a2-further-mathematics-overview/)
-{:.lesson-meta}
-
-OxfordAQA 9665 · A2 高等纯数学 · FP2 / FM03。课程按教材 A2 纯数学第 17–28 章的书上章次排列。每课先解释新概念是什么意思，再示范怎样使用。从根与多项式开始；已学过的同学可直接进入[跨章综合](#mixed-review)。
 
 ## 从这里开始 {#start-here}
 
-下面十二章是教材 A2 纯数学部分，按书上的章次排列。节号与页码均指印刷页码。
+按教材第 17–28 章学习。每课先讲概念，再示范用法。节号和页码对应印刷版。
+{: .course-guide}
 
 ### 第 17 章：根与多项式 {#chapter-17-roots-and-polynomials}
 *17.1–17.2 · 第 198–206 页*
 
-[根与多项式](/zh/alevel/a2-further-mathematics/roots-and-polynomials/) — 运用根与系数的关系，求复数根，并判断实数根的个数。
+1. [根与多项式](/zh/alevel/a2-further-mathematics/roots-and-polynomials/) 运用根与系数的关系，求复数根，并判断实数根的个数。
+{: .course-lessons role="list"}
 
 ### 第 18 章：数学归纳法与有限级数 {#chapter-18-proof-by-induction-and-finite-series}
 *18.1–18.2 · 第 208–217 页*
 
-- [数学归纳法](/zh/alevel/a2-further-mathematics/proof-by-induction/)（18.1）— 证明有关级数、数列、整除性、幂和导数的命题。
-- [有限级数](/zh/alevel/a2-further-mathematics/finite-series/)（18.2）— 利用部分分式和差分求出精确的和。
+1. [数学归纳法](/zh/alevel/a2-further-mathematics/proof-by-induction/) （18.1）— 证明有关级数、数列、整除性、幂和导数的命题。
+2. [有限级数](/zh/alevel/a2-further-mathematics/finite-series/) （18.2）— 利用部分分式和差分求出精确的和。
+{: .course-lessons role="list"}
 
 ### 第 19 章：级数与极限 {#chapter-19-series-and-limits}
 *19.1–19.4 · 第 220–231 页*
 
-[级数与极限](/zh/alevel/a2-further-mathematics/series-and-limits/) — 展开函数、求极限，并计算反常积分。
+1. [级数与极限](/zh/alevel/a2-further-mathematics/series-and-limits/) 展开函数、求极限，并计算反常积分。
+{: .course-lessons role="list"}
 
 ### 第 20 章：棣莫弗定理 {#chapter-20-de-moivres-theorem}
 *20.1–20.3 · 第 234–253 页*
 
-[棣莫弗定理](/zh/alevel/a2-further-mathematics/de-moivres-theorem/) — 求复数的幂与根，推导三角恒等式，并将其用于积分。
+1. [棣莫弗定理](/zh/alevel/a2-further-mathematics/de-moivres-theorem/) 求复数的幂与根，推导三角恒等式，并将其用于积分。
+{: .course-lessons role="list"}
 
 ### 第 21 章：极坐标 {#chapter-21-polar-coordinates}
 *21.1–21.3 · 第 256–267 页*
 
-[极坐标](/zh/alevel/a2-further-mathematics/polar-coordinates/) — 转换坐标、描绘曲线，并选取正确的角度范围计算面积。
+1. [极坐标](/zh/alevel/a2-further-mathematics/polar-coordinates/) 转换坐标、描绘曲线，并选取正确的角度范围计算面积。
+{: .course-lessons role="list"}
 
 ### 第 22 章：反三角函数的微积分 {#chapter-22-the-calculus-of-inverse-trigonometric-functions}
 *22.1–22.2 · 第 270–281 页*
 
-[反三角函数的微积分](/zh/alevel/a2-further-mathematics/inverse-trigonometric-functions/) — 选择主值，对反函数求导，并求精确的积分值。
+1. [反三角函数的微积分](/zh/alevel/a2-further-mathematics/inverse-trigonometric-functions/) 选择主值，对反函数求导，并求精确的积分值。
+{: .course-lessons role="list"}
 
 ### 第 23 章：弧长与旋转曲面面积 {#chapter-23-arc-length-and-area-of-surface-of-revolution}
 *23.1–23.2 · 第 282–287 页*
 
-[弧长与旋转曲面面积](/zh/alevel/a2-further-mathematics/arc-length-and-surface-area/) — 根据直角坐标方程或参数方程，计算曲线的长度与旋转曲面的面积。
+1. [弧长与旋转曲面面积](/zh/alevel/a2-further-mathematics/arc-length-and-surface-area/) 根据直角坐标方程或参数方程，计算曲线的长度与旋转曲面的面积。
+{: .course-lessons role="list"}
 
 ### 第 24 章：双曲函数 {#chapter-24-hyperbolic-functions}
 *24.1–24.3 · 第 288–305 页*
 
-[双曲函数](/zh/alevel/a2-further-mathematics/hyperbolic-functions/) — 运用指数定义、证明恒等式，并在微积分中使用反双曲函数。
+1. [双曲函数](/zh/alevel/a2-further-mathematics/hyperbolic-functions/) 运用指数定义、证明恒等式，并在微积分中使用反双曲函数。
+{: .course-lessons role="list"}
 
 ### 第 25 章：一阶与二阶微分方程 {#chapter-25-differential-equations-of-first-and-second-order}
 *25.1–25.3 · 第 306–319 页*
 
-- [一阶微分方程](/zh/alevel/a2-further-mathematics/first-order-differential-equations/)（25.1 与 25.3）— 使用积分因子法，或将齐次通解与一个特解相加，再代入题目给定的条件。
-- [二阶微分方程](/zh/alevel/a2-further-mathematics/second-order-differential-equations/)（25.2）— 利用辅助方程求齐次通解，选取合适的特解，再代入初始条件或边界条件。
+1. [一阶微分方程](/zh/alevel/a2-further-mathematics/first-order-differential-equations/) （25.1 与 25.3）— 使用积分因子法，或将齐次通解与一个特解相加，再代入题目给定的条件。
+2. [二阶微分方程](/zh/alevel/a2-further-mathematics/second-order-differential-equations/) （25.2）— 利用辅助方程求齐次通解，选取合适的特解，再代入初始条件或边界条件。
+{: .course-lessons role="list"}
 
 ### 第 26 章：向量与三维坐标几何 {#chapter-26-vectors-and-three-dimensional-coordinate-geometry}
 *26.1–26.6 · 第 320–344 页*
 
-- [向量积与共面](/zh/alevel/a2-further-mathematics/vector-products-and-coplanarity/)（26.1–26.2 与 26.6）— 连接垂直方向、面积、体积与共面条件。
-- [直线与平面](/zh/alevel/a2-further-mathematics/lines-and-planes/)（26.3–26.5）— 用不同方式写同一直线或平面，求它们在哪里相交，再算夹角和距离。
+1. [向量积与共面](/zh/alevel/a2-further-mathematics/vector-products-and-coplanarity/) （26.1–26.2 与 26.6）— 连接垂直方向、面积、体积与共面条件。
+2. [直线与平面](/zh/alevel/a2-further-mathematics/lines-and-planes/) （26.3–26.5）— 用不同方式写同一直线或平面，求它们在哪里相交，再算夹角和距离。
+{: .course-lessons role="list"}
 
 ### 第 27 章：线性方程组的解 {#chapter-27-solutions-of-linear-equations}
 *27.1–27.2 · 第 346–352 页*
 
-[线性方程组与三个平面](/zh/alevel/a2-further-mathematics/linear-equations/) — 判断平面共有一个点、许多点，还是没有公共点，包括参数取特殊值的情形。
+1. [线性方程组与三个平面](/zh/alevel/a2-further-mathematics/linear-equations/) 判断平面共有一个点、许多点，还是没有公共点，包括参数取特殊值的情形。
+{: .course-lessons role="list"}
 
 ### 第 28 章：矩阵代数 {#chapter-28-matrix-algebra}
 *28.1–28.3 · 第 354–368 页*
 
-- [矩阵代数](/zh/alevel/a2-further-mathematics/matrix-algebra/)（28.1–28.2）— 计算坐标怎样变化，判断能不能还原，找出保持原位的点或整条映回自身的直线。
-- [特征值与特征向量](/zh/alevel/a2-further-mathematics/eigenvalues-and-eigenvectors/)（28.3）— 找出变换后只是乘了某个倍数的向量，并解释这个倍数告诉我们什么。
+1. [矩阵代数](/zh/alevel/a2-further-mathematics/matrix-algebra/) （28.1–28.2）— 计算坐标怎样变化，判断能不能还原，找出保持原位的点或整条映回自身的直线。
+2. [特征值与特征向量](/zh/alevel/a2-further-mathematics/eigenvalues-and-eigenvectors/) （28.3）— 找出变换后只是乘了某个倍数的向量，并解释这个倍数告诉我们什么。
+{: .course-lessons role="list"}
 
 可以按书上章次顺序学习，也可以点章标题直接跳到需要的主题。课程合起来覆盖 FP2.1–FP2.14 全部十四个大纲主题；第 18、25、26、28 章各分成两节讲解。
 

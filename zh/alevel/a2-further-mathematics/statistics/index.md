@@ -11,57 +11,67 @@ reading_layout: true
 study_page: true
 toc_headings: h2
 translation_of: /alevel/a2-further-mathematics/statistics/
+course_index:
+  label: "OxfordAQA 9665 · FM04 · FS2.1–4"
+  start: "开始学习 FM04"
+  links:
+    - text: "综合复习"
+      url: "#review"
+    - text: "稍后回顾"
+      url: "#later-review"
 ---
-
-[全部 A2 高数单元](/zh/alevel/a2-further-mathematics-overview/)
-{:.lesson-meta}
 
 ## 选择起点 {#start}
 
-OxfordAQA 9665 · FM04 / Further Statistics 2。从一张概率表开始，再学习怎样利用随机样本估计未知量、作出判断。这条路线覆盖 FS2.1–4。本页题目均为自拟教学数据，不是实测数据，也不赋官方分值。
+怎样用随机样本估计未知量、作出判断？从一张概率表开始。
+{: .course-guide}
 
-第一次学 MGF？从[第一课](moment-generating-functions/)开始。准备学习推断？确认自己会期望、方差和[普通数学的均值检验](/zh/alevel/a2-mathematics/statistics/mean-tests/)，再进入[估计量](estimators/)。先写出自己的尝试，再打开提示或答案。
+从矩母函数开始。学[估计量](estimators/)前，先检查期望、方差与[均值检验](/zh/alevel/a2-mathematics/statistics/mean-tests/)。先作答，再看提示或答案。
+{: .course-guide}
 
 ## 每一课解决什么问题 {#route}
 
-下面五章是教材 A2 统计部分，按书上的章次排列。节号与页码均指印刷页码。
+Further Statistics 2 按教材第 29–33 章排列，页码对应印刷版。
+{: .course-guide}
 
 ### 第 29 章：矩母函数 {#chapter-29-moment-generating-functions}
 *29.1–29.3 · 第 370–382 页*
 
-- [MGF：找回均值与方差](moment-generating-functions/)（29.1）— 从概率建立函数；分清独立副本与同一变量重复使用。
-
-- [连续与常用 MGF](standard-mgfs/)（29.2–29.3）— 推导 Poisson、指数和正态 MGF，检查输入范围并识别独立和。
+1. [MGF：找回均值与方差](moment-generating-functions/) （29.1）— 从概率建立函数；分清独立副本与同一变量重复使用。
+2. [连续与常用 MGF](standard-mgfs/) （29.2–29.3）— 推导 Poisson、指数和正态 MGF，检查输入范围并识别独立和。
+{: .course-lessons role="list"}
 
 ### 第 30 章：估计量 {#chapter-30-estimators}
 *30.1–30.2 · 第 384–393 页*
 
-- [比较估计规则](estimators/)（30.1–30.2）— 分清偏差、一致性和效率，说明组合估计量的依据。
+1. [比较估计规则](estimators/) （30.1–30.2）— 分清偏差、一致性和效率，说明组合估计量的依据。
+{: .course-lessons role="list"}
 
 ### 第 31 章：区间估计 {#chapter-31-estimation}
 *31.1–31.3 · 第 398–412 页*
 
-- [给均值估计配上区间](confidence-intervals/)（31.1–31.3）— 根据条件选择 z 或 t，解释区间并规划样本量。
+1. [给均值估计配上区间](confidence-intervals/) （31.1–31.3）— 根据条件选择 z 或 t，解释区间并规划样本量。
+{: .course-lessons role="list"}
 
 ### 第 32 章：进一步假设检验（一）：均值与方差 {#chapter-32-further-hypothesis-testing-1-means-and-variances}
 *32.1–32.4 · 第 415–439 页*
 
-- [检验有多大机会发现变化](test-power/)（32.1）— 先固定拒绝规则，再计算指定备择下漏掉变化的概率。
-
-- [比较两个独立组](comparing-means/)（32.2）— 选择标准误，说明为什么能用 z 或合并 t。
-
-- [保留自然配对](paired-tests/)（32.3）— 每一对形成一个差值，再检验差的均值。
-
-- [比较变动大小](variance-tests/)（32.4）— 分清单个方差与方差比，核对尾部、分子和自由度。
+1. [检验有多大机会发现变化](test-power/) （32.1）— 先固定拒绝规则，再计算指定备择下漏掉变化的概率。
+2. [比较两个独立组](comparing-means/) （32.2）— 选择标准误，说明为什么能用 z 或合并 t。
+3. [保留自然配对](paired-tests/) （32.3）— 每一对形成一个差值，再检验差的均值。
+4. [比较变动大小](variance-tests/) （32.4）— 分清单个方差与方差比，核对尾部、分子和自由度。
+{: .course-lessons role="list"}
 
 ### 第 33 章：进一步假设检验（二）：拟合优度与独立性 {#chapter-33-further-hypothesis-testing-2-goodness-of-fit-and-no-association}
 *33.1–33.2 · 第 442–456 页*
 
-- [概率模型是否吻合](goodness-of-fit/)（33.1）— 把离散或连续概率变成期望频数，检查合并与估计参数。
-
-- [两个分类是否有关联](association-tests/)（33.2）— 完成列联表检验，并处理 2×2 表的 Yates 校正。
+1. [概率模型是否吻合](goodness-of-fit/) （33.1）— 把离散或连续概率变成期望频数，检查合并与估计参数。
+2. [两个分类是否有关联](association-tests/) （33.2）— 完成列联表检验，并处理 2×2 表的 Yates 校正。
+{: .course-lessons role="list"}
 
 ## 学完后，混合选择方法 {#review}
+
+本页题目均为自拟教学数据，不是实测数据，也不赋官方分值。
 
 下面故意不把方法写进题名。先说明随机抽样单位与条件，再计算。若用过提示，请把它与独立完成区分记录。
 
