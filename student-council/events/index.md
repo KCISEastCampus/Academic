@@ -7,6 +7,8 @@ search_section: Student Council events
 permalink: /student-council/events/
 ---
 
+## How will the ten minutes work?
+
 ### Bring a question you have tried
 
 At Academic Forum, you can ask about just one step. For example, “I know how to differentiate. How do I recognise when I need to?” Leave out names, grades and unpublished mock exam questions.

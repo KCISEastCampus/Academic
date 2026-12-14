@@ -8,6 +8,8 @@ translation_of: /student-council/events/
 permalink: /zh/student-council/events/
 ---
 
+## 午休的 10 分钟，怎么用？
+
 ### 带来一道你做过的题
 
 在 Academic Forum 学术论坛里，你可以只问一步。比如「我会用求导公式，怎么判断这道题需要求导？」不用写姓名或成绩，也不要上传未公开的模考原题。
