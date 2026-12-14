@@ -136,7 +136,12 @@
       // Cache the footer element to avoid querying it on every scroll
       this.footer = document.querySelector('.site-footer');
 
-      this.button.addEventListener('click', this.scrollToTop.bind(this));
+      const goToTop = this.scrollToTop.bind(this);
+      this.button.addEventListener('click', goToTop);
+      document.querySelectorAll('[data-back-to-top]').forEach(button => {
+        button.hidden = false;
+        button.addEventListener('click', goToTop);
+      });
       this.updatePosition = utils.throttle(this.updatePosition.bind(this), 16);
       this.toggleVisibility = utils.throttle(this.toggleVisibility.bind(this), 100);
 
@@ -180,9 +185,11 @@
     },
 
     scrollToTop: function() {
+      window.toggleTOC?.(false);
+      document.querySelector('.site-nav-brand')?.focus({ preventScroll: true });
       window.scrollTo({
         top: 0,
-        behavior: 'smooth'
+        behavior: utils.prefersReducedMotion() ? 'instant' : 'smooth'
       });
     },
 
@@ -250,6 +257,11 @@
       if (targetElement) {
         e.preventDefault();
         utils.smoothScrollTo(targetElement);
+        // Continue Tab navigation at the destination without a second scroll.
+        if (targetElement.tabIndex < 0 && !targetElement.hasAttribute('tabindex')) {
+          targetElement.setAttribute('tabindex', '-1');
+        }
+        targetElement.focus({ preventScroll: true });
         history.pushState(null, null, link.href);
       }
     }

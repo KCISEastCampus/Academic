@@ -18,33 +18,95 @@
     if (status) status.textContent = message(key).replace('%count%', count);
   }
 
-  let pagefind = null;
+  let pagefindReady;
 
-  // Lazy-load Pagefind (built by CI after Jekyll build)
   function loadPagefind() {
-    if (pagefind) return Promise.resolve(pagefind);
-
     return import(/* webpackIgnore: true */ '/pagefind/pagefind.js')
       .then(mod => {
-        pagefind = mod.default || mod;
-        return pagefind;
+        const pf = mod?.default || mod;
+        if (!pf?.createInstance) return pf;
+
+        // Pagefind selects the document language. Both language indexes live
+        // in the same build, with the second loaded only when search is used.
+        const engine = pf.createInstance();
+        const language = pageLanguage === 'en' ? 'zh-cn' : 'en';
+        const index = new URL('/pagefind/', location.origin);
+        return engine.init().then(() => engine.mergeIndex(index.href, { language })).then(() => engine);
       })
-      .catch(err => {
-        console.error('Pagefind failed to load:', err);
+      .catch(error => {
+        console.error('Pagefind failed to load:', error);
         return null;
       });
   }
 
-  // Fallback: simple client-side filter (if Pagefind index unavailable)
-  function fallbackSearch(query, searchData) {
-    const q = query.toLowerCase().trim();
-    return searchData
-      .filter(item => (item.lang || 'en') === pageLanguage && (
-        (item._lowerTitle && item._lowerTitle.includes(q)) ||
-        (item._lowerContent && item._lowerContent.includes(q))
-      ))
-      .slice(0, 10)
-      .map(item => ({ title: item.title, url: item.url, section: item.section, excerpt: item.description || item.content }));
+  function exactTopic(topics, query) {
+    for (const [id, topic] of Object.entries(topics || {})) {
+      const terms = topic.terms.find(pair => pair.some(term => term.toLowerCase() === query));
+      if (terms) return { id, title: topic.title, terms };
+    }
+  }
+
+  // Prefer a definition or unit heading to an incidental mention in an exercise.
+  function rankResults(entries, query) {
+    const q = query.toLowerCase();
+    const candidates = [];
+    for (const entry of entries) {
+      const href = resultUrl(entry.url);
+      if (!href) continue;
+      const url = new URL(href);
+      const key = url.pathname.replace(/^\/zh\//, '/');
+      const lang = entry.lang || 'en';
+      const topic = exactTopic(entry.topics, q);
+      const titleMatch = entry.title.toLowerCase().includes(q) || entry.unit?.toLowerCase() === q;
+      const match = entry.parts?.find(part => part.anchor && part.title.toLowerCase().includes(q));
+      const part = !titleMatch && (match || entry.parts?.find(part =>
+        part.anchor && part.plain_excerpt?.toLowerCase().includes(q)));
+      const heading = topic || part;
+      if (heading) url.hash = topic ? topic.id : part.anchor.id;
+
+      const section = [entry.section, entry.unit, heading?.title]
+        .filter(label => label && label !== entry.title).join(' · ');
+      const relevance = topic ? 4 : titleMatch ? 3 : match ? 2 : part ? 1 : 0;
+      candidates.push({
+        key, lang, title: entry.title, url: url.href, section,
+        excerpt: topic?.terms.length > 1 ? topic.terms.join(' · ') : entry.description || entry.excerpt || entry.content,
+        course: !!entry.section, relevance, preferred: lang === pageLanguage
+      });
+    }
+
+    // Stable sort preserves Pagefind's relevance among equally useful matches.
+    candidates.sort((a, b) => b.course - a.course || b.relevance - a.relevance || b.preferred - a.preferred);
+    const seen = new Set();
+    return candidates.filter(item => {
+      if (seen.has(item.key)) return false;
+      seen.add(item.key);
+      return true;
+    }).slice(0, 10);
+  }
+
+  async function searchPages(query) {
+    const pf = await (pagefindReady ||= loadPagefind());
+    if (pf) {
+      try {
+        const search = await pf.search(query);
+        // Allow room for translated duplicates before limiting the list.
+        return await Promise.all(search.results.slice(0, 20).map(async result => {
+          const { meta, sub_results, url, excerpt } = await result.data();
+          return {
+            title: meta.title, url, lang: meta.language, section: meta.section,
+            unit: meta.unit, topics: meta.topics && JSON.parse(meta.topics),
+            parts: sub_results, description: meta.description, excerpt
+          };
+        }));
+      } catch (error) {
+        console.error('Pagefind search failed:', error);
+      }
+    }
+
+    await loadSearchData();
+    const q = query.toLowerCase();
+    return searchData.filter(item => item._lowerTitle.includes(q) ||
+      item._lowerContent.includes(q) || exactTopic(item.topics, q));
   }
 
   function cleanExcerpt(value) {
@@ -76,9 +138,8 @@
     return null;
   }
 
-  function renderResults(results) {
+  function renderResults(matches) {
     searchResults.innerHTML = '';
-    const matches = results.map(result => ({ ...result, url: resultUrl(result.url) })).filter(result => result.url);
     announce(matches.length ? 'search_count' : 'no_matches', matches.length);
 
     if (!matches.length) {
@@ -96,6 +157,7 @@
     matches.forEach(result => {
       const item = document.createElement('a');
       item.href = result.url;
+      item.lang = result.lang;
       // Keep the title, excerpt and destination from the same indexed page.
       item.setAttribute('data-language-explicit', '');
       item.classList.add('list-group-item', 'list-group-item-action');
@@ -103,6 +165,12 @@
       const title = document.createElement('div');
       title.classList.add('fw-bold');
       title.textContent = result.title;
+      if (result.lang !== pageLanguage) {
+        const language = document.createElement('span');
+        language.classList.add('search-result-language');
+        language.textContent = result.lang === 'zh-CN' ? '中文' : 'English';
+        title.appendChild(language);
+      }
       item.appendChild(title);
 
       if (result.section && result.section !== result.title) {
@@ -166,27 +234,9 @@
     // Debounce to avoid excessive searches while typing
     debounceTimer = setTimeout(async () => {
       try {
-        let results;
-        const pf = await loadPagefind();
-        if (pf) {
-          const search = await pf.search(query);
-          const resultPromises = search.results
-            .slice(0, 10)
-            .map(result => result.data());
-          const dataResults = await Promise.all(resultPromises);
-
-          results = dataResults.map(data => ({
-            title: data.meta.title,
-            url: data.url,
-            section: data.meta.section,
-            excerpt: data.meta.description || data.excerpt || ''
-          }));
-        } else {
-          await loadSearchData();
-          results = fallbackSearch(query, searchData || []);
-        }
+        const entries = await searchPages(query);
         if (searchId !== currentSearchId) return;
-        renderResults(results);
+        renderResults(rankResults(entries, query));
         renderedQuery = query;
         searchResults.scrollTop = 0;
         if (restore && document.activeElement === searchInput) restoreResultPosition(restore);
@@ -225,7 +275,10 @@
     }
     const items = searchResults.querySelectorAll('a.list-group-item');
     if (!items.length || searchResults.style.display === 'none') return;
-    if (e.key === 'ArrowDown') {
+    if (e.key === 'Enter' && !e.isComposing && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
+      e.preventDefault();
+      items[0].click();
+    } else if (e.key === 'ArrowDown') {
       e.preventDefault();
       items[0].focus();
     } else if (e.key === 'ArrowUp') {
@@ -244,6 +297,7 @@
   });
 
   let opener;
+  let samePageTarget;
   const launchers = dialog ? Array.from(document.querySelectorAll('[data-open-search]')) : [];
   const fallbackLauncher = () => launchers[0];
 
@@ -294,9 +348,17 @@
       };
       history.replaceState({ ...history.state, academicSearch }, '');
       const destination = new URL(link.href);
-      if (destination.pathname === location.pathname && destination.search === location.search && destination.hash !== location.hash) {
-        // Let the browser update the fragment before closing for this in-page navigation.
-        window.addEventListener('hashchange', () => dialog.close(), { once: true });
+      if (destination.pathname === location.pathname && destination.search === location.search) {
+        // A repeated fragment emits no hashchange. Close the modal and restore
+        // the reading position explicitly, keeping Back available for results.
+        let id = destination.hash.slice(1);
+        try { id = decodeURIComponent(id); } catch { /* Preserve literal percent signs in IDs. */ }
+        const target = id ? document.getElementById(id) : document.querySelector('h1');
+        if (!target) return;
+        event.preventDefault();
+        history.pushState(null, '', destination.href);
+        samePageTarget = target;
+        dialog.close();
       }
     });
     launchers.forEach(button => {
@@ -323,6 +385,15 @@
       searchResults.style.display = 'none';
       if (status) status.textContent = '';
       searchInput.value = '';
+      if (samePageTarget) {
+        const target = samePageTarget;
+        samePageTarget = null;
+        window.toggleTOC?.(false);
+        if (target.tabIndex < 0 && !target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: 'start', behavior: 'instant' });
+        return;
+      }
       // A drawer can close while search is open, making its old focus target inert.
       const available = opener?.getClientRects().length && !opener.closest('[inert]');
       const fallback = opener?.hasAttribute?.('data-search-from-toc')

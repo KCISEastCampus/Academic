@@ -76,6 +76,24 @@ for (const file of ['index.html', 'zh/index.html', 'alevel/index.html', 'igcse/i
 }
 const index = JSON.parse(read('assets/search.json'));
 assert(index.every(item => ['en', 'zh-CN'].includes(item.lang)), 'Fallback language metadata is explicit');
+assert(!index.some(item => /^\/(?:tests|docs|admin)\//.test(item.url)), 'Keep internal material out of fallback results');
+for (const file of ['docs/universal_math_guide.html', 'tests/test.html']) {
+  assert.match(read(file), /data-pagefind-ignore="all"/);
+}
+for (const prefix of ['', '/zh']) {
+  const unit = index.find(item => item.url === prefix + '/alevel/a2-physics/');
+  const heat = index.find(item => item.url === prefix + '/alevel/a2-physics/thermal-physics/');
+  assert.deepEqual(unit.topics['ph04-thermal-physics'].terms, [['PH04']]);
+  assert.equal(heat.unit, 'PH04');
+  assert(heat.topics['specific-heat-and-latent-heat'].terms.some(([zh, en]) => zh === '比热容' && en === 'specific heat capacity'));
+}
+for (const item of index.filter(item => item.topics)) {
+  const html = read(item.url.slice(1) + 'index.html');
+  assert(html.includes('data-pagefind-meta="topics[content]"'));
+  for (const id of Object.keys(item.topics)) {
+    assert(html.includes('id="' + id + '"'), item.url + ': search anchor exists for ' + id);
+  }
+}
 for (const [url, section] of [
   ['/zh/alevel/a2-physics/capacitance/', 'A2 物理'],
   ['/alevel/a2-mathematics/mechanics/', 'A2 Math - Mechanics']

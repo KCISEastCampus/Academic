@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '../assets/js/search.js'), 'utf8')
   .replace("return import(/* webpackIgnore: true */ '/pagefind/pagefind.js')", 'return Promise.resolve(window.pagefind)');
 
-function setup({ fallback = false, lang = 'en', state = null } = {}) {
+function setup({ fallback = false, lang = 'en', state = null, current = '/' } = {}) {
   const document = new EventTarget();
   function element(tag = 'div') {
     const node = new EventTarget();
@@ -41,7 +41,7 @@ function setup({ fallback = false, lang = 'en', state = null } = {}) {
   document.documentElement = { lang };
   let timer, failFetch = false, fetches = 0;
   const pending = new Map();
-  const history = { state, replaceState(next) { this.state = next; } };
+  const history = { state, pushState(next) { this.state = next; }, replaceState(next) { this.state = next; } };
   const window = Object.assign(new EventTarget(), {
     siteLanguage: {
       text: key => ({ search_count: '%count% results', no_matches: 'No matches', search_loading: 'Searching', search_error: 'Unavailable' })[key],
@@ -51,12 +51,13 @@ function setup({ fallback = false, lang = 'en', state = null } = {}) {
   });
   vm.runInNewContext(source, {
     document, window, history, performance: { getEntriesByType: () => [{ type: 'back_forward' }] },
-    URL, location: new URL('https://academic.example/'), console: { error() {} }, setTimeout: fn => { timer = fn; }, clearTimeout() {},
+    URL, location: new URL(current, 'https://academic.example/'), console: { error() {} }, setTimeout: fn => { timer = fn; }, clearTimeout() {},
     fetch: async () => {
       fetches++;
       return { ok: !failFetch, json: async () => [
         { title: 'Energy EN', lang: 'en', url: '/energy/', content: '' },
-        { title: 'Energy 中文', lang: 'zh-CN', url: '/zh/energy/', content: '' }
+        { title: 'Energy 中文', lang: 'zh-CN', url: '/zh/energy/', content: '' },
+        { title: '热学', lang: 'zh-CN', url: '/zh/heat/', topics: { change: { title: '物态变化', terms: [['比热容', 'specific heat capacity']] } } }
       ] };
     }
   });
@@ -92,6 +93,12 @@ function setup({ fallback = false, lang = 'en', state = null } = {}) {
   s.finish('first', ['one', 'two']);
   await first.done;
   assert.equal(s.status.textContent, '2 results');
+  let opens = 0;
+  s.results.children[0].click = () => { opens++; };
+  s.key(s.input, 'Enter', { isComposing: true });
+  assert.equal(opens, 0, 'Confirming text in an input method does not navigate');
+  assert(s.key(s.input, 'Enter').defaultPrevented);
+  assert.equal(opens, 1, 'Enter opens the first visible result');
   s.key(s.input, 'ArrowDown');
   assert.equal(s.document.activeElement, s.results.children[0], 'ArrowDown moves real focus onto a result link');
   s.key(s.results, 'ArrowDown');
@@ -168,6 +175,64 @@ function setup({ fallback = false, lang = 'en', state = null } = {}) {
     assert.equal(s.document.activeElement, s.trigger, 'Closing search returns to its visible launcher when the old drawer target is hidden or inert');
   }
 
+  // Bilingual definitions outrank incidental matches, with one destination per lesson.
+  for (const lang of ['en', 'zh-CN']) {
+    const b = setup({ lang });
+    let merges = 0;
+    const engine = {
+      async init() {},
+      async mergeIndex(path, options) {
+        assert.equal(path, 'https://academic.example/pagefind/');
+        assert.equal(options.language, lang === 'en' ? 'zh-cn' : 'en');
+        merges++;
+      },
+      async search() {
+        const topics = JSON.stringify({ heat: { title: 'Change of state', terms: [['比热容', 'specific heat capacity'], ['比潜热', 'specific latent heat']] } });
+        return { results: [
+          { url: '/admissions/', meta: { title: 'Admission notes' } },
+          { url: '/zh/lesson/', meta: { title: '热学', language: 'zh-CN', topics, section: 'A2 物理', unit: 'PH04' } },
+          { url: '/lesson/', meta: { title: 'Thermal Physics', language: 'en', topics, section: 'A2 Physics', unit: 'PH04' } },
+          { url: '/review/', meta: { title: 'Review', language: 'en' }, sub_results: [
+            { anchor: { id: 'heat-review' }, title: 'Specific heat capacity' }
+          ] }
+        ].map(entry => ({ data: async () => entry })) };
+      }
+    };
+    b.window.pagefind = { createInstance: () => engine };
+    for (const q of ['比热容', 'specific heat capacity']) {
+      await (await b.start(q)).done;
+      assert.equal(b.results.children.length, 3);
+      const first = b.results.children[0];
+      assert.equal(first.href, 'https://academic.example' + (lang === 'en' ? '/lesson/' : '/zh/lesson/') + '#heat');
+      assert.match(first.children[1].textContent, /PH04 · Change of state/);
+      assert.equal(first.children[2].textContent, '比热容 · specific heat capacity');
+    }
+    assert.equal(b.results.children[1].href, 'https://academic.example/review/#heat-review');
+    if (lang === 'zh-CN') assert.equal(b.results.children[1].children[0].children[0].textContent, 'English');
+    assert.equal(merges, 1);
+    assert.equal(b.fetches(), 0);
+  }
+
+  const local = setup({ current: '/lesson/#heat' });
+  const heading = { tabIndex: -1, hasAttribute: () => false,
+    setAttribute(key, value) { this[key] = value; },
+    focus() { local.document.activeElement = this; },
+    scrollIntoView(options) { this.position = options.block; }
+  };
+  const getElement = local.document.getElementById;
+  local.document.getElementById = id => id === 'heat' ? heading : getElement(id);
+  local.trigger.dispatchEvent(new Event('click'));
+  const repeated = await local.start('heat');
+  local.finish('heat', ['Lesson'], ['/lesson/#heat']);
+  await repeated.done;
+  const select = Object.assign(new Event('click', { cancelable: true }), { button: 0 });
+  Object.defineProperty(select, 'target', { value: local.results.children[0] });
+  local.results.dispatchEvent(select);
+  assert(select.defaultPrevented && !local.dialog.open, 'Selecting the current fragment closes search too');
+  assert.equal(local.document.activeElement, heading);
+  assert.equal(heading.position, 'start');
+  assert.equal(heading.tabindex, '-1');
+
   for (const lang of ['en', 'zh-CN']) {
     const f = setup({ fallback: true, lang });
     f.setFailure(true);
@@ -178,6 +243,8 @@ function setup({ fallback = false, lang = 'en', state = null } = {}) {
     assert.equal(f.fetches(), 2, 'A failed fallback download can be retried');
     assert.equal(f.results.children.length, 1, 'Fallback respects the document search language');
     assert.equal(f.results.children[0].href, 'https://academic.example' + (lang === 'en' ? '/energy/' : '/zh/energy/'));
+    await (await f.start('specific heat capacity')).done;
+    assert.equal(f.results.children[0].href, 'https://academic.example/zh/heat/#change');
   }
   console.log('Search interaction passed: dialog focus, keyboard links, stale queries, close cancellation, fallback language and retry.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

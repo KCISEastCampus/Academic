@@ -4,6 +4,7 @@ layout: null
 [
   {% assign first = true %}
   {% for page in site.pages %}
+    {% if page.search_exclude or page.url == '/404.html' %}{% continue %}{% endif %}
     {% if page.title and page.url %}
       {% unless first %},{% endunless %}
       {% assign first = false %}
@@ -12,6 +13,8 @@ layout: null
         "title": {{ page.title | jsonify }},
         "lang": {{ page.lang | default: 'en' | jsonify }},
         "url": {{ page.url | relative_url | jsonify }},
+        {% if page.search_topics %}"topics": {{ page.search_topics | jsonify }},{% endif %}
+        {% if page.search_unit %}"unit": {{ page.search_unit | jsonify }},{% endif %}
         "section": {{ search_section | jsonify }},
         "description": {{ search_description | jsonify }},
         "content": {{ page.content | strip_html | strip_newlines | jsonify }}

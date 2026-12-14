@@ -22,21 +22,28 @@ for (const width of [390, 844, 1440]) {
       setAttribute() {},
       addEventListener() {}
     };
+    let onReturn, closed, focused, scrolled;
     const document = {
       documentElement: { lang: 'en' },
       body: { appendChild() {} },
       createElement: () => button,
+      querySelectorAll: selector => selector === '[data-back-to-top]' ? [{ addEventListener(type, handler) { onReturn = handler; } }] : [],
       querySelector: selector => ({
+        '.site-nav-brand': { focus(options) { focused = options; } },
         '.site-footer': siteFooter, footer: nestedFooter
       })[selector] || null
     };
-    const window = { innerWidth: width, innerHeight: height, pageYOffset: 1200, addEventListener() {} };
+    const window = { toggleTOC: value => { closed = !value; }, scrollTo: options => { scrolled = options; }, innerWidth: width, innerHeight: height, pageYOffset: 1200, addEventListener() {} };
     const backToTop = vm.runInNewContext(`(${component})`, {
       document, window, CONFIG: { BACK_TO_TOP_THRESHOLD: 300 },
-      utils: { throttle: callback => callback }
+      utils: { throttle: callback => callback, prefersReducedMotion: () => true }
     });
 
     backToTop.init();
+    onReturn();
+    assert(closed && focused.preventScroll, 'Close the contents drawer and transfer focus');
+    assert.equal(scrolled.top, 0);
+    assert.equal(scrolled.behavior, 'instant');
     assert.equal(backToTop.footer, siteFooter, 'Ignore the earlier nested document footer');
     assert.equal(button.style.bottom, '112px', 'Keep a 16px gap above the site footer');
     assert.ok(height - 112 - 64 >= 0, 'The button remains inside a short viewport');

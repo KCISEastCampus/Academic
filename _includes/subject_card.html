@@ -35,7 +35,7 @@
 {% elsif subject_key contains 'economics' %}
   {% assign subject_icon = 'graph-up-arrow' %}
 {% endif %}
-<a href="{{ subject_path | relative_url }}" class="modern-subject-card" style="--accent-rgb: var(--accent-{{ course_accent }}-rgb); --accent-color: var(--accent-{{ course_accent }});" title="{{ ui.view_resources | replace: '%subject%', subject_name | escape }}" aria-label="{{ ui.view_resources | replace: '%subject%', subject_name | strip | escape }}">
+<a href="{{ subject_path | relative_url }}" class="modern-subject-card" style="--accent-rgb: var(--accent-{{ course_accent }}-rgb); --accent-color: var(--accent-{{ course_accent }}-text);" title="{{ ui.view_resources | replace: '%subject%', subject_name | escape }}" aria-label="{{ ui.view_resources | replace: '%subject%', subject_name | strip | escape }}">
   <div class="card-icon" aria-hidden="true"><i class="bi bi-{{ subject_icon }}" aria-hidden="true"></i></div>
   <div class="card-content">
     <div class="card-title">{{ subject_name }}</div>
