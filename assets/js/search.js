@@ -336,7 +336,7 @@
   let opener;
   let samePageTarget;
   const launchers = dialog ? Array.from(document.querySelectorAll('[data-open-search]')) : [];
-  const fallbackLauncher = () => launchers[0];
+  const fallbackLauncher = () => launchers.find(button => button.getClientRects().length && !button.closest('[inert]'));
 
   function fitSearchViewport() {
     if (!dialog.open || !window.visualViewport) return;
@@ -408,6 +408,18 @@
         }
       });
     });
+    // The directory has a full-width search field near the top. Keep just
+    // one visible launcher and leave the toolbar control alone while focused.
+    if ('IntersectionObserver' in window) {
+      const field = document.querySelector('.search-launch[data-open-search]');
+      const icon = document.querySelector('.site-nav [data-open-search]');
+      if (field && icon) {
+        const observer = new IntersectionObserver(([entry]) => {
+          icon.classList.toggle('search-in-view', entry.intersectionRatio >= 0.5);
+        }, { rootMargin: '-64px 0px 0px', threshold: 0.5 });
+        observer.observe(field);
+      }
+    }
     document.getElementById('search-close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
     dialog.addEventListener('close', () => {

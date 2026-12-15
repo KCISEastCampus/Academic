@@ -159,7 +159,7 @@
         var isDark = html.getAttribute('data-bs-theme') === 'dark';
         navThemeBtn.setAttribute('aria-pressed', String(isDark));
         var themeColor = document.querySelector('meta[name="theme-color"]');
-        if (themeColor) themeColor.content = isDark ? '#101a24' : '#173548';
+        if (themeColor) themeColor.content = isDark ? '#181819' : '#f8f8f6';
         document.querySelectorAll('link[data-code-theme]').forEach(function(sheet) {
           sheet.media = sheet.dataset.codeTheme === html.dataset.bsTheme ? 'all' : 'not all';
         });

@@ -90,7 +90,7 @@
   max-width: 100%;
   padding: var(--space-xs) var(--space-lg);
   border-radius: var(--radius);
-  background: var(--accent-al-text);
+  background: var(--link-text);
   color: var(--on-accent);
   font-weight: 600;
   line-height: 1.5;
@@ -99,15 +99,15 @@
 }
 
 .reading-layout #content-container a.lesson-start:is(:hover, :focus-visible) {
-  background: color-mix(in srgb, var(--accent-al-text) 88%, var(--text));
+  background: var(--link-hover);
 }
 
 .reading-layout #content-container a.lesson-start:active {
-  background: color-mix(in srgb, var(--accent-al-text) 80%, var(--text));
+  background: color-mix(in srgb, var(--link-text) 80%, var(--text));
 }
 
 .reading-layout #content-container a.lesson-start:focus-visible {
-  outline: 2px solid var(--accent-al-text);
+  outline: 2px solid var(--link-text);
   outline-offset: 3px;
   box-shadow: none;
 }
@@ -139,7 +139,7 @@
 .reading-layout .worked-example {
   margin: 1.5rem 0 2rem;
   padding: 1.25rem;
-  border: 1px solid var(--border-hover);
+  border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--surface);
 }
@@ -148,7 +148,7 @@
   margin: 0 0 1rem !important;
   padding: 0 0 0.8rem;
   border: 0;
-  border-bottom: 1px solid var(--border-hover);
+  border-bottom: 1px solid var(--border);
   border-radius: 0;
   background: transparent;
   font-size: 1.055rem;
@@ -163,8 +163,9 @@
 .reading-layout .lesson-check {
   margin: 1.75rem 0;
   padding: 1.1rem 1.25rem;
-  background: var(--surface-hover);
+  background: var(--surface);
   border-left: 2px solid var(--border-hover);
+  border-radius: 0 var(--radius) var(--radius) 0;
 }
 
 .reading-layout #content-container .lesson-check > :is(h3, h4):first-child {
@@ -192,15 +193,20 @@
   box-sizing: border-box;
   min-height: 48px;
   align-content: center;
-  padding: var(--space-xs) var(--space-sm);
+  padding: var(--space-xs) 0.85rem var(--space-xs) 1.95rem;
   border: 1px solid var(--toc-divider-color);
   border-radius: 0.4rem;
-  background: var(--surface);
+  background: var(--bg);
   overflow-wrap: anywhere;
 }
 
+.reading-layout #content-container .lesson-check > details:not([open]) > summary::before {
+  left: 0.82rem;
+  color: var(--muted-strong);
+}
+
 .reading-layout #content-container .lesson-check > details:not([open]) > summary:hover {
-  background: var(--bg);
+  background: var(--surface-hover);
 }
 
 .reading-layout #content-container .lesson-check > details:not([open]) > summary:focus-visible {
@@ -213,19 +219,9 @@
 
 .reading-layout #content-container thead th {
   background: var(--surface-hover);
-  border-bottom: 1px solid var(--border-hover);
+  border-bottom: 1px solid var(--border);
   font-weight: 600;
   letter-spacing: 0;
-}
-
-body:has(> #main-container.reading-layout) .back-to-top {
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--border-hover);
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
-  font-size: 1.1rem;
 }
 
 @media (max-width: 1024px) {
@@ -244,11 +240,6 @@ body:has(> #main-container.reading-layout) .back-to-top {
 }
 
 @media (max-width: 768px) {
-  .reading-layout .table-of-contents .toc-item > .toc-row > a {
-    padding: 8px !important;
-    line-height: 1.6 !important;
-  }
-
   .reading-layout #content-container {
     font-size: 1.0625rem;
   }

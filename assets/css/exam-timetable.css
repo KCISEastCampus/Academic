@@ -124,7 +124,7 @@
   gap: 0.75rem;
   margin: 1.25rem 2rem 0;
   padding: 0.85rem 1rem;
-  background: var(--callout-bg, rgba(14, 165, 233, 0.05));
+  background: var(--callout-bg, rgba(var(--focus-ring), 0.05));
   border: 1px solid var(--tt-border);
   border-left: 3px solid var(--link-text);
   border-radius: 4px;
@@ -948,7 +948,7 @@ html[data-bs-theme="dark"] .view-seg-btn.active {
   font-weight: 600;
   padding: 1px 5px;
   border-radius: 10px;
-  background: rgba(14, 165, 233, 0.12);
+  background: rgba(var(--focus-ring), 0.12);
   color: var(--link-text);
   line-height: 1.2;
 }
@@ -973,13 +973,12 @@ html[data-bs-theme="dark"] .cal-day-count {
   border: 1px solid transparent;
   cursor: pointer;
   text-decoration: none;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+  transition: background-color var(--quick), border-color var(--quick);
   font-size: 0.72rem;
   line-height: 1.25;
 }
 
 .cal-exam-chip:hover {
-  transform: translateY(-1px);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
@@ -1214,7 +1213,7 @@ html[data-bs-theme="dark"] .cal-day-count {
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(12, 12, 12, 0.55);
   backdrop-filter: blur(6px);
   opacity: 0;
   visibility: hidden;
@@ -1232,7 +1231,7 @@ html[data-bs-theme="dark"] .cal-day-count {
   width: 100%;
   max-width: 520px;
   transform: translateY(-6px);
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform var(--enter) var(--ease);
 }
 
 .exam-modal-backdrop.is-open .exam-modal-dialog {
@@ -1248,7 +1247,6 @@ html[data-bs-theme="dark"] .cal-day-count {
 }
 
 html[data-bs-theme="dark"] .exam-modal-box {
-  background: #111b2b;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
 }
 
@@ -1339,8 +1337,8 @@ html[data-bs-theme="dark"] .exam-modal-box {
   display: flex;
   align-items: flex-start;
   padding: 10px 12px;
-  background: rgba(14, 165, 233, 0.08);
-  border: 1px solid rgba(14, 165, 233, 0.2);
+  background: rgba(var(--focus-ring), 0.08);
+  border: 1px solid rgba(var(--focus-ring), 0.2);
   border-radius: 8px;
   font-size: 0.8rem;
   color: var(--tt-ink);

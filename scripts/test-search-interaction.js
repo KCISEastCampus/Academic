@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '../assets/js/search.js'), 'utf8')
   .replace("return import(/* webpackIgnore: true */ '/pagefind/pagefind.js')", 'return Promise.resolve(window.pagefind)');
 
-function setup({ fallback = false, lang = 'en', state = null, current = '/', units = {} } = {}) {
+function setup({ fallback = false, lang = 'en', state = null, current = '/', units = {}, directory = false } = {}) {
   const document = new EventTarget();
   function element(tag = 'div') {
     const node = new EventTarget();
@@ -36,8 +36,9 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/', uni
     siteSearchDialog: dialog, 'search-close': close,
     'study-units': { textContent: JSON.stringify(units) }
   })[id];
-  document.querySelectorAll = () => [trigger];
-  document.querySelector = () => trigger;
+  const field = directory ? element('button') : null;
+  document.querySelectorAll = () => field ? [trigger, field] : [trigger];
+  document.querySelector = selector => selector === '.search-launch[data-open-search]' ? field : trigger;
   document.createElement = element;
   document.documentElement = { lang };
   let timer, failFetch = false, fetches = 0;
@@ -50,7 +51,20 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/', uni
     },
     pagefind: fallback ? null : { search: query => new Promise(resolve => pending.set(query, resolve)) }
   });
+  // Simulate the directory's responsive search shortcut without a layout engine.
+  let showField;
+  if (field) {
+    trigger.classList.toggle = (name, value) => {
+      assert.equal(name, 'search-in-view');
+      trigger.hidden = value;
+    };
+    window.IntersectionObserver = class {
+      constructor(callback) { showField = ratio => callback([{ intersectionRatio: ratio }]); }
+      observe(target) { assert.equal(target, field); }
+    };
+  }
   vm.runInNewContext(source, {
+    IntersectionObserver: window.IntersectionObserver,
     document, window, history, performance: { getEntriesByType: () => [{ type: 'back_forward' }] },
     URL, location: new URL(current, 'https://academic.example/'), console: { error() {} }, setTimeout: fn => { timer = fn; }, clearTimeout() {},
     fetch: async () => {
@@ -84,7 +98,7 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/', uni
   function finish(query, titles, urls = []) {
     pending.get(query)({ results: titles.map((title, index) => ({ data: async () => ({ meta: { title }, url: urls[index] ?? '/' + title + '/', excerpt: '' }) })) });
   }
-  return { document, window, history, input, results, status, dialog, trigger, close, key, start, finish, runTimer, setFailure: value => { failFetch = value; }, fetches: () => fetches };
+  return { document, window, history, input, results, status, dialog, trigger, field, showField, close, key, start, finish, runTimer, setFailure: value => { failFetch = value; }, fetches: () => fetches };
 }
 
 (async () => {
@@ -177,6 +191,19 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/', uni
     s.dialog.close();
     assert.equal(s.document.activeElement, s.trigger, 'Closing search returns to its visible launcher when the old drawer target is hidden or inert');
   }
+
+  const home = setup({ directory: true });
+  home.showField(1);
+  assert(home.trigger.hidden, 'One search launcher while the directory field is visible');
+  home.field.dispatchEvent(new Event('click'));
+  home.dialog.close();
+  assert.equal(home.document.activeElement, home.field);
+  home.showField(0);
+  assert(!home.trigger.hidden, 'The toolbar provides search below the directory field');
+  home.trigger.dispatchEvent(new Event('click'));
+  home.showField(1);
+  home.dialog.close();
+  assert.equal(home.document.activeElement, home.field, 'A hidden icon cannot take focus from the visible launcher');
 
   // Bilingual definitions outrank incidental matches, with one destination per lesson.
   for (const lang of ['en', 'zh-CN']) {

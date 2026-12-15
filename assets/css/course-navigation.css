@@ -1,11 +1,7 @@
 /* Loaded only for course indexes, lessons and their supporting pages. */
 body {
-  --course-color: var(--accent-al-text);
-  --course-tint: var(--accent-al-rgb);
-}
-body.scheme-igcse {
-  --course-color: var(--accent-ig-text);
-  --course-tint: var(--accent-ig-rgb);
+  --course-color: var(--link-text);
+  --course-tint: var(--focus-ring);
 }
 
 .course-meta {
@@ -33,7 +29,7 @@ body.scheme-igcse {
   align-items: center;
   gap: var(--space-xs) var(--space-lg);
   padding-block: var(--space-xs) var(--space-lg);
-  border-bottom: 1px solid var(--border-hover);
+  border-bottom: 1px solid var(--border);
   font-size: 0.9375rem;
 }
 
@@ -48,7 +44,7 @@ body.scheme-igcse {
 }
 
 #content-container .course-actions a:not(.lesson-start) {
-  color: var(--course-color);
+  color: var(--muted-strong);
   text-decoration: none;
 }
 
@@ -79,23 +75,23 @@ body.scheme-igcse {
 #content-container ol.course-lessons {
   padding-left: 0 !important;
   list-style: none;
-  border-top: 1px solid var(--border-hover);
+  border-top: 1px solid var(--border);
 }
 
 #content-container .course-lessons li {
   position: relative;
   padding: 0.875rem 1.75rem 0.875rem 2.25rem;
   margin: 0 !important;
-  border-bottom: 1px solid var(--border-hover);
+  border-bottom: 1px solid var(--border);
 }
 
 #content-container .course-lessons li::before {
   position: absolute;
   left: 0;
   content: counter(list-item, decimal-leading-zero) / "";
+  font: 500 0.88rem/1.6 var(--font-heading);
   font-variant-numeric: tabular-nums;
-  color: var(--course-color);
-  font-weight: 600;
+  color: var(--muted);
 }
 
 #content-container .course-lessons li::after {
@@ -178,7 +174,7 @@ body.scheme-igcse {
 #content-container .course-actions a.lesson-start:any-link {
   border-radius: var(--radius);
   background: var(--course-color);
-  color: var(--surface);
+  color: var(--on-accent);
   text-decoration: none;
   padding: var(--space-xs) var(--space-lg);
   min-height: 48px;
@@ -186,7 +182,7 @@ body.scheme-igcse {
 }
 
 #content-container .course-actions a.lesson-start:is(:hover, :focus-visible) {
-  background: color-mix(in srgb, var(--course-color) 88%, var(--text));
+  background: var(--link-hover);
 }
 
 #content-container .course-lessons li a[id] {
@@ -208,12 +204,12 @@ body.scheme-igcse {
 #content-container .course-topics {
   list-style: none;
   padding-inline-start: 0 !important;
-  border-top: 1px solid var(--border-hover);
+  border-top: 1px solid var(--border);
 }
 #content-container .course-topics li,
 #content-container h2.course-resource {
   margin: 0 !important;
-  border-bottom: 1px solid var(--border-hover);
+  border-bottom: 1px solid var(--border);
   position: relative;
 }
 .course-topics li > span[id] { position: absolute; }
@@ -250,7 +246,7 @@ body.scheme-igcse {
   gap: 0.95rem;
   margin-top: var(--space-xs);
   font-size: 0.86rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 .lesson-nav a {
   display: inline-flex;
@@ -258,13 +254,14 @@ body.scheme-igcse {
   justify-content: center;
   gap: 0.35rem;
   min-height: 44px;
-  color: var(--course-color);
+  color: var(--text);
   text-decoration: none;
 }
 .lesson-home { margin-right: auto; }
 .lesson-position {
-  color: var(--muted-strong);
-  font-size: 0.82rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-inline-start: 0.22rem;
   font-variant-numeric: tabular-nums;
   font-weight: 400;
 }
@@ -321,7 +318,7 @@ body.scheme-igcse {
 }
 
 #content-container .lesson-continue {
-  border-top: 1px solid var(--border-hover);
+  border-top: 1px solid var(--border);
   margin-top: 2rem;
   padding-top: 0.5rem;
   text-align: right;
@@ -341,14 +338,9 @@ body.scheme-igcse {
   font-family: var(--font-heading);
   font-variant-numeric: tabular-nums;
 }
-#content-container .course-lessons li::before {
-  font: 600 1.08rem/1.5 var(--font-display);
-  font-variant-numeric: tabular-nums;
-}
 #content-container .course-lessons li {
   transition: background-color var(--quick);
 }
-#content-container .course-actions a.lesson-start { border-radius: var(--radius); color: var(--on-accent); }
 .lesson-nav a i, .lesson-continue a i { transition: translate var(--quick) var(--ease); }
 .lesson-nav a[rel="next"]:hover i, .lesson-continue a:hover .bi-arrow-right { translate: 2px 0; }
 .lesson-nav a[rel="prev"]:hover i { translate: -2px 0; }
