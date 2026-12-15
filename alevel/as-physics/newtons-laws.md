@@ -177,7 +177,7 @@ Upwards positive: $N-40=4.0(-1.5)$, so $N=34\,\mathrm{N}$, still positive and co
 
 <h2 id="sources-and-next">Continue with systems that collide</h2>
 
-Scope: OxfordAQA International AS Physics 9630, PH01 §3.2.5. Scope checked against the [qualification page](https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/) and its linked [specification, Version 4.4](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf). A second official PDF is labelled Version 5.1; the relevant content agrees. These are self-written teaching tasks and a schematic diagram, not reproduced exam questions or measured records.
+Scope: OxfordAQA International AS Physics 9630, PH01 §3.2.5. Scope checked against the [qualification page](https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/) and its linked [specification, Version 4.4]({{ site.data.oxfordaqa.physics_9630 }}). A second official PDF is labelled Version 5.1; the relevant content agrees. These are self-written teaching tasks and a schematic diagram, not reproduced exam questions or measured records.
 
 [Previous: Projectile Motion](/alevel/as-physics/projectile-motion/) · [Next: Momentum and Impulse](/alevel/as-physics/momentum-and-impulse/) · [AS Physics](/alevel/as-physics/)
 

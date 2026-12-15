@@ -421,6 +421,6 @@ $c^2=7^2+10^2-2(7)(10)\cos120^\circ=219$，得 $c=14.8\text{ cm}$。面积 $=\fr
 
 OxfordAQA International GCSE Mathematics 9260 v5.1：[大纲 PDF 21、印刷22页，G19–20](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-gcse-mathematics-specification.pdf#page=21)。G19包含二维与三维直角三角；G20包含正弦、余弦定理，三角形面积及反求。
 
-实际读过：Specimen 2018 2C Q28，[QP PDF 25](https://www.oxfordaqa.com/wp-content/uploads/2026/07/9260-92602C-international-gcse-mathematics-specimen-paper-2016-v1.pdf#page=25)/[MS PDF 11](https://www.oxfordaqa.com/wp-content/uploads/2026/07/9260-92602C-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=11)，包括题图；2E Q11，QP PDF 10/MS PDF 7；线面角1E Q28，[QP PDF 27](https://www.oxfordaqa.com/wp-content/uploads/2026/07/9260-92601E-international-gcse-mathematics-specimen-paper-2016-v1.pdf#page=27)/[MS PDF 14](https://www.oxfordaqa.com/wp-content/uploads/2026/07/9260-92601E-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=14)；余弦定理钝角2E Q19，QP PDF 16/MS PDF 12。用于核对方法与作答证据；本页教学题全自拟，无官方分值。
+实际读过：Specimen 2018 2C Q28，[QP PDF 25]({{ site.data.oxfordaqa.math_9260_2c_qp }}#page=25)/[MS PDF 11]({{ site.data.oxfordaqa.math_9260_2c_ms }}#page=11)，包括题图；2E Q11，QP PDF 10/MS PDF 7；线面角1E Q28，[QP PDF 27]({{ site.data.oxfordaqa.math_9260_1e_qp }}#page=27)/[MS PDF 14]({{ site.data.oxfordaqa.math_9260_1e_ms }}#page=14)；余弦定理钝角2E Q19，QP PDF 16/MS PDF 12。用于核对方法与作答证据；本页教学题全自拟，无官方分值。
 
 </details>

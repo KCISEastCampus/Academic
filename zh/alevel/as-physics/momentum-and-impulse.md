@@ -222,7 +222,7 @@ A 2.0 kg trolley moves right at 3.0 m/s. A steady 2.0 N horizontal resistance br
 
 <h2 id="sources-and-next">本课范围与后续缺口</h2>
 
-范围：OxfordAQA International AS Physics 9630，PH01 §3.2.6，一维动量、碰撞、爆炸、冲量与接触时间。见[资格页](https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/)及其链接的[Version 4.4 大纲](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf)。另一官方 PDF 标为 Version 5.1，相关范围一致。
+范围：OxfordAQA International AS Physics 9630，PH01 §3.2.6，一维动量、碰撞、爆炸、冲量与接触时间。见[资格页](https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/)及其链接的[Version 4.4 大纲]({{ site.data.oxfordaqa.physics_9630 }})。另一官方 PDF 标为 Version 5.1，相关范围一致。
 
 已查阅 [PH01 specimen 试卷](https://www.oxfordaqa.com/wp-content/uploads/2026/07/9630-PH01-international-as-physics-specimen-paper-2016-v2.pdf)（正文标 Specimen 2018、V1.1）的 Q06.3–06.5 及[配套评分标准](https://www.oxfordaqa.com/wp-content/uploads/2026/07/9630-PH01-international-as-physics-mark-scheme-2016-v2.pdf)，核对动量方向、撞击力与接触时间的论证。本课使用不同的自拟题，不转载官方题目或分值。反弹示范在区分接触力和合力时明确保留了重力。
 

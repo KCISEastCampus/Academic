@@ -436,7 +436,7 @@ After another topic, redo [the two-curve task](#practice-stationary) with soluti
 
 A13–15 and A17: differentiation, motion interpretation and estimates of curved gradients/areas. Specification PDF 15–16 (printed 16–17).
 
-[1E MS PDF 11 Q23](https://www.oxfordaqa.com/wp-content/uploads/2026/07/9260-92601E-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=11), PDF 16 Q31, with QP PDF 22–23 and 30; [2E MS PDF 9–10 Q17](https://www.oxfordaqa.com/oaqaresources/maths/assessment/9260-92602E-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=9) with QP PDF 14 were read.
+[1E MS PDF 11 Q23]({{ site.data.oxfordaqa.math_9260_1e_ms }}#page=11), PDF 16 Q31, with QP PDF 22–23 and 30; [2E MS PDF 9–10 Q17](https://www.oxfordaqa.com/oaqaresources/maths/assessment/9260-92602E-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=9) with QP PDF 14 were read.
 
 OxfordAQA International GCSE Mathematics **9260**, specification **v5.1**. [Qualification](https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/); [specification](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-gcse-mathematics-specification.pdf). Assessment references below are **Specimen 2018** even where the URL says 2016. They calibrate scope and reasoning; no task here is an official examination question.
 

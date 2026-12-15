@@ -111,7 +111,7 @@ Retry: a motor lifts a 12 kg load steadily at 0.25 m/s with electrical input 60 
 
 <h2 id="sources-and-next">范围与下一步</h2>
 
-OxfordAQA 9630 §3.2.7–3.2.8. 题目自拟，数值／示意数据为构造，核查点不是官方评分标准。 [官方大纲](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf).
+OxfordAQA 9630 §3.2.7–3.2.8. 题目自拟，数值／示意数据为构造，核查点不是官方评分标准。 [官方大纲]({{ site.data.oxfordaqa.physics_9630 }}).
 
 [上一课](/zh/alevel/as-physics/momentum-and-impulse/) · [下一课](/zh/alevel/as-physics/materials-and-young-modulus/) · [课程](/zh/alevel/as-physics/)
 

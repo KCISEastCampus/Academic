@@ -569,7 +569,9 @@ Before moving on, check that you can distinguish nuclei, activity, counts and co
 <details markdown="1">
 <summary>Sources and scope</summary>
 
-OxfordAQA International AS and A-level Physics **9630**, PH03 Unit 3, specification **3.9.2**. On 21 October 2026 the [qualification page](https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/) linked to the [Version 4.4 specification](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf), printed p.25 / PDF p.24. The [Version 5.1 official file](https://www.oxfordaqa.com/wp-content/uploads/2022/08/oxfordaqa-a-level-physics-specification.pdf), printed p.26 / PDF p.25, has the same relevant requirements. The inconsistent version labels are not evidence of a confirmed specification change.
+OxfordAQA International AS and A-level Physics **9630**, PH03 Unit 3, specification **3.9.2**. On 21 October 2026 the [qualification page](https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/) linked to the Version 4.4 specification, printed p.25 / PDF p.24. The [Version 5.1 official file](https://www.oxfordaqa.com/wp-content/uploads/2022/08/oxfordaqa-a-level-physics-specification.pdf), printed p.26 / PDF p.25, has the same relevant requirements. The inconsistent version labels are not evidence of a confirmed specification change.
+
+[OxfordAQA 9630 Physics specification (v5.2)]({{ site.data.oxfordaqa.physics_9630 }}). Page numbers above refer to the edition originally consulted.
 
 Question 3 is adapted from PH03 January 2020 Q26 (QP p.36, MS p.9); Question 4 from PH03 June 2024 Q7 (QP p.23, MS p.19). The question-paper and mark-scheme copies supplied for this project were read together and selected answers independently recomputed. The original Q7's stated lifetime and rounded activity endpoints are not an exact exponential match when all central values are treated as exact; this adaptation omits the lifetime and uses the given endpoints explicitly. It is not an unmodified official question.
 

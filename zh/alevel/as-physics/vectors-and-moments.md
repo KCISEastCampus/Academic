@@ -387,6 +387,6 @@ Retry: a 10 N vector points 30° north of west. Find east/north components. A 40
 
 范围：OxfordAQA International AS Physics 9630，PH01 3.2.1–3.2.2。官方Q06.1、改编Q08.1与对称支承示范参考PH01 June 2024，已核对配套评分标准。其他任务均为自拟，不赋官方分值；图示与数值是教学构造。
 
-用[官方大纲](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf)核对范围。完成这些任务不代表完成实体实验或整个力学单元。
+用[官方大纲]({{ site.data.oxfordaqa.physics_9630 }})核对范围。完成这些任务不代表完成实体实验或整个力学单元。
 
 [上一课：测量与不确定度](/zh/alevel/as-physics/measurements-and-uncertainties/) · [返回AS物理](/zh/alevel/as-physics/) · [下一课：直线运动与匀加速](/zh/alevel/as-physics/straight-line-motion/)。抛体运动接续本路线后课。

@@ -358,7 +358,7 @@ Next use [equations and inequalities](/igcse/mathematics/equations-and-inequalit
 
 A7–8, specification PDF 14 (printed 15). Fraction reasoning starts with numerical denominators and leads to algebraic denominators and general proofs.
 
-Read 1E QP PDF 16 Q17, 25 Q25 with [MS PDF 9–10](https://www.oxfordaqa.com/wp-content/uploads/2026/07/9260-92601E-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=9) and 12; 2E QP PDF 18 Q21 with [MS PDF 12](https://www.oxfordaqa.com/oaqaresources/maths/assessment/9260-92602E-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=12).
+Read 1E QP PDF 16 Q17, 25 Q25 with [MS PDF 9–10]({{ site.data.oxfordaqa.math_9260_1e_ms }}#page=9) and 12; 2E QP PDF 18 Q21 with [MS PDF 12](https://www.oxfordaqa.com/oaqaresources/maths/assessment/9260-92602E-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=12).
 
 OxfordAQA International GCSE Mathematics **9260**, specification **v5.1**. [Qualification](https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/); [specification](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-gcse-mathematics-specification.pdf). Assessment references below are **Specimen 2018** even where the URL says 2016. They calibrate scope and reasoning; no task here is an official examination question.
 

@@ -500,7 +500,7 @@ $$w(w+1)=20,\quad (w+5)(w-4)=0,\quad w=-5,4.$$
 
 A16、A20–22；大纲 PDF 16–17（印刷 17–18）。
 
-实际读过 2C QP PDF 22 Q24、24 Q27 及 [MS PDF 10–11](https://www.oxfordaqa.com/oaqaresources/maths/assessment/9260-92602C-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=10)；1E QP PDF 24 Q24 及 [MS PDF 12](https://www.oxfordaqa.com/wp-content/uploads/2026/07/9260-92601E-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=12)；2E QP PDF 25 Q28 及 [MS PDF 16–17](https://www.oxfordaqa.com/oaqaresources/maths/assessment/9260-92602E-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=16)；1C QP PDF 18 Q22 及 [MS PDF 9](https://www.oxfordaqa.com/wp-content/uploads/2026/07/9260-92601C-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=9)。
+实际读过 2C QP PDF 22 Q24、24 Q27 及 [MS PDF 10–11](https://www.oxfordaqa.com/oaqaresources/maths/assessment/9260-92602C-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=10)；1E QP PDF 24 Q24 及 [MS PDF 12]({{ site.data.oxfordaqa.math_9260_1e_ms }}#page=12)；2E QP PDF 25 Q28 及 [MS PDF 16–17](https://www.oxfordaqa.com/oaqaresources/maths/assessment/9260-92602E-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=16)；1C QP PDF 18 Q22 及 [MS PDF 9](https://www.oxfordaqa.com/wp-content/uploads/2026/07/9260-92601C-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=9)。
 
 OxfordAQA International GCSE Mathematics **9260**，大纲 **v5.1**。[资格页](https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/)；[大纲](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-gcse-mathematics-specification.pdf)。以下评估材料均为 **Specimen 2018**，网址中的 2016 不是考季。它们用于校准范围和推理，本页没有冒称官方题的任务。
 

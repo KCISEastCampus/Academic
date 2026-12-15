@@ -724,7 +724,7 @@ $$y=\frac{k}{x^2},\ k=8(2^2)=32,\quad y(4)=2;\qquad z=kx,\ k=15/3=5,\quad z=5x.$
 
 A9、A12、A17 及 A18；大纲 PDF 15–16（印刷 16–17）。A18 与 Number 交叉。全课角均为度。
 
-实际读过 1C QP PDF 13 Q15 与 [MS PDF 8](https://www.oxfordaqa.com/wp-content/uploads/2026/07/9260-92601C-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=8)；1E QP PDF 2 Q3 与 [MS PDF 4](https://www.oxfordaqa.com/wp-content/uploads/2026/07/9260-92601E-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=4)；2E QP PDF 11 Q12–13、19 Q22、20 Q23 与 [MS PDF 7](https://www.oxfordaqa.com/oaqaresources/maths/assessment/9260-92602E-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=7)、13。
+实际读过 1C QP PDF 13 Q15 与 [MS PDF 8](https://www.oxfordaqa.com/wp-content/uploads/2026/07/9260-92601C-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=8)；1E QP PDF 2 Q3 与 [MS PDF 4]({{ site.data.oxfordaqa.math_9260_1e_ms }}#page=4)；2E QP PDF 11 Q12–13、19 Q22、20 Q23 与 [MS PDF 7](https://www.oxfordaqa.com/oaqaresources/maths/assessment/9260-92602E-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=7)、13。
 
 OxfordAQA International GCSE Mathematics **9260**，大纲 **v5.1**。[资格页](https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/)；[大纲](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-gcse-mathematics-specification.pdf)。以下评估材料均为 **Specimen 2018**，网址中的 2016 不是考季。它们用于校准范围和推理，本页没有冒称官方题的任务。
 

@@ -107,7 +107,7 @@ An 8.0 V ideal supply feeds equal 4.0 kΩ divider resistors. An 8.0 kΩ load is 
 
 <h2 id="sources-and-next">范围与下一步</h2>
 
-OxfordAQA 9630 §3.4.4–3.4.5. 题目自拟，数值／示意数据为构造，核查点不是官方评分标准。 [官方大纲](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf).
+OxfordAQA 9630 §3.4.4–3.4.5. 题目自拟，数值／示意数据为构造，核查点不是官方评分标准。 [官方大纲]({{ site.data.oxfordaqa.physics_9630 }}).
 
 [上一课](/zh/alevel/as-physics/resistance-and-resistivity/) · [下一课](/zh/alevel/as-physics/emf-and-internal-resistance/) · [课程](/zh/alevel/as-physics/)
 

@@ -60,8 +60,6 @@ course_index:
 
 网页任务不代表实体实验已经完成。先独立作答，按反馈修复并换条件重试；综合题留到下次学习。英文题干在两种语言中一致，中文页解释概念并保留英文输出要求。下方旧锚点保留为速查参考，完整学习请使用上方路线。
 
-{% include exam_topic_practice.html topic="moments" %}
-
 <h2 id="reference-notes">复习笔记与资料</h2>
 
 本页为中文复习笔记：概念与解答用中文解释，例题和自测题保留英文，便于衔接考试表达。内容沿用现有英文笔记的主题范围，并非覆盖全部大纲要求的完整学习课程；实验概述也不代表已完成实际操作。
@@ -132,6 +130,8 @@ course_index:
 * **力矩（moment）**：$Force \times \text{perpendicular distance from pivot}$。
 * **力矩平衡原理**：物体平衡时，$\Sigma \text{Clockwise Moments} = \Sigma \text{Anticlockwise Moments}$。
 * **力偶（couple）**：大小相等、方向相反、作用线不同的两个平行力。力偶矩大小为 $Fd$，其中 $d>0$ 为两作用线的垂直距离。
+
+{% include exam_topic_practice.html topic="moments" %}
 
 <h4 id="22-kinematics-suvat">2.2 匀加速直线运动（SUVAT）</h4>
 
@@ -427,3 +427,4 @@ course_index:
 
 1. **电动势与内阻**：在不同电流下测量端电压，$V$–$I$ 图的斜率为 $= -r$。
 2. **简谐振动系统**：用弹簧—质量系统和单摆测量 $T$，并与理论值比较。
+3. [RP5 · 双缝与光栅](/zh/alevel/as-physics/interference-and-diffraction/#practical-check)

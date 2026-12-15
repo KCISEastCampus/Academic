@@ -398,7 +398,9 @@ $$\frac{v_B}{v_A}=\frac1{\sqrt2},\qquad \frac{r_B}{r_A}=\sqrt2,\qquad \frac{T_B}
 
 ## 来源与范围 {#sources}
 
-范围为 OxfordAQA International A-level Physics 9630 PH03 的 3.10.1–3.10.2。2026-10-21 由[当前资格页](https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/)进入[正文版本 4.4 的大纲](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf)，对应印刷第 25 页/PDF 第 24 页。回旋加速器是点名应用；速度选择器和同位素分析由样卷支持。磁通、感应、交流与变压器属于后续学习。
+范围为 OxfordAQA International A-level Physics 9630 PH03 的 3.10.1–3.10.2。2026-10-21 由[资格页](https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/)进入正文版本 4.4 的大纲，对应印刷第 25 页/PDF 第 24 页。回旋加速器是点名应用；速度选择器和同位素分析由样卷支持。磁通、感应、交流与变压器属于后续学习。
+
+[OxfordAQA 9630 物理大纲（v5.2）]({{ site.data.oxfordaqa.physics_9630 }})。上文页码对应原查阅版本。
 
 练习 2、4、6 分别使用 January 2020 PH03 Q27、Q28、Q30：QP 第 37–38/40 页与 MS 第 9 页已配对阅读，原选择题答案依次为 B、B、A。新增数值与推导任务为自拟扩展，未编造官方分值。
 

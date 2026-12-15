@@ -396,7 +396,9 @@ Before moving on, explain one complete chain without looking at the formula tabl
 
 ## Sources and scope {#sources}
 
-Scope: OxfordAQA International A-level Physics 9630 PH03, Sections 3.10.1–3.10.2. The [current qualification page](https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/) links to the [specification with body version 4.4](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf), checked on 21 October 2026, printed p.25/PDF p.24. The cyclotron is an explicit application; the selector and isotope analyser are supported by the specimen paper. Magnetic flux, induction, AC and transformer operation belong to later lessons.
+Scope: OxfordAQA International A-level Physics 9630 PH03, Sections 3.10.1–3.10.2. The [qualification page](https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/) linked to the specification with body version 4.4, checked on 21 October 2026, printed p.25/PDF p.24. The cyclotron is an explicit application; the selector and isotope analyser are supported by the specimen paper. Magnetic flux, induction, AC and transformer operation belong to later lessons.
+
+[OxfordAQA 9630 Physics specification (v5.2)]({{ site.data.oxfordaqa.physics_9630 }}). Page numbers above refer to the edition originally consulted.
 
 Questions 2, 4 and 6 use January 2020 PH03 Q27, Q28 and Q30 respectively: QP pp.37–38/40 and MS p.9. The original MCQ keys are B, B and A. New numerical/derivation extensions are self-written and carry no invented official marks.
 

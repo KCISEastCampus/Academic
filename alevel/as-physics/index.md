@@ -58,8 +58,6 @@ This route covers OxfordAQA 9630 AS Unit 1 (3.1–3.3) and Unit 2 (3.4–3.5), w
 
 Web tasks do not certify apparatus work. Attempt independently, repair the specific error and retry changed conditions; use mixed reviews in a later session. English stems match across languages; Chinese explanations retain English output requirements. Older anchors below remain reference notes; use the route above for guided learning.
 
-{% include exam_topic_practice.html topic="moments" %}
-
 <h2 id="reference-notes">Reference notes and resources</h2>
 
 The existing topic notes, examples and resources follow. Practical summaries do not certify completion of a physical practical.
@@ -128,6 +126,8 @@ The existing topic notes, examples and resources follow. Practical summaries do 
 * **Moment**: $Force \times \text{perpendicular distance from pivot}$.
 * **Principle of Moments**: For an object in equilibrium, $\Sigma \text{Clockwise Moments} = \Sigma \text{Anticlockwise Moments}$.
 * **Couple**: Two equal, opposite, parallel forces with different lines of action. Moment magnitude = $Fd$, where $d>0$ is their perpendicular separation.
+
+{% include exam_topic_practice.html topic="moments" %}
 
 <h4 id="22-kinematics-suvat">2.2 Kinematics (SUVAT)</h4>
 
@@ -423,3 +423,4 @@ A measure of the stiffness of a material, independent of its dimensions.
 
 1.  **emf and internal resistance**: Measure terminal pd at different currents; gradient of $V$–$I$ graph $= -r$.
 2.  **Simple harmonic systems**: Mass-spring and simple pendulum; measure $T$ and compare with theory.
+3. [RP5 · Double slits and diffraction gratings](/alevel/as-physics/interference-and-diffraction/#practical-check)

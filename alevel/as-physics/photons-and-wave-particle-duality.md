@@ -179,7 +179,7 @@ X-ray maxima are 25 and 50 keV. Deceleration releases variable fractions of inci
 
 <h2 id="sources-and-next">Scope and next step</h2>
 
-OxfordAQA 9630 3.5.9–3.5.11. Tasks are self-written; numerical/schematic records are constructed. Checking criteria are not official marks. [Official specification](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf).
+OxfordAQA 9630 3.5.9–3.5.11. Tasks are self-written; numerical/schematic records are constructed. Checking criteria are not official marks. [Official specification]({{ site.data.oxfordaqa.physics_9630 }}).
 
 [Previous](/alevel/as-physics/refraction-and-optical-fibres/) · [Next](/alevel/as-physics/unit-2-review/) · [Course](/alevel/as-physics/)
 
