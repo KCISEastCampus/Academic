@@ -21,6 +21,9 @@ alevel:
     description: MA03 lessons and practice · English
     description_zh: MA03 学习页与练习 · 中文
     icon: "📕"
+    units: { MA03: "" }
+    card_title: Pure mathematics
+    card_title_zh: 纯数学
     path: /alevel/a2-mathematics/
   - id: a2math_statistics
     stage: A2
@@ -32,6 +35,9 @@ alevel:
     description: "MA04 statistics: seven bilingual lessons, practice and mixed review"
     description_zh: MA04 统计学 · 七课双语讲解、独立练习与综合回顾
     icon: "📕"
+    units: { MA04: "" }
+    card_title: Statistics
+    card_title_zh: 统计学
     path: /alevel/a2-mathematics/statistics
   - id: a2math_mechanics
     stage: A2
@@ -43,6 +49,9 @@ alevel:
     description: MA05 lessons and practice · English
     description_zh: MA05 学习页与练习 · 中文
     icon: "📕"
+    units: { MA05: "" }
+    card_title: Mechanics
+    card_title_zh: 力学
     path: /alevel/a2-mathematics/mechanics
   - id: a2furthermathematics
     stage: A2
@@ -54,6 +63,9 @@ alevel:
     description: FP2 lessons and practice · English
     description_zh: FP2 学习页与练习 · 中文
     icon: "📕"
+    units: { FM03: "" }
+    card_title: Further pure
+    card_title_zh: 纯数学
     path: /alevel/a2-further-mathematics/
   - id: a2further_statistics
     stage: A2
@@ -65,14 +77,20 @@ alevel:
     description: FM04 bilingual lessons, independent practice and mixed review
     description_zh: FM04 双语学习、独立练习与综合回顾
     icon: "📕"
+    units: { FM04: "" }
+    card_title: Further statistics
+    card_title_zh: 统计学
     path: /alevel/a2-further-mathematics/statistics/
   - id: a2physics
     stage: A2
     name: A2 Physics
     name_zh: A2 物理
-    description: Selected PH03 lessons and notes; PH04 thermal physics · English
-    description_zh: PH03 部分学习页与笔记；PH04 热学 · 中文
+    description: Selected PH03 lessons and notes; 3 PH04 lessons · English
+    description_zh: PH03 部分学习页与笔记；PH04 三节学习页 · 中文
     icon: "📕"
+    units: { PH03: start-learning, PH04: ph04-thermal-physics }
+    scope: 3 PH04 lessons available
+    scope_zh: PH04 已收录 3 节
     path: /alevel/a2-physics/
   - id: a2chemistry
     stage: A2
@@ -81,6 +99,9 @@ alevel:
     description: CH03 lessons and practice · English
     description_zh: CH03 学习页与练习 · 中文
     icon: "📕"
+    units: { CH03: "" }
+    scope: CH03 only
+    scope_zh: 当前收录 CH03
     path: /alevel/a2-chemistry/
   - id: a2biology
     stage: A2
@@ -89,6 +110,7 @@ alevel:
     description: BL03–BL05 lessons and practice · English
     description_zh: BL03–BL05 学习页与练习 · 中文
     icon: "📕"
+    units: { BL03: paper-3, BL04: paper-4, BL05: paper-5 }
     path: /alevel/a2-biology/
   - id: mathematics
     stage: AS
@@ -97,6 +119,7 @@ alevel:
     description: MA01/MA02 lessons and practice · English
     description_zh: MA01/MA02 学习页与练习 · 中文
     icon: "📗"
+    units: { MA01: pure-foundations, MA02: further-pure }
     path: /alevel/as-mathematics/
   - id: asfurthermathematics
     stage: AS
@@ -105,6 +128,7 @@ alevel:
     description: FM01/FM02 lessons and practice · English
     description_zh: FM01/FM02 学习页与练习 · 中文
     icon: "📗"
+    units: { FM01: route-a, FM02: route-b }
     path: /alevel/as-further-mathematics/
   - id: chemistry
     stage: AS
@@ -113,6 +137,7 @@ alevel:
     description: Complete AS learning route · RP1–5 · mixed review
     description_zh: AS 完整学习路线 · RP1–5 · 综合复习
     icon: "📗"
+    units: { CH01: learning-route, CH02: lesson-kinetics }
     path: /alevel/as-chemistry/
   - id: physics
     stage: AS
@@ -121,6 +146,7 @@ alevel:
     description: Complete AS learning route · RP1–5 · mixed reviews
     description_zh: AS 完整学习路线 · RP1–5 · 综合复习
     icon: "📗"
+    units: { PH01: unit-1-learning, PH02: unit-2-learning }
     path: /alevel/as-physics/
   - id: economics
     stage: AS
@@ -129,6 +155,8 @@ alevel:
     description: PDF mindmap links · English index
     description_zh: PDF 思维导图链接 · 英文入口
     icon: "📗"
+    scope: 8 PDF mind maps · No Unit 6
+    scope_zh: 8 份英文 PDF · 缺 Unit 6
     path: /alevel/as-economics/
   - id: biology
     stage: AS
@@ -137,6 +165,9 @@ alevel:
     description: Unit 2 notes only · English
     description_zh: 仅 Unit 2 参考笔记 · 英文
     icon: "📗"
+    units: { BL02: "" }
+    scope: Unit 2 notes only
+    scope_zh: 英文笔记 · 仅 Unit 2
     path: /alevel/as-biology/
 
 
@@ -152,9 +183,11 @@ igcse:
   - id: physics
     name: IG Physics
     name_zh: IGCSE 物理
-    description: Reference notes · English
-    description_zh: 中文目录 → 英文笔记
+    description: Four lessons and reference notes · English
+    description_zh: 4 节课与参考笔记
     icon: "📘"
+    scope: 4 lessons and reference notes
+    scope_zh: 4 节课与参考笔记
     path: /igcse/physics/
 
   - id: chemistry
@@ -163,6 +196,8 @@ igcse:
     description: Reference notes · English
     description_zh: 中文目录 → 英文笔记
     icon: "📘"
+    scope: Reference notes
+    scope_zh: 中文目录 · 英文笔记
     path: /igcse/chemistry/
 
   - id: biology
@@ -171,4 +206,6 @@ igcse:
     description: Reference notes · English
     description_zh: 中文目录 → 英文笔记
     icon: "📘"
+    scope: Reference notes
+    scope_zh: 中文目录 · 英文笔记
     path: /igcse/biology/

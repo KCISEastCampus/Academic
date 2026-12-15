@@ -722,7 +722,7 @@ Study [sequences](/igcse/mathematics/sequences/#start), then revisit the range a
 
 A9, A12, A17 and A18; specification PDF 15–16 (printed 16–17). A18 is shared with Number. Angles are degrees throughout.
 
-Read 1C QP PDF 13 Q15 with [MS PDF 8](https://www.oxfordaqa.com/wp-content/uploads/2026/07/9260-92601C-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=8); 1E QP PDF 2 Q3 with [MS PDF 4](https://www.oxfordaqa.com/wp-content/uploads/2026/07/9260-92601E-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=4); 2E QP PDF 11 Q12–13, 19 Q22, 20 Q23 with [MS PDF 7](https://www.oxfordaqa.com/oaqaresources/maths/assessment/9260-92602E-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=7) and 13.
+Read 1C QP PDF 13 Q15 with [MS PDF 8](https://www.oxfordaqa.com/wp-content/uploads/2026/07/9260-92601C-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=8); 1E QP PDF 2 Q3 with [MS PDF 4]({{ site.data.oxfordaqa.math_9260_1e_ms }}#page=4); 2E QP PDF 11 Q12–13, 19 Q22, 20 Q23 with [MS PDF 7](https://www.oxfordaqa.com/oaqaresources/maths/assessment/9260-92602E-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=7) and 13.
 
 OxfordAQA International GCSE Mathematics **9260**, specification **v5.1**. [Qualification](https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/); [specification](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-gcse-mathematics-specification.pdf). Assessment references below are **Specimen 2018** even where the URL says 2016. They calibrate scope and reasoning; no task here is an official examination question.
 

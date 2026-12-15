@@ -476,9 +476,9 @@ $$0.98^4\approx1-0.08+0.0024-0.000032=0.922368.$$
 
 ## 学完之后 {#next-step}
 
-收起解答，检查自己能否独立完成本课各组的再尝试，并解释方法与适用条件。仍有困难时回看对应示范；完成后继续下一课。
+收起解答，检查自己能否独立完成本课各组的再尝试，并解释方法与适用条件。仍有困难时回看对应示范；完成后可以进入 MA02。
 
-[上一课：积分与近似](/zh/alevel/as-mathematics/integration/) · [课程目录](/zh/alevel/as-mathematics/#learning-route) · [下一课：圆](/zh/alevel/as-mathematics/circles/)
+[上一课：积分与近似](/zh/alevel/as-mathematics/integration/) · [全部学习路线](/zh/alevel/as-mathematics/#learning-route) · [转入 MA02 · 圆](/zh/alevel/as-mathematics/circles/)
 
 学完这条路线后，做[综合题](/zh/alevel/as-mathematics/#mixed-foundations)。在之后一次学习中，关掉解答完成[回顾题](/zh/alevel/as-mathematics/#later-foundations)。
 

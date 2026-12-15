@@ -220,7 +220,7 @@ Right positive: $a=-2.0/2.0=-1.0\,\mathrm{m\,s^{-2}}$, so the steady-resistance 
 
 <h2 id="sources-and-next">Scope and what remains</h2>
 
-Scope: OxfordAQA International AS Physics 9630, PH01 §3.2.6, one-dimensional momentum, collisions, explosions, impulse and impact time. See the [qualification page](https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/) and linked [specification, Version 4.4](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf). The relevant scope agrees with the other official PDF labelled Version 5.1.
+Scope: OxfordAQA International AS Physics 9630, PH01 §3.2.6, one-dimensional momentum, collisions, explosions, impulse and impact time. See the [qualification page](https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/) and linked [specification, Version 4.4]({{ site.data.oxfordaqa.physics_9630 }}). The relevant scope agrees with the other official PDF labelled Version 5.1.
 
 The [PH01 specimen paper](https://www.oxfordaqa.com/wp-content/uploads/2026/07/9630-PH01-international-as-physics-specimen-paper-2016-v2.pdf), body labelled Specimen 2018, V1.1, Q06.3–06.5, and its [paired mark scheme](https://www.oxfordaqa.com/wp-content/uploads/2026/07/9630-PH01-international-as-physics-mark-scheme-2016-v2.pdf) were consulted for momentum direction, impact force and contact-time reasoning. These lessons use different, self-written tasks; no official question or mark allocation is reproduced. The bounce example explicitly retains weight when distinguishing contact force from resultant.
 

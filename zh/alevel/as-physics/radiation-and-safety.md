@@ -142,7 +142,7 @@ Constructed equal-duration rates are background 20 counts/min; with the source, 
 
 <h2 id="sources-and-next">范围与下一步</h2>
 
-OxfordAQA 9630 §3.3.3. 题目自拟，数值／示意数据为构造，核查点不是官方评分标准。 [官方大纲](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf).
+OxfordAQA 9630 §3.3.3. 题目自拟，数值／示意数据为构造，核查点不是官方评分标准。 [官方大纲]({{ site.data.oxfordaqa.physics_9630 }}).
 
 [上一课](/zh/alevel/as-physics/atoms-and-particles/) · [下一课](/zh/alevel/as-physics/unit-1-review/) · [课程](/zh/alevel/as-physics/)
 

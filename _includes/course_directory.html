@@ -1,0 +1,28 @@
+{% comment %}A course has the same name and position in the library and in its level directory.{% endcomment %}
+<div class="course-directory{% if page.level %} directory-{{ page.level }}{% endif %}">
+  {% for group in course_groups %}
+    {% assign subject_set = site.data.subjects.alevel %}
+    {% if group == 'IGCSE' %}{% assign subject_set = site.data.subjects.igcse %}{% endif %}
+    {% assign group_slug = group | downcase %}
+    <section class="directory-column directory-{{ group_slug }}-list" aria-labelledby="{{ group_slug }}-courses">
+      <h2 id="{{ group_slug }}-courses" class="course-group-title">{% if group == 'Tools' %}{% if page.lang == 'zh-CN' %}工具{% else %}Tools{% endif %}{% else %}{{ group }}{% endif %}</h2>
+      {% if group == 'A2' %}{% include math_course_groups.html heading='h3' %}{% endif %}
+      <div class="subjects-grid-modern">
+        {% for subject in subject_set %}
+          {% if group != 'IGCSE' and subject.stage != group %}{% continue %}{% endif %}
+          {% if group == 'A2' and subject.math_family %}{% continue %}{% endif %}
+          {% include subject_card.html subject=subject %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+  {% if include.home %}
+  <section class="directory-extras" aria-labelledby="additional-resources">
+    <h2 class="course-group-title" id="additional-resources">{% if page.lang == 'zh-CN' %}其他资源{% else %}More resources{% endif %}</h2>
+    {% assign locale_root = '/' %}{% if page.lang == 'zh-CN' %}{% assign locale_root = '/zh/' %}{% endif %}
+    <a href="{{ locale_root }}study-methods/" data-ui="study_methods">{{ ui.study_methods }}</a>
+    <a href="/admissions/tmua-esat/" title="{{ ui.admissions_notes }}" data-ui-title="admissions_notes">TMUA &amp; ESAT</a>
+    <a href="https://gradeboundaries.com/OxfordAqa" target="_blank" rel="noopener noreferrer"><span data-ui="grade_boundaries">{{ ui.grade_boundaries }}</span> <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+  </section>
+  {% endif %}
+</div>

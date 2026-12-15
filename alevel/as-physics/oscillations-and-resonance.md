@@ -155,7 +155,7 @@ The 5 Hz trial is near resonance; a large 12 Hz driving force alone is not reson
 
 <h2 id="sources-and-next">Scope and next step</h2>
 
-OxfordAQA 9630 3.5.1–3.5.2 / RP4. Tasks are self-written; numerical/schematic records are constructed. Checking criteria are not official marks. [Official specification](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf).
+OxfordAQA 9630 3.5.1–3.5.2 / RP4. Tasks are self-written; numerical/schematic records are constructed. Checking criteria are not official marks. [Official specification]({{ site.data.oxfordaqa.physics_9630 }}).
 
 [Previous](/alevel/as-physics/emf-and-internal-resistance/) · [Next](/alevel/as-physics/progressive-and-stationary-waves/) · [Course](/alevel/as-physics/)
 

@@ -375,7 +375,7 @@ Extreme lines U = 0.90F + 0.60 and U = 1.10F + 0.20 both give 2.40 V at the midd
 
 Scope: OxfordAQA International AS Physics 9630, PH01, Sections 3.1.1–3.1.3. This sample develops selected measurement skills; the short error-bar record does not replace practice with experimental scatter or certify all practical skills.
 
-See the [official specification](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf). Tasks, values and feedback are self-written, with no official marks. Trigonometric/logarithmic uncertainty combinations and statistical confidence intervals are not introduced as requirements.
+See the [official specification]({{ site.data.oxfordaqa.physics_9630 }}). Tasks, values and feedback are self-written, with no official marks. Trigonometric/logarithmic uncertainty combinations and statistical confidence intervals are not introduced as requirements.
 
 [Next: Vectors and Moments](/alevel/as-physics/vectors-and-moments/) · [Back to AS Physics](/alevel/as-physics/) · [Existing mechanics notes](/alevel/as-physics/#2--mechanics-321--328) · [Apply measurement judgement in A2 capacitor records](/alevel/a2-physics/capacitor-charge-and-discharge/#data-rc-records).
 

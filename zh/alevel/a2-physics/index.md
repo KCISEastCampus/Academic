@@ -64,6 +64,6 @@ course_index:
 
 ## 课程依据 {#course-reference}
 
-PH03 场及其影响（Fields and their consequences）对应 [OxfordAQA 物理大纲](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf) 3.6–3.10；PH04 学习页目前覆盖 3.11 和 3.12.1–3.12.2。
+PH03 场及其影响（Fields and their consequences）对应 [OxfordAQA 物理大纲]({{ site.data.oxfordaqa.physics_9630 }}) 3.6–3.10；PH04 学习页目前覆盖 3.11 和 3.12.1–3.12.2。
 
 [打开参考笔记](/zh/alevel/a2-physics/quick-reference/)，查看主题提纲与公式提醒；解释和独立练习请进入上方学习页。

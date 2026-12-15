@@ -62,6 +62,6 @@ These three lessons cover only part of PH04.
 
 ## Course Reference {#course-reference}
 
-PH03 covers Sections 3.6–3.10; the PH04 learning pages currently cover 3.11 and 3.12.1–3.12.2 of the [OxfordAQA Physics specification](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf).
+PH03 covers Sections 3.6–3.10; the PH04 learning pages currently cover 3.11 and 3.12.1–3.12.2 of the [OxfordAQA Physics specification]({{ site.data.oxfordaqa.physics_9630 }}).
 
 [Open the reference notes](/alevel/a2-physics/quick-reference/) for the topic outline and formula reminders; use the guided lessons above for explanations and independent practice.

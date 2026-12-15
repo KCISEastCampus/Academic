@@ -55,6 +55,8 @@ Follow textbook chapters 17–28. Each lesson introduces the concept, then shows
 1. [Polar Coordinates](/alevel/a2-further-mathematics/polar-coordinates/) Convert coordinates, sketch curves and calculate areas with the correct angular limits.
 {: .course-lessons role="list"}
 
+{% include exam_topic_practice.html topic="polar-coordinates" %}
+
 ### Chapter 22: The Calculus of Inverse Trigonometric Functions {#chapter-22-the-calculus-of-inverse-trigonometric-functions}
 *22.1–22.2 · pp. 270–281*
 
@@ -109,8 +111,6 @@ For a first reading, follow one explanation and its complete example, then try t
 **Before you start:** recover [complex-number forms](/alevel/as-further-mathematics/complex-numbers-and-roots/), [algebra](/alevel/as-mathematics/algebra/) or [integration](/alevel/as-mathematics/integration/) if needed. Each lesson gives more specific prerequisites. After a group of topics, attempt [mixed review](#mixed-review); return later for [fresh tasks](#later-review).
 
 ## Course Outline
-
-{% include exam_topic_practice.html topic="polar-coordinates" %}
 
 The lessons follow the A2 Pure part of *International A Level Further Mathematics*. Chapter 18 and Chapter 25 each cover two syllabus topics.
 

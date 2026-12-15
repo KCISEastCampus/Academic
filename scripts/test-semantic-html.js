@@ -41,6 +41,7 @@ const htmlFiles = [];
 
 const missingH1 = [];
 const missingLang = [];
+const splitText = [];
 for (const file of htmlFiles) {
   const rel = '/' + path.relative(site, file).replaceAll('\\', '/');
   const html = fs.readFileSync(file, 'utf8');
@@ -50,8 +51,30 @@ for (const file of htmlFiles) {
   if (!h1.length) missingH1.push(rel);
   const lang = html.match(/<html\b[^>]*\blang=["']([^"']+)["']/i)?.[1] || '';
   if (!lang) missingLang.push(rel);
+
+  // A bare vertical bar can make kramdown turn a sentence into a
+  // headerless, single-row table before MathJax has a chance to render it.
+  if (/^\/(?:zh\/)?(?:alevel|igcse)\//.test(rel)) {
+    const body = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] || '';
+    assert.doesNotMatch(body, /href="(?:#page=\d+)?"|{{\s*site\.data\.oxfordaqa\./, rel);
+    if (rel.endsWith('/a2-mathematics/statistics/hypothesis-testing/index.html')) {
+      for (const event of ['X \\ge 8', 'X \\ge 7', 'X = 7']) {
+        assert(body.includes('P(' + event + ' \\mid H_0)'), rel + ' missing conditional probability');
+      }
+    }
+    if (rel.endsWith('/a2-further-mathematics/statistics/estimators/index.html')) {
+      for (const error of ['\\bar X-\\mu', 'Q_n-\\mu', 'H_n-1/2']) {
+        assert(body.includes('\\lvert ' + error + '\\rvert'), rel + ' missing absolute value');
+      }
+    }
+    for (const [table] of body.matchAll(/<table\b[^>]*>[\s\S]*?<\/table>/gi)) {
+      if (!/<th\b/i.test(table) && (table.match(/<tr\b/gi) || []).length === 1 &&
+          (table.match(/<td\b/gi) || []).length > 1) splitText.push(rel);
+    }
+  }
 }
 
+assert.deepEqual(splitText, [], 'Check single-row tables for unescaped formula delimiters or missing headers');
 assert.equal(missingH1.length, 0, `pages without an <h1>: ${missingH1.join(', ')}`);
 assert.equal(missingLang.length, 0, `pages without <html lang>: ${missingLang.join(', ')}`);
 console.log(`semantic-html: ${htmlFiles.length} pages, missingH1=0, missingLang=0`);

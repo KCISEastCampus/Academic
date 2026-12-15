@@ -557,6 +557,6 @@ $$
 
 OxfordAQA International GCSE Mathematics 9260 v5.1，[G22–26，大纲 PDF 22、印刷23页](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-gcse-mathematics-specification.pdf#page=22)。包括向量几何、G23（2×2乘2×2或2×1、标量乘法）和G24单位矩阵。变换矩阵限定为绕 O 的90°/180°/270°旋转、所列过原点四条镜线及绕 O 放大。不额外要求行列式、逆矩阵、点积或 i/j 记法。
 
-实际阅读：Specimen 2018 1E Q4，QP PDF 3/MS PDF 4；Q16，[QP PDF 14–15](https://www.oxfordaqa.com/wp-content/uploads/2026/07/9260-92601E-international-gcse-mathematics-specimen-paper-2016-v1.pdf#page=14)/[MS PDF 8](https://www.oxfordaqa.com/wp-content/uploads/2026/07/9260-92601E-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=8)。完整向量平行论证参考2E Q27，[QP PDF 24](https://www.oxfordaqa.com/wp-content/uploads/2026/07/9260-92602E-international-gcse-mathematics-specimen-paper-2016-v1.pdf#page=24)/[MS PDF 15](https://www.oxfordaqa.com/wp-content/uploads/2026/07/9260-92602E-international-gcse-mathematics-mark-scheme-2016-v1.pdf#page=15)。本页题全自拟，无官方分值，四卷封面身份为 Specimen 2018。
+实际阅读：Specimen 2018 1E Q4，QP PDF 3/MS PDF 4；Q16，[QP PDF 14–15]({{ site.data.oxfordaqa.math_9260_1e_qp }}#page=14)/[MS PDF 8]({{ site.data.oxfordaqa.math_9260_1e_ms }}#page=8)。完整向量平行论证参考2E Q27，[QP PDF 24]({{ site.data.oxfordaqa.math_9260_2e_qp }}#page=24)/[MS PDF 15]({{ site.data.oxfordaqa.math_9260_2e_ms }}#page=15)。本页题全自拟，无官方分值，四卷封面身份为 Specimen 2018。
 
 </details>

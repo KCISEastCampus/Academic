@@ -1,0 +1,20 @@
+{% comment %}Keep hand-written transitions when the lesson already links to the next lesson.{% endcomment %}
+{% assign route = page.lesson_nav %}
+{% assign cn = false %}{% if page.lang == 'zh-CN' %}{% assign cn = true %}{% endif %}
+{% assign destination = route.next.url | default: route.home %}
+{% assign target_link = 'href="' | append: destination | append: '"' %}
+{% comment %}Some lessons link directly to the first activity. Deeper references are not onward navigation.{% endcomment %}
+{% assign start_link = 'href="' | append: route.next.url | append: '#start"' %}
+{% unless content contains target_link or route.next and content contains start_link %}
+  <nav class="lesson-continue" aria-label="{% if cn %}继续学习{% else %}Continue studying{% endif %}" data-pagefind-ignore>
+    <a href="{{ destination }}">
+      {% if route.next %}
+        <span>{% if cn %}下一课{% else %}Next lesson{% endif %}</span>
+        {{ route.next.title | escape }} <i class="bi bi-arrow-right" aria-hidden="true"></i>
+      {% else %}
+        <i class="bi bi-list-ol" aria-hidden="true"></i>
+        {% if cn %}返回{% if route.unit %} {{ route.unit }} {% endif %}课程目录{% else %}Back to {% if route.unit %}{{ route.unit }} {% endif %}course outline{% endif %}
+      {% endif %}
+    </a>
+  </nav>
+{% endunless %}

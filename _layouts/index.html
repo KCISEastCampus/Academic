@@ -23,128 +23,17 @@ layout: none
 
   <main id="main-content" class="container" tabindex="-1">
     <nav class="course-shortcuts" data-ui-aria="browse_courses" aria-label="{{ ui.browse_courses }}">
-      <span class="shortcut-label" data-ui="jump_to">{{ ui.jump_to }}</span>
       <a href="#as-courses">AS</a>
       <a href="#a2-courses">A2</a>
       <a href="#igcse-courses">IGCSE</a>
     </nav>
 
-    <!-- A-Level Section -->
-    <section class="subjects-section fade-in" style="animation-delay: 0.1s;">
-      <div class="section-header">
-        <div class="header-content">
-          <h2 class="section-title">
-            <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
-            A-level
-          </h2>
-          <p class="section-subtitle" data-ui="alevel_description">{{ ui.alevel_description }}</p>
-        </div>
-      </div>
+    {% assign course_groups = 'AS,A2,Tools,IGCSE' | split: ',' %}
+    {% include course_directory.html home=true %}
 
-      {% assign course_groups = 'AS,A2,Tools' | split: ',' %}
-      {% for group in course_groups %}
-      {% assign group_id = group | downcase | append: '-courses' %}
-      <h3 id="{{ group_id }}" class="course-group-title">{% if group == 'Tools' %}Casio fx-CG50{% else %}{{ group }}{% endif %}</h3>
-      {% if group == 'A2' %}{% include math_course_groups.html heading='h4' %}{% endif %}
-      <div class="subjects-grid-modern">
-        {% for subject in site.data.subjects.alevel %}
-          {% unless subject.stage == group %}{% continue %}{% endunless %}
-          {% if group == 'A2' and subject.math_family %}{% continue %}{% endif %}
-          {% include subject_card.html subject=subject accent='al' %}
-        {% endfor %}
-      </div>
-      {% endfor %}
-    </section>
-
-    <!-- IGCSE Section -->
-    <section class="subjects-section fade-in" style="animation-delay: 0.2s;">
-      <div class="section-header">
-        <div class="header-content">
-          <h2 id="igcse-courses" class="section-title">
-            <i class="bi bi-book-half" aria-hidden="true"></i>
-            IGCSE
-          </h2>
-          <p class="section-subtitle" data-ui="igcse_description">{{ ui.igcse_description }}</p>
-        </div>
-      </div>
-
-      <div class="subjects-grid-modern">
-        {% for subject in site.data.subjects.igcse %}
-          {% include subject_card.html subject=subject accent='ig' %}
-        {% endfor %}
-      </div>
-    </section>
-
-    <!-- Quick Navigation Links -->
-    <section class="quick-nav-section fade-in">
-      <div class="quick-nav-container">
-        <a href="{% if page.lang == 'zh-CN' %}/zh{% endif %}/study-methods/" class="quick-nav-item">
-          <div class="nav-icon">
-            <i class="bi bi-journal-check" aria-hidden="true"></i>
-          </div>
-          <div class="nav-content">
-            <h3 data-ui="study_methods">{{ ui.study_methods }}</h3>
-            <p data-ui="study_methods_description">{{ ui.study_methods_description }}</p>
-          </div>
-          <i class="bi bi-chevron-right nav-arrow" aria-hidden="true"></i>
-        </a>
-
-        <a href="/admissions/tmua-esat/" class="quick-nav-item" title="{{ ui.admissions_notes }}" data-ui-title="admissions_notes">
-          <div class="nav-icon">
-            <i class="bi bi-calculator" aria-hidden="true"></i>
-          </div>
-          <div class="nav-content">
-            <h3>TMUA &amp; ESAT</h3>
-            <p data-ui="admissions_description">{{ ui.admissions_description }}</p>
-          </div>
-          <i class="bi bi-chevron-right nav-arrow" aria-hidden="true"></i>
-        </a>
-
-        <a href="{% if page.lang == 'zh-CN' %}/zh{% endif %}/student-council/" class="quick-nav-item" title="{{ ui.student_council }}" data-ui-title="student_council">
-          <div class="nav-icon">
-            <i class="bi bi-people-fill" aria-hidden="true"></i>
-          </div>
-          <div class="nav-content">
-            <h3 data-ui="student_council">{{ ui.student_council }}</h3>
-            <p data-ui="student_council_description">{{ ui.student_council_description }}</p>
-          </div>
-          <i class="bi bi-chevron-right nav-arrow" aria-hidden="true"></i>
-        </a>
-
-        <a href="/contributors/" class="quick-nav-item" title="{{ ui.contributors_title }}" data-ui-title="contributors_title">
-          <div class="nav-icon">
-            <i class="bi bi-stars" aria-hidden="true"></i>
-          </div>
-          <div class="nav-content">
-            <h3 data-ui="contributors">{{ ui.contributors }}</h3>
-            <p data-ui="contributors_description">{{ ui.contributors_description }}</p>
-          </div>
-          <i class="bi bi-chevron-right nav-arrow" aria-hidden="true"></i>
-        </a>
-      </div>
-    </section>
-
-    <!-- Exam Resources Section -->
     {% include exams_section.html %}
-
-    <!-- Useful Links Section -->
-    <section class="useful-links-section fade-in mb-5" style="animation-delay: 0.4s;">
-      <a href="https://gradeboundaries.com/OxfordAqa" target="_blank" rel="noopener noreferrer" class="useful-link-item">
-        <div class="useful-link-icon">
-          <i class="bi bi-bar-chart-line" aria-hidden="true"></i>
-        </div>
-        <div class="useful-link-content">
-          <h3 data-ui="grade_boundaries">{{ ui.grade_boundaries }}</h3>
-          <p data-ui="grade_boundaries_description">{{ ui.grade_boundaries_description }}</p>
-        </div>
-        <i class="bi bi-box-arrow-up-right useful-link-arrow" aria-hidden="true"></i>
-      </a>
-    </section>
-
   </main>
 
   {% include footer.html %}
-
 </body>
-
 </html>

@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '../assets/js/search.js'), 'utf8')
   .replace("return import(/* webpackIgnore: true */ '/pagefind/pagefind.js')", 'return Promise.resolve(window.pagefind)');
 
-function setup({ fallback = false, lang = 'en', state = null, current = '/' } = {}) {
+function setup({ fallback = false, lang = 'en', state = null, current = '/', units = {}, directory = false } = {}) {
   const document = new EventTarget();
   function element(tag = 'div') {
     const node = new EventTarget();
@@ -33,10 +33,12 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/' } = 
   dialog.close = () => { dialog.open = false; dialog.dispatchEvent(new Event('close')); };
   document.getElementById = id => ({
     'search-input': input, 'search-results': results, 'search-status': status,
-    siteSearchDialog: dialog, 'search-close': close
+    siteSearchDialog: dialog, 'search-close': close,
+    'study-units': { textContent: JSON.stringify(units) }
   })[id];
-  document.querySelectorAll = () => [trigger];
-  document.querySelector = () => trigger;
+  const field = directory ? element('button') : null;
+  document.querySelectorAll = () => field ? [trigger, field] : [trigger];
+  document.querySelector = selector => selector === '.search-launch[data-open-search]' ? field : trigger;
   document.createElement = element;
   document.documentElement = { lang };
   let timer, failFetch = false, fetches = 0;
@@ -49,12 +51,27 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/' } = 
     },
     pagefind: fallback ? null : { search: query => new Promise(resolve => pending.set(query, resolve)) }
   });
+  // Simulate the directory's responsive search shortcut without a layout engine.
+  let showField;
+  if (field) {
+    trigger.classList.toggle = (name, value) => {
+      assert.equal(name, 'search-in-view');
+      trigger.hidden = value;
+    };
+    window.IntersectionObserver = class {
+      constructor(callback) { showField = ratio => callback([{ intersectionRatio: ratio }]); }
+      observe(target) { assert.equal(target, field); }
+    };
+  }
   vm.runInNewContext(source, {
+    IntersectionObserver: window.IntersectionObserver,
     document, window, history, performance: { getEntriesByType: () => [{ type: 'back_forward' }] },
     URL, location: new URL(current, 'https://academic.example/'), console: { error() {} }, setTimeout: fn => { timer = fn; }, clearTimeout() {},
     fetch: async () => {
       fetches++;
       return { ok: !failFetch, json: async () => [
+        { title: '直流电路', lang: 'zh-CN', unit: 'PH02', url: '/zh/circuits/', content: '' },
+        { title: '电路分析', lang: 'zh-CN', unit: 'PH03', url: '/zh/fields/', content: '' },
         { title: 'Energy EN', lang: 'en', url: '/energy/', content: '' },
         { title: 'Energy 中文', lang: 'zh-CN', url: '/zh/energy/', content: '' },
         { title: '热学', lang: 'zh-CN', url: '/zh/heat/', topics: { change: { title: '物态变化', terms: [['比热容', 'specific heat capacity']] } } }
@@ -81,7 +98,7 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/' } = 
   function finish(query, titles, urls = []) {
     pending.get(query)({ results: titles.map((title, index) => ({ data: async () => ({ meta: { title }, url: urls[index] ?? '/' + title + '/', excerpt: '' }) })) });
   }
-  return { document, window, history, input, results, status, dialog, trigger, close, key, start, finish, runTimer, setFailure: value => { failFetch = value; }, fetches: () => fetches };
+  return { document, window, history, input, results, status, dialog, trigger, field, showField, close, key, start, finish, runTimer, setFailure: value => { failFetch = value; }, fetches: () => fetches };
 }
 
 (async () => {
@@ -175,6 +192,19 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/' } = 
     assert.equal(s.document.activeElement, s.trigger, 'Closing search returns to its visible launcher when the old drawer target is hidden or inert');
   }
 
+  const home = setup({ directory: true });
+  home.showField(1);
+  assert(home.trigger.hidden, 'One search launcher while the directory field is visible');
+  home.field.dispatchEvent(new Event('click'));
+  home.dialog.close();
+  assert.equal(home.document.activeElement, home.field);
+  home.showField(0);
+  assert(!home.trigger.hidden, 'The toolbar provides search below the directory field');
+  home.trigger.dispatchEvent(new Event('click'));
+  home.showField(1);
+  home.dialog.close();
+  assert.equal(home.document.activeElement, home.field, 'A hidden icon cannot take focus from the visible launcher');
+
   // Bilingual definitions outrank incidental matches, with one destination per lesson.
   for (const lang of ['en', 'zh-CN']) {
     const b = setup({ lang });
@@ -212,6 +242,36 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/' } = 
     assert.equal(merges, 1);
     assert.equal(b.fetches(), 0);
   }
+
+  const units = { PH02: { title: 'AS 物理', url: '/zh/physics/#unit-2', lang: 'zh-CN' } };
+  const unitSearch = setup({ lang: 'zh-CN', units });
+  const calls = [];
+  const meta = { section: 'AS 物理', unit: 'PH02', language: 'zh-CN' };
+  unitSearch.window.pagefind = {
+    async search(query, options) {
+      calls.push([query, options.filters.unit]);
+      return { results: [
+        { url: '/zh/fields/', meta: { ...meta, unit: 'PH03', title: '电路分析' } },
+        { url: '/zh/review/', meta: { ...meta, title: '单元复习', position: '10' },
+          sub_results: [{ anchor: { id: 'sources-and-next' }, title: '来源', plain_excerpt: '电路' }] },
+        { url: '/zh/circuits/', meta: { ...meta, title: '直流电路', position: '2' } }
+      ].map(entry => ({ data: async () => entry })) };
+    }
+  };
+  const paths = s => s.results.children.map(link => link.href.replace('https://academic.example', ''));
+  await (await unitSearch.start('ph02')).done;
+  assert.deepEqual(paths(unitSearch), ['/zh/physics/#unit-2', '/zh/circuits/', '/zh/review/']);
+  await (await unitSearch.start('PH02 电路')).done;
+  assert.deepEqual(paths(unitSearch), ['/zh/circuits/', '/zh/review/']);
+  await (await unitSearch.start('PH02 来源')).done;
+  assert.equal(paths(unitSearch)[0], '/zh/review/#sources-and-next');
+  assert.deepEqual(calls, [[null, 'PH02'], ['电路', 'PH02'], ['来源', 'PH02']]);
+
+  const offline = setup({ lang: 'zh-CN', units, fallback: true });
+  await (await offline.start('PH02')).done;
+  assert.deepEqual(paths(offline), ['/zh/physics/#unit-2', '/zh/circuits/']);
+  await (await offline.start('电路PH02')).done;
+  assert.deepEqual(paths(offline), ['/zh/circuits/']);
 
   const local = setup({ current: '/lesson/#heat' });
   const heading = { tabIndex: -1, hasAttribute: () => false,

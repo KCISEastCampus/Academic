@@ -5,7 +5,6 @@
  * 功能特性：
  * - 页面滚动进度条（内容页）
  * - 返回顶部按钮（内容页）
- * - 元素淡入动画
  * - 平滑滚动增强
  * - 表格交互优化
  * - PDF加载状态指示
@@ -202,43 +201,6 @@
 
 
 
-  // 元素淡入动画
-  const fadeInAnimation = {
-    init: function() {
-      if (utils.prefersReducedMotion()) return;
-
-      setTimeout(() => {
-        this.applyFadeInToVisibleElements();
-      }, 100);
-    },
-
-    applyFadeInToVisibleElements: function() {
-      const selectors = [
-        'h2', 'h3', '.card', '.subject-card',
-        'table', '.math', '.exam-link'
-      ];
-
-      selectors.forEach(selector => {
-        try {
-          document.querySelectorAll(selector).forEach((el, index) => {
-            const rect = el.getBoundingClientRect();
-            const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
-
-            if (isVisible) {
-              setTimeout(() => {
-                el.classList.add('fade-in-visible');
-              }, index * 50);
-            }
-            // 不可见元素不添加类，保持初始状态
-          });
-        } catch (error) {
-          // Silently handle errors
-        }
-      });
-    }
-  };
-
-  // 平滑滚动增强
   const smoothScroll = {
     init: function() {
       document.addEventListener('click', this.handleClick.bind(this));
@@ -469,7 +431,7 @@
           // 滚动到第一个匹配项
           if (firstMatch) {
             setTimeout(() => {
-              mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              mark.scrollIntoView({ behavior: utils.prefersReducedMotion() ? 'instant' : 'smooth', block: 'center' });
               mark.classList.add('active-highlight');
             }, 100);
             firstMatch = false;
@@ -524,7 +486,6 @@
       backToTop.init();
     }
 
-    fadeInAnimation.init();
     smoothScroll.init();
     loadingIndicator.init();
     keyboardNavigation.init();

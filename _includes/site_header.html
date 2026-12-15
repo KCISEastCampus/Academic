@@ -11,7 +11,7 @@
   {% if include.subtitle %}<p class="text-muted mb-2">{{ include.subtitle }}</p>{% endif %}
 {% endif %}
   <button type="button" class="search-wrapper search-launch d-inline-flex align-items-center px-3 py-2"
-          data-open-search aria-controls="siteSearchDialog" aria-haspopup="dialog" hidden>
+          data-open-search lang="{{ page.lang | default: 'en' }}" aria-controls="siteSearchDialog" aria-haspopup="dialog" hidden>
     <i class="bi bi-search me-2" aria-hidden="true"></i>
     <span class="flex-grow-1 text-start" data-ui="search_topics">{{ ui.search_topics }}</span>
     <kbd class="search-kbd d-none d-sm-inline-flex" aria-hidden="true">Ctrl+K</kbd>

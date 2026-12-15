@@ -210,12 +210,14 @@ For Pₙ and Qₙ inspect both target and spread. For Hₙ choose ε=1/4.
 <details markdown="1"><summary>Solution</summary>
 
 $$
-\operatorname{Bias}(P_n)=\frac1n,\quad
-\operatorname{Bias}(Q_n)=1,\quad
+\begin{gathered}
+\operatorname{Bias}(P_n)=\frac1n,\\
+\operatorname{Bias}(Q_n)=1,\\
 \operatorname{Var}(P_n)=\operatorname{Var}(Q_n)=\frac{\sigma^2}{n}.
+\end{gathered}
 $$
 
-Pₙ is consistent: bias and variance both tend to zero. Qₙ tends in probability to μ+1, so is not consistent for μ. More explicitly, for n sufficiently large, Chebyshev gives P(|X̄−μ|<1/2)→1; on that event |Qₙ−μ|>1/2. Hₙ is unbiased but ignores all new data. At μ=1/2, P(|Hₙ−1/2|>1/4)=1 for every n. That disproves the claim; unbiasedness alone is a statement about expectation, not improvement with n.
+Pₙ is consistent: bias and variance both tend to zero. Qₙ tends in probability to μ+1, so is not consistent for μ. More explicitly, for n sufficiently large, Chebyshev gives $P(\lvert \bar X-\mu\rvert < 1/2)\to 1$; on that event $\lvert Q_n-\mu\rvert > 1/2$. Hₙ is unbiased but ignores all new data. At μ=1/2, $P(\lvert H_n-1/2\rvert > 1/4)=1$ for every n. That disproves the claim; unbiasedness alone is a statement about expectation, not improvement with n.
 
 </details>
 

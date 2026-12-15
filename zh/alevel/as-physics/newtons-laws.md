@@ -179,7 +179,7 @@ A 4.0 kg package rests on a lift floor. The lift is moving downwards and acceler
 
 <h2 id="sources-and-next">下一步：让系统发生碰撞</h2>
 
-范围：OxfordAQA International AS Physics 9630，PH01 §3.2.5。已核对[资格页](https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/)及其链接的[Version 4.4 大纲](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf)。另一官方 PDF 标为 Version 5.1，相关条目一致。本页均为自拟教学任务和示意图，不是转载真题或实测记录。
+范围：OxfordAQA International AS Physics 9630，PH01 §3.2.5。已核对[资格页](https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/)及其链接的[Version 4.4 大纲]({{ site.data.oxfordaqa.physics_9630 }})。另一官方 PDF 标为 Version 5.1，相关条目一致。本页均为自拟教学任务和示意图，不是转载真题或实测记录。
 
 [上一课：抛体运动](/zh/alevel/as-physics/projectile-motion/) · [下一课：动量与冲量](/zh/alevel/as-physics/momentum-and-impulse/) · [AS 物理](/zh/alevel/as-physics/)
 

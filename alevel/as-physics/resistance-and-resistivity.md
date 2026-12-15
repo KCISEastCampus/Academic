@@ -96,7 +96,7 @@ Resistance increases by $3/(1/2)^2=12$. Lamp operating resistance is 15 Ω, wher
 
 <h2 id="sources-and-next">Scope and next step</h2>
 
-OxfordAQA 9630 §3.4.2–3.4.3. Tasks are self-written; numerical/schematic records are constructed. Checking criteria are not official marks. [Official specification](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf).
+OxfordAQA 9630 §3.4.2–3.4.3. Tasks are self-written; numerical/schematic records are constructed. Checking criteria are not official marks. [Official specification]({{ site.data.oxfordaqa.physics_9630 }}).
 
 [Previous](/alevel/as-physics/charge-current-and-potential/) · [Next](/alevel/as-physics/dc-circuits-and-potential-dividers/) · [Course](/alevel/as-physics/)
 

@@ -474,9 +474,9 @@ The only omitted term is $16x^4=0.00000016>0$, so the estimate is low. The exact
 
 ## After this lesson {#next-step}
 
-Close the solutions and check that you can complete each group’s retry independently and explain the method and its conditions. Revisit the relevant example if needed, then continue to the next lesson.
+Close the solutions and check that you can complete each group’s retry independently and explain the method and its conditions. Revisit the relevant example if needed, then move on to MA02.
 
-[Previous lesson: Integration and approximation](/alevel/as-mathematics/integration/) · [Course route](/alevel/as-mathematics/#learning-route) · [Next lesson: Circles](/alevel/as-mathematics/circles/)
+[Previous lesson: Integration and approximation](/alevel/as-mathematics/integration/) · [All learning routes](/alevel/as-mathematics/#learning-route) · [Start MA02 · Circles](/alevel/as-mathematics/circles/)
 
 After completing this route, try [the mixed task](/alevel/as-mathematics/#mixed-foundations). In a later study session, return to [the recall task](/alevel/as-mathematics/#later-foundations) with solutions closed.
 

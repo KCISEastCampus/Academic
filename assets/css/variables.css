@@ -1,54 +1,84 @@
 /* variables.css */
-/* Centralized CSS variables for theme colors, spacing, and design tokens */
-/* Provides seamless integration with Bootstrap 5 native variables */
+/* The display faces are only used for titles. Keep UI and reading type independent. */
+@font-face {
+  font-family: 'Academic Serif';
+  src: url('../fonts/display/source-serif.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Academic Song';
+  src: url('../fonts/display/noto-serif-sc.woff2') format('woff2');
+  font-weight: 600 700;
+  font-display: swap;
+  unicode-range: U+3400-9FFF;
+}
 
 :root, html[data-bs-theme="light"] {
   /* Light theme defaults (base) */
-  --bg: #f8fafc;
+  --bg: #f8f8f6;
   --surface: #ffffff;
-  --surface-hover: #f1f5f9;
-  --border: rgba(15, 23, 42, 0.06);
-  --border-hover: rgba(15, 23, 42, 0.12);
-  --muted: #64748b;
-  --muted-strong: #475569;
-  --text: #0f172a;
-  --link-text: #0369a1;
-  --link-hover: #075985;
+  --surface-hover: #edeeeb;
+  --border: #e3e3df;
+  --border-hover: #c9cbc6;
+  --muted: #656662;
+  --muted-strong: #4c4d49;
+  --text: #30312f;
+  --link-text: #3e6257;
+  --link-hover: #29493f;
 
-  /* Course accents: IGCSE blue, AS green, A2 red. */
-  --accent-al: #16a34a;
-  --accent-al-rgb: 22, 163, 74;
-  --accent-a2: #b91c1c;
-  --accent-a2-rgb: 185, 28, 28;
-  --accent-ig: #0ea5e9;
-  --accent-ig-rgb: 14, 165, 233;
-  --accent-page: #3b82f6;
-  --accent-page-rgb: 59, 130, 246;
-  --info: #38bdf8;
+  /* Stage markers share the same low-chroma range as the reading theme. */
+  --accent-al: #416257;
+  --accent-al-rgb: 65, 98, 87;
+  --accent-a2: #795846;
+  --accent-a2-rgb: 121, 88, 70;
+  --accent-ig: #4e6072;
+  --accent-ig-rgb: 78, 96, 114;
+  --accent-page: #3e6257;
+  --accent-page-rgb: 62, 98, 87;
+  --info: #3e6257;
 
   /* Text-only accents: darker shades that reach WCAG 4.5:1 on light
      surfaces. Fills, borders and icons keep the base accent tokens above. */
-  --accent-al-text: #15803d;
-  --accent-a2-text: #991b1b;
-  --accent-ig-text: #0369a1;
-  --accent-page-text: #1d4ed8;
-  --info-text: #0369a1;
+  --accent-al-text: #416257;
+  --accent-a2-text: #795846;
+  --accent-ig-text: #4e6072;
+  --accent-page-text: #3e6257;
+  --info-text: #3e6257;
 
   /* Hooking into Bootstrap variables for seamless integration */
+  --bs-body-bg-rgb: 248, 248, 246;
   --bs-body-bg: var(--bg);
+  --bs-secondary-color: var(--muted);
+  --bs-tertiary-bg: var(--surface-hover);
+  --bs-primary-rgb: 62, 98, 87;
+  --bs-primary: var(--link-text);
+  --bs-link-color-rgb: var(--bs-primary-rgb);
+  --bs-link-hover-color-rgb: var(--bs-primary-rgb);
+  --bs-body-color-rgb: 48, 49, 47;
+  --bs-emphasis-color-rgb: 32, 33, 32;
   --bs-body-color: var(--text);
-  --bs-emphasis-color: var(--text);
+  --bs-emphasis-color: var(--ink);
   --bs-secondary-bg: var(--surface);
   --bs-border-color: var(--border);
 
   /* Layout & Shadows */
-  --radius: 0.75rem;
-  --container-max: 1100px;
+  --radius: 0.5rem;
+  --container-max: 1140px;
+  --page-gutter: clamp(1.1rem, 2.4vw, 1.75rem);
   --content-max: 720px;
-  --card-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-  --card-shadow-hover: 0 6px 20px rgba(15, 23, 42, 0.08);
-  --card-subtle-bg: rgba(15, 23, 42, 0.02);
+  --card-shadow: 0 2px 4px rgba(20, 20, 18, 0.035);
+  --card-shadow-hover: 0 8px 24px rgba(20, 20, 18, 0.08);
+  --card-subtle-bg: rgba(20, 20, 18, 0.02);
 
+  --ink: #202120;
+  --caption: #595b56;
+  --subtle-bg: #f1f1ee;
+  --on-accent: #ffffff;
+  --ease: cubic-bezier(0.2, 0.65, 0.28, 1);
+  --quick: 130ms;
+  --enter: 180ms;
+  --font-display: 'Academic Serif', 'Academic Song', 'Songti SC', 'STSong', 'Source Han Serif SC', 'Noto Serif CJK SC', 'SimSun', Georgia, var(--font-heading);
   /* Typography tokens */
   --font-body: 'Academic Chinese Local', 'Academic Chinese Web', 'Charter', 'Bitstream Charter', 'Sitka Text', Cambria, 'Times New Roman', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', serif;
   --font-heading: 'Academic Chinese Local', 'Academic Chinese Web', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif;
@@ -68,11 +98,11 @@
   /* Academic tokens */
   --math-bg: rgba(var(--accent-ig-rgb), 0.04);
   --callout-bg: rgba(var(--accent-ig-rgb), 0.06);
-  --code-bg-light: #fafaf8;
-  --code-bg-dark: #1a1d23;
+  --code-bg-light: #f2f2f0;
+  --code-bg-dark: #202021;
 
   /* Focus ring color */
-  --focus-ring: 59, 130, 246;
+  --focus-ring: 62, 98, 87;
 }
 
 :lang(zh) {
@@ -83,41 +113,60 @@ body.scheme-a2 {
   --accent-al: var(--accent-a2);
   --accent-al-rgb: var(--accent-a2-rgb);
   --accent-al-text: var(--accent-a2-text);
-  --focus-ring: var(--accent-a2-rgb);
 }
 
 html[data-bs-theme="dark"] {
-  /* Dark theme overrides */
-  --bg: #0b1220;
-  --surface: #111b2b;
-  --surface-hover: #1b2638;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.15);
-  --muted: #94a3b8;
-  --muted-strong: #cbd5e1;
-  --text: #f8fafc;
-  --link-text: #7dd3fc;
-  --link-hover: #bae6fd;
-  --accent-a2: #f87171;
-  --accent-a2-rgb: 248, 113, 113;
+  --ink: #ececea;
+  --caption: #b2b2b3;
+  --subtle-bg: #1e1e1f;
+  --on-accent: #181819;
+  --focus-ring: 173, 199, 186;
+  --info: #adc7ba;
+  --bg: #181819;
+  --surface: #222223;
+  --surface-hover: #2d2d2f;
+  --border: #323233;
+  --border-hover: #444446;
+  --muted: #a4a4a6;
+  --muted-strong: #c0c0bf;
+  --text: #dadad8;
+  --link-text: #adc7ba;
+  --link-hover: #cce0d5;
+  --accent-a2: #d2bda9;
+  --accent-a2-rgb: 210, 189, 169;
 
+  --accent-al: #adc7ba;
+  --accent-al-rgb: 173, 199, 186;
+  --accent-ig: #b6c2cf;
+  --accent-ig-rgb: 182, 194, 207;
+  --accent-page: #adc7ba;
+  --accent-page-rgb: 173, 199, 186;
   /* Text-only accents: lighter shades for dark surfaces. */
-  --accent-al-text: #4ade80;
-  --accent-a2-text: #fca5a5;
-  --accent-ig-text: #7dd3fc;
-  --accent-page-text: #93c5fd;
-  --info-text: #7dd3fc;
+  --accent-al-text: #adc7ba;
+  --accent-a2-text: #d2bda9;
+  --accent-ig-text: #b6c2cf;
+  --accent-page-text: #adc7ba;
+  --info-text: #adc7ba;
 
   /* Bootstrap hook updates */
+  --bs-body-bg-rgb: 24, 24, 25;
   --bs-body-bg: var(--bg);
+  --bs-secondary-color: var(--muted);
+  --bs-tertiary-bg: var(--surface-hover);
+  --bs-primary-rgb: 173, 199, 186;
+  --bs-primary: var(--link-text);
+  --bs-link-color-rgb: var(--bs-primary-rgb);
+  --bs-link-hover-color-rgb: var(--bs-primary-rgb);
+  --bs-body-color-rgb: 218, 218, 216;
+  --bs-emphasis-color-rgb: 236, 236, 234;
   --bs-body-color: var(--text);
-  --bs-emphasis-color: var(--text);
+  --bs-emphasis-color: var(--ink);
   --bs-secondary-bg: var(--surface);
   --bs-border-color: var(--border);
 
   /* Layout & Shadows - dark theme */
-  --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-  --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --card-shadow: none;
+  --card-shadow-hover: 0 4px 18px rgba(0, 0, 0, 0.16);
   --card-subtle-bg: rgba(255, 255, 255, 0.03);
 
   /* Academic tokens - dark theme */

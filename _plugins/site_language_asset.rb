@@ -7,6 +7,8 @@ require "digest"
 Jekyll::Hooks.register :site, :pre_render do |site, payload|
   # Keep the HTML and the shared UI assets in sync when the CDN caches them separately.
   frontend_paths = %w[
+    assets/css/variables.css
+    assets/css/contributors.css
     assets/css/style.css
     assets/css/home.css
     assets/css/subject.css

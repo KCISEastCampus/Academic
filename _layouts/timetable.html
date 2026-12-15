@@ -199,6 +199,7 @@ layout: none
           </div>
         </div>
         <div class="exam-modal-footer">
+          <a class="btn btn-sm btn-primary me-auto" id="modalStudyLink" data-language-explicit hidden></a>
           <a href="{{ site.data.exam_timetable.series_info.pdf_link | default: '/assets/pdf/exam-timetable-1X27.pdf' }}" class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener noreferrer">
             <i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i> {{ t.pdf }}
           </a>

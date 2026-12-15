@@ -151,7 +151,7 @@ $$H_0:p=0.30,\qquad H_1:p\ne0.30.$$
 
 ### 自己试一试 {#task-regions}
 
-**Question:** A count test rejects H0 for X ≥ 8; all non-negative integer counts are possible. Its nominal level is 5%, and P(X ≥ 8 | H0) = 0.041. For observed X = 7, P(X ≥ 7 | H0) = 0.083 and P(X = 7 | H0) = 0.042. Identify the statistic, critical value, critical region, acceptance region, actual level, upper-tail p-value and decision. Explain why 0.042 is not the p-value.
+**Question:** A count test rejects H0 for X ≥ 8; all non-negative integer counts are possible. Its nominal level is 5%, and $P(X \ge 8 \mid H_0) = 0.041$. For observed X = 7, $P(X \ge 7 \mid H_0) = 0.083$ and $P(X = 7 \mid H_0) = 0.042$. Identify the statistic, critical value, critical region, acceptance region, actual level, upper-tail p-value and decision. Explain why 0.042 is not the p-value.
 
 <details markdown="1"><summary>提示</summary>
 

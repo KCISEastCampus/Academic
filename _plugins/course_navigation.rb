@@ -34,14 +34,47 @@ module AcademicCourses
     groups
   end
 
+  # Use the same landing pages for search and timetable links. A blank
+  # anchor denotes a dedicated unit page. English-only notes stay in English.
+  def self.unit_directory(site, pages)
+    directory = { "en" => {}, "zh-CN" => {} }
+    site.data.fetch("subjects").fetch("alevel").each do |subject|
+      next unless subject["units"]
+
+      path = subject.fetch("path").chomp("/") + "/"
+      directory.each do |lang, entries|
+        index = pages.fetch(lang == "en" ? path : "/zh#{path}") { pages.fetch(path) }
+        index.data["study_units"] = subject["units"]
+        index.data["search_unit"] = subject["units"].keys.first if subject["units"].length == 1
+        subject["units"].each do |code, anchor|
+          raise "Duplicate study unit: #{code}" if entries.key?(code)
+
+          entries[code] = {
+            "url" => anchor.empty? ? index.url : "#{index.url}##{anchor}",
+            "title" => index.data.fetch("title"),
+            "lang" => index.data["lang"] || "en",
+            "scope" => subject[lang == "en" ? "scope" : "scope_zh"]
+          }.compact
+        end
+      end
+    end
+    directory
+  end
+
   def self.connect(index, pages)
     course = index.data.fetch("course_index")
     routes(index, pages).each do |unit, lessons|
       course["url"] ||= lessons.first.fetch("url")
+      # AS Chemistry has one continuous teaching sequence across two
+      # papers. A lesson anchor can start a new search unit without renumbering.
+      units = index.data["study_units"] || {}
+      search_unit = unit || units.keys.first
       lessons.each_with_index do |item, i|
+        search_unit = units.key(item["anchor"]) || search_unit
         page = pages.fetch(item.fetch("url"))
         raise "Duplicate lesson in course routes: #{page.url}" if page.data["lesson_nav"]
 
+        page.data["search_unit"] = search_unit
         page.data["lesson_nav"] = {
           "home" => "#{index.url}##{item['anchor']}", "unit" => unit,
           "number" => i + 1, "total" => lessons.length,
@@ -55,6 +88,7 @@ end
 
 Jekyll::Hooks.register :site, :pre_render do |site|
   pages = site.pages.select { |p| p.data["layout"] == "subjects" }.to_h { |p| [p.url, p] }
+  site.data["study_units"] = AcademicCourses.unit_directory(site, pages)
   pages.each_value { |p| AcademicCourses.connect(p, pages) if p.data["course_index"] }
   pages.each_value do |page|
     next if page.data["course_index"] || page.data["lesson_nav"]

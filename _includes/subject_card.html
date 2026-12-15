@@ -1,44 +1,25 @@
 {% assign subject = include.subject %}
 {% assign subject_name = subject.name | default: 'Subject' %}
 {% assign subject_path = subject.path %}
+{% assign card_name = subject.card_title %}
+{% assign card_scope = subject.scope %}
 {% if page.lang == 'zh-CN' %}
   {% assign subject_name = subject.name_zh | default: subject_name %}
+  {% assign card_name = subject.card_title_zh %}
+  {% assign card_scope = subject.scope_zh %}
   {% assign subject_lookup_path = subject.path | append: '/' | replace: '//', '/' %}
   {% assign subject_translation = site.pages | where: 'translation_of', subject_lookup_path | first %}
   {% if subject_translation %}{% assign subject_path = subject_translation.url %}{% endif %}
 {% endif %}
-{% assign course_accent = include.accent | default: 'al' %}
-{% if subject.stage == 'A2' %}{% assign course_accent = 'a2' %}{% endif %}
-{% comment %}
-  Map each subject to a discipline-specific Bootstrap Icon. Stage colours stay
-  on the card accent, while the icon identifies the subject; unknown subjects
-  fall back to a generic journal icon.
-{% endcomment %}
-{% assign subject_key = subject.id | append: ' ' | append: subject.name | downcase %}
-{% assign subject_icon = 'journal-bookmark' %}
-{% if subject_key contains 'fx-cg50' or subject_key contains 'casio' %}
-  {% assign subject_icon = 'calculator' %}
-{% elsif subject_key contains 'statistics' %}
-  {% assign subject_icon = 'bar-chart-line' %}
-{% elsif subject_key contains 'mechanics' %}
-  {% assign subject_icon = 'gear-wide-connected' %}
-{% elsif subject_key contains 'further' %}
-  {% assign subject_icon = 'infinity' %}
-{% elsif subject_key contains 'math' %}
-  {% assign subject_icon = 'plus-slash-minus' %}
-{% elsif subject_key contains 'physics' %}
-  {% assign subject_icon = 'lightning-charge' %}
-{% elsif subject_key contains 'chemistry' %}
-  {% assign subject_icon = 'eyedropper' %}
-{% elsif subject_key contains 'biology' %}
-  {% assign subject_icon = 'heart-pulse' %}
-{% elsif subject_key contains 'economics' %}
-  {% assign subject_icon = 'graph-up-arrow' %}
-{% endif %}
-<a href="{{ subject_path | relative_url }}" class="modern-subject-card" style="--accent-rgb: var(--accent-{{ course_accent }}-rgb); --accent-color: var(--accent-{{ course_accent }}-text);" title="{{ ui.view_resources | replace: '%subject%', subject_name | escape }}" aria-label="{{ ui.view_resources | replace: '%subject%', subject_name | strip | escape }}">
-  <div class="card-icon" aria-hidden="true"><i class="bi bi-{{ subject_icon }}" aria-hidden="true"></i></div>
-  <div class="card-content">
-    <div class="card-title">{{ subject_name }}</div>
-    <i class="bi bi-arrow-right hover-arrow" aria-hidden="true"></i>
+{% comment %}The column already names the stage. Keep the full destination in the accessible label.{% endcomment %}
+{% assign card_name = card_name | default: subject_name | remove_first: 'AS ' | remove_first: 'A2 ' | remove_first: 'IGCSE ' | remove_first: 'IG ' %}
+{% capture codes %}{% for unit in subject.units %}{{ unit[0] }}{% unless forloop.last %} · {% endunless %}{% endfor %}{% endcapture %}
+{% if subject.units.size == 1 and card_scope contains codes %}{% assign codes = '' %}{% endif %}
+{% capture card_label %}{{ ui.view_resources | replace: '%subject%', subject_name | strip }}{% if codes != '' %} · {{ codes }}{% endif %}{% if card_scope %} · {{ card_scope }}{% endif %}{% endcapture %}
+<a href="{{ subject_path | relative_url }}" class="modern-subject-card" aria-label="{{ card_label | escape }}">
+  <div class="card-copy">
+    <div class="card-title">{{ card_name | escape }}</div>
+    {% if card_scope %}<div class="card-scope">{{ card_scope | escape }}</div>{% endif %}
   </div>
+  {% if codes != '' %}<span class="unit-codes">{{ codes }}</span>{% endif %}
 </a>

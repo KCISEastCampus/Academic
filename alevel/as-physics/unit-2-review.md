@@ -136,8 +136,8 @@ Mark separately: model choice, transformations/graphs, numerical checks, experim
 
 <h2 id="sources-and-next">Scope and next step</h2>
 
-OxfordAQA 9630 PH02 / 3.4–3.5, with 3.1–3.3 applications. Tasks are self-written; numerical/schematic records are constructed. Checking criteria are not official marks. [Official specification](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf).
+OxfordAQA 9630 PH02 / 3.4–3.5, with 3.1–3.3 applications. Tasks are self-written; numerical/schematic records are constructed. Checking criteria are not official marks. [Official specification]({{ site.data.oxfordaqa.physics_9630 }}).
 
-[Previous](/alevel/as-physics/photons-and-wave-particle-duality/) · [Next](/alevel/as-physics/measurements-and-uncertainties/) · [Course](/alevel/as-physics/)
+[Previous](/alevel/as-physics/photons-and-wave-particle-duality/) · [Review PH01 · Measurements](/alevel/as-physics/measurements-and-uncertainties/) · [Course](/alevel/as-physics/#lesson-unit-2-review)
 
 {% include exam_topic_practice.html %}

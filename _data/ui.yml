@@ -53,6 +53,7 @@ en:
   close_search: Close search
   search_language: Search in English or Chinese by topic or unit code.
   search_loading: Searching…
+  search_limit: 'Showing the first %count% results. Use the arrow keys or Tab to browse.'
   search_count: 'Results: %count%. Use the arrow keys or Tab to browse.'
   search_error: Search is unavailable. Please try again.
   browse_courses: Browse courses
@@ -183,6 +184,7 @@ zh-CN:
   close_search: 关闭搜索
   search_language: 可用中英文关键词或单元代码搜索。
   search_loading: 正在搜索…
+  search_limit: '显示前 %count% 条结果。使用方向键或 Tab 浏览。'
   search_count: '找到 %count% 条结果。使用方向键或 Tab 浏览。'
   search_error: 搜索暂时不可用，请重试。
   browse_courses: 按课程阶段浏览

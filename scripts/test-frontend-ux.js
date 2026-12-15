@@ -50,6 +50,7 @@ for (const file of ['index.html', 'zh/index.html', 'alevel/index.html', 'igcse/i
   const cards = Array.from(html.matchAll(/<a\b([^>]*class="modern-subject-card"[^>]*)>([\s\S]*?)<\/a>/g));
   assert.equal(cards.length, homepage ? 19 : file.includes('alevel/') ? 15 : 4, `${file}: preserve existing cards and expose FM04`);
   if (homepage) {
+    assert.equal((html.match(/class="directory-column /g) || []).length, 4, file + ': three stages and the calculator guide');
     for (const group of ['as', 'a2', 'igcse']) {
       assert(html.includes(`href="#${group}-courses"`));
       assert(html.includes(`id="${group}-courses"`));
@@ -117,11 +118,21 @@ function luminance(hex) {
 const themes = read('assets/css/variables.css').split('html[data-bs-theme="dark"]');
 for (const theme of themes) {
   const token = name => theme.match(new RegExp(`--${name}: (#[a-f\\d]{6})`))[1];
-  for (const link of ['link-text', 'link-hover']) {
-    for (const background of ['bg', 'surface', 'surface-hover']) {
+  const pairs = [
+    ...['link-text', 'link-hover', 'muted', 'ink'].map(name => [name, ['bg', 'surface', 'surface-hover']]),
+    ['caption', ['subtle-bg', 'surface']],
+    ['on-accent', ['link-text', 'link-hover', 'accent-al-text', 'accent-ig-text', 'accent-a2-text']]
+  ];
+  for (const [link, backgrounds] of pairs) {
+    for (const background of backgrounds) {
       const values = [luminance(token(link)), luminance(token(background))].sort((a, b) => b - a);
       assert((values[0] + 0.05) / (values[1] + 0.05) >= 4.5, `${link} on ${background} meets 4.5:1`);
     }
   }
+}
+for (const face of ['source-serif', 'noto-serif-sc']) {
+  const font = fs.readFileSync(path.join(site, 'assets/fonts/display', face + '.woff2'));
+  assert.equal(font.toString('ascii', 0, 4), 'wOF2', 'The display font is served locally');
+  assert.match(read('assets/fonts/display/' + face + '-OFL.txt'), /SIL OPEN FONT LICENSE/i);
 }
 console.log('Frontend UX passed: shared search, landmarks/skip links, course discovery, bilingual card names and destinations, fallback language and link contrast.');
