@@ -92,7 +92,7 @@ MS p. 17.
 
 <span id="真题配溶液时真正要标准的是离子浓度"></span>
 
-### Q2 — Past paper: standardise the actual ion concentrations {#q2}
+### Q2 — Past paper: preparing a standard half-cell solution {#q2}
 
 **OxfordAQA CH03 · January 2025 · 06.4 · 2 marks**
 
@@ -388,7 +388,7 @@ The net reaction is 2H₂ + O₂ → 2H₂O. Electrons travel through the extern
 
 | Your error | Repair route | Reattempt |
 | --- | --- | --- |
-| Correct salt label, wrong ion concentration | [E1 and mixing](#q2); count ions per formula unit | [Q2](#q2), calculate each final concentration |
+| Correct salt label, wrong ion concentration | [E1 standard conditions](#standard-electrodes); count ions per formula unit | [Q2](#q2), calculate each final concentration |
 | EMF sign or electron direction is wrong | [Example 1](#example-1) | [Q5](#q5) |
 | A potential was doubled | [Example 2](#example-2) | [Q3](#q3), balance charge separately |
 | Charging leaves electrons in the total equation | [Example 3](#example-3) | [Q4](#q4) |

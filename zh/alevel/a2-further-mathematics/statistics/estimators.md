@@ -211,12 +211,14 @@ Pₙ、Qₙ 要同时检查目标位置与离散程度；Hₙ 可取 ε=1/4。
 <details markdown="1"><summary>解答</summary>
 
 $$
-\operatorname{Bias}(P_n)=\frac1n,\quad
-\operatorname{Bias}(Q_n)=1,\quad
+\begin{gathered}
+\operatorname{Bias}(P_n)=\frac1n,\\
+\operatorname{Bias}(Q_n)=1,\\
 \operatorname{Var}(P_n)=\operatorname{Var}(Q_n)=\frac{\sigma^2}{n}.
+\end{gathered}
 $$
 
-Pₙ 的偏差与方差都趋零，因此一致。Qₙ 依概率趋近 μ+1，对 μ 不一致：当 |X̄−μ|<1/2 时，|Qₙ−μ|>1/2，而前一事件的概率趋于 1。Hₙ 虽无偏，却完全不使用后来增加的数据。在给定 Bernoulli 情形中，P(|Hₙ−1/2|>1/4) 对所有 n 都等于 1，已经构成反例。无偏只讨论期望，不保证随着 n 增大而改善。
+Pₙ 的偏差与方差都趋零，因此一致。Qₙ 依概率趋近 μ+1，对 μ 不一致：当 $\lvert \bar X-\mu\rvert < 1/2$ 时，$\lvert Q_n-\mu\rvert > 1/2$，而前一事件的概率趋于 1。Hₙ 虽无偏，却完全不使用后来增加的数据。在给定 Bernoulli 情形中，$P(\lvert H_n-1/2\rvert > 1/4)$ 对所有 n 都等于 1，已经构成反例。无偏只讨论期望，不保证随着 n 增大而改善。
 
 </details>
 
