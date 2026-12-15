@@ -4,7 +4,7 @@
 body:has(> .subject-header, > #main-container > .subject-header) {
   --font-body: var(--font-heading);
   --subject-accent: var(--accent-ig);
-  background: var(--surface);
+  background: var(--bg);
 }
 
 body.scheme-alevel:has(> .subject-header, > #main-container > .subject-header) {
@@ -630,7 +630,7 @@ html[data-bs-theme="dark"] .toc-header-fixed {
   margin: 0 0 16px 0;
   padding-bottom: 12px;
   border-bottom: 3px solid transparent;
-  background: linear-gradient(to right, var(--accent-ig), var(--accent-al)) bottom / 100% 3px no-repeat;
+  background: linear-gradient(var(--subject-accent), var(--subject-accent)) bottom / 100% 3px no-repeat;
   color: var(--text);
   font-weight: 700;
   text-align: center;
@@ -783,7 +783,7 @@ html[data-bs-theme="dark"] .toc-match {
   text-decoration: none;
   color: var(--muted);
   border-radius: 10px;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color var(--quick), color var(--quick), border-color var(--quick);
   border-left: 3px solid transparent;
   font-size: 0.9rem;
   line-height: 1.5;
@@ -841,13 +841,13 @@ html[data-bs-theme="dark"] .toc-match {
   display: inline-block;
   width: 6px;
   height: 6px;
-  background: linear-gradient(135deg, var(--accent-ig), var(--accent-al));
+  background: var(--subject-accent);
   border-radius: 50%;
   margin-right: 10px;
   opacity: 0.9;
   flex-shrink: 0;
   align-self: center;
-  transition: all 0.3s ease;
+  transition: background-color var(--quick);
 }
 
 .toc-h2 a::before {
@@ -861,7 +861,7 @@ html[data-bs-theme="dark"] .toc-match {
   opacity: 0.8;
   flex-shrink: 0;
   align-self: center;
-  transition: all 0.3s ease;
+  transition: background-color var(--quick);
 }
 
 .toc-h3 a::before {
@@ -876,7 +876,7 @@ html[data-bs-theme="dark"] .toc-match {
   background: transparent;
   flex-shrink: 0;
   align-self: center;
-  transition: all 0.3s ease;
+  transition: background-color var(--quick);
 }
 
 .toc-h4 a::before {
@@ -888,7 +888,7 @@ html[data-bs-theme="dark"] .toc-match {
   flex-shrink: 0;
   align-self: center;
   line-height: 1;
-  transition: all 0.3s ease;
+  transition: background-color var(--quick);
 }
 
 /* Enhanced contrast for active/hover states */
@@ -900,8 +900,7 @@ html[data-bs-theme="dark"] .toc-match {
 .toc-h1 a.active::before,
 .toc-h1 a:hover::before {
   box-shadow: 0 0 10px rgba(var(--accent-ig-rgb), 0.6);
-  transform: scale(1.2);
-  transition: all 0.3s ease;
+  transition: background-color var(--quick);
 }
 
 body.scheme-alevel .toc-h1 a.active::before,
@@ -912,8 +911,7 @@ body.scheme-alevel .toc-h1 a:hover::before {
 .toc-h2 a.active::before,
 .toc-h2 a:hover::before {
   box-shadow: 0 0 8px rgba(var(--accent-ig-rgb), 0.5);
-  transform: scale(1.15);
-  transition: all 0.3s ease;
+  transition: background-color var(--quick);
 }
 
 body.scheme-alevel .toc-h2 a.active::before,
@@ -926,8 +924,7 @@ body.scheme-alevel .toc-h2 a:hover::before {
   background: var(--accent-ig);
   border-color: var(--accent-ig);
   box-shadow: 0 0 6px rgba(var(--accent-ig-rgb), 0.4);
-  transform: scale(1.1);
-  transition: all 0.3s ease;
+  transition: background-color var(--quick);
 }
 
 body.scheme-alevel .toc-h3 a.active::before,
@@ -941,8 +938,7 @@ body.scheme-alevel .toc-h3 a:hover::before {
 .toc-h4 a:hover::before {
   color: var(--accent-ig);
   opacity: 1;
-  transform: scale(1.1);
-  transition: all 0.3s ease;
+  transition: background-color var(--quick);
 }
 
 body.scheme-alevel .toc-h4 a.active::before,
@@ -1327,16 +1323,11 @@ body.scheme-alevel #content-container tbody tr:hover {
 :root {
   --toc-left-width: 280px;
   --toc-layout-gap: 40px;
-  --toc-divider-color: rgba(15, 23, 42, 0.14);
-  --toc-panel-bg: var(--surface);
-  --toc-panel-border: rgba(15, 23, 42, 0.12);
+  --toc-divider-color: var(--border);
+  --toc-panel-bg: var(--bg);
+  --toc-panel-border: var(--border);
 }
 
-html[data-bs-theme="dark"] {
-  --toc-divider-color: rgba(226, 232, 240, 0.18);
-  --toc-panel-bg: var(--surface);
-  --toc-panel-border: rgba(226, 232, 240, 0.14);
-}
 
 #main-container {
   display: grid;
@@ -1630,7 +1621,7 @@ body.scheme-a2 .toc-match {
    Subject Header & Mobile Responsive Navigation
    ======================================== */
 .subject-header {
-  background: var(--surface);
+  background: transparent;
   border-bottom: 1px solid var(--border);
   position: relative;
   z-index: 1002;
@@ -1658,10 +1649,13 @@ body.scheme-a2 .toc-match {
   margin: 0 !important;
   padding: 0;
   text-align: left;
-  font-size: 2rem !important;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 2.55rem) !important;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--ink);
+  text-wrap: pretty;
+  letter-spacing: -0.018em;
 }
 
 /* Ordinary course pages share the reading sample's header and sidebar alignment. */
@@ -1682,7 +1676,7 @@ body.scheme-a2 .toc-match {
   padding: 0 0 24px;
 }
 
-#main-container > .subject-header .subject-page-title { letter-spacing: 0; }
+#main-container > .subject-header .subject-page-title:lang(zh) { letter-spacing: 0.018em; }
 #main-container > .subject-header .site-breadcrumb { font-size: 0.78rem; line-height: 1.6; }
 
 #main-container > .subject-header .breadcrumb-home {
@@ -1768,4 +1762,52 @@ body:not(.tmua-notes) #content-container img {
   margin: 1rem 0 !important;
   padding: 0.5em 0 !important;
   max-width: 100%;
+}
+
+@media (max-width: 1024px) {
+  #toc.table-of-contents { background: var(--surface); }
+}
+
+/* The contents column uses the same type rhythm for notes and full lessons. */
+#main-container .toc-title-row { color: var(--ink); }
+#main-container .toc-search-input {
+  font: 400 0.84rem/1.5 var(--font-heading);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: none;
+}
+#main-container .toc-search-input:focus {
+  border-color: var(--link-text);
+  box-shadow: 0 0 0 3px rgba(var(--focus-ring),0.1);
+}
+#main-container .toc-item > .toc-row > a {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  padding: 0.52rem 0.62rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+#main-container .toc-item > .toc-row > a.active {
+  color: var(--subject-accent);
+  background: rgba(var(--course-tint, var(--focus-ring)),0.08);
+  border-left-color: var(--subject-accent);
+}
+#main-container #content-container :is(h2,h3) { line-height: 1.42; color: var(--ink); }
+#main-container #content-container h2 { font-size: clamp(1.28rem, 2vw, 1.52rem); }
+#main-container #content-container > h2:first-child,
+#main-container #content-container > section:first-child > h2:first-child {
+  margin-top: 0.8rem !important;
+}
+#content-container details {
+  border-radius: var(--radius);
+  transition: border-color var(--quick);
+}
+#content-container details:is(:hover,[open]) { border-color: var(--border-hover); }
+#content-container details[open] > summary { color: var(--subject-accent); }
+#content-container summary { min-height: 1.5rem; }
+@media (prefers-reduced-motion: no-preference) {
+  #content-container details[open] > :not(summary) {
+    animation: show-explanation var(--enter) var(--ease);
+  }
+  @keyframes show-explanation { from { opacity: 0.45; } to { opacity: 1; } }
 }

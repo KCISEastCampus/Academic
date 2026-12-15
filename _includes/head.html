@@ -43,7 +43,7 @@
 <link rel="alternate" hreflang="{{ page.lang | default: 'en' }}" href="{{ page.url | absolute_url }}">
 <link rel="alternate" hreflang="{{ translation.lang | default: 'en' }}" href="{{ translation.url | absolute_url }}">
 {% endif %}
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#173548">
 
 <!-- Resource hints for performance -->
 <link rel="preconnect" href="https://cdn.bootcdn.net" crossorigin>
@@ -81,8 +81,8 @@
   crossorigin="anonymous">
 
 <!-- Editor & highlighting themes -->
-<link href="/assets/css/rouge_light.css" rel="stylesheet" media="(prefers-color-scheme: light)">
-<link href="/assets/css/gruvbox_dark_rouge.css" rel="stylesheet" media="(prefers-color-scheme: dark)">
+<link href="/assets/css/rouge_light.css" data-code-theme="light" rel="stylesheet" media="(prefers-color-scheme: light)">
+<link href="/assets/css/gruvbox_dark_rouge.css" data-code-theme="dark" rel="stylesheet" media="(prefers-color-scheme: dark)">
 
 <!-- Fonts -->
 {% unless include.system_mono %}
@@ -128,7 +128,7 @@
 </script>
 
 <!-- Site styles & favicon -->
-<link rel="stylesheet" href="/assets/css/variables.css">
+<link rel="stylesheet" href="/assets/css/variables.css?v={{ site.data.frontend_asset_versions['assets/css/variables.css'] }}">
 <link rel="stylesheet" href="{{ shared_style_url }}">
 <link rel="shortcut icon" href="/assets/favicon.ico">
 
@@ -141,7 +141,7 @@
 
     if (window.mermaid && window.mermaid.initialize) {
       try {
-        window.mermaid.initialize({ startOnLoad: false, theme: 'dark' });
+        window.mermaid.initialize({ startOnLoad: false, theme: document.documentElement.dataset.bsTheme === 'dark' ? 'dark' : 'default' });
         window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
       } catch (e) {
         // Silently fail if mermaid initialization fails

@@ -2,10 +2,8 @@
 layout: none
 ---
 {% assign ui = site.data.ui[page.lang] | default: site.data.ui.en %}
-{% assign level_accent = 'ig' %}
 {% assign course_groups = 'IGCSE' | split: ',' %}
 {% if page.level == 'alevel' %}
-  {% assign level_accent = 'al' %}
   {% assign course_groups = 'AS,A2,Tools' | split: ',' %}
 {% endif %}
 <!DOCTYPE html>
@@ -29,19 +27,7 @@ layout: none
       <a href="#tools-courses">Casio fx-CG50</a>
       {% endif %}
     </nav>
-    <section class="subjects-section">
-      {% for group in course_groups %}
-      <h2 id="{{ group | downcase }}-courses" class="course-group-title">{% if group == 'Tools' %}Casio fx-CG50{% else %}{{ group }}{% endif %}</h2>
-      {% if page.level == 'alevel' and group == 'A2' %}{% include math_course_groups.html heading='h3' %}{% endif %}
-      <div class="subjects-grid-modern">
-        {% for subject in site.data.subjects[page.level] %}
-          {% if page.level == 'alevel' and subject.stage != group %}{% continue %}{% endif %}
-          {% if page.level == 'alevel' and group == 'A2' and subject.math_family %}{% continue %}{% endif %}
-          {% include subject_card.html subject=subject accent=level_accent %}
-        {% endfor %}
-      </div>
-      {% endfor %}
-    </section>
+    {% include course_directory.html %}
   </main>
   {% include footer.html %}
 </body>

@@ -176,7 +176,7 @@ body.scheme-igcse {
 
 /* Keep the same start action on indexes with and without the reading layout. */
 #content-container .course-actions a.lesson-start:any-link {
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: var(--course-color);
   color: var(--surface);
   text-decoration: none;
@@ -336,3 +336,19 @@ body.scheme-igcse {
 }
 .lesson-continue span { display: block; color: var(--muted-strong); font-size: 0.85rem; font-weight: 400; }
 #content-container .lesson-continue a:is(:hover, :focus-visible) { text-decoration: underline; }
+
+.course-meta, .lesson-nav, .lesson-continue {
+  font-family: var(--font-heading);
+  font-variant-numeric: tabular-nums;
+}
+#content-container .course-lessons li::before {
+  font: 600 1.08rem/1.5 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+#content-container .course-lessons li {
+  transition: background-color var(--quick);
+}
+#content-container .course-actions a.lesson-start { border-radius: var(--radius); color: var(--on-accent); }
+.lesson-nav a i, .lesson-continue a i { transition: translate var(--quick) var(--ease); }
+.lesson-nav a[rel="next"]:hover i, .lesson-continue a:hover .bi-arrow-right { translate: 2px 0; }
+.lesson-nav a[rel="prev"]:hover i { translate: -2px 0; }

@@ -3,9 +3,9 @@
 
 /* Base Layout */
 .contributors-container {
-  max-width: 1100px;
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: 2.5rem 1.5rem 5rem;
+  padding: 1.5rem var(--page-gutter) 4rem;
 }
 
 /* Back Button */
@@ -13,37 +13,27 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.6rem 1.2rem;
-  margin-bottom: 2rem;
+  padding: 0.4rem 0;
+  margin-bottom: 1.4rem;
+  color: var(--muted-strong);
+  border: none;
   border-radius: 0.5rem;
   font-size: 0.9rem;
   font-weight: 600;
-  transition: all 0.25s ease;
+  transition: color var(--quick), background-color var(--quick), border-color var(--quick), box-shadow var(--quick);
 }
 
 .btn-back:hover {
-  transform: translateX(-2px);
+  background: transparent;
+  color: var(--link-text);
 }
 
-/* Hero Section - Simplified */
 .contributors-hero {
-  padding: 2.25rem 1.75rem;
-  margin-bottom: 3rem;
-  border: 1px solid rgba(var(--accent-page-rgb), 0.18);
-  border-radius: 1rem;
-  background: linear-gradient(145deg, rgba(var(--accent-page-rgb), 0.12), rgba(255,255,255,0.02));
-  box-shadow: 0 14px 40px rgba(0,0,0,0.18);
-  position: relative;
-  overflow: hidden;
+  padding: 0 0 2rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border-hover);
 }
-
-.contributors-hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(120% 120% at 20% 10%, rgba(var(--accent-page-rgb), 0.18), transparent 60%);
-  pointer-events: none;
-}
+.contributors-container { font-family: var(--font-heading); }
 
 .hero-content {
   max-width: 800px;
@@ -51,9 +41,10 @@
 }
 
 .hero-headline {
+  font-family: var(--font-display);
   font-size: 2.5rem;
   line-height: 1.2;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.02em;
   margin-bottom: 0.75rem;
   color: var(--text);
@@ -114,9 +105,9 @@
 .contrib-card {
   background: var(--surface);
   border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 0.75rem;
+  border-radius: var(--radius);
   padding: 1.5rem;
-  transition: all 0.25s ease;
+  transition: color var(--quick), background-color var(--quick), border-color var(--quick), box-shadow var(--quick);
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -126,11 +117,11 @@
 
 html[data-bs-theme="light"] .contrib-card {
   border-color: rgba(0,0,0,0.1);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  box-shadow: var(--card-shadow);
 }
 
 html[data-bs-theme="dark"] .contrib-card {
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  box-shadow: var(--card-shadow);
 }
 
 /* Subtle top accent line on hover only */
@@ -149,13 +140,13 @@ html[data-bs-theme="dark"] .contrib-card {
 }
 
 .contrib-card:hover {
-  transform: translateY(-2px);
+  border-color: var(--border-hover);
   border-color: rgba(var(--accent-page-rgb), 0.25);
-  box-shadow: 0 4px 12px rgba(var(--accent-page-rgb), 0.08);
+  box-shadow: var(--card-shadow);
 }
 
 html[data-bs-theme="light"] .contrib-card:hover {
-  box-shadow: 0 4px 12px rgba(var(--accent-page-rgb), 0.1);
+  box-shadow: var(--card-shadow);
 }
 
 .contrib-card:hover::before {
@@ -181,7 +172,7 @@ html[data-bs-theme="light"] .contrib-card:hover {
   align-items: center;
   justify-content: center;
   font-size: 1.4rem;
-  transition: all 0.25s ease;
+  transition: color var(--quick), background-color var(--quick), border-color var(--quick), box-shadow var(--quick);
 }
 
 .avatar-icon.alumni {
@@ -190,7 +181,7 @@ html[data-bs-theme="light"] .contrib-card:hover {
 }
 
 .contrib-card:hover .avatar-icon {
-  transform: scale(1.08);
+  color: var(--link-text);
 }
 
 .member-info {
@@ -287,22 +278,22 @@ html[data-bs-theme="light"] .card-body {
   padding: 1.75rem 2rem;
   background: var(--surface);
   border: 1px solid rgba(var(--accent-page-rgb), 0.15);
-  border-radius: 0.75rem;
-  transition: all 0.25s ease;
+  border-radius: var(--radius);
+  transition: color var(--quick), background-color var(--quick), border-color var(--quick), box-shadow var(--quick);
 }
 
 html[data-bs-theme="light"] .github-card {
   border-color: rgba(var(--accent-page-rgb), 0.2);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  box-shadow: var(--card-shadow);
 }
 
 html[data-bs-theme="dark"] .github-card {
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  box-shadow: var(--card-shadow);
 }
 
 .github-card:hover {
   border-color: rgba(var(--accent-page-rgb), 0.35);
-  box-shadow: 0 4px 12px rgba(var(--accent-page-rgb), 0.12);
+  box-shadow: var(--card-shadow);
 }
 
 .github-icon {
@@ -316,11 +307,11 @@ html[data-bs-theme="dark"] .github-card {
   justify-content: center;
   font-size: 2rem;
   flex-shrink: 0;
-  transition: all 0.25s ease;
+  transition: color var(--quick), background-color var(--quick), border-color var(--quick), box-shadow var(--quick);
 }
 
 .github-card:hover .github-icon {
-  transform: scale(1.08);
+  color: var(--link-text);
 }
 
 .github-content {
@@ -352,13 +343,13 @@ html[data-bs-theme="dark"] .github-card {
   border-radius: 0.5rem;
   font-weight: 600;
   font-size: 0.9rem;
-  transition: all 0.25s ease;
+  transition: color var(--quick), background-color var(--quick), border-color var(--quick), box-shadow var(--quick);
   white-space: nowrap;
 }
 
 .github-btn:hover {
   background: var(--accent-page);
-  color: white;
+  color: var(--on-accent);
   transform: translateX(2px);
 }
 

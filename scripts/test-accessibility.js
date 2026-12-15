@@ -133,6 +133,8 @@ for (const file of ['_includes/nav.html', '_includes/theme_button.html']) {
         };
         const themeDocument = {
           documentElement: html,
+          querySelector: () => null,
+          querySelectorAll: () => [],
           getElementById: id => ['navThemeBtn', 'theme_button'].includes(id) ? button : null
         };
         const themeContext = vm.createContext({

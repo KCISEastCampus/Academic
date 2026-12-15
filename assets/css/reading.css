@@ -89,9 +89,9 @@
   min-height: 48px;
   max-width: 100%;
   padding: var(--space-xs) var(--space-lg);
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: var(--accent-al-text);
-  color: var(--surface);
+  color: var(--on-accent);
   font-weight: 600;
   line-height: 1.5;
   overflow-wrap: anywhere;

@@ -1,47 +1,24 @@
-/* ==========================================================================
-   Academic Examination Timetable Styles
-   Designed for KCIS East Campus · OxfordAQA International AS & A2
-   Emphasizes scholarly restraint, scannability, and high typographic clarity.
-   ========================================================================== */
-
+/* Exam utility controls use the same typography and stage colors as the directory. */
 :root {
-  --tt-ink: var(--text, #0f172a);
-  --tt-muted: var(--muted, #64748b);
-  --tt-border: var(--border, rgba(15, 23, 42, 0.08));
-  --tt-border-strong: rgba(15, 23, 42, 0.16);
-  --tt-surface: var(--surface, #ffffff);
-  --tt-subtle: rgba(15, 23, 42, 0.025);
-  --tt-hover: var(--surface-hover, #f8fafc);
-  --tt-font-mono: var(--font-mono, 'MapleMono', 'SFMono-Regular', Consolas, monospace);
-  --tt-radius: 6px;
-
-  /* AS / Grade 11: Understated Academic Sage */
-  --tt-as-color: #047857;
-  --tt-as-bg: rgba(16, 185, 129, 0.08);
-  --tt-as-border: rgba(16, 185, 129, 0.25);
-
-  /* A2 / Grade 12: Understated Warm Bronze */
-  --tt-a2-color: #9a3412;
-  --tt-a2-bg: rgba(234, 88, 12, 0.08);
-  --tt-a2-border: rgba(234, 88, 12, 0.25);
+  --tt-ink: var(--text);
+  --tt-muted: var(--muted);
+  --tt-border: var(--border);
+  --tt-border-strong: var(--border-hover);
+  --tt-surface: var(--surface);
+  --tt-subtle: var(--bg);
+  --tt-hover: var(--surface-hover);
+  --tt-font-mono: var(--font-heading);
+  --tt-radius: var(--radius);
+  --tt-as-color: var(--accent-al-text);
+  --tt-as-bg: rgba(var(--accent-al-rgb), 0.07);
+  --tt-as-border: rgba(var(--accent-al-rgb), 0.22);
+  --tt-a2-color: var(--accent-a2-text);
+  --tt-a2-bg: rgba(var(--accent-a2-rgb), 0.07);
+  --tt-a2-border: rgba(var(--accent-a2-rgb), 0.22);
 }
-
-html[data-bs-theme="dark"] {
-  --tt-ink: var(--text, #f8fafc);
-  --tt-muted: var(--muted, #94a3b8);
-  --tt-border: var(--border, rgba(255, 255, 255, 0.08));
-  --tt-border-strong: rgba(255, 255, 255, 0.16);
-  --tt-surface: var(--surface, #111b2b);
-  --tt-subtle: rgba(255, 255, 255, 0.03);
-  --tt-hover: var(--surface-hover, #1b2638);
-
-  --tt-as-color: #6ee7b7;
-  --tt-as-bg: rgba(16, 185, 129, 0.12);
-  --tt-as-border: rgba(16, 185, 129, 0.3);
-
-  --tt-a2-color: #fdba74;
-  --tt-a2-bg: rgba(234, 88, 12, 0.12);
-  --tt-a2-border: rgba(234, 88, 12, 0.3);
+.exam-timetable-page, .exam-modal-dialog, .upcoming-exam-section {
+  font-family: var(--font-heading);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Page Layout */
@@ -99,14 +76,14 @@ html[data-bs-theme="dark"] {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--tt-muted);
-  margin-bottom: 0.35rem;
+  color: var(--caption);
+  margin-bottom: 0.45rem;
 }
 
 .timetable-title {
-  font-family: var(--font-heading, inherit);
-  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.7vw, 2.25rem);
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--tt-ink);
   margin: 0 0 0.25rem;
@@ -132,7 +109,7 @@ html[data-bs-theme="dark"] {
   border-radius: var(--tt-radius);
   text-decoration: none;
   white-space: nowrap;
-  transition: all 0.15s ease;
+  transition: color var(--quick), background-color var(--quick), border-color var(--quick);
 }
 
 .btn-pdf-download:hover {
@@ -149,7 +126,7 @@ html[data-bs-theme="dark"] {
   padding: 0.85rem 1rem;
   background: var(--callout-bg, rgba(14, 165, 233, 0.05));
   border: 1px solid var(--tt-border);
-  border-left: 3px solid #0284c7;
+  border-left: 3px solid var(--link-text);
   border-radius: 4px;
   font-size: 0.86rem;
   line-height: 1.5;
@@ -157,7 +134,7 @@ html[data-bs-theme="dark"] {
 }
 
 .timetable-notice-icon {
-  color: #0284c7;
+  color: var(--link-text);
   font-size: 1.05rem;
   flex-shrink: 0;
   margin-top: 0.1rem;
@@ -197,7 +174,7 @@ html[data-bs-theme="dark"] {
   color: var(--tt-muted);
   border-radius: calc(var(--tt-radius) - 2px);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: color var(--quick), background-color var(--quick), border-color var(--quick);
   white-space: nowrap;
 }
 
@@ -214,7 +191,7 @@ html[data-bs-theme="dark"] {
 .seg-count {
   font-size: 0.76rem;
   font-weight: 500;
-  color: #475569;
+  color: var(--muted-strong);
 }
 
 html[data-bs-theme="dark"] .seg-count {
@@ -326,7 +303,7 @@ html[data-bs-theme="dark"] .seg-count {
   border: none;
   border-radius: calc(var(--tt-radius) - 2px);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: color var(--quick), background-color var(--quick), border-color var(--quick);
   line-height: 1.2;
 }
 
@@ -609,8 +586,8 @@ html[data-bs-theme="dark"] .view-seg-btn.active {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--tt-muted);
-  margin-bottom: 0.35rem;
+  color: var(--caption);
+  margin-bottom: 0.45rem;
 }
 
 .upcoming-title-wrap {
@@ -697,18 +674,18 @@ html[data-bs-theme="dark"] .view-seg-btn.active {
   font-size: 0.82rem;
   font-weight: 600;
   border-radius: var(--tt-radius);
-  background: #0f172a;
-  color: #ffffff;
-  border: 1px solid #0f172a;
+  background: var(--link-text);
+  color: var(--on-accent);
+  border: 1px solid var(--link-text);
   text-decoration: none;
-  transition: all 0.15s ease;
+  transition: color var(--quick), background-color var(--quick), border-color var(--quick);
   white-space: nowrap;
 }
 
 .upcoming-cta-btn:hover {
-  background: #1e293b;
-  border-color: #1e293b;
-  color: #ffffff;
+  background: var(--link-hover);
+  border-color: var(--link-hover);
+  color: var(--on-accent);
 }
 
 .upcoming-cta-btn i {
@@ -720,18 +697,7 @@ html[data-bs-theme="dark"] .view-seg-btn.active {
   transform: translateX(2px);
 }
 
-/* Dark Mode: Avoid glaring pure-white background; use cohesive dark surface */
-html[data-bs-theme="dark"] .upcoming-cta-btn {
-  background: var(--surface-hover, #1b2638);
-  color: var(--tt-ink);
-  border: 1px solid var(--tt-border-strong);
-}
 
-html[data-bs-theme="dark"] .upcoming-cta-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.3);
-  color: #ffffff;
-}
 
 /* Responsive Adjustments */
 @media (max-width: 768px) {
@@ -983,12 +949,12 @@ html[data-bs-theme="dark"] .upcoming-cta-btn:hover {
   padding: 1px 5px;
   border-radius: 10px;
   background: rgba(14, 165, 233, 0.12);
-  color: #075985;
+  color: var(--link-text);
   line-height: 1.2;
 }
 
 html[data-bs-theme="dark"] .cal-day-count {
-  color: #38bdf8;
+  color: var(--link-text);
 }
 
 .cal-cell-exams {
@@ -1141,7 +1107,7 @@ html[data-bs-theme="dark"] .cal-day-count {
     cursor: pointer;
     position: relative;
     background: transparent;
-    transition: all 0.15s ease;
+    transition: color var(--quick), background-color var(--quick), border-color var(--quick);
   }
 
   .cal-mobile-day.is-other-month {
@@ -1265,12 +1231,12 @@ html[data-bs-theme="dark"] .cal-day-count {
 .exam-modal-dialog {
   width: 100%;
   max-width: 520px;
-  transform: scale(0.96) translateY(-10px);
+  transform: translateY(-6px);
   transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .exam-modal-backdrop.is-open .exam-modal-dialog {
-  transform: scale(1) translateY(0);
+  transform: translateY(0);
 }
 
 .exam-modal-box {

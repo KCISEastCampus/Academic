@@ -22,8 +22,8 @@ alevel:
     description_zh: MA03 学习页与练习 · 中文
     icon: "📕"
     units: { MA03: "" }
-    card_title: MA03 · Pure mathematics
-    card_title_zh: MA03 · 纯数学
+    card_title: Pure mathematics
+    card_title_zh: 纯数学
     path: /alevel/a2-mathematics/
   - id: a2math_statistics
     stage: A2
@@ -36,8 +36,8 @@ alevel:
     description_zh: MA04 统计学 · 七课双语讲解、独立练习与综合回顾
     icon: "📕"
     units: { MA04: "" }
-    card_title: MA04 · Statistics
-    card_title_zh: MA04 · 统计学
+    card_title: Statistics
+    card_title_zh: 统计学
     path: /alevel/a2-mathematics/statistics
   - id: a2math_mechanics
     stage: A2
@@ -50,8 +50,8 @@ alevel:
     description_zh: MA05 学习页与练习 · 中文
     icon: "📕"
     units: { MA05: "" }
-    card_title: MA05 · Mechanics
-    card_title_zh: MA05 · 力学
+    card_title: Mechanics
+    card_title_zh: 力学
     path: /alevel/a2-mathematics/mechanics
   - id: a2furthermathematics
     stage: A2
@@ -64,8 +64,8 @@ alevel:
     description_zh: FP2 学习页与练习 · 中文
     icon: "📕"
     units: { FM03: "" }
-    card_title: FM03 · Further pure
-    card_title_zh: FM03 · 纯数学
+    card_title: Further pure
+    card_title_zh: 纯数学
     path: /alevel/a2-further-mathematics/
   - id: a2further_statistics
     stage: A2
@@ -78,8 +78,8 @@ alevel:
     description_zh: FM04 双语学习、独立练习与综合回顾
     icon: "📕"
     units: { FM04: "" }
-    card_title: FM04 · Further statistics
-    card_title_zh: FM04 · 统计学
+    card_title: Further statistics
+    card_title_zh: 统计学
     path: /alevel/a2-further-mathematics/statistics/
   - id: a2physics
     stage: A2
@@ -89,8 +89,8 @@ alevel:
     description_zh: PH03 部分学习页与笔记；PH04 三节学习页 · 中文
     icon: "📕"
     units: { PH03: start-learning, PH04: ph04-thermal-physics }
-    scope: PH03 · 3 PH04 lessons
-    scope_zh: PH03 · PH04 已收录 3 节
+    scope: 3 PH04 lessons available
+    scope_zh: PH04 已收录 3 节
     path: /alevel/a2-physics/
   - id: a2chemistry
     stage: A2

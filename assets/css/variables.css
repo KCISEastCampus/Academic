@@ -1,54 +1,82 @@
 /* variables.css */
-/* Centralized CSS variables for theme colors, spacing, and design tokens */
-/* Provides seamless integration with Bootstrap 5 native variables */
+/* The display faces are only used for titles. Keep UI and reading type independent. */
+@font-face {
+  font-family: 'Academic Serif';
+  src: url('../fonts/display/source-serif.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Academic Song';
+  src: url('../fonts/display/noto-serif-sc.woff2') format('woff2');
+  font-weight: 600 700;
+  font-display: swap;
+  unicode-range: U+3400-9FFF;
+}
 
 :root, html[data-bs-theme="light"] {
   /* Light theme defaults (base) */
-  --bg: #f8fafc;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-hover: #f1f5f9;
-  --border: rgba(15, 23, 42, 0.06);
-  --border-hover: rgba(15, 23, 42, 0.12);
-  --muted: #64748b;
-  --muted-strong: #475569;
-  --text: #0f172a;
-  --link-text: #0369a1;
-  --link-hover: #075985;
+  --surface-hover: #f1f5f7;
+  --border: #e2e6e9;
+  --border-hover: #c3ccd1;
+  --muted: #596676;
+  --muted-strong: #435466;
+  --text: #192936;
+  --link-text: #105271;
+  --link-hover: #0b394d;
 
-  /* Course accents: IGCSE blue, AS green, A2 red. */
-  --accent-al: #16a34a;
-  --accent-al-rgb: 22, 163, 74;
-  --accent-a2: #b91c1c;
-  --accent-a2-rgb: 185, 28, 28;
-  --accent-ig: #0ea5e9;
-  --accent-ig-rgb: 14, 165, 233;
-  --accent-page: #3b82f6;
-  --accent-page-rgb: 59, 130, 246;
-  --info: #38bdf8;
+  /* Course accents: IGCSE slate blue, AS evergreen, A2 terracotta. */
+  --accent-al: #1c6054;
+  --accent-al-rgb: 28, 96, 84;
+  --accent-a2: #91452f;
+  --accent-a2-rgb: 145, 69, 47;
+  --accent-ig: #325d7a;
+  --accent-ig-rgb: 50, 93, 122;
+  --accent-page: #245854;
+  --accent-page-rgb: 36, 88, 84;
+  --info: #277268;
 
   /* Text-only accents: darker shades that reach WCAG 4.5:1 on light
      surfaces. Fills, borders and icons keep the base accent tokens above. */
-  --accent-al-text: #15803d;
-  --accent-a2-text: #991b1b;
-  --accent-ig-text: #0369a1;
-  --accent-page-text: #1d4ed8;
-  --info-text: #0369a1;
+  --accent-al-text: #1c6054;
+  --accent-a2-text: #91452f;
+  --accent-ig-text: #325d7a;
+  --accent-page-text: #245854;
+  --info-text: #105271;
 
   /* Hooking into Bootstrap variables for seamless integration */
+  --bs-body-bg-rgb: 255, 255, 255;
   --bs-body-bg: var(--bg);
+  --bs-secondary-color: var(--muted);
+  --bs-tertiary-bg: var(--surface-hover);
+  --bs-primary-rgb: 16, 82, 113;
+  --bs-primary: var(--link-text);
+  --bs-link-color-rgb: var(--bs-primary-rgb);
+  --bs-link-hover-color-rgb: var(--bs-primary-rgb);
   --bs-body-color: var(--text);
   --bs-emphasis-color: var(--text);
   --bs-secondary-bg: var(--surface);
   --bs-border-color: var(--border);
 
   /* Layout & Shadows */
-  --radius: 0.75rem;
-  --container-max: 1100px;
+  --radius: 0.3rem;
+  --container-max: 1140px;
+  --page-gutter: clamp(1.1rem, 2.4vw, 1.75rem);
   --content-max: 720px;
-  --card-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-  --card-shadow-hover: 0 6px 20px rgba(15, 23, 42, 0.08);
+  --card-shadow: 0 2px 4px rgba(22, 46, 46, 0.035);
+  --card-shadow-hover: 0 8px 24px rgba(24, 54, 51, 0.09);
   --card-subtle-bg: rgba(15, 23, 42, 0.02);
 
+  --ink: #152f43;
+  --caption: #4f616e;
+  --subtle-bg: #f5f7f8;
+  --on-accent: #ffffff;
+  --ease: cubic-bezier(0.2, 0.65, 0.28, 1);
+  --quick: 150ms;
+  --enter: 240ms;
+  --font-display: 'Academic Serif', 'Academic Song', 'Songti SC', 'STSong', 'Source Han Serif SC', 'Noto Serif CJK SC', 'SimSun', Georgia, var(--font-heading);
   /* Typography tokens */
   --font-body: 'Academic Chinese Local', 'Academic Chinese Web', 'Charter', 'Bitstream Charter', 'Sitka Text', Cambria, 'Times New Roman', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', serif;
   --font-heading: 'Academic Chinese Local', 'Academic Chinese Web', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif;
@@ -72,7 +100,7 @@
   --code-bg-dark: #1a1d23;
 
   /* Focus ring color */
-  --focus-ring: 59, 130, 246;
+  --focus-ring: 16, 82, 113;
 }
 
 :lang(zh) {
@@ -87,29 +115,47 @@ body.scheme-a2 {
 }
 
 html[data-bs-theme="dark"] {
-  /* Dark theme overrides */
-  --bg: #0b1220;
-  --surface: #111b2b;
-  --surface-hover: #1b2638;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.15);
-  --muted: #94a3b8;
-  --muted-strong: #cbd5e1;
-  --text: #f8fafc;
-  --link-text: #7dd3fc;
-  --link-hover: #bae6fd;
-  --accent-a2: #f87171;
-  --accent-a2-rgb: 248, 113, 113;
+  --ink: #e5edf2;
+  --caption: #b5c4d1;
+  --subtle-bg: #16212b;
+  --on-accent: #0e1d28;
+  --focus-ring: 153, 201, 229;
+  --info: #99c9e5;
+  --bg: #121a22;
+  --surface: #19242e;
+  --surface-hover: #233342;
+  --border: #31404d;
+  --border-hover: #465768;
+  --muted: #abbac6;
+  --muted-strong: #cad5df;
+  --text: #e7ecf0;
+  --link-text: #99c9e5;
+  --link-hover: #c3e2f4;
+  --accent-a2: #eab299;
+  --accent-a2-rgb: 234, 178, 153;
 
+  --accent-al: #8cd0bb;
+  --accent-al-rgb: 140, 208, 187;
+  --accent-ig: #9cc8e8;
+  --accent-ig-rgb: 156, 200, 232;
+  --accent-page: #a8d6ca;
+  --accent-page-rgb: 168, 214, 202;
   /* Text-only accents: lighter shades for dark surfaces. */
-  --accent-al-text: #4ade80;
-  --accent-a2-text: #fca5a5;
-  --accent-ig-text: #7dd3fc;
-  --accent-page-text: #93c5fd;
-  --info-text: #7dd3fc;
+  --accent-al-text: #8cd0bb;
+  --accent-a2-text: #eab299;
+  --accent-ig-text: #9cc8e8;
+  --accent-page-text: #a8d6ca;
+  --info-text: #99c9e5;
 
   /* Bootstrap hook updates */
+  --bs-body-bg-rgb: 18, 26, 34;
   --bs-body-bg: var(--bg);
+  --bs-secondary-color: var(--muted);
+  --bs-tertiary-bg: var(--surface-hover);
+  --bs-primary-rgb: 153, 201, 229;
+  --bs-primary: var(--link-text);
+  --bs-link-color-rgb: var(--bs-primary-rgb);
+  --bs-link-hover-color-rgb: var(--bs-primary-rgb);
   --bs-body-color: var(--text);
   --bs-emphasis-color: var(--text);
   --bs-secondary-bg: var(--surface);
