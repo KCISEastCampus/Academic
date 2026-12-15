@@ -153,9 +153,18 @@
   gap: 0.6rem;
 }
 
-.home-page .modern-subject-card .card-title {
+.home-page .card-copy {
   flex: 1;
   min-width: 0;
+}
+
+.home-page .card-scope {
+  color: var(--muted-strong);
+  font: 400 0.815rem/1.4 var(--font-heading);
+  margin-top: 0.15rem;
+}
+
+.home-page .modern-subject-card .card-title {
   font: 650 1rem/1.4 var(--font-heading);
   overflow-wrap: anywhere;
 }

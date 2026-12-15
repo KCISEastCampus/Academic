@@ -70,7 +70,7 @@ The chemical synapse is normally one-way because transmitter release machinery i
 
 *Original schematic; arrow labels distinguish ion movement, transmitter diffusion and recycling. Structures are not to scale.*
 
-At a **neuromuscular junction**, the target is a skeletal muscle fibre's motor end plate. ACh produces an end-plate depolarisation that normally triggers a muscle action potential, leading to Ca²⁺ release inside the muscle. This junction is excitatory; it is not the usual site of inhibitory integration. Compare it with neurone-to-neurone synapses, which can excite or inhibit. Continue the mechanism in [muscles](/alevel/a2-biology/muscles/).
+At a **neuromuscular junction**, the target is a skeletal muscle fibre's motor end plate. ACh produces an end-plate depolarisation that normally triggers a muscle action potential, leading to Ca²⁺ release inside the muscle. This junction is excitatory; it is not the usual site of inhibitory integration. Compare it with neurone-to-neurone synapses, which can excite or inhibit. Continue the mechanism in [muscles](/alevel/a2-biology/muscles/#mechanism).
 
 <!-- task:BL04-N1 -->
 **N1 · Self-written / 自拟题**

@@ -18,6 +18,16 @@
     if (status) status.textContent = message(key).replace('%count%', count);
   }
 
+  const units = JSON.parse(document.getElementById('study-units')?.textContent || '{}');
+  const resultLimit = 10;
+
+  function splitQuery(query) {
+    const code = query.match(/(?<![a-z0-9])[a-z]{2}\d{2}(?![a-z0-9])/i)?.[0];
+    const unit = code?.toUpperCase();
+    if (!units[unit]) return { text: query };
+    return { unit, text: query.replace(code, ' ').replace(/\s+/g, ' ').trim() };
+  }
+
   let pagefindReady;
 
   function loadPagefind() {
@@ -47,20 +57,33 @@
   }
 
   // Prefer a definition or unit heading to an incidental mention in an exercise.
-  function rankResults(entries, query) {
-    const q = query.toLowerCase();
+  function rankResults(entries, { text, unit }) {
+    const q = text.toLowerCase();
+    const showSources = /来源|出处|大纲|参考资料|sources?|references?|specification/.test(q);
     const candidates = [];
+    if (unit && !q) {
+      const landing = units[unit];
+      const url = new URL(landing.url, location.origin);
+      candidates.push({
+        key: url.pathname.replace(/^\/zh\//, '/'), lang: landing.lang, url: url.href,
+        title: unit + ' · ' + landing.title, excerpt: landing.scope,
+        course: true, relevance: 5, preferred: true
+      });
+    }
     for (const entry of entries) {
+      if (unit && entry.unit !== unit) continue;
       const href = resultUrl(entry.url);
       if (!href) continue;
       const url = new URL(href);
       const key = url.pathname.replace(/^\/zh\//, '/');
       const lang = entry.lang || 'en';
-      const topic = exactTopic(entry.topics, q);
-      const titleMatch = entry.title.toLowerCase().includes(q) || entry.unit?.toLowerCase() === q;
-      const match = entry.parts?.find(part => part.anchor && part.title.toLowerCase().includes(q));
-      const part = !titleMatch && (match || entry.parts?.find(part =>
-        part.anchor && part.plain_excerpt?.toLowerCase().includes(q)));
+      const topic = q ? exactTopic(entry.topics, q) : null;
+      const titleMatch = !q || entry.title.toLowerCase().includes(q);
+      const parts = entry.parts?.filter(part => part.anchor &&
+        (showSources || !/^sources?(?:-|$)/.test(part.anchor.id)));
+      const match = parts?.find(part => part.title.toLowerCase().includes(q));
+      const part = !titleMatch && (match || parts?.find(part =>
+        part.plain_excerpt?.toLowerCase().includes(q)));
       const heading = topic || part;
       if (heading) url.hash = topic ? topic.id : part.anchor.id;
 
@@ -70,31 +93,37 @@
       candidates.push({
         key, lang, title: entry.title, url: url.href, section,
         excerpt: topic?.terms.length > 1 ? topic.terms.join(' · ') : entry.description || entry.excerpt || entry.content,
-        course: !!entry.section, relevance, preferred: lang === pageLanguage
+        course: !!entry.section, relevance, position: Number(entry.position) || Infinity,
+        preferred: lang === pageLanguage
       });
     }
 
     // Stable sort preserves Pagefind's relevance among equally useful matches.
-    candidates.sort((a, b) => b.course - a.course || b.relevance - a.relevance || b.preferred - a.preferred);
+    candidates.sort((a, b) => b.course - a.course || b.relevance - a.relevance ||
+      b.preferred - a.preferred || (unit && !q ? a.position - b.position : 0));
     const seen = new Set();
     return candidates.filter(item => {
       if (seen.has(item.key)) return false;
       seen.add(item.key);
       return true;
-    }).slice(0, 10);
+    }).slice(0, resultLimit);
   }
 
-  async function searchPages(query) {
+  async function searchPages({ text, unit }) {
     const pf = await (pagefindReady ||= loadPagefind());
     if (pf) {
       try {
-        const search = await pf.search(query);
-        // Allow room for translated duplicates before limiting the list.
-        return await Promise.all(search.results.slice(0, 20).map(async result => {
+        // Filter before selecting the top matches, so other units cannot crowd
+        // out a lesson whose title does not repeat the examination code.
+        const search = await pf.search(text || null, unit ? { filters: { unit } } : {});
+        // A code alone has no relevance order. Sort the whole unit (both languages)
+        // by the lesson sequence before applying the display limit.
+        const hits = unit && !text ? search.results : search.results.slice(0, 2 * resultLimit);
+        return await Promise.all(hits.map(async result => {
           const { meta, sub_results, url, excerpt } = await result.data();
           return {
             title: meta.title, url, lang: meta.language, section: meta.section,
-            unit: meta.unit, topics: meta.topics && JSON.parse(meta.topics),
+            unit: meta.unit, position: meta.position, topics: meta.topics && JSON.parse(meta.topics),
             parts: sub_results, description: meta.description, excerpt
           };
         }));
@@ -104,9 +133,9 @@
     }
 
     await loadSearchData();
-    const q = query.toLowerCase();
-    return searchData.filter(item => item._lowerTitle.includes(q) ||
-      item._lowerContent.includes(q) || exactTopic(item.topics, q));
+    const q = text.toLowerCase();
+    return searchData.filter(item => (!unit || item.unit === unit) &&
+      (!q || item._lowerTitle.includes(q) || item._lowerContent.includes(q) || exactTopic(item.topics, q)));
   }
 
   function cleanExcerpt(value) {
@@ -140,7 +169,8 @@
 
   function renderResults(matches) {
     searchResults.innerHTML = '';
-    announce(matches.length ? 'search_count' : 'no_matches', matches.length);
+    const countKey = matches.length === resultLimit ? 'search_limit' : 'search_count';
+    announce(matches.length ? countKey : 'no_matches', matches.length);
 
     if (!matches.length) {
       searchResults.style.display = 'block';
@@ -189,7 +219,7 @@
       const excerpt = cleanExcerpt(result.excerpt);
       if (excerpt) {
         const snippet = document.createElement('small');
-        snippet.classList.add('d-block');
+        snippet.classList.add('search-result-excerpt');
         snippet.textContent = excerpt;
         item.appendChild(snippet);
       }
@@ -240,9 +270,10 @@
     // Debounce to avoid excessive searches while typing
     debounceTimer = setTimeout(async () => {
       try {
-        const entries = await searchPages(query);
+        const filter = splitQuery(query);
+        const entries = await searchPages(filter);
         if (searchId !== currentSearchId) return;
-        renderResults(rankResults(entries, query));
+        renderResults(rankResults(entries, filter));
         renderedQuery = query;
         searchResults.scrollTop = 0;
         if (restore && document.activeElement === searchInput) restoreResultPosition(restore);

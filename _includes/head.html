@@ -26,7 +26,8 @@
 {% include search_metadata.html %}
 <meta data-pagefind-meta="language[content]" content="{{ page.lang | default: 'en' }}">
 {% if page.search_topics %}<meta data-pagefind-meta="topics[content]" content="{{ page.search_topics | jsonify | escape }}">{% endif %}
-{% if page.search_unit %}<meta data-pagefind-meta="unit[content]" content="{{ page.search_unit }}">{% endif %}
+{% if page.search_unit %}<meta data-pagefind-meta="unit[content]" data-pagefind-filter="unit[content]" content="{{ page.search_unit }}">{% endif %}
+{% if page.lesson_nav.number %}<meta data-pagefind-meta="position[content]" content="{{ page.lesson_nav.number }}">{% endif %}
 {% if search_section != '' %}
 <meta data-pagefind-meta="section[content]" content="{{ search_section | escape }}">
 {% endif %}

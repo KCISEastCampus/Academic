@@ -1792,6 +1792,12 @@ html[data-bs-theme="dark"] .site-breadcrumb .breadcrumb-home:hover {
   background: var(--surface-hover);
 }
 
+.search-result-excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
 .search-result-section { display: block; color: var(--muted-strong); margin-block: 0.2rem; }
 
 /* ========================================

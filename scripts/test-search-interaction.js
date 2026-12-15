@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '../assets/js/search.js'), 'utf8')
   .replace("return import(/* webpackIgnore: true */ '/pagefind/pagefind.js')", 'return Promise.resolve(window.pagefind)');
 
-function setup({ fallback = false, lang = 'en', state = null, current = '/' } = {}) {
+function setup({ fallback = false, lang = 'en', state = null, current = '/', units = {} } = {}) {
   const document = new EventTarget();
   function element(tag = 'div') {
     const node = new EventTarget();
@@ -33,7 +33,8 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/' } = 
   dialog.close = () => { dialog.open = false; dialog.dispatchEvent(new Event('close')); };
   document.getElementById = id => ({
     'search-input': input, 'search-results': results, 'search-status': status,
-    siteSearchDialog: dialog, 'search-close': close
+    siteSearchDialog: dialog, 'search-close': close,
+    'study-units': { textContent: JSON.stringify(units) }
   })[id];
   document.querySelectorAll = () => [trigger];
   document.querySelector = () => trigger;
@@ -55,6 +56,8 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/' } = 
     fetch: async () => {
       fetches++;
       return { ok: !failFetch, json: async () => [
+        { title: '直流电路', lang: 'zh-CN', unit: 'PH02', url: '/zh/circuits/', content: '' },
+        { title: '电路分析', lang: 'zh-CN', unit: 'PH03', url: '/zh/fields/', content: '' },
         { title: 'Energy EN', lang: 'en', url: '/energy/', content: '' },
         { title: 'Energy 中文', lang: 'zh-CN', url: '/zh/energy/', content: '' },
         { title: '热学', lang: 'zh-CN', url: '/zh/heat/', topics: { change: { title: '物态变化', terms: [['比热容', 'specific heat capacity']] } } }
@@ -212,6 +215,36 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/' } = 
     assert.equal(merges, 1);
     assert.equal(b.fetches(), 0);
   }
+
+  const units = { PH02: { title: 'AS 物理', url: '/zh/physics/#unit-2', lang: 'zh-CN' } };
+  const unitSearch = setup({ lang: 'zh-CN', units });
+  const calls = [];
+  const meta = { section: 'AS 物理', unit: 'PH02', language: 'zh-CN' };
+  unitSearch.window.pagefind = {
+    async search(query, options) {
+      calls.push([query, options.filters.unit]);
+      return { results: [
+        { url: '/zh/fields/', meta: { ...meta, unit: 'PH03', title: '电路分析' } },
+        { url: '/zh/review/', meta: { ...meta, title: '单元复习', position: '10' },
+          sub_results: [{ anchor: { id: 'sources-and-next' }, title: '来源', plain_excerpt: '电路' }] },
+        { url: '/zh/circuits/', meta: { ...meta, title: '直流电路', position: '2' } }
+      ].map(entry => ({ data: async () => entry })) };
+    }
+  };
+  const paths = s => s.results.children.map(link => link.href.replace('https://academic.example', ''));
+  await (await unitSearch.start('ph02')).done;
+  assert.deepEqual(paths(unitSearch), ['/zh/physics/#unit-2', '/zh/circuits/', '/zh/review/']);
+  await (await unitSearch.start('PH02 电路')).done;
+  assert.deepEqual(paths(unitSearch), ['/zh/circuits/', '/zh/review/']);
+  await (await unitSearch.start('PH02 来源')).done;
+  assert.equal(paths(unitSearch)[0], '/zh/review/#sources-and-next');
+  assert.deepEqual(calls, [[null, 'PH02'], ['电路', 'PH02'], ['来源', 'PH02']]);
+
+  const offline = setup({ lang: 'zh-CN', units, fallback: true });
+  await (await offline.start('PH02')).done;
+  assert.deepEqual(paths(offline), ['/zh/physics/#unit-2', '/zh/circuits/']);
+  await (await offline.start('电路PH02')).done;
+  assert.deepEqual(paths(offline), ['/zh/circuits/']);
 
   const local = setup({ current: '/lesson/#heat' });
   const heading = { tabIndex: -1, hasAttribute: () => false,

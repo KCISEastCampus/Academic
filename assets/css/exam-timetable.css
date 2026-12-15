@@ -1383,12 +1383,24 @@ html[data-bs-theme="dark"] .exam-modal-box {
 
 .exam-modal-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
   padding: 0.85rem 1.25rem;
   border-top: 1px solid var(--tt-border);
   background: var(--tt-subtle);
+}
+
+.exam-modal-footer .btn {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.exam-modal-footer .btn-outline-primary {
+  --bs-btn-color: var(--link-text);
+  --bs-btn-border-color: var(--link-text);
 }
 
 /* Native detail controls preserve the existing card appearance. */

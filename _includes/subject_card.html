@@ -1,12 +1,18 @@
 {% assign subject = include.subject %}
 {% assign subject_name = subject.name | default: 'Subject' %}
 {% assign subject_path = subject.path %}
+{% assign card_name = subject.card_title %}
+{% assign card_scope = subject.scope %}
 {% if page.lang == 'zh-CN' %}
   {% assign subject_name = subject.name_zh | default: subject_name %}
+  {% assign card_name = subject.card_title_zh %}
+  {% assign card_scope = subject.scope_zh %}
   {% assign subject_lookup_path = subject.path | append: '/' | replace: '//', '/' %}
   {% assign subject_translation = site.pages | where: 'translation_of', subject_lookup_path | first %}
   {% if subject_translation %}{% assign subject_path = subject_translation.url %}{% endif %}
 {% endif %}
+{% assign card_name = card_name | default: subject_name %}
+{% capture card_label %}{{ ui.view_resources | replace: '%subject%', subject_name | strip }}{% if card_name != subject_name %} · {{ card_name }}{% endif %}{% if card_scope %} · {{ card_scope }}{% endif %}{% endcapture %}
 {% assign course_accent = include.accent | default: 'al' %}
 {% if subject.stage == 'A2' %}{% assign course_accent = 'a2' %}{% endif %}
 {% comment %}
@@ -35,10 +41,13 @@
 {% elsif subject_key contains 'economics' %}
   {% assign subject_icon = 'graph-up-arrow' %}
 {% endif %}
-<a href="{{ subject_path | relative_url }}" class="modern-subject-card" style="--accent-rgb: var(--accent-{{ course_accent }}-rgb); --accent-color: var(--accent-{{ course_accent }}-text);" title="{{ ui.view_resources | replace: '%subject%', subject_name | escape }}" aria-label="{{ ui.view_resources | replace: '%subject%', subject_name | strip | escape }}">
+<a href="{{ subject_path | relative_url }}" class="modern-subject-card" style="--accent-rgb: var(--accent-{{ course_accent }}-rgb); --accent-color: var(--accent-{{ course_accent }}-text);" title="{{ ui.view_resources | replace: '%subject%', subject_name | escape }}" aria-label="{{ card_label | escape }}">
   <div class="card-icon" aria-hidden="true"><i class="bi bi-{{ subject_icon }}" aria-hidden="true"></i></div>
   <div class="card-content">
-    <div class="card-title">{{ subject_name }}</div>
+    <div class="card-copy">
+      <div class="card-title">{{ card_name | escape }}</div>
+      {% if card_scope %}<div class="card-scope">{{ card_scope | escape }}</div>{% endif %}
+    </div>
     <i class="bi bi-arrow-right hover-arrow" aria-hidden="true"></i>
   </div>
 </a>

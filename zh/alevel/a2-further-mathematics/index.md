@@ -57,6 +57,8 @@ course_index:
 1. [极坐标](/zh/alevel/a2-further-mathematics/polar-coordinates/) 转换坐标、描绘曲线，并选取正确的角度范围计算面积。
 {: .course-lessons role="list"}
 
+{% include exam_topic_practice.html topic="polar-coordinates" %}
+
 ### 第 22 章：反三角函数的微积分 {#chapter-22-the-calculus-of-inverse-trigonometric-functions}
 *22.1–22.2 · 第 270–281 页*
 
@@ -111,8 +113,6 @@ course_index:
 **开始前：**按需回补[复数形式](/zh/alevel/as-further-mathematics/complex-numbers-and-roots/)、[代数](/zh/alevel/as-mathematics/algebra/)或[积分](/zh/alevel/as-mathematics/integration/)。每章另有更具体的先修入口。完成一组主题后做[跨章综合](#mixed-review)，学习其他内容后再做[新回顾题](#later-review)。
 
 ## 课程概览 {#course-outline}
-
-{% include exam_topic_practice.html topic="polar-coordinates" %}
 
 这些课程按 *International A Level Further Mathematics* 的 A2 纯数学部分编排。教材第 18 章与第 25 章各涵盖两个大纲主题。
 

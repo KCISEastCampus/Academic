@@ -319,3 +319,20 @@ body.scheme-igcse {
 @media (max-width: 1024px) {
   .toc-jumps a { min-height: 44px; font-size: 0.875rem; }
 }
+
+#content-container .lesson-continue {
+  border-top: 1px solid var(--border-hover);
+  margin-top: 2rem;
+  padding-top: 0.5rem;
+  text-align: right;
+}
+#content-container .lesson-continue a {
+  display: inline-block;
+  padding-block: 0.65rem;
+  color: var(--course-color);
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.lesson-continue span { display: block; color: var(--muted-strong); font-size: 0.85rem; font-weight: 400; }
+#content-container .lesson-continue a:is(:hover, :focus-visible) { text-decoration: underline; }

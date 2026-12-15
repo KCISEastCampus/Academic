@@ -41,7 +41,7 @@ Jekyll::Hooks.register :site, :pre_render do |site|
         topics[id] = { "title" => heading["title"], "terms" => terms }
       end
       page.data["search_topics"] = topics unless topics.empty?
-      page.data["search_unit"] = page.content.lines.first(6).join[/·\s*([A-Z]{2}\d{2})\s*·/, 1]
+      page.data["search_unit"] ||= page.content.lines.first(6).join[/·\s*([A-Z]{2}\d{2})\s*·/, 1]
     end
   end
 end

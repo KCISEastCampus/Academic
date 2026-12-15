@@ -41,6 +41,7 @@ en:
   month: January 2027
   pdf: Official PDF
   close: Close
+  study: Revise
   row_title: Click to view full paper details
   view_details: View details for
   empty_title: No examinations match your filter
@@ -96,6 +97,7 @@ zh-CN:
   month: 2027 年 1 月
   pdf: 官方 PDF
   close: 关闭
+  study: 复习
   row_title: 点击查看完整试卷详情
   view_details: 查看考试详情：
   empty_title: 没有符合筛选条件的考试

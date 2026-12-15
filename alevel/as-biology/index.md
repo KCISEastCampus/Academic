@@ -36,6 +36,7 @@ course_index:
 ---
 
 ## 🦠 Chapter 11: Causes of disease
+{: data-toc-title="11 · Causes of disease"}
 
 ### 11.1 Pathogens
 
@@ -128,6 +129,7 @@ When evaluating such statistics, consider:
 ---
 
 ## 🍽️ Chapter 12: Digestion and absorption
+{: data-toc-title="12 · Digestion and absorption"}
 
 ### 12.1 Enzymes and digestion
 
@@ -215,6 +217,7 @@ Protein digestion yields **amino acids**; carbohydrate digestion yields **glucos
 ---
 
 ## 🏥 Chapter 13: Human diseases
+{: data-toc-title="13 · Human diseases"}
 
 ### 13.1 Cholera
 
@@ -310,6 +313,7 @@ Protein digestion yields **amino acids**; carbohydrate digestion yields **glucos
 ---
 
 ## 🛡️ Chapter 14: Mammalian blood — defensive mechanisms
+{: data-toc-title="14 · Blood defences"}
 
 ### 14.1 Cell recognition and the cells of the immune system
 
@@ -503,6 +507,7 @@ Vaccine development, testing, and implementation raise important ethical questio
 ---
 
 ## ❤️ Chapter 15: Mammalian blood — the circulatory system
+{: data-toc-title="15 · Circulation"}
 
 ### 15.1 Circulatory system of a mammal
 
@@ -791,6 +796,7 @@ The ventricles do **not** empty completely. When AV valves open, blood flows int
 ---
 
 ## 🌱 Chapter 16: Mass transport systems in plants
+{: data-toc-title="16 · Transport in plants"}
 
 ### 16.1 Movement of water through roots
 
@@ -1009,6 +1015,7 @@ Like animal viruses, plant viruses consist of **nucleic acid and a protein coat*
 ---
 
 ## 🔬 Chapter 17: Cell division
+{: data-toc-title="17 · Cell division"}
 
 ### 17.1 The cell cycle and mitosis
 

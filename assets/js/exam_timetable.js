@@ -68,6 +68,8 @@
   var modalExamDay = document.getElementById('modalExamDay');
   var modalExamDuration = document.getElementById('modalExamDuration');
   var modalExamGrade = document.getElementById('modalExamGrade');
+  var studyLink = document.getElementById('modalStudyLink');
+  var studyUnits = JSON.parse(document.getElementById('study-units')?.textContent || '{}');
 
   function escapeHtml(str) {
     return String(str == null ? '' : str)
@@ -108,6 +110,16 @@
     if (modalExamDay) modalExamDay.textContent = new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(examDate);
     if (modalExamDuration) modalExamDuration.textContent = exam.duration;
     if (modalExamGrade) modalExamGrade.textContent = isA2 ? ui.a2_grade : ui.as_grade;
+
+    if (studyLink) {
+      var unit = studyUnits[exam.code];
+      studyLink.hidden = !unit;
+      studyLink.removeAttribute('href');
+      if (unit) {
+        studyLink.href = unit.url;
+        studyLink.textContent = ui.study + ' ' + exam.code + (unit.lang === 'en' && locale === 'zh-CN' ? ' · English' : '');
+      }
+    }
 
     modalBackdrop.classList.add('is-open');
     modalBackdrop.setAttribute('aria-hidden', 'false');
@@ -556,6 +568,35 @@
     });
   }
 
-  // Initial render
+  // Keep filters on this history entry only. Back may restore a live page
+  // from the browser cache or run this script again from scratch.
+  if (studyLink) {
+    studyLink.addEventListener('click', function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      var filters = {
+        cohort: currentCohort, subject: currentSubject, query: searchInput.value,
+        mode: currentViewMode, date: selectedMobileDate, chosen: mobileDateChosen
+      };
+      history.replaceState(Object.assign({}, history.state, { timetable: filters }), '');
+      closeExamModal();
+    });
+
+    var saved = history.state?.timetable;
+    if (saved) {
+      currentCohort = saved.cohort;
+      subjectSelect.value = saved.subject;
+      currentSubject = subjectSelect.value || 'ALL';
+      searchInput.value = saved.query;
+      searchTerm = saved.query.trim().toLowerCase();
+      currentViewMode = saved.mode;
+      selectedMobileDate = saved.date;
+      mobileDateChosen = saved.chosen;
+      cohortButtons.forEach(function (button) {
+        var active = button.getAttribute('data-cohort') === currentCohort;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+    }
+  }
   render();
 })();

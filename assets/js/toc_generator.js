@@ -192,6 +192,7 @@ function buildTOCTree(headings) {
     const node = {
       id,
       text: heading.textContent.trim(),
+      shortTitle: heading.dataset?.tocTitle,
       level,
       children: []
     };
@@ -231,7 +232,9 @@ function renderTOCTree(nodes, compact = false) {
         html += '<span class="toc-spacer" aria-hidden="true"></span>';
       }
 
-      html += `<a${hasChildren ? ` id="${branchId}-title"` : ''} data-toc-link href="#${escapeHtml(node.id)}">${escapeHtml(node.text)}</a>`;
+      const fullName = node.shortTitle
+        ? ` aria-label="${escapeHtml(node.shortTitle)} · ${escapeHtml(node.text)}" title="${escapeHtml(node.text)}"` : "";
+      html += `<a${hasChildren ? ` id="${branchId}-title"` : ''} data-toc-link href="#${escapeHtml(node.id)}"${fullName}>${escapeHtml(node.shortTitle || node.text)}</a>`;
       html += "</div>";
 
       if (hasChildren) {
@@ -427,7 +430,8 @@ function initTOCSearch(tocLinks, signal) {
     return {
       link: link,
       item: link.closest(".toc-item"),
-      originalText: originalText,
+      originalText,
+      label: targetElement?.dataset?.tocTitle || originalText,
       lowerText: originalText.toLowerCase()
     };
   });
@@ -446,10 +450,13 @@ function initTOCSearch(tocLinks, signal) {
     }
 
     cachedLinks.forEach((cacheItem) => {
-      const { link, item, originalText, lowerText } = cacheItem;
+      const { link, item, label, lowerText } = cacheItem;
+      // Keep the concise label until the filter matches only the full heading.
+      const labelMatches = label.toLowerCase().includes(searchTerm);
+      const originalText = labelMatches ? label : cacheItem.originalText;
       link.textContent = originalText;
 
-      const matches = lowerText.includes(searchTerm);
+      const matches = labelMatches || lowerText.includes(searchTerm);
 
       if (matches || !searchTerm) {
         if (item) item.style.display = "";

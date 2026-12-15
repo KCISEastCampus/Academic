@@ -71,7 +71,7 @@ Sodium ions are more concentrated outside an axon than inside. Explain why their
 
 *自绘非比例图，箭头标签区分离子移动、递质扩散和回收。*
 
-在**神经肌肉接头（neuromuscular junction）**，靶细胞是骨骼肌纤维的运动终板。ACh 形成终板去极化，正常情况下触发肌肉动作电位，进而使肌细胞内释放 Ca²⁺。该接头为兴奋性，通常不是抑制整合的部位；神经元之间的突触则可以兴奋或抑制。后续机制见[肌肉](/zh/alevel/a2-biology/muscles/)。
+在**神经肌肉接头（neuromuscular junction）**，靶细胞是骨骼肌纤维的运动终板。ACh 形成终板去极化，正常情况下触发肌肉动作电位，进而使肌细胞内释放 Ca²⁺。该接头为兴奋性，通常不是抑制整合的部位；神经元之间的突触则可以兴奋或抑制。后续机制见[肌肉](/zh/alevel/a2-biology/muscles/#mechanism)。
 
 <!-- task:BL04-N1 -->
 **N1 · 自拟题**

@@ -15,6 +15,7 @@ layout: null
         "url": {{ page.url | relative_url | jsonify }},
         {% if page.search_topics %}"topics": {{ page.search_topics | jsonify }},{% endif %}
         {% if page.search_unit %}"unit": {{ page.search_unit | jsonify }},{% endif %}
+        {% if page.lesson_nav.number %}"position": {{ page.lesson_nav.number | jsonify }},{% endif %}
         "section": {{ search_section | jsonify }},
         "description": {{ search_description | jsonify }},
         "content": {{ page.content | strip_html | strip_newlines | jsonify }}
