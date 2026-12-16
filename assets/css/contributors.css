@@ -392,3 +392,9 @@ html[data-bs-theme="dark"] .github-card {
     justify-content: center;
   }
 }
+
+@media screen {
+  .contributors-container .contrib-card { border: 1px solid var(--border); border-radius: var(--panel-radius); box-shadow: var(--card-shadow); }
+  .contributors-container :is(.avatar-icon,.section-icon) { color: var(--link-text); background-color: var(--surface-hover); border-radius: var(--radius); }
+  .contributors-container .hero-headline { font-family: var(--font-heading); font-weight: 720; color: var(--ink); }
+}

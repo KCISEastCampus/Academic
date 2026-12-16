@@ -1903,7 +1903,7 @@ body.scheme-alevel {
 #search-close:is(:hover, :focus-visible) { background: var(--surface-hover); color: var(--ink); }
 .site-search-dialog { padding: clamp(1rem, 2vw, 1.5rem); box-shadow: 0 20px 65px rgba(0,0,0,0.22); }
 #siteSearchTitle { font: 600 1.25rem/1.4 var(--font-heading) !important; color: var(--ink); }
-.site-search-dialog::backdrop { background: rgba(12, 12, 12, 0.5); backdrop-filter: blur(3px); }
+.site-search-dialog::backdrop { background: rgba(12, 12, 12, 0.5); backdrop-filter: none; }
 #search-results .list-group-item { border-color: var(--border); background-color: var(--surface); }
 #search-results .list-group-item:is(:hover, :focus-visible) { background-color: var(--surface-hover); }
 #search-results :is(.search-result-excerpt,.search-result-section) { color: var(--muted-strong); }
@@ -1931,4 +1931,66 @@ body.scheme-alevel {
 ::view-transition-old(root), ::view-transition-new(root) {
   animation-duration: 180ms;
   animation-timing-function: ease-out;
+}
+
+/* Shared surfaces, navigation and search. The lesson text remains in normal flow. */
+@media screen {
+  body, body.home-page { background-color: var(--bg); color: var(--text); }
+  .site-nav { background-color: var(--surface); border-bottom-color: var(--border); }
+  .site-nav .site-nav-inner { padding-block: .45rem; }
+  .site-nav .site-nav-brand { font-weight: 680; letter-spacing: -.018em; }
+  @media (max-width: 360px) {
+    .site-nav .site-nav-title { font-size: .8rem; }
+    .site-nav .site-nav-actions { gap: 0; }
+    .site-nav .site-nav-inner { padding-inline: .5rem; gap: .25rem; }
+  }
+  .site-nav .site-nav-link { border-radius: var(--radius); min-height: 2.75rem; }
+  .site-nav .site-nav-link.active,
+  .site-nav .site-nav-link:hover,
+  .site-nav .site-nav-theme-btn:is(.active,:hover) {
+    background-color: var(--surface-hover);
+    border-color: transparent;
+    color: var(--link-text);
+  }
+  .site-nav .site-nav-link.active::after { display: none; }
+  .site-nav :is(.site-nav-theme-btn, .site-nav-toggle) { border-radius: var(--radius); }
+  .site-nav .site-nav-links.show {
+    background: var(--surface);
+    border-color: var(--border);
+    box-shadow: 0 14px 24px rgba(14, 35, 69, .1);
+  }
+  .site-footer { color: var(--muted); border-top: 1px solid var(--border); background: var(--surface); }
+  .site-footer .footer-nav-link { min-height: 2.75rem; display: inline-flex; align-items: center; }
+  .site-search-dialog {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--panel-radius);
+    color: var(--ink);
+    box-shadow: 0 18px 52px rgba(6, 21, 42, .22);
+  }
+  .site-search-dialog::backdrop { background-color: rgba(13, 33, 58, .64); }
+  .site-search-dialog #search-input { font-size: 1rem; color: var(--ink); }
+  .site-search-dialog #search-results a { border-radius: var(--radius); }
+  .site-search-dialog #search-results a:is(:hover,:focus-visible) { background-color: var(--surface-hover); }
+  body :is(button, a, input, select, summary):focus-visible { outline: 3px solid var(--link-text); outline-offset: 2px; }
+  .error-page .error-page-card, #main-content > article.col-lg-8 {
+    border-radius: var(--panel-radius);
+    border: 1px solid var(--border);
+    padding: clamp(1rem, 4vw, 2.5rem);
+    background: var(--surface);
+    box-shadow: var(--card-shadow);
+  }
+  #main-content > article.col-lg-8 :is(h1,h2,h3) { font-family: var(--font-display); color: var(--ink); }
+  #main-content > article.col-lg-8 h2 { font-size: 1.4rem; margin-top: 1.75rem; }
+  #main-content > article.col-lg-8 p { line-height: 1.8; }
+  .error-page .error-page-btn-primary { background: var(--blue); color: var(--on-accent); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-nav :is(.site-nav-link,.site-nav-theme-btn,.site-nav-toggle),
+  .site-search-dialog #search-results a {
+    transition: color var(--quick), background-color var(--quick), border-color var(--quick);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }

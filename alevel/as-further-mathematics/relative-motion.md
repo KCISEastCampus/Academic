@@ -213,7 +213,7 @@ t_*&=-\frac{au+bv}{u^2+v^2},\\
 d^2(t)&=(u^2+v^2)(t-t_*)^2+d^2(t_*).
 \end{aligned}$$
 
-This proves the minimum over the whole time domain, not just at a few trial times. On a closed interval, use $t_*$ if it lies inside; if it lies before the interval, use the start; if it lies after, use the end. For $t\ge0$, a negative $t_*$ gives the minimum at zero. Geometrically these are the same perpendicular-foot and endpoint cases. If $u=v=0$, the separation stays $\sqrt{a^2+b^2}$; every allowed time is a minimum, and division by $u^2+v^2$ is invalid.
+This proves the minimum over the whole time domain, not just at a few trial times. On a closed interval, use $t_{\ast}$ if it lies inside; if it lies before the interval, use the start; if it lies after, use the end. For $t\ge0$, a negative $t_{\ast}$ gives the minimum at zero. Geometrically these are the same perpendicular-foot and endpoint cases. If $u=v=0$, the separation stays $\sqrt{a^2+b^2}$; every allowed time is a minimum, and division by $u^2+v^2$ is invalid.
 
 ## Work independently {#practice}
 

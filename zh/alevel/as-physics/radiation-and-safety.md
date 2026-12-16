@@ -18,7 +18,7 @@ reading_layout: true
 
 <h2 id="decays">核变化留下可检查的收支</h2>
 
-α 发射移走两个质子和两个中子：$\,{}_Z^AX\to{}_{Z-2}^{A-4}Y+{}_2^4\mathrm{He}$。β⁻ 把中子变成质子，发射电子与电子反中微子，$A$ 不变、$Z$ 增一；β⁺ 把质子变成中子，发射正电子与电子中微子，$Z$ 减一。自由中子衰变为：
+α 发射移走两个质子和两个中子：$\,{}\_Z^AX\to{}\_{Z-2}^{A-4}Y+{}\_2^4\mathrm{He}$。β⁻ 把中子变成质子，发射电子与电子反中微子，$A$ 不变、$Z$ 增一；β⁺ 把质子变成中子，发射正电子与电子中微子，$Z$ 减一。自由中子衰变为：
 
 $$\,{}_0^1n\to{}_1^1p+{}_{-1}^0e+\bar\nu_e$$
 
@@ -47,7 +47,7 @@ Complete and justify these decays, naming every emitted particle: uranium-238 (Z
 追踪 Z 与 A，再判断仅靠它们配平还缺哪些粒子。
 </details>
 <details markdown="1"><summary>解答与修复</summary>
-$\,{}_{92}^{238}\mathrm U\to{}_{90}^{234}\mathrm{Th}+{}_2^4\mathrm{He}$；$\,{}_6^{14}\mathrm C\to{}_7^{14}\mathrm N+{}_{-1}^0e+\bar\nu_e$；$\,{}_{11}^{22}\mathrm{Na}\to{}_{10}^{22}\mathrm{Ne}+{}_{+1}^0e+\nu_e$。自由中子方程见上。γ 发射为同一核退激发；中微子补全 β 衰变能量与动量收支。若 Z 方向错，先检查发射电荷，再重试下方新核。
+$\,{}\_{92}^{238}\mathrm U\to{}\_{90}^{234}\mathrm{Th}+{}\_2^4\mathrm{He}$；$\,{}\_6^{14}\mathrm C\to{}\_7^{14}\mathrm N+{}\_{-1}^0e+\bar\nu_e$；$\,{}\_{11}^{22}\mathrm{Na}\to{}\_{10}^{22}\mathrm{Ne}+{}\_{+1}^0e+\nu_e$。自由中子方程见上。γ 发射为同一核退激发；中微子补全 β 衰变能量与动量收支。若 Z 方向错，先检查发射电荷，再重试下方新核。
 </details>
 </div>
 
@@ -122,7 +122,7 @@ Retry the emitted-particle accounting: oxygen-15 (Z = 8) undergoes beta-plus dec
 β+ 发正电子和电子中微子，β− 发电子和电子反中微子。
 </details>
 <details markdown="1"><summary>解答与修复</summary>
-$\,{}_8^{15}\mathrm O\to{}_7^{15}\mathrm N+{}_{+1}^0e+\nu_e$；$\,{}_1^3\mathrm H\to{}_2^3\mathrm{He}+{}_{-1}^0e+\bar\nu_e$。A 均不变；β+ 的 Z 减一，β− 的 Z 加一。中微子类型不能只靠平衡 Z、A 猜出，需连到对应过程。
+$\,{}\_8^{15}\mathrm O\to{}\_7^{15}\mathrm N+{}\_{+1}^0e+\nu_e$；$\,{}\_1^3\mathrm H\to{}\_2^3\mathrm{He}+{}\_{-1}^0e+\bar\nu_e$。A 均不变；β+ 的 Z 减一，β− 的 Z 加一。中微子类型不能只靠平衡 Z、A 猜出，需连到对应过程。
 </details>
 </div>
 

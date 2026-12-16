@@ -9,11 +9,19 @@
 .home-page :is(header, main).container { padding-inline: var(--page-gutter); }
 .resource-header {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(19rem, 36%);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   align-items: center;
-  gap: 1rem 2rem;
-  padding-block: clamp(2rem, 3.4vw, 2.8rem) 1.9rem;
+  gap: 1.3rem 2rem;
+  padding-block: clamp(1.8rem, 3vw, 2.6rem) 2rem;
 }
+.directory-plot {
+  grid-area: 1 / 2 / 3 / 3;
+  width: 100%;
+  max-width: 28rem;
+  color: var(--blue);
+  justify-self: end;
+}
+.home-page .resource-header .search-launch { margin: 0; width: 100%; max-width: 34rem; }
 .home-page header h1, .home-page .section-title, .course-group-title {
   font-family: var(--font-heading);
   color: var(--ink);
@@ -21,9 +29,10 @@
   line-height: 1.3;
   letter-spacing: -0.025em;
 }
-.resource-header h1 { font-size: clamp(1.8rem, 2.65vw, 2.1rem); margin: 0 0 0.42rem; }
+.resource-header h1 { font-size: clamp(2rem, 2.85vw, 2.45rem); margin: 0 0 0.42rem; }
 .resource-header h1:lang(zh) { letter-spacing: 0.015em; }
-.resource-header p { font-size: 0.925rem; line-height: 1.6; color: var(--muted); margin: 0; }
+.resource-header h1 { font-weight: 720; color: var(--ink); }
+.resource-header p { font-size: 1rem; line-height: 1.6; color: var(--muted); margin: 0; }
 .level-page header.container { padding-block: 2rem 1.5rem !important; }
 .level-page .search-launch { margin-top: 0.75rem; }
 .home-page .search-launch {
@@ -31,10 +40,14 @@
   padding-inline: 0.95rem !important;
   font-size: 0.9rem;
   border-color: var(--border);
-  border-radius: 0.65rem;
-  box-shadow: none;
+  border-radius: .95rem;
+  color: var(--muted);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
 }
 .home-page .search-launch:hover { border-color: var(--border-hover); }
+.home-page .search-launch .bi { color: var(--link-text); }
+.home-page .search-launch kbd { color: var(--muted-strong); background: var(--subtle-bg); border: 1px solid var(--border); }
 /* Keep search in the sticky bar once the full-size launcher scrolls away. */
 .home-page .site-nav .search-in-view:not(:focus) { display: none; }
 .course-shortcuts {
@@ -42,7 +55,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 1.65rem;
+  margin-bottom: 1.25rem;
   font: 500 0.9rem/1.4 var(--font-heading);
 }
 .course-shortcuts a {
@@ -54,7 +67,8 @@
   padding-inline: 0.75rem;
   border-radius: var(--radius);
   text-decoration: none;
-  color: var(--muted-strong);
+  color: var(--link-text);
+  background: var(--surface-hover);
 }
 .course-shortcuts a:is(:hover,:focus-visible,:active) {
   background: var(--surface-hover);
@@ -79,11 +93,42 @@
 .directory-igcse { display: block; max-width: 42rem; margin-inline: auto; }
 .directory-column, .directory-extras {
   min-width: 0;
-  border-radius: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--panel-radius);
   background-color: var(--surface);
   padding: 1.1rem 0.5rem 0.55rem;
   box-shadow: var(--card-shadow);
 }
+.directory-column { --stage: var(--accent-al-text); --stage-rgb: var(--accent-al-rgb); }
+.directory-a2-list { --stage: var(--accent-a2-text); --stage-rgb: var(--accent-a2-rgb); }
+.directory-igcse-list { --stage: var(--accent-ig-text); --stage-rgb: var(--accent-ig-rgb); }
+.course-directory h2.course-group-title {
+  display: flex;
+  gap: .62rem;
+  align-items: center;
+  font-weight: 700;
+  letter-spacing: -.012em;
+  color: var(--ink);
+}
+.course-directory h2.course-group-title::before {
+  content: "";
+  flex: none;
+  width: .3rem;
+  height: 1em;
+  border-radius: .3rem;
+  background: var(--stage, var(--link-text));
+}
+.resource-symbol {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: .72rem;
+  color: var(--stage);
+  background: rgba(var(--stage-rgb), .085);
+}
+.resource-symbol svg { width: 1.24rem; height: 1.24rem; }
 .course-group-title {
   margin: 0;
   padding: 0 calc(var(--inset) - 0.5rem) 0.55rem;
@@ -91,7 +136,7 @@
   color: var(--link-text);
 }
 .course-directory .course-family-title {
-  font: 500 0.8rem/1.45 var(--font-heading);
+  font: 600 0.8rem/1.45 var(--font-heading);
   color: var(--muted);
   margin: 0.48rem calc(var(--inset) - 0.5rem) 0;
   padding: 0.72rem 0 0.15rem;
@@ -108,7 +153,7 @@
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.74rem calc(var(--inset) - 0.5rem);
+  padding: 0.67rem calc(var(--inset) - 0.5rem);
   min-height: 2.8rem;
   text-decoration: none;
   color: var(--text);
@@ -118,7 +163,7 @@
 .course-directory .card-copy { flex: 1; min-width: 0; }
 .course-directory .card-title {
   margin: 0;
-  font: 500 1rem/1.45 var(--font-heading);
+  font: 580 1rem/1.45 var(--font-heading);
   color: inherit;
   overflow-wrap: anywhere;
 }
@@ -128,7 +173,7 @@
   font: 400 0.8125rem/1.5 var(--font-heading);
 }
 .unit-codes {
-  font: 400 0.775rem/1.5 var(--font-heading);
+  font: 500 0.78rem/1.5 var(--font-heading);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -183,11 +228,7 @@
     display: grid;
     flex: 1;
   }
-  .directory-extras, .directory-tools-list {
-    background: transparent;
-    box-shadow: none;
-    padding-top: 0.6rem;
-  }
+  .directory-extras, .directory-tools-list { padding-top: 1rem; }
   .directory-extras a { padding-block: 0.55rem; }
   .directory-extras a, .directory-tools-list .modern-subject-card { color: var(--muted-strong); }
   .directory-tools-list .card-title { font-weight: 400; }
@@ -196,12 +237,12 @@
   .course-directory { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.2rem; }
   .directory-igcse-list { grid-area: 3 / 1; }
   .directory-extras { grid-area: 3 / 2; }
-  .resource-header { padding-block: 2rem 1rem; grid-template-columns: 1fr 42%; }
+  .resource-header { padding-block: 2rem 1rem; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); }
   .home-page:not(.level-page) .course-shortcuts {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-    margin-bottom: 0.7rem;
+    gap: .45rem;
+    margin-bottom: 1.1rem;
   }
   .home-page:not(.level-page) .course-shortcuts a { gap: 0.6rem; }
   .home-page:not(.level-page) .course-shortcuts a::after {
@@ -215,10 +256,13 @@
   .home-page .search-kbd { display: none !important; }
 }
 @media (max-width: 680px) {
-  .resource-header { display: block; padding-top: 1.7rem; padding-bottom: 0.45rem; }
-  .resource-header p { font-size: 0.875rem; }
-  .resource-header h1 { margin-bottom: 0.32rem; font-size: 1.625rem; }
-  .resource-header .search-launch { max-width: none; margin-top: 1.15rem; }
+  .resource-header { display: grid; grid-template-columns: minmax(0, 1fr) 32%; gap: .38rem .55rem; padding-block: 1.5rem .85rem; }
+  .resource-header > div { display: contents; }
+  .directory-plot { grid-area: 1/2; max-height: 3rem; width: auto; max-width: 100%; }
+  .home-page .resource-header .search-launch { grid-column: 1/-1; font-size: 1rem; margin-top: .55rem; }
+  .home-page .resource-header h1 { grid-area: 1/1; margin-bottom: 0; font-size: clamp(1.55rem, 6vw, 2rem); }
+  .home-page .resource-header p { grid-column: 1/-1; font-size: .875rem; text-wrap: balance; }
+  .directory-tools-list, .directory-extras { padding-top: 1rem; }
   .course-shortcuts { margin-bottom: 0.8rem; border: 0; padding: 0; gap: 0.25rem; }
   .course-shortcuts a { font-size: 0.875rem; padding-inline: 0.65rem; }
   .course-directory { display: block; margin-bottom: 2rem; --inset: 1.12rem; }
@@ -229,8 +273,18 @@
 }
 @media (max-width: 370px) {
   .course-directory { --inset: 0.92rem; }
-  .course-directory .modern-subject-card { gap: 0.47rem; }
-  .course-directory .unit-codes { white-space: normal; text-align: end; max-width: 48%; }
   .course-shortcuts a { padding-inline: 0.4rem; }
+  .resource-symbol { width: 1.8rem; height: 1.8rem; border-radius: .6rem; }
+  .course-directory .modern-subject-card { gap: .45rem; }
+  .course-directory .unit-codes { white-space: normal; max-width: 38%; text-align: end; }
 }
-@media print { .course-shortcuts { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .course-directory a, .course-shortcuts a { transition: background-color var(--quick) ease, color var(--quick) ease; }
+  .course-directory a::after { transition: translate 150ms var(--ease); }
+  .course-directory a:is(:hover,:focus-visible)::after { translate: 2px 0; }
+  .directory-plot { animation: directory-appear 320ms var(--ease); }
+  @keyframes directory-appear { from { opacity: .35; transform: translateY(4px); } }
+}
+@media print {
+  .directory-plot, .resource-symbol, .course-shortcuts { display: none; }
+}

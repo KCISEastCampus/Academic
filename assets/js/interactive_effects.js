@@ -473,6 +473,14 @@
 
   // 初始化所有特效
   function init() {
+    // The optional third-party footer badge can be unavailable on school networks.
+    const badge = document.getElementById('hitscounter-badge');
+    if (badge) {
+      const hideBadge = () => { badge.hidden = true; };
+      badge.addEventListener('error', hideBadge, { once: true });
+      if (badge.complete && !badge.naturalWidth) hideBadge();
+    }
+
     // 检查是否支持必要的API
     if (!('IntersectionObserver' in window)) {
       console.warn('IntersectionObserver not supported, some effects disabled');

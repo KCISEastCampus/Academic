@@ -17,6 +17,7 @@
 {% if subject.units.size == 1 and card_scope contains codes %}{% assign codes = '' %}{% endif %}
 {% capture card_label %}{{ ui.view_resources | replace: '%subject%', subject_name | strip }}{% if codes != '' %} · {{ codes }}{% endif %}{% if card_scope %} · {{ card_scope }}{% endif %}{% endcapture %}
 <a href="{{ subject_path | relative_url }}" class="modern-subject-card" aria-label="{{ card_label | escape }}">
+  {% include subject_icon.html path=subject.path %}
   <div class="card-copy">
     <div class="card-title">{{ card_name | escape }}</div>
     {% if card_scope %}<div class="card-scope">{{ card_scope | escape }}</div>{% endif %}

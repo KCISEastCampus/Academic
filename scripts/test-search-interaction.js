@@ -46,7 +46,7 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/', uni
   const history = { state, pushState(next) { this.state = next; }, replaceState(next) { this.state = next; } };
   const window = Object.assign(new EventTarget(), {
     siteLanguage: {
-      text: key => ({ search_count: '%count% results', no_matches: 'No matches', search_loading: 'Searching', search_error: 'Unavailable' })[key],
+      text: key => ({ search_count: '%count% results', search_limit: 'First %count% results', no_matches: 'No matches', search_loading: 'Searching', search_error: 'Unavailable' })[key],
       apply() {}
     },
     pagefind: fallback ? null : { search: query => new Promise(resolve => pending.set(query, resolve)) }
@@ -102,6 +102,14 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/', uni
 }
 
 (async () => {
+  for (const count of [10, 11]) {
+    const limited = setup();
+    const search = await limited.start('algebra');
+    limited.finish('algebra', Array.from({ length: count }, (_, i) => 'lesson-' + i));
+    await search.done;
+    assert.equal(limited.results.children.length, 10);
+    assert.equal(limited.status.textContent, count === 10 ? '10 results' : 'First 10 results');
+  }
   const s = setup();
   s.trigger.dispatchEvent(new Event('click'));
   assert(s.dialog.open);

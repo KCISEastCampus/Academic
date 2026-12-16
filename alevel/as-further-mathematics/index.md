@@ -1530,8 +1530,8 @@ $$\mathbf{r}_{AB}(t) = \mathbf{r}_A(t) - \mathbf{r}_B(t) = (\mathbf{r}_A(0) - \m
 
 **Example**: Ship $A$ is at $(0,0)$ moving at $10\mathbf{i}$ km/h. Ship $B$ is at $(20,10)$ moving at $5\mathbf{i} + 5\mathbf{j}$ km/h. Find velocity of $A$ relative to $B$.
 
-$\mathbf{v}_A = 10\mathbf{i}$, $\mathbf{v}_B = 5\mathbf{i} + 5\mathbf{j}$
-$\mathbf{v}_{AB} = (10-5)\mathbf{i} + (0-5)\mathbf{j} = 5\mathbf{i} - 5\mathbf{j}$
+$\mathbf{v}\_A = 10\mathbf{i}$, $\mathbf{v}\_B = 5\mathbf{i} + 5\mathbf{j}$
+$\mathbf{v}\_{AB} = (10-5)\mathbf{i} + (0-5)\mathbf{j} = 5\mathbf{i} - 5\mathbf{j}$
 
 Speed = $\sqrt{5^2 + (-5)^2} = \sqrt{50} = 5\sqrt{2}$ km/h
 
@@ -1561,9 +1561,9 @@ For two particles moving with constant velocities, the **squared distance** betw
 
 **Worked Example**: $A$ at $(0,0)$ moving at $2\mathbf{i}$, $B$ at $(0,10)$ moving at $3\mathbf{j}$. Find closest distance.
 
-$\mathbf{r}_A(t) = (2t, 0)$
-$\mathbf{r}_B(t) = (0, 10 + 3t)$
-$\mathbf{r}_{AB}(t) = (2t - 0, 0 - (10+3t)) = (2t, -10 - 3t)$
+$\mathbf{r}\_A(t) = (2t, 0)$
+$\mathbf{r}\_B(t) = (0, 10 + 3t)$
+$\mathbf{r}\_{AB}(t) = (2t - 0, 0 - (10+3t)) = (2t, -10 - 3t)$
 
 Distance squared: $d^2 = (2t)^2 + (-10-3t)^2 = 4t^2 + 100 + 60t + 9t^2 = 13t^2 + 60t + 100$
 

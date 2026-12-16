@@ -1,0 +1,48 @@
+{% assign zh03 = false %}{% if page.lang == 'zh-CN' %}{% assign zh03 = true %}{% endif %}
+{% if include.start %}
+<div class="ph-intro">
+  <div class="ph-overview">
+    <span class="ph-meta">OxfordAQA　·　PH03　 /　 3.9.1</span>
+    <strong>{% if zh03 %}一个时间常数之后{% else %}After one time constant{% endif %}</strong>
+    <p>{% if zh03 %}经固定电阻从零充电，电容电压达到终值的 63%。断开电源，经同一电阻放电，电压剩下初值的 37%。{% else %}Charging from zero through a fixed resistor, the voltage reaches 63% of its final value. Discharging towards zero, 37% of the initial voltage remains.{% endif %}</p>
+  </div>
+  <svg viewBox="0 0 245 132" class="ph-plot" role="img" aria-label="{% if zh03 %}相对电压随时间的变化。蓝线为充电，绿线为放电。{% else %}Voltage fraction against time. Blue shows charging and green shows discharge.{% endif %}">
+    <path class="ph-grid" d="M18 8V110H233 M18 10H230 M18 60H230 M70 8V110" />
+    <path class="ph-graph" d="M18 110 C35.333 76.667 52.667 59.051 70 46.788 C87.333 34.525 104.667 28.045 122 23.534 C139.333 19.022 156.667 16.639 174 14.979 C191.333 13.319 208.667 12.442 226 11.832" />
+    <path class="ph-graph ph-fall" d="M18 10 C35.333 43.333 52.667 60.949 70 73.212 C87.333 85.475 104.667 91.955 122 96.466 C139.333 100.978 156.667 103.361 174 105.021 C191.333 106.681 208.667 107.558 226 108.168" />
+    <path class="ph-ref" d="M70 8V110" />
+    <circle cx="70" cy="46.788" r="4"/><circle class="ph-fall" cx="70" cy="73.212" r="4"/>
+    <text x="78" y="57">63%</text><text class="ph-fall" x="78" y="72">37%</text>
+    <text x="65" y="127">τ</text><text x="223" y="127">t</text><text x="2" y="16">1</text><text x="2" y="113">0</text>
+  </svg>
+  <div class="ph-actions" data-pagefind-ignore>
+    {% if zh03 %}{% assign drill = '做真题 Q5.3' %}{% else %}{% assign drill = 'Try Q5.3' %}{% endif %}
+    {% include ph03_link.html ref="202406-5.3" text=drill kind="ph-primary" %}
+    <a href="#ph03-papers">{% if zh03 %}全部 27 题{% else %}All 27 questions{% endif %}</a>
+    <a href="#quick-reference">{% if zh03 %}公式速查{% else %}Formulae{% endif %}</a>
+  </div>
+</div>
+{% elsif include.library %}
+<div class="ph-library" id="ph03-papers" data-pagefind-ignore>
+  <span class="ph-meta">OxfordAQA　·　2018 – 2026</span>
+  <strong>{% if zh03 %}27 道真题 · 55 个小问{% else %}27 exam questions · 55 parts{% endif %}</strong>
+  <p>{% if zh03 %}按考季选择整题，在组卷站切换小问。原题与评分标准沿用组卷站的阅读权限。{% else %}Choose a paper, then switch between parts in Exams. Access to papers and mark schemes follows your Exams permissions.{% endif %}</p>
+  {% for section in site.data.ph03_practice %}
+  <details class="ph-paper-group">
+    <summary>{% if zh03 %}{{ section.zh }}{% else %}{{ section.en }}{% endif %} <span>{{ section.items.size }}</span></summary>
+    <div class="ph-grid-links">{% for item in section.items %}
+    {% assign paper_label = item.en %}{% if zh03 %}{% assign paper_label = item.zh %}{% endif %}
+    {% include ph03_link.html ref=item.ref text=paper_label %}
+    {% endfor %}</div>
+  </details>
+  {% endfor %}
+</div>
+{% else %}
+<aside class="ph-practice" data-pagefind-ignore>
+  <div><span class="ph-meta">{% if zh03 %}真题练习{% else %}Past paper{% endif %}　·　{{ include.series }}</span><strong>{{ include.topic | escape }}</strong></div>
+  <div class="ph-actions">
+    {% include ph03_link.html ref=include.first text=include.label kind="ph-primary" %}
+    {% include ph03_link.html ref=include.second text=include.more %}
+  </div>
+</aside>
+{% endif %}

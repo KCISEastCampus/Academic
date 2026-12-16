@@ -272,8 +272,13 @@ const server = http.createServer((req, res) => {
         await results.first().waitFor();
         assert((await results.first().getAttribute('href')).includes('/zh/'));
         const status = unavailable.locator('#search-status');
-        const countMessage = await status.getAttribute('data-search_count');
-        assert.equal(await status.textContent(), countMessage.replace('%count%', await results.count()));
+        // The bundled fallback index has more than ten distinct algebra pages.
+        const pages = JSON.parse(read('_site/assets/search.json')).filter(item =>
+          item.title.includes('代数') || item.content.includes('代数'));
+        assert(new Set(pages.map(item => item.url.replace(/^\/zh\//, '/'))).size > 10);
+        assert.equal(await results.count(), 10);
+        const limitMessage = await status.getAttribute('data-search_limit');
+        assert.equal(await status.textContent(), limitMessage.replace('%count%', '10'));
         await unavailable.locator('#search-input').press('Escape');
         assert(await unavailable.locator('#siteSearchDialog').isHidden());
       }

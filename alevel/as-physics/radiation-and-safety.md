@@ -16,7 +16,7 @@ A detector records radiation from the sample and the surroundings. Background in
 
 <h2 id="decays">Nuclear changes leave accounting evidence</h2>
 
-Alpha emission removes two protons and two neutrons: $\,{}_Z^AX\to{}_{Z-2}^{A-4}Y+{}_2^4\mathrm{He}$. Beta-minus converts a neutron into a proton, emitting an electron and electron antineutrino; $A$ stays fixed and $Z$ rises by one. Beta-plus converts a proton into a neutron with a positron and electron neutrino, lowering $Z$ by one. A free neutron decays as:
+Alpha emission removes two protons and two neutrons: $\,{}\_Z^AX\to{}\_{Z-2}^{A-4}Y+{}\_2^4\mathrm{He}$. Beta-minus converts a neutron into a proton, emitting an electron and electron antineutrino; $A$ stays fixed and $Z$ rises by one. Beta-plus converts a proton into a neutron with a positron and electron neutrino, lowering $Z$ by one. A free neutron decays as:
 
 $$\,{}_0^1n\to{}_1^1p+{}_{-1}^0e+\bar\nu_e$$
 
@@ -45,7 +45,7 @@ Complete and justify these decays, naming every emitted particle: uranium-238 (Z
 Track Z and A, then identify any particles needed beyond their balance.
 </details>
 <details markdown="1"><summary>Solution and repair</summary>
-$\,{}_{92}^{238}\mathrm U\to{}_{90}^{234}\mathrm{Th}+{}_2^4\mathrm{He}$; $\,{}_6^{14}\mathrm C\to{}_7^{14}\mathrm N+{}_{-1}^0e+\bar\nu_e$; $\,{}_{11}^{22}\mathrm{Na}\to{}_{10}^{22}\mathrm{Ne}+{}_{+1}^0e+\nu_e$. Free-neutron decay is the equation above. Gamma emission de-excites the same nucleus. Neutrinos account for missing energy and momentum in beta decay. If Z moved in the wrong direction, check emitted charge then retry the new nucleus below.
+$\,{}\_{92}^{238}\mathrm U\to{}\_{90}^{234}\mathrm{Th}+{}\_2^4\mathrm{He}$; $\,{}\_6^{14}\mathrm C\to{}\_7^{14}\mathrm N+{}\_{-1}^0e+\bar\nu_e$; $\,{}\_{11}^{22}\mathrm{Na}\to{}\_{10}^{22}\mathrm{Ne}+{}\_{+1}^0e+\nu_e$. Free-neutron decay is the equation above. Gamma emission de-excites the same nucleus. Neutrinos account for missing energy and momentum in beta decay. If Z moved in the wrong direction, check emitted charge then retry the new nucleus below.
 </details>
 </div>
 
@@ -120,7 +120,7 @@ Retry the emitted-particle accounting: oxygen-15 (Z = 8) undergoes beta-plus dec
 Beta-plus emits a positron and electron neutrino; beta-minus emits an electron and electron antineutrino.
 </details>
 <details markdown="1"><summary>Solution and repair</summary>
-$\,{}_8^{15}\mathrm O\to{}_7^{15}\mathrm N+{}_{+1}^0e+\nu_e$; $\,{}_1^3\mathrm H\to{}_2^3\mathrm{He}+{}_{-1}^0e+\bar\nu_e$. A is unchanged; Z falls by one in beta-plus and rises by one in beta-minus. Balancing A and Z alone does not identify the neutrino type: connect it to the process.
+$\,{}\_8^{15}\mathrm O\to{}\_7^{15}\mathrm N+{}\_{+1}^0e+\nu_e$; $\,{}\_1^3\mathrm H\to{}\_2^3\mathrm{He}+{}\_{-1}^0e+\bar\nu_e$. A is unchanged; Z falls by one in beta-plus and rises by one in beta-minus. Balancing A and Z alone does not identify the neutrino type: connect it to the process.
 </details>
 </div>
 
