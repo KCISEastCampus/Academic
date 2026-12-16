@@ -1,0 +1,4 @@
+{%- assign lang03 = 'en' -%}
+{%- if page.lang == 'zh-CN' -%}{%- assign lang03 = 'zh' -%}{%- endif -%}
+{%- assign target03 = include.ref | split: '.' -%}
+<a class="ph-link {{ include.kind }}" data-ph03-ref="{{ include.ref }}" href="https://ericstone.top/exams/physics/?unit=U3&amp;view=questions&amp;units=U3&amp;chapters=U3%3A3.9.1&amp;lesson_lang={{ lang03 }}&amp;study={{ target03[0] }}&amp;part={{ target03[1] }}">{{ include.text | escape }} <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>

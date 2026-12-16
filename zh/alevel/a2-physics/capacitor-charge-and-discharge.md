@@ -9,19 +9,21 @@ translation_of: /alevel/a2-physics/capacitor-charge-and-discharge/
 permalink: /zh/alevel/a2-physics/capacitor-charge-and-discharge/
 toc_headings: h2, h3, h4
 study_page: true
+ph03_practice: true
 ---
 
-[A2 物理](/zh/alevel/a2-physics/) · PH03 · 3.9.1 电容器充放电
+{% include ph03_practice.html start=true %}
 
-解释充放电电流为什么变化，计算所需时间，并在必做实验 6 中用图像求电容。英文题干与公式保留，讲解、提示和解答使用中文；图内保留英文标签。
+<details class="ph-start" markdown="1">
+<summary>开始前 · 先修知识与练习来源</summary>
 
-- **学习：**从[电路](#the-circuit)开始，比较[放电](#discharging)与[充电](#charging)。
-- **作业帮助：**先判断充电还是放电，代入前确定初末电压。
-- **复习：**先做[练习](#practice)，再检查[实验方法](#required-practical-6)。
+本节从[电路](#the-circuit)出发，比较[放电](#discharging)和[充电](#charging)，再用[实验数据](#required-practical-6)反求电容。计算前先确定初、末电压。
 
 **开始前：**复习[电容](/zh/alevel/a2-physics/capacitance/)，尤其 $Q=CV$ 与 $E_{\text{stored}}=CV^2/2$。电阻和电容换为 SI 单位，使用自然对数 $\ln$，最后才取整。
 
 例题与练习 1–5 为自拟题；练习 6–8 改编自 PH03 试卷，简化题干并提供读数，不需要原图。未赋予官方分值，图示为原创且不按比例绘制。
+
+</details>
 
 ## 电路 {#the-circuit}
 
@@ -49,6 +51,8 @@ $V_s$ 为**电源电压**，$V_C$ 为**电容器两端电压**，充电过程中
 刚切到放电时，极板极性不变，但电阻中的**传统电流方向反转**，现在由已充电的电容器驱动电流。
 
 本课 $I$ 表示电流**大小**，两种状态均取正。若两种状态统一使用同一有符号正方向，则放电与充电电流异号。画图先说明约定。
+
+{% include ph03_practice.html series="2024.06 · 2022.06" topic="改画测量电路" first="202406-5.4" label="Q5.4" second="202206-15.1" more="Q15" %}
 
 ## 放电 {#discharging}
 
@@ -87,6 +91,8 @@ $$Q=CV_C=\boxed{180\,\mathrm{\mu C}}.$$
 $$I=\frac{V_C}{R}=\boxed{18\,\mathrm{\mu A}}.$$
 
 **检查：**三者都为初值的 $e^{-1.5}\approx0.223$。此处若用 $I=Q/t$，就会用错误电荷求平均量，而非瞬时电流。
+
+{% include ph03_practice.html series="2020.01 · 2026.06" topic="区分流出量和剩余量" first="202001-24.1" label="Q24" second="202606-13.1" more="Q13" %}
 
 ## 充电 {#charging}
 
@@ -130,6 +136,8 @@ $$I=\frac{V_R}{R}=\boxed{47\,\mathrm{\mu A}}.$$
 
 **检查：**用未取整值确认 $V_C+V_R=6.0\,\mathrm V$。电容约达到最终电压的 63%，电流降到初值的约 37%。
 
+{% include ph03_practice.html series="2024.06 · 2026.06" topic="先画电流，再辨认双图" first="202406-5.5" label="Q5.5" second="202606-15.1" more="Q15" %}
+
 ## 时间常数与减半时间 {#time-constant-and-time-to-halve}
 
 **时间常数（time constant）**为：
@@ -169,6 +177,8 @@ $$\frac{6.0}{8.0}=1-e^{-t/10}.$$
 剩余比例为 $1-6.0/8.0=0.25$，故时间同样为 $10\ln4\approx\boxed{14\,\mathrm s}$。
 
 **检查：**两者都是将相应剩余量降到四分之一。充电题不能直接把 $V_C/V_s$ 代入放电方程。
+
+{% include ph03_practice.html series="2024.06 · 2026.06" topic="从电流图到电荷图" first="202406-5.3" label="Q5.3" second="202606-14.1" more="Q14" %}
 
 ## 图像判读 {#reading-graphs}
 
@@ -216,6 +226,8 @@ $$Q_0-Q(10)\approx\boxed{510\,\mathrm{\mu C}}.$$
 
 **检查：**用未取整值，流失量与剩余量之和为 $800\,\mathrm{\mu C}$。零到 $10\,\mathrm s$ 的阴影面积不直接给剩余电荷。
 
+{% include ph03_practice.html series="2020.01 · 2026.01" topic="用数据检验指数关系" first="202001-2.3" label="Q2.3" second="202601-4.4" more="Q4.4" %}
+
 ## 放电中的能量 {#energy-during-discharge}
 
 储能依赖电压的**平方**。结合 $V_C=V_0e^{-t/RC}$ 和 $E_{\text{stored}}=CV_C^2/2$：
@@ -239,6 +251,8 @@ $$E_{\text{stored}}=3.2e^{-3}=\boxed{0.16\,\mathrm{mJ}}.$$
 $$E_{\text{lost}}\approx\boxed{3.0\,\mathrm{mJ}}.$$
 
 **检查：**能量剩余 $e^{-3}\approx0.0498$，而电压剩余 $e^{-1.5}\approx0.223$；能量相减前保留额外位数。
+
+{% include ph03_practice.html series="2021.01 · 2026.01" topic="比较两种闪光灯的储能" first="202101-6.1" label="Q6.1" second="202601-4.1" more="Q4.1" %}
 
 ## 必做实验 6 {#required-practical-6}
 
@@ -363,6 +377,8 @@ $$y=b-\frac{t}{\tau}=\left(b-\frac{3\,\mathrm s}{\tau}\right)-\frac{t'}{\tau}.$$
 只有时间坐标的改变会平移理想截距；斜率、时间常数与电容均不变。
 
 </details>
+
+{% include ph03_practice.html series="2025.01 · 2025.06" topic="用采样数据反求电容" first="202501-4.4" label="Q4.4" second="202506-6.3" more="Q6.3" %}
 
 ## 练习 {#practice}
 
@@ -601,6 +617,8 @@ Describe how to connect the ammeter, resistor, capacitor and changeover switch t
 两种电流大小均从 $V_s/R$ 开始，按 $e^{-t/RC}$ 衰减，曲线重合；负斜率逐渐变得不那么负，趋于零但不会突然截断。放电电流反向，使用有符号电流时两曲线异号。
 
 </details>
+
+{% include ph03_practice.html library=true %}
 
 ## 速查 {#quick-reference}
 

@@ -322,3 +322,17 @@
 
 .sc-width h1:lang(zh) {letter-spacing:0.015em}
 .sc-width .sc-button {transition:background-color var(--quick),color var(--quick)}
+
+@media screen {
+  .sc-site :is(.sc-feature,.sc-event-grid,.sc-services,.sc-feedback,.sc-contact,.sc-aside,.sc-item,.sc-art,.sc-gallery img) {
+    border-radius: var(--panel-radius);
+    border-color: var(--border);
+  }
+  .sc-site :is(.sc-feature,.sc-services,.sc-item) { background-color: var(--surface); box-shadow: var(--card-shadow); }
+  .sc-site .sc-feature { border: 1px solid var(--border); }
+  .sc-site .sc-tabs a { border-radius: var(--radius); }
+  .sc-site .sc-tabs a[aria-current="page"] { background: var(--surface-hover); color: var(--link-text); border-color: transparent; }
+  .sc-site .sc-icon { background: var(--surface-hover); color: var(--link-text); border-radius: var(--radius); }
+  .sc-site .sc-article #content-container { font-family: var(--font-editorial); }
+  .sc-site .sc-feature .sc-intro h1 { font-family: var(--font-heading); font-weight: 710; }
+}

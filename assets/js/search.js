@@ -106,7 +106,7 @@
       if (seen.has(item.key)) return false;
       seen.add(item.key);
       return true;
-    }).slice(0, resultLimit);
+    });
   }
 
   async function searchPages({ text, unit }) {
@@ -167,9 +167,10 @@
     return null;
   }
 
-  function renderResults(matches) {
+  function renderResults(ranked) {
     searchResults.innerHTML = '';
-    const countKey = matches.length === resultLimit ? 'search_limit' : 'search_count';
+    const matches = ranked.slice(0, resultLimit);
+    const countKey = ranked.length > resultLimit ? 'search_limit' : 'search_count';
     announce(matches.length ? countKey : 'no_matches', matches.length);
 
     if (!matches.length) {

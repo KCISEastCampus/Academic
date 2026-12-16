@@ -16,72 +16,76 @@
 
 :root, html[data-bs-theme="light"] {
   /* Light theme defaults (base) */
-  --bg: #f8f8f6;
+  --blue: #205bd3;
+  --teal: #006d65;
+  --panel-radius: 1.15rem;
+  --bg: #f4f7fc;
   --surface: #ffffff;
-  --surface-hover: #edeeeb;
-  --border: #e3e3df;
-  --border-hover: #c9cbc6;
-  --muted: #656662;
-  --muted-strong: #4c4d49;
-  --text: #30312f;
-  --link-text: #3e6257;
-  --link-hover: #29493f;
+  --surface-hover: #eaf1ff;
+  --border: #dbe4f2;
+  --border-hover: #91afe1;
+  --muted: #526584;
+  --muted-strong: #394f6b;
+  --text: #1b314d;
+  --link-text: #194ebd;
+  --link-hover: #123f99;
 
-  /* Stage markers share the same low-chroma range as the reading theme. */
-  --accent-al: #416257;
-  --accent-al-rgb: 65, 98, 87;
-  --accent-a2: #795846;
-  --accent-a2-rgb: 121, 88, 70;
-  --accent-ig: #4e6072;
-  --accent-ig-rgb: 78, 96, 114;
-  --accent-page: #3e6257;
-  --accent-page-rgb: 62, 98, 87;
-  --info: #3e6257;
+  /* Stage colours remain distinct in the timetable, diagrams and resource catalogue. */
+  --accent-al: #1e52bd;
+  --accent-al-rgb: 30, 82, 189;
+  --accent-a2: #006d65;
+  --accent-a2-rgb: 0, 109, 101;
+  --accent-ig: #524bad;
+  --accent-ig-rgb: 82, 75, 173;
+  --accent-page: #194ebd;
+  --accent-page-rgb: 25, 78, 189;
+  --info: #194ebd;
 
   /* Text-only accents: darker shades that reach WCAG 4.5:1 on light
      surfaces. Fills, borders and icons keep the base accent tokens above. */
-  --accent-al-text: #416257;
-  --accent-a2-text: #795846;
-  --accent-ig-text: #4e6072;
-  --accent-page-text: #3e6257;
-  --info-text: #3e6257;
+  --accent-al-text: #1e52bd;
+  --accent-a2-text: #006d65;
+  --accent-ig-text: #524bad;
+  --accent-page-text: #194ebd;
+  --info-text: #194ebd;
 
   /* Hooking into Bootstrap variables for seamless integration */
-  --bs-body-bg-rgb: 248, 248, 246;
+  --bs-body-bg-rgb: 244, 247, 252;
   --bs-body-bg: var(--bg);
   --bs-secondary-color: var(--muted);
   --bs-tertiary-bg: var(--surface-hover);
-  --bs-primary-rgb: 62, 98, 87;
+  --bs-primary-rgb: 25, 78, 189;
   --bs-primary: var(--link-text);
   --bs-link-color-rgb: var(--bs-primary-rgb);
   --bs-link-hover-color-rgb: var(--bs-primary-rgb);
-  --bs-body-color-rgb: 48, 49, 47;
-  --bs-emphasis-color-rgb: 32, 33, 32;
+  --bs-body-color-rgb: 27, 49, 77;
+  --bs-emphasis-color-rgb: 20, 41, 67;
   --bs-body-color: var(--text);
   --bs-emphasis-color: var(--ink);
   --bs-secondary-bg: var(--surface);
   --bs-border-color: var(--border);
 
   /* Layout & Shadows */
-  --radius: 0.5rem;
-  --container-max: 1140px;
+  --radius: 0.75rem;
+  --container-max: 1224px;
   --page-gutter: clamp(1.1rem, 2.4vw, 1.75rem);
   --content-max: 720px;
-  --card-shadow: 0 2px 4px rgba(20, 20, 18, 0.035);
-  --card-shadow-hover: 0 8px 24px rgba(20, 20, 18, 0.08);
+  --card-shadow: 0 3px 10px rgba(21, 47, 88, 0.035);
+  --card-shadow-hover: 0 6px 18px rgba(21, 47, 88, 0.09);
   --card-subtle-bg: rgba(20, 20, 18, 0.02);
 
-  --ink: #202120;
-  --caption: #595b56;
-  --subtle-bg: #f1f1ee;
+  --ink: #142943;
+  --caption: #506681;
+  --subtle-bg: #edf3fc;
   --on-accent: #ffffff;
   --ease: cubic-bezier(0.2, 0.65, 0.28, 1);
   --quick: 130ms;
   --enter: 180ms;
-  --font-display: 'Academic Serif', 'Academic Song', 'Songti SC', 'STSong', 'Source Han Serif SC', 'Noto Serif CJK SC', 'SimSun', Georgia, var(--font-heading);
+  --font-display: var(--font-heading);
+  --font-editorial: 'Academic Serif', 'Academic Song', 'Songti SC', 'STSong', Cambria, Georgia, serif;
   /* Typography tokens */
-  --font-body: 'Academic Chinese Local', 'Academic Chinese Web', 'Charter', 'Bitstream Charter', 'Sitka Text', Cambria, 'Times New Roman', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', serif;
-  --font-heading: 'Academic Chinese Local', 'Academic Chinese Web', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif;
+  --font-body: 'Academic Chinese Local', 'Academic Chinese Web', 'Segoe UI', system-ui, 'Sitka Text', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif;
+  --font-heading: 'Academic Chinese Local', 'Academic Chinese Web', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif;
   --font-mono: 'MapleMono', 'Fira Code', 'Courier New', Courier, monospace;
   --line-height-body: 1.75;
   --line-height-heading: 1.25;
@@ -102,7 +106,7 @@
   --code-bg-dark: #202021;
 
   /* Focus ring color */
-  --focus-ring: 62, 98, 87;
+  --focus-ring: 32, 82, 199;
 }
 
 :lang(zh) {
@@ -116,49 +120,51 @@ body.scheme-a2 {
 }
 
 html[data-bs-theme="dark"] {
-  --ink: #ececea;
-  --caption: #b2b2b3;
-  --subtle-bg: #1e1e1f;
-  --on-accent: #181819;
-  --focus-ring: 173, 199, 186;
-  --info: #adc7ba;
-  --bg: #181819;
-  --surface: #222223;
-  --surface-hover: #2d2d2f;
-  --border: #323233;
-  --border-hover: #444446;
-  --muted: #a4a4a6;
-  --muted-strong: #c0c0bf;
-  --text: #dadad8;
-  --link-text: #adc7ba;
-  --link-hover: #cce0d5;
-  --accent-a2: #d2bda9;
-  --accent-a2-rgb: 210, 189, 169;
+  --ink: #ebf2ff;
+  --caption: #b4c6de;
+  --subtle-bg: #132136;
+  --on-accent: #0d2447;
+  --focus-ring: 176, 205, 255;
+  --info: #b0cdff;
+  --blue: #a9c9ff;
+  --teal: #67d8c6;
+  --bg: #0f1928;
+  --surface: #18263a;
+  --surface-hover: #213756;
+  --border: #344963;
+  --border-hover: #668cba;
+  --muted: #b1c3dc;
+  --muted-strong: #cad8eb;
+  --text: #dce7f8;
+  --link-text: #b0cdff;
+  --link-hover: #d2e3ff;
+  --accent-a2: #67d8c6;
+  --accent-a2-rgb: 103, 216, 198;
 
-  --accent-al: #adc7ba;
-  --accent-al-rgb: 173, 199, 186;
-  --accent-ig: #b6c2cf;
-  --accent-ig-rgb: 182, 194, 207;
-  --accent-page: #adc7ba;
-  --accent-page-rgb: 173, 199, 186;
+  --accent-al: #abcaff;
+  --accent-al-rgb: 171, 202, 255;
+  --accent-ig: #c2bdff;
+  --accent-ig-rgb: 194, 189, 255;
+  --accent-page: #b0cdff;
+  --accent-page-rgb: 176, 205, 255;
   /* Text-only accents: lighter shades for dark surfaces. */
-  --accent-al-text: #adc7ba;
-  --accent-a2-text: #d2bda9;
-  --accent-ig-text: #b6c2cf;
-  --accent-page-text: #adc7ba;
-  --info-text: #adc7ba;
+  --accent-al-text: #abcaff;
+  --accent-a2-text: #67d8c6;
+  --accent-ig-text: #c2bdff;
+  --accent-page-text: #b0cdff;
+  --info-text: #b0cdff;
 
   /* Bootstrap hook updates */
-  --bs-body-bg-rgb: 24, 24, 25;
+  --bs-body-bg-rgb: 15, 25, 40;
   --bs-body-bg: var(--bg);
   --bs-secondary-color: var(--muted);
   --bs-tertiary-bg: var(--surface-hover);
-  --bs-primary-rgb: 173, 199, 186;
+  --bs-primary-rgb: 176, 205, 255;
   --bs-primary: var(--link-text);
   --bs-link-color-rgb: var(--bs-primary-rgb);
   --bs-link-hover-color-rgb: var(--bs-primary-rgb);
-  --bs-body-color-rgb: 218, 218, 216;
-  --bs-emphasis-color-rgb: 236, 236, 234;
+  --bs-body-color-rgb: 220, 231, 248;
+  --bs-emphasis-color-rgb: 235, 242, 255;
   --bs-body-color: var(--text);
   --bs-emphasis-color: var(--ink);
   --bs-secondary-bg: var(--surface);

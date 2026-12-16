@@ -1,0 +1,27 @@
+{% comment %}Match the canonical resource path in both languages. Names and codes stay in the link text.{% endcomment %}
+{% assign path_key = include.path %}
+<span class="resource-symbol" aria-hidden="true">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" focusable="false">
+    {% if path_key contains 'statistics' %}
+      <path d="M3 3v18h18M7 17v-5m5 5V4m5 13V8"/>
+    {% elsif path_key contains 'mechanics' %}
+      <path d="M3 19h18M4 16 20 5v11M6 5h6v6m0-6-8 6"/>
+    {% elsif path_key contains 'further' %}
+      <path d="M19 7V4H5l8 8-8 8h14v-3"/>
+    {% elsif path_key contains 'mathematics' %}
+      <path d="M4 8h16M2.5 11Q3 8 6 8m3 0c0 5-.5 9-3 12m10-12v9q0 4 4 1"/>
+    {% elsif path_key contains 'physics' %}
+      <ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(-42 12 12)"/>
+      <ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(42 12 12)"/>
+      <circle cx="12" cy="12" r="1" fill="currentColor"/>
+    {% elsif path_key contains 'chemistry' %}
+      <path d="M8 3h8m-6 0v6L4 18a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-9V3M7 14q2-1.5 5 0t5 0"/>
+    {% elsif path_key contains 'biology' %}
+      <path d="M6 18C0 6 15 7 20 3c.4 12-5 18-14 15Zm-3 3 12-11"/>
+    {% elsif path_key contains 'economics' %}
+      <path d="M3 4v16h18M6 15l5-6 4 3 6-7m-5 0h5v5"/>
+    {% else %}
+      <rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M9 11h.2m3 0h.2m3 0h.2M9 15h.2m3 0h.2m3 0v3M9 18h.2m3 0h.2"/>
+    {% endif %}
+  </svg>
+</span>

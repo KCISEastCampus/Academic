@@ -1392,3 +1392,19 @@ html[data-bs-theme="dark"] .exam-modal-box {
   outline: 2px solid var(--bs-primary);
   outline-offset: 2px;
 }
+
+@media screen {
+  .exam-timetable-page .timetable-document, .exam-modal-dialog {
+    background-color: var(--surface); border-color: var(--border); border-radius: var(--panel-radius);
+    box-shadow: var(--card-shadow);
+  }
+  .exam-timetable-page .timetable-title { font-weight: 720; color: var(--ink); }
+  .exam-timetable-page .timetable-notice {
+    color: var(--muted-strong); background: var(--surface-hover); border-inline-start-color: var(--link-text);
+    border-radius: var(--radius);
+  }
+  .exam-timetable-page :is(.btn-pdf-download,.view-seg-btn,.cohort-seg-btn,.timetable-select,.timetable-search) { min-height: 2.75rem; border-radius: .7rem; }
+  .exam-timetable-page .btn-pdf-download { background-color: var(--blue); color: var(--on-accent); border: 1px solid transparent; }
+  .exam-timetable-page :is(.view-seg-btn,.cohort-seg-btn)[aria-pressed="true"] { color: var(--link-text); background-color: var(--surface-hover); }
+  .exam-timetable-page .timetable-search, .exam-timetable-page .timetable-select { font-size: 1rem; }
+}

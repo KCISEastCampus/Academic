@@ -344,3 +344,66 @@ body {
 .lesson-nav a i, .lesson-continue a i { transition: translate var(--quick) var(--ease); }
 .lesson-nav a[rel="next"]:hover i, .lesson-continue a:hover .bi-arrow-right { translate: 2px 0; }
 .lesson-nav a[rel="prev"]:hover i { translate: -2px 0; }
+
+@media screen {
+  .lesson-nav { border-color: var(--border); padding-block: .25rem .5rem; }
+  .lesson-nav a { min-height: 2.75rem; color: var(--link-text); font-weight: 580; }
+  #main-container #content-container .course-actions { gap: .6rem; padding: .5rem 0 .9rem; border: 0; }
+  #content-container .course-actions a, #content-container .lesson-continue a {
+    border-radius: var(--radius);
+    min-height: 2.75rem;
+    padding: .65rem 1rem;
+    line-height: 1.5;
+  }
+  #content-container .course-actions a:not(.lesson-start), #content-container .lesson-continue a {
+    color: var(--link-text);
+    background: var(--surface-hover);
+  }
+  #main-container #content-container a.lesson-start {
+    color: var(--on-accent);
+    background: var(--blue);
+    border-color: transparent;
+    border-radius: var(--radius);
+  }
+  #main-container #content-container a.lesson-start:hover { background: var(--link-hover); }
+  #main-container #content-container ol.course-lessons {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: .25rem .8rem !important;
+    border-radius: var(--panel-radius);
+    box-shadow: var(--card-shadow);
+  }
+  #main-container #content-container .course-lessons li {
+    padding: 1rem 2rem 1rem 3.2rem;
+    line-height: 1.6;
+    color: var(--muted-strong);
+  }
+  #main-container #content-container .course-lessons li::before {
+    top: 1rem; left: .24rem;
+    width: 2rem; height: 2rem;
+    display: grid; place-items: center;
+    background: var(--surface-hover);
+    border-radius: .65rem;
+    font-weight: 650;
+    color: var(--link-text);
+  }
+  #main-container #content-container .course-lessons li:last-child { border-bottom: 0; }
+  #main-container #content-container .course-lessons li a { color: var(--ink); font-size: 1.05rem; }
+  #main-container #content-container .course-lessons li:is(:hover,:focus-within) a { color: var(--link-text); }
+  #main-container #content-container .course-lessons li:is(:hover,:focus-within)::before { background: var(--blue); color: var(--on-accent); }
+  .toc-jumps a { min-height: 2.55rem; }
+}
+@media screen and (max-width: 560px) {
+  #content-container .course-actions a { flex: auto; font-size: .87rem; padding: .62rem .7rem; }
+  #content-container .course-actions a.lesson-start { flex-basis: 100%; }
+  #main-container #content-container ol.course-lessons { padding-inline: .65rem !important; }
+  #main-container #content-container .course-lessons li { padding-inline: 2.65rem 1.35rem; }
+  #main-container #content-container .course-lessons li::before { left: 0; width: 1.9rem; height: 1.9rem; }
+  .lesson-nav { gap: .6rem; }
+  .toc-jumps a { min-height: 2.75rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #content-container .course-lessons li::before, #content-container .course-actions a {
+    transition: color var(--quick), background-color var(--quick);
+  }
+}

@@ -7,19 +7,21 @@ subject: a2-physics
 permalink: /alevel/a2-physics/capacitor-charge-and-discharge/
 toc_headings: h2, h3, h4
 study_page: true
+ph03_practice: true
 ---
 
-[A2 Physics](/alevel/a2-physics/) · PH03 · 3.9.1 Capacitor charge and discharge
+{% include ph03_practice.html start=true %}
 
-Explain why current changes during charging and discharging, calculate times, and use graphs to find capacitance in Required Practical 6.
+<details class="ph-start" markdown="1">
+<summary>Before you start · prerequisites and sources</summary>
 
-- **Learning:** start with the [circuit](#the-circuit), then compare [discharging](#discharging) and [charging](#charging).
-- **Homework help:** decide whether the capacitor is charging or discharging and identify the initial and final voltages before substituting.
-- **Revision:** try [practice](#practice), then check your [practical method](#required-practical-6).
+Start with the [circuit](#the-circuit), compare [discharge](#discharging) and [charging](#charging), then use [experimental data](#required-practical-6) to find capacitance. Identify the initial and final voltages before calculating.
 
 **Before you start:** review [Capacitance](/alevel/a2-physics/capacitance/), especially $Q=CV$ and $E_{\text{stored}}=CV^2/2$. Convert resistance and capacitance to SI units. Use natural logarithms, $\ln$, and keep extra digits until the final answer.
 
 Worked examples and Questions 1–5 are self-written. Questions 6–8 are adapted from OxfordAQA PH03 papers, with simplified wording and supplied readings so that the original diagrams are not needed. No official marks are assigned. All diagrams are original and not to scale.
+
+</details>
 
 ## The Circuit
 
@@ -47,6 +49,8 @@ Use a changeover switch to connect the same resistor–capacitor branch either t
 The capacitor has the same plate polarity immediately after the switch moves to discharge. The **conventional current reverses direction** through the resistor: the charged capacitor now drives the current.
 
 In this lesson $I$ denotes current **magnitude**, which is positive in either mode. If one signed direction is used for both modes, the discharge current has the opposite sign to the charging current. State the convention when sketching a current graph.
+
+{% include ph03_practice.html series="2024.06 · 2022.06" topic="Redraw the measuring circuit" first="202406-5.4" label="Q5.4" second="202206-15.1" more="Q15" %}
 
 ## Discharging
 
@@ -85,6 +89,8 @@ $$Q=CV_C=\boxed{180\,\mathrm{\mu C}}.$$
 $$I=\frac{V_C}{R}=\boxed{18\,\mathrm{\mu A}}.$$
 
 **Check:** all three are $e^{-1.5}\approx0.223$ of their initial values. Using $I=Q/t$ here would give an average based on the wrong charge, not the instantaneous current.
+
+{% include ph03_practice.html series="2020.01 · 2026.06" topic="Track the remaining charge" first="202001-24.1" label="Q24" second="202606-13.1" more="Q13" %}
 
 ## Charging
 
@@ -128,6 +134,8 @@ $$I=\frac{V_R}{R}=\boxed{47\,\mathrm{\mu A}}.$$
 
 **Check:** use unrounded values to confirm $V_C+V_R=6.0\,\mathrm V$. The capacitor has reached about 63% of its final voltage, while current has fallen to about 37% of its initial value.
 
+{% include ph03_practice.html series="2024.06 · 2026.06" topic="Sketch and identify the curves" first="202406-5.5" label="Q5.5" second="202606-15.1" more="Q15" %}
+
 ## Time Constant and Time to Halve
 
 The **time constant** is:
@@ -167,6 +175,8 @@ $$\frac{6.0}{8.0}=1-e^{-t/10}.$$
 The remaining fraction is $1-6.0/8.0=0.25$, so the time is again $10\ln4\approx\boxed{14\,\mathrm s}$.
 
 **Check:** both processes reduce the relevant remaining fraction to one quarter. Do not substitute $V_C/V_s$ directly into a discharge equation for a charging question.
+
+{% include ph03_practice.html series="2024.06 · 2026.06" topic="From current to charge" first="202406-5.3" label="Q5.3" second="202606-14.1" more="Q14" %}
 
 ## Reading Graphs
 
@@ -214,6 +224,8 @@ $$Q_0-Q(10)\approx\boxed{510\,\mathrm{\mu C}}.$$
 
 **Check:** the unrounded lost and remaining charges add to $800\,\mathrm{\mu C}$. A shaded area from zero to $10\,\mathrm s$ does not directly give the charge remaining.
 
+{% include ph03_practice.html series="2020.01 · 2026.01" topic="Test an exponential model" first="202001-2.3" label="Q2.3" second="202601-4.4" more="Q4.4" %}
+
 ## Energy During Discharge
 
 Stored energy depends on voltage **squared**. Combining $V_C=V_0e^{-t/RC}$ with $E_{\text{stored}}=CV_C^2/2$ gives:
@@ -237,6 +249,8 @@ $$E_{\text{stored}}=3.2e^{-3}=\boxed{0.16\,\mathrm{mJ}}.$$
 $$E_{\text{lost}}\approx\boxed{3.0\,\mathrm{mJ}}.$$
 
 **Check:** $e^{-3}\approx0.0498$ of the energy remains, even though $e^{-1.5}\approx0.223$ of the voltage remains. Use unrounded values before subtracting energies.
+
+{% include ph03_practice.html series="2021.01 · 2026.01" topic="Energy in two camera flashes" first="202101-6.1" label="Q6.1" second="202601-4.1" more="Q4.1" %}
 
 ## Required Practical 6
 
@@ -359,6 +373,8 @@ $$y=b-\frac{t}{\tau}=\left(b-\frac{3\,\mathrm s}{\tau}\right)-\frac{t'}{\tau}.$$
 Only the time-coordinate change shifts the ideal intercept. The gradient, time constant and capacitance remain unchanged.
 
 </details>
+
+{% include ph03_practice.html series="2025.01 · 2025.06" topic="Find capacitance from readings" first="202501-4.4" label="Q4.4" second="202506-6.3" more="Q6.3" %}
 
 ## Practice
 
@@ -597,6 +613,8 @@ Put the resistor, ammeter and capacitor in series, with the branch connected to 
 Both current magnitudes start at $V_s/R$ and decrease as $e^{-t/RC}$. Therefore the curves coincide. Their negative gradients become less negative, and they approach zero without ending abruptly on the time axis. Current direction reverses on discharge; a signed current graph would show opposite signs.
 
 </details>
+
+{% include ph03_practice.html library=true %}
 
 ## Quick Reference
 

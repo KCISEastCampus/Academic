@@ -129,7 +129,7 @@ A **homologous series** is a family of organic compounds with the following char
 - Each successive member differs by $\mathrm{-CH_2-}$
 - Members have gradually changing physical properties (boiling point, melting point, density)
 
-The general formulae in the table below refer to the indicated **acyclic series** with the stated number of functional groups and multiple bonds. For example, $\mathrm{C_nH_{2n}}$ applies to acyclic monoalkenes, and $\mathrm{C_nH_{2n+1}OH}$ to saturated acyclic monohydric alcohols; these formulae do not cover every molecule containing the same functional group.
+The general formulae in the table below refer to the indicated **acyclic series** with the stated number of functional groups and multiple bonds. For example, $\mathrm{C_{n}H_{2n}}$ applies to acyclic monoalkenes, and $\mathrm{C_{n}H_{2n+1}OH}$ to saturated acyclic monohydric alcohols; these formulae do not cover every molecule containing the same functional group.
 
 ![Diagram of major homologous series in organic chemistry showing series such as alkanes, alkenes, alkynes, alcohols, and carboxylic acids with representative structural formulas and their general formulas (for example alkanes CnH2n+2, alkenes CnH2n, alkynes CnH2n-2, alcohols R-OH, carboxylic acids R-COOH). Subjects are presented as labeled structural diagrams on a white background with English and Chinese labels. Educational, neutral tone.](/assets/img/as-chem/C11-img%20(2).png)
 

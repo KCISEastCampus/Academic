@@ -1,0 +1,51 @@
+/* Only the PH03 graph and practice controls need lesson-specific styling. */
+.ph03-lesson #content-container :is(.ph-intro,.ph-practice,.ph-library) {padding:22px 25px;background:var(--surface);border:1px solid var(--border);border-radius:var(--panel-radius);scroll-margin-block-start:90px;margin:0 0 18px;box-shadow:var(--card-shadow)}
+.ph03-lesson #content-container .ph-intro {display:grid;grid-template-columns:minmax(0,1fr) 31%;align-items:center;gap:14px 22px;margin:2px 0 12px}
+.ph03-lesson .ph-meta {display:block;color:var(--link-text);font:650 13px/1.6 var(--font-heading);letter-spacing:.025em}
+.ph03-lesson :is(.ph-intro,.ph-practice,.ph-library) strong {font:700 21px/1.4 var(--font-heading);display:block;margin-top:5px}
+.ph03-lesson #content-container :is(.ph-intro,.ph-library) p {font:400 16px/1.7 var(--font-heading);color:var(--muted);margin:7px 0 0}
+.ph03-lesson .ph-plot {width:100%;display:block;color:var(--link-text);fill:currentColor;max-width:255px;justify-self:center}
+.ph03-lesson .ph-plot .ph-grid,.ph03-lesson .ph-ref {stroke:var(--muted);stroke-width:1.2;opacity:.45;fill:none}
+.ph03-lesson .ph-plot .ph-graph {stroke:currentColor;stroke-width:3;stroke-linecap:round;fill:none}
+.ph03-lesson .ph-plot .ph-fall {color:var(--teal);fill:currentColor}
+.ph03-lesson .ph-plot path.ph-fall {fill:none}
+.ph03-lesson .ph-ref {stroke-dasharray:4}
+.ph03-lesson .ph-plot text {font:600 13px var(--font-heading)}
+.ph03-lesson .ph-actions {display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}
+.ph03-lesson #content-container :is(.ph-actions,.ph-grid-links) a {display:inline-flex;align-items:center;justify-content:center;padding:9px 16px;gap:7px;min-height:44px;box-sizing:border-box;font:600 14px/1.45 var(--font-heading);text-decoration:none;color:var(--link-text);background:var(--surface-hover);border:1px solid transparent;border-radius:12px}
+.ph03-lesson #content-container .ph-actions a.ph-primary {background:var(--blue);color:var(--on-accent)}
+.ph03-lesson #content-container :is(.ph-actions,.ph-grid-links) a:hover {border-color:currentColor;background:var(--subtle-bg);color:var(--link-text)}
+.ph03-lesson #content-container .ph-start {margin-block:8px 18px}
+.ph03-lesson #content-container .ph-practice {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 20px;margin-block:26px 20px}
+.ph03-lesson .ph-practice strong {font-size:17px}
+.ph03-lesson #content-container .ph-library {margin-block:28px}
+.ph03-lesson #content-container .ph-library details {margin:12px 0 0}
+.ph03-lesson .ph-library summary span {color:var(--link-text);background:var(--surface-hover);padding:.15em .7em;border-radius:9px;margin-left:.5em}
+.ph03-lesson .ph-grid-links {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:8px}
+.ph03-lesson #content-container :is(a,summary):focus-visible {outline:3px solid var(--link-text);outline-offset:3px}
+@media(max-width:900px){
+ .ph03-lesson #content-container :is(.ph-intro,.ph-practice,.ph-library) {padding:16px;border-radius:16px}
+ .ph03-lesson #content-container .ph-intro {gap:12px;grid-template-columns:minmax(0,1fr) 26%}
+}
+@media(max-width:560px){
+ .ph03-lesson #content-container .ph-intro {grid-template-columns:minmax(0,1fr);gap:10px}
+ .ph03-lesson .ph-plot {width:200px}
+ .ph03-lesson .ph-actions {gap:6px}
+ .ph03-lesson #content-container .ph-intro .ph-actions {display:grid;grid-template-columns:1fr 1fr}
+ .ph03-lesson #content-container .ph-intro .ph-actions a:first-child {grid-column:1/-1}
+ .ph03-lesson #content-container .ph-intro .ph-actions a {padding-inline:5px}
+ .ph03-lesson #content-container .ph-actions a {flex:auto;padding-inline:9px;font-size:13px;min-height:44px}
+ .ph03-lesson #content-container .ph-intro p {font-size:15px}
+ .ph03-lesson .ph-overview strong {font-size:20px}
+ .ph03-lesson .ph-meta {font-size:12px}
+ .ph03-lesson #content-container .ph-practice .ph-actions {width:100%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .ph03-lesson :is(.ph-actions,.ph-grid-links) a {transition:transform .15s ease,background-color .15s ease}
+ .ph03-lesson :is(.ph-actions,.ph-grid-links) a:active {transform:scale(.98)}
+ .ph03-lesson .ph-plot .ph-graph {animation:ph-trace .55s cubic-bezier(.2,0,0,1) both;stroke-dasharray:340}
+ @keyframes ph-trace {from{stroke-dashoffset:340}to{stroke-dashoffset:0}}
+}
+@media print{
+ .ph03-lesson #content-container :is(.ph-actions,.ph-practice,.ph-library) {display:none}
+}

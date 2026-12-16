@@ -10,6 +10,7 @@
   <h1 class="fs-2 mb-1">{{ include.title }}</h1>
   {% if include.subtitle %}<p class="text-muted mb-2">{{ include.subtitle }}</p>{% endif %}
 {% endif %}
+  {% if include.home %}{% include directory_plot.html %}{% endif %}
   <button type="button" class="search-wrapper search-launch d-inline-flex align-items-center px-3 py-2"
           data-open-search lang="{{ page.lang | default: 'en' }}" aria-controls="siteSearchDialog" aria-haspopup="dialog" hidden>
     <i class="bi bi-search me-2" aria-hidden="true"></i>

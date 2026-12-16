@@ -3,7 +3,7 @@ layout: none
 ---
 {% assign ui = site.data.ui[page.lang] | default: site.data.ui.en %}
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: 'en' }}"{% if page.search_exclude %} data-pagefind-ignore="all"{% endif %}>
+<html{% if page.ph03_practice %} class="ph03-lesson"{% endif %} lang="{{ page.lang | default: 'en' }}"{% if page.search_exclude %} data-pagefind-ignore="all"{% endif %}>
 
 <head>
   {% include head.html %}
@@ -18,6 +18,7 @@ layout: none
   <script defer src="/assets/js/toc_generator.js?v={{ site.data.frontend_asset_versions['assets/js/toc_generator.js'] }}"></script>
   <script defer src="/assets/js/image_modal.js"></script>
   <script defer src="/assets/js/table_wrapper.js"></script>
+  {% if page.ph03_practice %}<link rel="stylesheet" href="/assets/css/ph03-practice.css?v={{ site.data.frontend_asset_versions['assets/css/ph03-practice.css'] }}">{% endif %}
 </head>
 
 {% if page.tmua_notes %}
