@@ -14,7 +14,7 @@
       {% if recap_url != '' %}<a class="sc-button" data-recap href="{{ recap_url | escape }}">{{ sc.recap }}</a>{% endif %}
       <a class="sc-link" data-details href="{% if include.detail %}#schedule{% else %}{{ hub }}events/{% endif %}">{{ sc.more }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
     </div>
-    <div class="sc-fine" data-info hidden><i class="bi bi-clock" aria-hidden="true"></i> {{ sc.duration }}<span data-first-note>{% if zh %}　·　首轮征题至 12 月 16 日放学前{% else %} · First round by the end of school on 16 Dec{% endif %}</span></div>
+    <div class="sc-fine" data-info hidden><i class="bi bi-clock" aria-hidden="true"></i> {{ sc.duration }}<span data-first-note>{% if zh %}　·　请尽量在 12 月 29 日前提交{% else %} · Please submit by 29 Dec if you can{% endif %}</span></div>
     <p class="sc-fine" data-unavailable hidden>{% if zh %}暂时无法确认征题状态，{% else %}Status unavailable. {% endif %}<a href="{{ survey_url }}">{% if zh %}打开问卷查看{% else %}Check the survey{% endif %}</a></p>
     <noscript><a href="{{ survey_url }}">{% if zh %}查看问卷状态{% else %}Check survey status{% endif %}</a></noscript>
   </div>

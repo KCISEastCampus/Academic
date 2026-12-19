@@ -10,7 +10,7 @@ layout: student_council_base
   </div>
   <aside class="sc-schedule">
     <h2><i class="bi bi-calendar3" aria-hidden="true"></i> {% if zh %}备选场次{% else %}Proposed sessions{% endif %}</h2>
-    <p>{% if zh %}以下为 2026 年 12 月的意向调查。日期和地点以班群通知为准。{% else %}These December 2026 dates are tentative. Check your class group for the confirmed date and venue.{% endif %}</p>
+    <p>{% if zh %}活动安排将在 12 月 29 日进行。具体地点以班群通知为准。{% else %}The session will take place on 29 December. Check your class group for the confirmed venue.{% endif %}</p>
     {% for day in forum.dates %}
       <div class="sc-day" data-until="{{ day.until }}" data-mask="{{ day.mask }}">
         <strong>{{ day[council_lang] }}</strong>
