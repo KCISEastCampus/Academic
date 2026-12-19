@@ -1,11 +1,7 @@
 forum:
   survey: /academic-forum/
-  first_deadline: "2026-12-17T00:00:00+08:00"
+  first_deadline: "2026-12-29T00:00:00+08:00"
   dates:
-    - mask: 3
-      until: "2026-12-22T11:20:00+08:00"
-      zh-CN: "12 月 22 日（周二）"
-      en: "Tue 22 Dec"
     - mask: 12
       until: "2026-12-29T11:20:00+08:00"
       zh-CN: "12 月 29 日（周二）"
