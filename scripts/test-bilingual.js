@@ -3,12 +3,25 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const { indexHtml, checkLink } = require('./link-fragments.cjs');
 const root = path.join(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const math = text => text.match(/\$\$[\s\S]*?\$\$|\$[^$\n]+\$/g) || [];
 const ids = html => [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 const body = html => html.split('id="content-container"')[1].split('<div id="toc"')[0];
 const built = url => read(path.join('_site', decodeURI(url), url.endsWith('/') ? 'index.html' : ''));
+const anchorCache = new Map();
+function checkChapterLinks(source, body) {
+  const exists = url => fs.statSync(path.join(root, '_site', url), { throwIfNoEntry: false })?.isFile();
+  const anchorsFor = url => {
+    if (!anchorCache.has(url)) anchorCache.set(url, indexHtml(read(path.join('_site', url))).anchors);
+    return anchorCache.get(url);
+  };
+  for (const href of indexHtml(body).links) {
+    const result = checkLink(source, href, exists, anchorsFor);
+    assert(!result.broken, source + ': broken link ' + href);
+  }
+}
 
 const chapters = fs.readdirSync(path.join(root, 'alevel/a2-mathematics'))
   .filter(name => name.endsWith('.md') && !['mechanics.md', 'statistics.md'].includes(name))
@@ -51,11 +64,7 @@ for (const name of chapters) {
   }
   assert(/<h2\b[^>]*class="contents-list"[^>]*>目录<\/h2>/.test(zh));
   assert(zh.includes('placeholder="筛选本页标题"'));
-  for (const [, href] of zhBody.matchAll(/href="([/#][^"]*)"/g)) {
-    const [url, fragment] = href.split('#');
-    const target = url ? built(url) : zh;
-    if (fragment) assert(ids(target).includes(decodeURI(fragment)), `${name}: broken link ${href}`);
-  }
+  checkChapterLinks(zhUrl, zhBody);
 }
 
 // Exercise the actual navigation script with and without a fragment.
@@ -97,11 +106,7 @@ for (const subject of subjectIndexes) {
   const enBody = body(en), zhBody = body(zh), zhIds = ids(zhBody);
   for (const id of ids(enBody)) assert(zhIds.includes(id), `${subject}: missing original anchor ${id}`);
   assert.equal(new Set(zhIds).size, zhIds.length, `${subject}: duplicate content IDs`);
-  for (const [, href] of zhBody.matchAll(/href="([/#][^"]*)"/g)) {
-    const [url, fragment] = href.split('#');
-    const target = url ? built(url) : zh;
-    if (fragment) assert(ids(target).includes(decodeURI(fragment)), `${subject}: broken link ${href}`);
-  }
+  checkChapterLinks(zhUrl, zhBody);
   assert(/<h2\b[^>]*class="contents-list"[^>]*>目录<\/h2>/.test(zh), `${subject}: Chinese contents`);
   assert(zh.includes('placeholder="筛选本页标题"'), `${subject}: Chinese search`);
   assert(zh.includes('aria-label="阅读此页英文版"'), `${subject}: Chinese switch label`);

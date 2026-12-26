@@ -43,7 +43,24 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/', uni
   document.documentElement = { lang };
   let timer, failFetch = false, fetches = 0;
   const pending = new Map();
-  const history = { state, pushState(next) { this.state = next; }, replaceState(next) { this.state = next; } };
+  const location = new URL(current, 'https://academic.example/');
+  const entries = [{ state, href: location.href }];
+  let index = 0;
+  function travel(delta) {
+    index += delta;
+    location.href = entries[index].href;
+    window.dispatchEvent(new Event('popstate'));
+  }
+  const history = {
+    get state() { return entries[index].state; },
+    set state(next) { entries[index].state = next; },
+    pushState(next, _, href) {
+      location.href = href;
+      entries.splice(++index, Infinity, { state: next, href: location.href });
+    },
+    replaceState(next) { this.state = next; },
+    back() { travel(-1); }, forward() { travel(1); },
+  };
   const window = Object.assign(new EventTarget(), {
     siteLanguage: {
       text: key => ({ search_count: '%count% results', search_limit: 'First %count% results', no_matches: 'No matches', search_loading: 'Searching', search_error: 'Unavailable' })[key],
@@ -66,7 +83,7 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/', uni
   vm.runInNewContext(source, {
     IntersectionObserver: window.IntersectionObserver,
     document, window, history, performance: { getEntriesByType: () => [{ type: 'back_forward' }] },
-    URL, location: new URL(current, 'https://academic.example/'), console: { error() {} }, setTimeout: fn => { timer = fn; }, clearTimeout() {},
+    URL, location, console: { error() {} }, setTimeout: fn => { timer = fn; }, clearTimeout() {},
     fetch: async () => {
       fetches++;
       return { ok: !failFetch, json: async () => [
@@ -120,7 +137,19 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/', uni
   assert.equal(s.status.textContent, '2 results');
   let opens = 0;
   s.results.children[0].click = () => { opens++; };
-  s.key(s.input, 'Enter', { isComposing: true });
+  for (const modifiers of [{ isComposing: true }, { keyCode: 229 }, {}]) {
+    if (!Object.keys(modifiers).length) s.document.dispatchEvent(new Event('compositionstart'));
+    for (const key of ['Enter', 'ArrowDown', 'ArrowUp', 'Escape']) {
+      assert(!s.key(s.input, key, modifiers).defaultPrevented, key + ' belongs to the IME');
+      assert(s.dialog.open);
+      assert.equal(s.document.activeElement, s.input);
+    }
+    assert(!s.key(s.document, 'k', { ctrlKey: true, ...modifiers }).defaultPrevented);
+  }
+  const cancel = new Event('cancel', { cancelable: true });
+  s.dialog.dispatchEvent(cancel);
+  assert(cancel.defaultPrevented);
+  s.document.dispatchEvent(new Event('compositionend'));
   assert.equal(opens, 0, 'Confirming text in an input method does not navigate');
   assert(s.key(s.input, 'Enter').defaultPrevented);
   assert.equal(opens, 1, 'Enter opens the first visible result');
@@ -281,7 +310,7 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/', uni
   await (await offline.start('电路PH02')).done;
   assert.deepEqual(paths(offline), ['/zh/circuits/']);
 
-  const local = setup({ current: '/lesson/#heat' });
+  const local = setup({ current: '/lesson/#heat', state: { other: 'preserved' } });
   const heading = { tabIndex: -1, hasAttribute: () => false,
     setAttribute(key, value) { this[key] = value; },
     focus() { local.document.activeElement = this; },
@@ -293,6 +322,7 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/', uni
   const repeated = await local.start('heat');
   local.finish('heat', ['Lesson'], ['/lesson/#heat']);
   await repeated.done;
+  local.results.scrollTop = 37;
   const select = Object.assign(new Event('click', { cancelable: true }), { button: 0 });
   Object.defineProperty(select, 'target', { value: local.results.children[0] });
   local.results.dispatchEvent(select);
@@ -300,6 +330,34 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/', uni
   assert.equal(local.document.activeElement, heading);
   assert.equal(heading.position, 'start');
   assert.equal(heading.tabindex, '-1');
+  assert.equal(local.history.state.other, 'preserved');
+  assert.equal(local.history.state.academicSearch, undefined);
+  local.history.back();
+  assert(local.dialog.open);
+  assert.equal(local.input.value, 'heat');
+  const resultRestore = await local.runTimer();
+  local.finish('heat', ['Lesson'], ['/lesson/#heat']);
+  await resultRestore.done;
+  assert.equal(local.document.activeElement, local.results.children[0]);
+  assert.equal(local.results.scrollTop, 37);
+  heading.position = null;
+  local.history.forward();
+  assert(!local.dialog.open);
+  assert.equal(local.document.activeElement, heading);
+  assert.equal(heading.position, 'start');
+  assert.equal(local.history.state.other, 'preserved');
+  // Forward before the result fetch resolves must not refocus a hidden result.
+  local.history.back();
+  const interrupted = await local.runTimer();
+  local.history.forward();
+  local.finish('heat', ['Lesson'], ['/lesson/#heat']);
+  await interrupted.done;
+  assert.equal(local.document.activeElement, heading);
+  assert.equal(local.results.style.display, 'none');
+  local.trigger.dispatchEvent(new Event('click'));
+  local.history.state = { unrelated: true };
+  local.window.dispatchEvent(new Event('popstate'));
+  assert(local.dialog.open, 'Unrelated history entries do not dismiss search');
 
   for (const lang of ['en', 'zh-CN']) {
     const f = setup({ fallback: true, lang });
