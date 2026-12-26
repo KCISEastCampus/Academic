@@ -303,8 +303,17 @@
     }
   }
 
+  // Some IMEs omit isComposing on the key that selects or dismisses a candidate.
+  let composing = false;
+  document.addEventListener('compositionstart', () => { composing = true; }, true);
+  document.addEventListener('compositionend', () => { composing = false; }, true);
+  function imeKey(event) {
+    return composing || event.isComposing || event.keyCode === 229;
+  }
+
   // Links receive real focus so keyboard and assistive-technology users agree.
   searchInput.addEventListener('keydown', function(e) {
+    if (imeKey(e)) return;
     // Search inputs otherwise consume Escape to clear text before the dialog sees it.
     if (e.key === 'Escape' && dialog?.open) {
       e.preventDefault();
@@ -313,7 +322,7 @@
     }
     const items = searchResults.querySelectorAll('a.list-group-item');
     if (!items.length || searchResults.style.display === 'none') return;
-    if (e.key === 'Enter' && !e.isComposing && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
+    if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
       e.preventDefault();
       items[0].click();
     } else if (e.key === 'ArrowDown') {
@@ -325,6 +334,7 @@
     }
   });
   searchResults.addEventListener('keydown', function(e) {
+    if (imeKey(e)) return;
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
     const items = Array.from(searchResults.querySelectorAll('a.list-group-item'));
     const index = items.indexOf(document.activeElement);
@@ -353,9 +363,36 @@
     searchInput.select();
   }
 
+  function sectionTarget(hash) {
+    let id = hash.slice(1);
+    try { id = decodeURIComponent(id); } catch { /* Preserve literal percent signs in IDs. */ }
+    return id ? document.getElementById(id) : document.querySelector('h1');
+  }
+
+  function focusSection(target) {
+    window.toggleTOC?.(false);
+    if (target.tabIndex < 0 && !target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+
+  function showSection(target) {
+    if (dialog.open) {
+      samePageTarget = target;
+      dialog.close();
+    } else if (target) {
+      focusSection(target);
+    }
+  }
+
   function restoreSearch() {
     const saved = history.state?.academicSearch;
-    if (!saved) return;
+    if (!saved) {
+      // Other components also push history entries. Only restore our own destinations.
+      if (history.state?.academicSearchSection === location.href) showSection(sectionTarget(location.hash));
+      return;
+    }
+    samePageTarget = null;
     if (dialog.open && renderedQuery === saved.query) {
       restoreResultPosition(saved);
       return;
@@ -366,6 +403,7 @@
   }
 
   if (dialog) {
+    dialog.addEventListener('cancel', event => { if (composing) event.preventDefault(); });
     window.visualViewport?.addEventListener('resize', fitSearchViewport);
     window.visualViewport?.addEventListener('scroll', fitSearchViewport);
     window.addEventListener('pageshow', event => {
@@ -389,14 +427,13 @@
       if (destination.pathname === location.pathname && destination.search === location.search) {
         // A repeated fragment emits no hashchange. Close the modal and restore
         // the reading position explicitly, keeping Back available for results.
-        let id = destination.hash.slice(1);
-        try { id = decodeURIComponent(id); } catch { /* Preserve literal percent signs in IDs. */ }
-        const target = id ? document.getElementById(id) : document.querySelector('h1');
+        const target = sectionTarget(destination.hash);
         if (!target) return;
         event.preventDefault();
-        history.pushState(null, '', destination.href);
-        samePageTarget = target;
-        dialog.close();
+        const state = { ...history.state, academicSearchSection: destination.href };
+        delete state.academicSearch;
+        history.pushState(state, '', destination.href);
+        showSection(target);
       }
     });
     launchers.forEach(button => {
@@ -424,6 +461,9 @@
     document.getElementById('search-close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
     dialog.addEventListener('close', () => {
+      // A rapid Back can reopen the dialog before the queued close event fires.
+      if (dialog.open) return;
+      composing = false;
       clearTimeout(debounceTimer);
       ++currentSearchId;
       renderedQuery = '';
@@ -438,10 +478,7 @@
       if (samePageTarget) {
         const target = samePageTarget;
         samePageTarget = null;
-        window.toggleTOC?.(false);
-        if (target.tabIndex < 0 && !target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-        target.focus({ preventScroll: true });
-        target.scrollIntoView({ block: 'start', behavior: 'instant' });
+        focusSection(target);
         return;
       }
       // A drawer can close while search is open, making its old focus target inert.
@@ -454,6 +491,7 @@
 
   // Native dialog handles Escape, background isolation and the Tab focus loop.
   document.addEventListener('keydown', function(e) {
+    if (imeKey(e)) return;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       if (dialog && !dialog.open) openSearch(document.activeElement);
