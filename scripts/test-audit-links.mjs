@@ -63,6 +63,16 @@ test('deleted headings and fake attributes fail CI with source and resolved targ
   assert(issues.find(x => x.rel === '/zh/lesson/index.html').broken.includes('#bad%ZZ'));
 });
 
+test('the separate survey landing page does not mask missing paths or anchors', t => {
+  const s = site(t);
+  s.write('index.html', '<a href="https://academic.kcisec.site/academic-forum/?lang=en"></a><a href="/academic-forum/"></a>');
+  s.check(0);
+  s.write('index.html', '<a href="/academic-forum/missing/"></a><a href="/academic-forum/#gone"></a><a href="/academic-forum-old/"></a>');
+  assert.equal(s.check(1).summary.brokenLinkInstances, 3);
+  s.write('academic-forum/index.html', '<h1 id="entry">Demo</h1>');
+  assert.equal(s.check(1).summary.brokenFragmentInstances, 1);
+});
+
 test('generated TOC targets require the generator, a real heading and the matching index', t => {
   const s = site(t);
   s.write('assets/js/toc_generator.js', '');

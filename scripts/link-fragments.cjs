@@ -79,6 +79,9 @@ function checkLink(source, href, exists, anchorsFor) {
   if (!path.posix.extname(file) && !file.endsWith('/')) candidates.push(file + '.html');
   candidates.push(path.posix.join(file, 'index.html'));
   const target = candidates.find(exists);
+  // The survey landing page is served separately from Jekyll. This exception
+  // covers only its entry URL, never child pages or links with a fragment.
+  if (!target && url.pathname === '/academic-forum/' && !url.hash) return {};
   if (!target) return { broken: true };
   // A media/PDF fragment is not an HTML ID. Text fragments may follow an ID.
   const raw = url.hash.slice(1).split(':~:')[0];
