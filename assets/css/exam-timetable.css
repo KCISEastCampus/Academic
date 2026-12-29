@@ -442,6 +442,26 @@ html[data-bs-theme="dark"] .view-seg-btn.active {
   min-width: 0;
 }
 
+.exam-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem 1rem;
+  margin-top: .2rem;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.exam-times.unlisted {
+  font-weight: 400;
+  color: var(--tt-muted);
+}
+
+.exam-times b {
+  color: var(--tt-ink);
+  font-weight: 700;
+}
+
 .exam-subject-line {
   font-size: 0.92rem;
   line-height: 1.35;
@@ -606,6 +626,11 @@ html[data-bs-theme="dark"] .view-seg-btn.active {
   margin: 0;
 }
 
+.upcoming-sittings {
+  margin-top: .55rem;
+  font-size: .86rem;
+}
+
 .upcoming-teacher-hint {
   font-size: 0.82rem;
   color: var(--tt-muted);
@@ -646,6 +671,10 @@ html[data-bs-theme="dark"] .view-seg-btn.active {
 
 .upcoming-date-highlight {
   text-align: right;
+}
+
+.upcoming-links {
+  align-items: flex-end;
 }
 
 .upcoming-date-large {
@@ -716,7 +745,7 @@ html[data-bs-theme="dark"] .view-seg-btn.active {
 
   .ledger-row {
     grid-template-columns: auto auto 1fr;
-    row-gap: 0.4rem;
+    gap: 0.4rem;
     padding: 0.75rem 0.85rem;
   }
 
@@ -729,6 +758,7 @@ html[data-bs-theme="dark"] .view-seg-btn.active {
   }
 
   .ledger-col-duration {
+    grid-row: 1;
     grid-column: 3;
     justify-content: flex-end;
   }
@@ -809,6 +839,23 @@ html[data-bs-theme="dark"] .view-seg-btn.active {
     flex: 1;
     justify-content: center;
   }
+}
+
+@media (max-width: 430px) {
+  .upcoming-right-action {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .upcoming-links {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 350px) {
+  .ledger-row { padding-inline: .5rem; }
+  .ledger-row .duration-pill { padding-inline: .35rem; }
+  .ledger-row .duration-pill i { display: none; }
 }
 
 /* ==========================================================================
@@ -1012,11 +1059,18 @@ html[data-bs-theme="dark"] .cal-day-count {
 }
 
 .cal-chip-title {
+  font-size: .8rem;
+  line-height: 1.4;
   font-weight: 500;
   color: var(--tt-ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.cal-exam-chip .exam-times {
+  font-size: .76rem;
+  gap: .05rem .6rem;
 }
 
 /* Mobile Calendar View (< 768px) */
@@ -1310,9 +1364,22 @@ html[data-bs-theme="dark"] .exam-modal-box {
 
 .exam-modal-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 1.25rem;
+}
+
+.exam-modal-times {
+  grid-column: 1 / -1;
+}
+
+.exam-modal-times .exam-times {
+  font-size: 1rem;
+}
+
+#modalTimeConflict {
+  margin-top: .4rem;
+  color: var(--tt-ink);
 }
 
 .exam-modal-item {

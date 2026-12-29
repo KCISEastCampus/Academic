@@ -1,14 +1,17 @@
 # OxfordAQA Exam Timetable Data
-# Automatically generated for KCIS East Campus
+# Dates and standard durations: OxfordAQA board timetable (PDF below).
 # Series: January 2027 (1X27)
-# Notice: Exact exam start times will be sent by your Homeroom Teacher.
+# KCIS East Campus times (Beijing): Exam Schedule_Jan 2027.pdf. Merge identical
+# sittings across rooms. An empty list means the paper has no school entry.
+# The school sheet prints 2026/1/13 for PH02 and CH04. Wednesday 13 January
+# is in 2027, as confirmed by the series title and the board timetable.
 
 series_info:
   id: "january_2027"
   title: "OxfordAQA January 2027 Series"
   board: "OxfordAQA International AS & A-Level"
   pdf_link: "/assets/pdf/exam-timetable-1X27.pdf"
-  notice: "Exact exam start times will be sent by your Homeroom Teacher."
+  waiting_time: "13:40–14:10"
 
 subjects:
   - id: "mathematics"
@@ -51,6 +54,9 @@ exams:
     date_formatted: "05 January 2027"
     day: "Tuesday"
     duration: "1h 30m"
+    school_sessions:
+      - { start: "14:30", end: "16:00" }
+      - { start: "16:20", end: "17:50" }
   - id: "ma01-2027-01-05"
     code: "MA01"
     subject: "Mathematics"
@@ -62,6 +68,8 @@ exams:
     date_formatted: "05 January 2027"
     day: "Tuesday"
     duration: "1h 30m"
+    school_sessions:
+      - { start: "14:30", end: "16:00" }
   - id: "bl03-2027-01-05"
     code: "BL03"
     subject: "Biology"
@@ -73,6 +81,11 @@ exams:
     date_formatted: "05 January 2027"
     day: "Tuesday"
     duration: "1h 30m"
+    school_sessions:
+      - { start: "14:30", end: "16:00" }
+      - { start: "16:20", end: "17:50" }
+      - { start: "17:20", end: "18:50" }
+      - { start: "18:10", end: "19:40" }
   - id: "fm03-2027-01-05"
     code: "FM03"
     subject: "Further Mathematics"
@@ -84,6 +97,8 @@ exams:
     date_formatted: "05 January 2027"
     day: "Tuesday"
     duration: "2h 30m"
+    school_sessions:
+      - { start: "14:30", end: "17:00" }
   - id: "ec01-2027-01-06"
     code: "EC01"
     subject: "Economics"
@@ -95,6 +110,10 @@ exams:
     date_formatted: "06 January 2027"
     day: "Wednesday"
     duration: "1h 45m"
+    school_sessions:
+      - { start: "14:30", end: "16:15" }
+      # The source gives a 90-minute range for a 105-minute paper.
+      - { start: "19:10", end: "20:40", verify: true }
   - id: "fm01-2027-01-06"
     code: "FM01"
     subject: "Further Mathematics"
@@ -106,6 +125,10 @@ exams:
     date_formatted: "06 January 2027"
     day: "Wednesday"
     duration: "1h 30m"
+    school_sessions:
+      - { start: "14:30", end: "16:00" }
+      - { start: "16:35", end: "18:05" }
+      - { start: "17:20", end: "18:50" }
   - id: "ma03-2027-01-06"
     code: "MA03"
     subject: "Mathematics"
@@ -117,6 +140,8 @@ exams:
     date_formatted: "06 January 2027"
     day: "Wednesday"
     duration: "2h 30m"
+    school_sessions:
+      - { start: "14:30", end: "17:00" }
   - id: "ec02-2027-01-07"
     code: "EC02"
     subject: "Economics"
@@ -128,6 +153,9 @@ exams:
     date_formatted: "07 January 2027"
     day: "Thursday"
     duration: "1h 45m"
+    school_sessions:
+      - { start: "14:30", end: "16:15" }
+      - { start: "16:20", end: "18:05" }
   - id: "ma02-2027-01-07"
     code: "MA02"
     subject: "Mathematics"
@@ -139,6 +167,8 @@ exams:
     date_formatted: "07 January 2027"
     day: "Thursday"
     duration: "1h 30m"
+    school_sessions:
+      - { start: "14:30", end: "16:00" }
   - id: "bl04-2027-01-07"
     code: "BL04"
     subject: "Biology"
@@ -150,6 +180,7 @@ exams:
     date_formatted: "07 January 2027"
     day: "Thursday"
     duration: "1h 30m"
+    school_sessions: []
   - id: "bu03-2027-01-07"
     code: "BU03"
     subject: "Business"
@@ -161,6 +192,9 @@ exams:
     date_formatted: "07 January 2027"
     day: "Thursday"
     duration: "1h 45m"
+    school_sessions:
+      - { start: "14:30", end: "16:15" }
+      - { start: "18:25", end: "20:10" }
   - id: "ps03-2027-01-07"
     code: "PS03"
     subject: "Psychology"
@@ -172,6 +206,9 @@ exams:
     date_formatted: "07 January 2027"
     day: "Thursday"
     duration: "1h 30m"
+    school_sessions:
+      - { start: "14:30", end: "16:00" }
+      - { start: "16:20", end: "17:50" }
   - id: "bl02-2027-01-08"
     code: "BL02"
     subject: "Biology"
@@ -183,6 +220,8 @@ exams:
     date_formatted: "08 January 2027"
     day: "Friday"
     duration: "1h 30m"
+    school_sessions:
+      - { start: "14:30", end: "16:00" }
   - id: "bu01-2027-01-08"
     code: "BU01"
     subject: "Business"
@@ -194,6 +233,7 @@ exams:
     date_formatted: "08 January 2027"
     day: "Friday"
     duration: "1h 30m"
+    school_sessions: []
   - id: "ec03-2027-01-08"
     code: "EC03"
     subject: "Economics"
@@ -205,6 +245,8 @@ exams:
     date_formatted: "08 January 2027"
     day: "Friday"
     duration: "2h"
+    school_sessions:
+      - { start: "14:30", end: "16:30" }
   - id: "ac01-2027-01-11"
     code: "AC01"
     subject: "Accounting"
@@ -216,6 +258,8 @@ exams:
     date_formatted: "11 January 2027"
     day: "Monday"
     duration: "2h"
+    school_sessions:
+      - { start: "14:30", end: "16:30" }
   - id: "ph01-2027-01-11"
     code: "PH01"
     subject: "Physics"
@@ -227,6 +271,10 @@ exams:
     date_formatted: "11 January 2027"
     day: "Monday"
     duration: "2h"
+    school_sessions:
+      - { start: "14:30", end: "16:30" }
+      - { start: "16:20", end: "18:20" }
+      - { start: "16:50", end: "18:50" }
   - id: "ps01-2027-01-11"
     code: "PS01"
     subject: "Psychology"
@@ -238,6 +286,8 @@ exams:
     date_formatted: "11 January 2027"
     day: "Monday"
     duration: "1h 30m"
+    school_sessions:
+      - { start: "14:30", end: "16:00" }
   - id: "ch03-2027-01-11"
     code: "CH03"
     subject: "Chemistry"
@@ -249,6 +299,8 @@ exams:
     date_formatted: "11 January 2027"
     day: "Monday"
     duration: "1h 30m"
+    school_sessions:
+      - { start: "14:30", end: "16:00" }
   - id: "ec04-2027-01-11"
     code: "EC04"
     subject: "Economics"
@@ -260,6 +312,7 @@ exams:
     date_formatted: "11 January 2027"
     day: "Monday"
     duration: "2h"
+    school_sessions: []
   - id: "fm04-2027-01-11"
     code: "FM04"
     subject: "Further Mathematics"
@@ -271,6 +324,9 @@ exams:
     date_formatted: "11 January 2027"
     day: "Monday"
     duration: "1h 30m"
+    school_sessions:
+      - { start: "14:30", end: "16:00" }
+      - { start: "18:40", end: "20:10" }
   - id: "ch01-2027-01-12"
     code: "CH01"
     subject: "Chemistry"
@@ -282,6 +338,8 @@ exams:
     date_formatted: "12 January 2027"
     day: "Tuesday"
     duration: "1h 30m"
+    school_sessions:
+      - { start: "14:30", end: "16:00" }
   - id: "ph03-2027-01-12"
     code: "PH03"
     subject: "Physics"
@@ -293,6 +351,9 @@ exams:
     date_formatted: "12 January 2027"
     day: "Tuesday"
     duration: "2h"
+    school_sessions:
+      - { start: "14:30", end: "16:30" }
+      - { start: "16:20", end: "18:20" }
   - id: "bu02-2027-01-13"
     code: "BU02"
     subject: "Business"
@@ -304,6 +365,7 @@ exams:
     date_formatted: "13 January 2027"
     day: "Wednesday"
     duration: "1h 30m"
+    school_sessions: []
   - id: "ch02-2027-01-14"
     code: "CH02"
     subject: "Chemistry"
@@ -315,6 +377,8 @@ exams:
     date_formatted: "14 January 2027"
     day: "Thursday"
     duration: "1h 30m"
+    school_sessions:
+      - { start: "14:30", end: "16:00" }
   - id: "ph02-2027-01-13"
     code: "PH02"
     subject: "Physics"
@@ -326,6 +390,9 @@ exams:
     date_formatted: "13 January 2027"
     day: "Wednesday"
     duration: "2h"
+    school_sessions:
+      - { start: "14:30", end: "16:30" }
+      - { start: "16:20", end: "18:20" }
   - id: "ac03-2027-01-13"
     code: "AC03"
     subject: "Accounting"
@@ -337,6 +404,7 @@ exams:
     date_formatted: "13 January 2027"
     day: "Wednesday"
     duration: "2h 15m"
+    school_sessions: []
   - id: "ch04-2027-01-13"
     code: "CH04"
     subject: "Chemistry"
@@ -348,6 +416,8 @@ exams:
     date_formatted: "13 January 2027"
     day: "Wednesday"
     duration: "1h 30m"
+    school_sessions:
+      - { start: "14:30", end: "16:00" }
   - id: "fm02-2027-01-14"
     code: "FM02"
     subject: "Further Mathematics"
@@ -359,6 +429,10 @@ exams:
     date_formatted: "14 January 2027"
     day: "Thursday"
     duration: "1h 30m"
+    school_sessions:
+      - { start: "14:30", end: "16:00" }
+      - { start: "16:20", end: "17:50" }
+      - { start: "16:50", end: "18:20" }
   - id: "ps02-2027-01-14"
     code: "PS02"
     subject: "Psychology"
@@ -370,6 +444,8 @@ exams:
     date_formatted: "14 January 2027"
     day: "Thursday"
     duration: "1h 30m"
+    school_sessions:
+      - { start: "14:30", end: "16:00" }
   - id: "ma04-2027-01-14"
     code: "MA04"
     subject: "Mathematics"
@@ -381,6 +457,10 @@ exams:
     date_formatted: "14 January 2027"
     day: "Thursday"
     duration: "1h 30m"
+    school_sessions:
+      - { start: "14:30", end: "16:00" }
+      - { start: "16:20", end: "17:50" }
+      - { start: "18:40", end: "20:10" }
   - id: "ph04-2027-01-14"
     code: "PH04"
     subject: "Physics"
@@ -392,6 +472,8 @@ exams:
     date_formatted: "14 January 2027"
     day: "Thursday"
     duration: "2h"
+    school_sessions:
+      - { start: "14:30", end: "16:30" }
   - id: "ch05-2027-01-15"
     code: "CH05"
     subject: "Chemistry"
@@ -403,6 +485,8 @@ exams:
     date_formatted: "15 January 2027"
     day: "Friday"
     duration: "1h 25m"
+    school_sessions:
+      - { start: "14:30", end: "15:55" }
   - id: "fm05-2027-01-15"
     code: "FM05"
     subject: "Further Mathematics"
@@ -414,6 +498,8 @@ exams:
     date_formatted: "15 January 2027"
     day: "Friday"
     duration: "1h 30m"
+    school_sessions:
+      - { start: "14:30", end: "16:00" }
   - id: "ps04-2027-01-15"
     code: "PS04"
     subject: "Psychology"
@@ -425,6 +511,7 @@ exams:
     date_formatted: "15 January 2027"
     day: "Friday"
     duration: "1h 30m"
+    school_sessions: []
   - id: "ac02-2027-01-18"
     code: "AC02"
     subject: "Accounting"
@@ -436,6 +523,7 @@ exams:
     date_formatted: "18 January 2027"
     day: "Monday"
     duration: "2h"
+    school_sessions: []
   - id: "bl05-2027-01-18"
     code: "BL05"
     subject: "Biology"
@@ -447,6 +535,8 @@ exams:
     date_formatted: "18 January 2027"
     day: "Monday"
     duration: "1h 30m"
+    school_sessions:
+      - { start: "14:30", end: "16:00" }
   - id: "ma05-2027-01-18"
     code: "MA05"
     subject: "Mathematics"
@@ -458,6 +548,8 @@ exams:
     date_formatted: "18 January 2027"
     day: "Monday"
     duration: "1h 30m"
+    school_sessions:
+      - { start: "14:30", end: "16:00" }
   - id: "ac04-2027-01-19"
     code: "AC04"
     subject: "Accounting"
@@ -469,6 +561,7 @@ exams:
     date_formatted: "19 January 2027"
     day: "Tuesday"
     duration: "2h 15m"
+    school_sessions: []
   - id: "bu04-2027-01-19"
     code: "BU04"
     subject: "Business"
@@ -480,6 +573,8 @@ exams:
     date_formatted: "19 January 2027"
     day: "Tuesday"
     duration: "1h 45m"
+    school_sessions:
+      - { start: "14:30", end: "16:15" }
   - id: "ph05-2027-01-19"
     code: "PH05"
     subject: "Physics"
@@ -491,3 +586,5 @@ exams:
     date_formatted: "19 January 2027"
     day: "Tuesday"
     duration: "2h"
+    school_sessions:
+      - { start: "14:30", end: "16:30" }

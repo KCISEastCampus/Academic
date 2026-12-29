@@ -8,7 +8,7 @@
  * - View Switcher: Calendar vs List
  * - Dynamic Filtering: Cohort (AS/A2), Subject, and Search keywords
  * - Responsive Mobile Day Inspector (Date dots + Daily Agenda)
- * - Full Exam Paper Details Modal with homeroom teacher note and PDF link
+ * - Paper details with school sittings and the OxfordAQA dates PDF
  */
 
 (function () {
@@ -66,6 +66,8 @@
   var modalExamTitle = document.getElementById('modalExamTitle');
   var modalExamDate = document.getElementById('modalExamDate');
   var modalExamDay = document.getElementById('modalExamDay');
+  var modalExamTimes = document.getElementById('modalExamTimes');
+  var modalTimeConflict = document.getElementById('modalTimeConflict');
   var modalExamDuration = document.getElementById('modalExamDuration');
   var modalExamGrade = document.getElementById('modalExamGrade');
   var studyLink = document.getElementById('modalStudyLink');
@@ -116,6 +118,19 @@
       .replace(/'/g, '&#039;');
   }
 
+  // Keep each range together when cards wrap. Times are local to the campus.
+  function renderSittings(exam) {
+    if (!exam.school_sessions.length) {
+      return '<span class="exam-times unlisted">' + escapeHtml(ui.unlisted) + '</span>';
+    }
+    var times = exam.school_sessions.map(function (sitting) {
+      var range = escapeHtml(sitting.start + '–' + sitting.end);
+      var flag = sitting.verify ? ' <b>' + escapeHtml(ui.verify_time) + '</b>' : '';
+      return '<span><span class="text-nowrap">' + range + '</span>' + flag + '</span>';
+    });
+    return '<span class="exam-times">' + times.join(' ') + '</span>';
+  }
+
   // Find exam by ID or code
   function findExamById(id) {
     return exams.find(function (e) {
@@ -144,6 +159,8 @@
     var examDate = new Date(exam.date + 'T12:00:00');
     if (modalExamDate) modalExamDate.textContent = new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'long', year: 'numeric' }).format(examDate);
     if (modalExamDay) modalExamDay.textContent = new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(examDate);
+    if (modalExamTimes) modalExamTimes.innerHTML = renderSittings(exam);
+    if (modalTimeConflict) modalTimeConflict.hidden = !exam.school_sessions.some(function (sitting) { return sitting.verify; });
     if (modalExamDuration) modalExamDuration.textContent = exam.duration;
     if (modalExamGrade) modalExamGrade.textContent = isA2 ? ui.a2_grade : ui.as_grade;
 
@@ -242,6 +259,7 @@
             '<span class="exam-paper">' + escapeHtml(exam.paper) + '</span>',
           '</div>',
           '<div class="exam-title-line">' + escapeHtml(exam.title) + '</div>',
+          renderSittings(exam),
         '</div>',
         '<div class="ledger-col-duration" role="cell">',
           '<span class="duration-pill"><i class="bi bi-clock" aria-hidden="true"></i> ' + escapeHtml(exam.duration) + '</span>',
@@ -406,6 +424,7 @@
               '<span class="cal-chip-duration">' + escapeHtml(ex.duration) + '</span>',
             '</div>',
             '<div class="cal-chip-title">' + escapeHtml(ex.subject + ' · ' + ex.paper) + '</div>',
+            renderSittings(ex),
           '</button>'
         ].join('');
       }).join('');
@@ -507,6 +526,7 @@
               '<div>',
                 '<strong class="d-block" style="font-size: 0.88rem;">' + escapeHtml(ex.subject + ' · ' + ex.code) + '</strong>',
                 '<small class="text-muted">' + escapeHtml(ex.paper) + '</small>',
+                renderSittings(ex),
               '</div>',
             '</div>',
             '<span class="duration-pill"><i class="bi bi-clock" aria-hidden="true"></i> ' + escapeHtml(ex.duration) + '</span>',

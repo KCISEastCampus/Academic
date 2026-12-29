@@ -112,14 +112,14 @@ en:
   grade_boundaries_description: Check boundaries and compare across years
   upcoming_exam: Upcoming Exam
   exam_session: January 2027
-  next_examination: Next Scheduled Examination
-  exam_start_notice: Exact exam start times will be sent by your Homeroom Teacher.
+  next_examination: First paper of the series
+  exam_start_notice: Check your school notice for your assigned sitting and arrival time.
   duration: 'Duration:'
   scheduled_papers: Scheduled Papers
   oxfordaqa_subjects: OxfordAQA Subjects
   official_session: Official Session
   full_timetable: View Full Timetable
-  official_pdf: Official PDF
+  official_pdf: OxfordAQA PDF
   sc_back: "Back to Student Council"
   sc_logo: "A-level Student Council logo"
   sc_latest: "Latest News"
@@ -276,14 +276,14 @@ zh-CN:
   grade_boundaries_description: 查看各年份分数线并进行比较
   upcoming_exam: 近期考试
   exam_session: 2027 年 1 月
-  next_examination: 下一场考试
-  exam_start_notice: 具体考试开始时间将由班主任通知。
+  next_examination: 首日试卷
+  exam_start_notice: 个人场次和到场时间以学校通知为准。
   duration: 考试时长：
-  scheduled_papers: 场考试
+  scheduled_papers: 份试卷
   oxfordaqa_subjects: 门 OxfordAQA 学科
   official_session: 官方考试季
   full_timetable: 查看完整考试时间表
-  official_pdf: 官方 PDF
+  official_pdf: OxfordAQA PDF
   sc_back: "返回学生会"
   sc_logo: "A-level 学生会标识"
   sc_latest: "最新动态"

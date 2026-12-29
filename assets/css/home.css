@@ -232,7 +232,8 @@
 }
 .revision-units a:is(:hover,:focus-visible) { background: var(--surface-hover); }
 .revision-units strong { color: var(--stage); font-size: .92rem; }
-.revision-units small, .revision-units time { color: var(--muted); font-size: .84rem; display: block; }
+.revision-units small, .revision-units time, .revision-units .exam-times { color: var(--muted); font-size: .84rem; display: block; }
+.revision-units .exam-times { display: flex; flex-wrap: wrap; column-gap: .75rem; font-variant-numeric: tabular-nums; }
 .revision-units time { font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) {
   .study-actions { column-gap: 1rem; }

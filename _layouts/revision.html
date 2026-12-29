@@ -24,6 +24,7 @@ layout: none
       <span class="study-kicker">OxfordAQA <span>·</span> {{ ui.exam_session }}</span>
       <h1>{{ ui.revision_title }}</h1>
       <p>{{ ui.revision_intro }}</p>
+      <p>{{ site.data.timetable_ui[page.lang].notice_title }} · {{ ui.exam_start_notice }}</p>
       <nav class="study-actions" aria-label="{{ ui.jump_to }}">
         {% for stage in stages %}<a href="#stage-{{ stage }}">{{ stage }} ↓</a>{% endfor %}
         <a href="#study-questions-heading">{{ ui.self_check }} ↓</a>
@@ -42,6 +43,7 @@ layout: none
               <strong>{{ exam.code }}</strong>
               <span><span lang="{{ unit.lang }}">{{ unit.title | escape }}{% if unit.lang != page.lang %} · English{% endif %}</span>
                 {% if unit.scope %}<small>{{ unit.scope | escape }}</small>{% endif %}
+                {% include exam_times.html exam=exam %}
               </span>
               <time datetime="{{ exam.date }}">{% if page.lang == 'zh-CN' %}{{ exam.date | date: '%-m月%-d日' }}{% else %}{{ exam.date | date: '%-d %b' }}{% endif %}</time>
             </a>

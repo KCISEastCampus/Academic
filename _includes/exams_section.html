@@ -33,6 +33,10 @@
           <code class="unit-code">{{ next_exam.code }}</code>
         </div>
 
+        <div class="upcoming-sittings">
+          {{ site.data.timetable_ui[page.lang].school_times }}
+          {% include exam_times.html exam=next_exam %}
+        </div>
         <p class="upcoming-teacher-hint" data-ui="exam_start_notice">{{ ui.exam_start_notice }}</p>
 
         <div class="upcoming-meta-pills">
@@ -58,8 +62,8 @@
           <span class="upcoming-date-sub"><span{% unless page.lang == 'zh-CN' %} lang="en"{% endunless %}>{% if page.lang == 'zh-CN' %}{% assign weekday = next_exam.date | date: '%w' | plus: 0 %}{% assign weekdays = '星期日,星期一,星期二,星期三,星期四,星期五,星期六' | split: ',' %}{{ weekdays[weekday] }}{% else %}{{ next_exam.day }}{% endif %}</span> · <span data-ui="official_session">{{ ui.official_session }}</span></span>
         </div>
 
-        <div class="d-flex flex-column gap-2 align-items-end">
-          <a href="/timetable/" class="upcoming-cta-btn">
+        <div class="upcoming-links d-flex flex-column gap-2">
+          <a href="{{ locale_root }}timetable/" class="upcoming-cta-btn">
             <span data-ui="full_timetable">{{ ui.full_timetable }}</span>
             <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </a>

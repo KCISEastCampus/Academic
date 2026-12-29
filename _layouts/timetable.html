@@ -44,12 +44,15 @@ layout: none
         </div>
       </header>
 
-      <!-- Homeroom Teacher Notice Banner -->
+      <!-- The waiting period is separate from each paper's sittings. -->
       <aside class="timetable-notice" role="note" aria-label="{{ t.notice_label }}">
         <i class="bi bi-info-circle timetable-notice-icon" aria-hidden="true"></i>
         <div class="timetable-notice-body">
-          <strong>{{ t.notice_title }}</strong>
-          {{ t.notice }} {{ t.notice_detail }}
+          <strong class="d-flex flex-wrap column-gap-3">
+            <span>{{ t.notice_title }}</span>
+            <span class="text-nowrap">{{ t.waiting }} {{ site.data.exam_timetable.series_info.waiting_time }}</span>
+          </strong>
+          <div>{{ t.notice }}</div>
         </div>
       </aside>
 
@@ -172,6 +175,11 @@ layout: none
           <p class="exam-modal-title" id="modalExamTitle">Full Paper Specification</p>
 
           <div class="exam-modal-grid">
+            <div class="exam-modal-item exam-modal-times">
+              <span class="modal-item-label">{{ t.school_times }}</span>
+              <div id="modalExamTimes"></div>
+              <small id="modalTimeConflict" hidden>{{ t.time_conflict }}</small>
+            </div>
             <div class="exam-modal-item">
               <span class="modal-item-label"><i class="bi bi-calendar3" aria-hidden="true"></i> {{ t.date }}</span>
               <strong class="modal-item-val" id="modalExamDate">Date</strong>

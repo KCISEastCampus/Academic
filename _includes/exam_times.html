@@ -1,0 +1,8 @@
+{% assign time_labels = site.data.timetable_ui[page.lang] | default: site.data.timetable_ui.en %}
+<span class="exam-times">
+  {% for sitting in include.exam.school_sessions %}
+    <span><span class="text-nowrap">{{ sitting.start }}–{{ sitting.end }}</span>{% if sitting.verify %} <b>{{ time_labels.verify_time }}</b>{% endif %}</span>
+  {% else %}
+    {{ time_labels.unlisted }}
+  {% endfor %}
+</span>
