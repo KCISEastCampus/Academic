@@ -106,7 +106,8 @@ for (const slug of slugs) {
     assert(!math(html).some(formula => /[\u2018\u2019]/.test(formula)), `${slug}: derivative smart quotes`);
   }
   for (const [, href] of body(zhHtml).matchAll(/href="([/#][^"]*)"/g)) {
-    const [url, fragment] = href.split('#');
+    const [pathAndQuery, fragment] = href.split('#');
+    const [url] = pathAndQuery.split('?');
     const target = url ? built(url) : zhHtml;
     if (fragment && !/\.pdf$/i.test(url))
       assert(ids(target).includes(decodeURI(fragment)), `${slug}: broken anchor ${href}`);

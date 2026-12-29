@@ -6,11 +6,15 @@ en:
   contributors: Contributors
   study_methods: Study methods
   study_methods_description: Original text by 余道宽
-  question_finder: Questions & papers
-  question_finder_description: Find questions and build papers
-  exam_topic_questions: Find questions and build a paper
-  exam_topic_scope: Results include whole questions that may span other chapters.
-  exam_topic_drafts: Opening this link changes filters and keeps your existing paper draft.
+  question_finder: PaperPick
+  question_finder_description: Find past questions and build papers on PaperPick
+  exam_topic_questions: Practise on PaperPick
+  exam_topic_short: Past questions
+  exam_topic_title: Test yourself with past questions
+  exam_topic_count: PaperPick lists COUNT matching questions.
+  exam_topic_shared_count: PaperPick lists COUNT matching questions across chapter CHAPTER.
+  exam_topic_scope: These are whole questions and may cover other chapters. Availability depends on your account.
+  exam_topic_drafts: Opening the link keeps your existing paper draft.
   main_navigation: Main navigation
   footer_navigation: Footer navigation
   privacy: Privacy
@@ -48,10 +52,14 @@ en:
   copy_clipboard: Copy to clipboard
   guide_contents: Contents for this page
   home_logo: Homepage
-  search_topics: Search topics or unit codes…
+  search_topics: Search questions, topics or unit codes…
   search: Search
   close_search: Close search
-  search_language: Search in English or Chinese by topic or unit code.
+  search_language: Try a question, a topic or a unit code in English or Chinese.
+  search_unit_notes: View unit notes
+  search_lesson: Read the lesson
+  search_practice: Past questions
+  search_external: Opens in a new tab
   search_loading: Searching…
   search_limit: 'Showing the first %count% results. Use the arrow keys or Tab to browse.'
   search_count: 'Results: %count%. Use the arrow keys or Tab to browse.'
@@ -59,8 +67,33 @@ en:
   browse_courses: Browse courses
   school_logo: KangChiao International School East Campus Logo
   jump_to: Jump to
-  homepage_title: Study resources
-  homepage_subtitle: A-level and IGCSE lessons in English and Chinese
+  homepage_title: Where are you stuck?
+  homepage_subtitle: Free bilingual lessons and practice from KCISEC students.
+  study_actions: Study options
+  directory: Courses
+  revise: Revise by unit
+  papers: Past papers
+  study_questions: Questions to explore
+  question_library: Common questions
+  all_questions: All questions
+  question_intro: Choose a question to read the explanation, or try the task first. Open hints and solutions when you need them.
+  missing_question: Still stuck?
+  suggest_question: Suggest a question or correction
+  question_help: Include the unit or topic, what you tried and the step that was unclear. Leave out names and personal details.
+  more_questions: More questions
+  ask_step: Ask about this step
+  filter_questions: Filter by topic or unit
+  filter_subjects: All subjects
+  reset_questions: Clear filters
+  matching_questions: '%count% of %total% questions'
+  no_questions: No match here. Try another term or suggest a question below.
+  forum_link: Lunchtime Q&A
+  read_step: Read explanation
+  self_check: Test yourself
+  topic_papers: PaperPick practice ↗
+  review_step: Review this step
+  revision_title: Exam revision
+  revision_intro: Choose a unit to open its lessons or notes. You can also start with a self-check. Sign in to PaperPick for past questions.
   skip_content: Skip to main content
   admissions_notes: TMUA & ESAT mathematics and physics notes
   admissions_description: University admissions mathematics & physics notes
@@ -137,11 +170,15 @@ zh-CN:
   contributors: 贡献者
   study_methods: 学习方法
   study_methods_description: 余道宽《学习方法》原文
-  question_finder: 找题组卷
-  question_finder_description: 查找题目并组合试卷
-  exam_topic_questions: 按本主题找题与组卷
-  exam_topic_scope: 结果包含可能跨章的整题。
-  exam_topic_drafts: 打开链接只切换题目筛选，保留已有组卷草稿。
+  question_finder: PaperPick 真题组卷
+  question_finder_description: 在 PaperPick 按考点查找真题并组卷
+  exam_topic_questions: 在 PaperPick 练习本章真题
+  exam_topic_short: 真题练习
+  exam_topic_title: 用历年真题检验一下
+  exam_topic_count: PaperPick 收录了 COUNT 道相关真题。
+  exam_topic_shared_count: PaperPick 按 CHAPTER 整章筛选，收录了 COUNT 道相关真题。
+  exam_topic_scope: 题量包含跨章整题，可练范围以登录后为准。
+  exam_topic_drafts: 打开后保留已有组卷草稿。
   main_navigation: 主导航
   footer_navigation: 页脚导航
   privacy: 隐私说明
@@ -179,10 +216,14 @@ zh-CN:
   copy_clipboard: 复制到剪贴板
   guide_contents: 本页目录
   home_logo: 首页
-  search_topics: 搜索知识点或单元代码…
+  search_topics: 搜索问题、知识点或单元代码…
   search: 搜索
   close_search: 关闭搜索
-  search_language: 可用中英文关键词或单元代码搜索。
+  search_language: 可以用中文或英文提问，也可以搜知识点或单元代码。
+  search_unit_notes: 查看单元讲义
+  search_lesson: 阅读本课讲义
+  search_practice: 真题练习
+  search_external: 在新标签页打开
   search_loading: 正在搜索…
   search_limit: '显示前 %count% 条结果。使用方向键或 Tab 浏览。'
   search_count: '找到 %count% 条结果。使用方向键或 Tab 浏览。'
@@ -190,8 +231,33 @@ zh-CN:
   browse_courses: 按课程阶段浏览
   school_logo: 昆山康桥学校校徽
   jump_to: 快速跳转
-  homepage_title: 学习资源
-  homepage_subtitle: 昆山康桥学校 A-level 与 IGCSE 双语课程
+  homepage_title: 你卡在哪一步？
+  homepage_subtitle: 康桥学生共建的免费双语讲义与练习。
+  study_actions: 学习入口
+  directory: 课程目录
+  revise: 考前复习
+  papers: 真题练习
+  study_questions: 常见疑问
+  question_library: 常见疑问与易错点
+  all_questions: 全部问题
+  question_intro: 点问题看讲解，也可以先试着做题。写完第一遍，再按需展开提示和解答。
+  missing_question: 还有哪一步没看懂？
+  suggest_question: 提交问题或纠错建议
+  question_help: 写下单元或主题、已经试过的方法，以及没看懂的那一步。请略去姓名和个人信息。
+  more_questions: 查看其他问题
+  ask_step: 这步有疑问
+  filter_questions: 输入知识点或单元代码
+  filter_subjects: 全部学科
+  reset_questions: 清除筛选
+  matching_questions: '显示 %count% / %total% 个问题'
+  no_questions: 没有匹配的问题。换个说法试试，或在下方告诉学术组。
+  forum_link: 午间答疑
+  read_step: 看讲解
+  self_check: 独立自测
+  topic_papers: PaperPick 同章真题 ↗
+  review_step: 回看这一步
+  revision_title: 考前复习
+  revision_intro: 这里只列出已有讲义或笔记的单元。也可以先做自测，再按需登录 PaperPick 练真题。
   skip_content: 跳到主要内容
   admissions_notes: TMUA 与 ESAT 数学及物理笔记
   admissions_description: 大学入学考试数学与物理笔记

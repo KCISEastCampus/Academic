@@ -50,6 +50,8 @@ $$\sum_{r=1}^n r=\frac{n(n+1)}2.$$
 
 </div>
 
+{% include study_step.html %}
+
 <div class="lesson-check" markdown="1">
 
 ### 带支架尝试 {#l10-scaffold}
@@ -93,6 +95,8 @@ $5a+10d=100$ 与 $10a+45d=325$ 得 $d=5,a=10$。于是 $S_n=(5n^2+15n)/2$。$S_7
 </details>
 
 </div>
+
+{% include study_step.html after_check=true %}
 
 ### 诊断与修正 {#l10-diagnosis}
 

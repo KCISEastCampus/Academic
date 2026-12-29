@@ -38,6 +38,8 @@ H_1&:p\ne0.2\quad\text{(two tails)}.
 
 “增加”找较大的计数，“减少”找较小的计数，“改变”则两边都找。泊松模型的参数是指定区间内的总体平均次数 λ，不是比例；选方向的道理相同。
 
+{% include study_step.html %}
+
 ## 怎样规定“足够反常”？ {#decision}
 
 **检验统计量**（test statistic）是从样本算出、用来判断的量，本课可以直接用“成功次数”。这次观察值只是一个数；**H0 下的分布**则说明，若 H0 成立，各种可能结果有多大概率。
@@ -146,6 +148,8 @@ $$H_0:p=0.30,\qquad H_1:p\ne0.30.$$
 </details>
 
 </section>
+
+{% include study_step.html after_check=true %}
 
 <section class="lesson-check" markdown="1">
 

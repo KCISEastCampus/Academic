@@ -103,6 +103,8 @@ The vertical velocity is −19.62 m/s (−19.6 m/s to 3 significant figures). Ve
 
 </details>
 
+{% include study_step.html %}
+
 <h2 id="representations">Read one flight as a path and as component graphs</h2>
 
 **Constructed idealised record:** a particle has initial components 8.0 m/s rightwards and 6.0 m/s upwards. For this task use g = 10 m/s², neglect air resistance, and stop at its return to the horizontal launch plane. Time labels identify simultaneous x and y coordinates, not two separate clocks.
@@ -281,6 +283,8 @@ $$-5.0=6.0t-5.0t^2,\qquad t=\frac{6+\sqrt{136}}{10}=1.766\ldots\,\mathrm{s}$$
 The other root is negative and precedes launch. The horizontal distance is 14.13… m and vertical velocity −11.66… m/s, approximately 14 m and −12 m/s to two significant figures. The velocity points down and right. Twice the time to the apex is 1.2 s, the return to the launch height; the ground is lower, so the particle continues falling after that event.
 
 </details>
+
+{% include study_step.html after_check=true %}
 
 <h2 id="same-height-range">A useful result with a specific landing condition</h2>
 

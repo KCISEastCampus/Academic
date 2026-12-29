@@ -22,6 +22,7 @@ layout: none
         <i class="bi bi-arrow-left" aria-hidden="true"></i>
         <span>{{ t.back_home }}</span>
       </a>
+      <a href="{% if page.lang == 'zh-CN' %}/zh{% endif %}/revision/" class="btn-back-link ms-auto">{{ site.data.ui[page.lang].revise }} →</a>
     </nav>
 
     <!-- Timetable Document Container -->
@@ -197,6 +198,22 @@ layout: none
             <i class="bi bi-info-circle text-info me-2" aria-hidden="true"></i>
             <span>{{ t.notice }}</span>
           </div>
+          <section class="paperpick-practice" id="paperpickPractice" aria-label="{{ t.practice_label }}" hidden>
+            <div class="paperpick-heading">
+              <strong>PaperPick</strong>
+              <span>{{ t.sign_in }} <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+            </div>
+            <div class="paperpick-actions">
+              <a id="paperpickQuestions" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-files" aria-hidden="true"></i>
+                <span>{{ t.questions }}</span>
+              </a>
+              <a id="paperpickDaily" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-stopwatch" aria-hidden="true"></i>
+                <span>{{ t.quick_practice }}</span>
+              </a>
+            </div>
+          </section>
         </div>
         <div class="exam-modal-footer">
           <a class="btn btn-sm btn-primary me-auto" id="modalStudyLink" data-language-explicit hidden></a>
@@ -214,6 +231,7 @@ layout: none
     {{ site.data.exam_timetable | jsonify }}
   </script>
 
+  <script type="application/json" id="paperpick-units">{{ site.data.paperpick_units | jsonify }}</script>
   <script id="exam-timetable-ui" type="application/json">{{ t | jsonify }}</script>
   <script src="/assets/js/exam_timetable.js?v={{ site.data.frontend_asset_versions['assets/js/exam_timetable.js'] }}"></script>
   {% include footer.html %}

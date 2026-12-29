@@ -374,6 +374,8 @@ For a polynomial, even overlap of only its constant term matters. Do not compare
 
 A degree-4 right side can therefore need a degree-6 PI when zero is a repeated root. The degree limit applies to $f(x)$, not to the PI.
 
+{% include study_step.html %}
+
 <section class="worked-example" markdown="1">
 
 ### Example 6: resonance at a repeated root {#example-6-repeated-resonance}
@@ -861,6 +863,8 @@ Thus $C=7/2$ and $y_p=7x^2e^x/2$. The displayed substitution verifies the PI; th
 </details>
 
 </section>
+
+{% include study_step.html after_check=true %}
 
 The task below is a later combined check: it also asks you to reconstruct the equation and use conditions. Do it after the PI-only retry.
 

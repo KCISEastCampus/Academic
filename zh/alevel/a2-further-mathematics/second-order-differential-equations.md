@@ -376,6 +376,8 @@ PI 恰好贡献 $4e^x$。这里只需一个 $x$，因为 1 为单根；接下来
 
 因此，零是重根时，四次的右边可能需要六次 PI。次数限制针对 $f(x)$，不是针对 PI。
 
+{% include study_step.html %}
+
 <section class="worked-example" markdown="1">
 
 ### 例题 6：重根对应的共振 {#example-6-repeated-resonance}
@@ -867,6 +869,8 @@ y_p^{\prime\prime}-2y_p^{\prime}+y_p
 </details>
 
 </section>
+
+{% include study_step.html after_check=true %}
 
 下面保留一题后续综合：它还要求从 CF 反建方程、再用条件。先完成上面只练 PI 的重试，再做这题。
 

@@ -1,7 +1,8 @@
 {% assign ui = site.data.ui[page.lang] | default: site.data.ui.en %}
 {% if include.home %}
 <header class="container resource-header" role="banner">
-  <div>
+  <div class="study-intro">
+    <span class="study-kicker" lang="en">OxfordAQA <span>·</span> A-level &amp; IGCSE</span>
     <h1>{{ include.title }}</h1>
     <p>{{ include.subtitle }}</p>
   </div>
@@ -17,4 +18,16 @@
     <span class="flex-grow-1 text-start" data-ui="search_topics">{{ ui.search_topics }}</span>
     <kbd class="search-kbd d-none d-sm-inline-flex" aria-hidden="true">Ctrl+K</kbd>
   </button>
+  {% if include.home %}
+  <nav class="study-actions" aria-label="{{ ui.study_actions }}">
+    <a href="#courses">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
+      {{ ui.directory }}
+    </a>
+    <a href="{{ locale_root }}revision/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M7 3v4m10-4v4m-9 8 3 3 5-5"/></svg>
+      {{ ui.revise }}
+    </a>
+  </nav>
+  {% endif %}
 </header>

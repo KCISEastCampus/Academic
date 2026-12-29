@@ -81,6 +81,8 @@ Complete the carbon account for six CO₂ entering the Calvin cycle: ___ RuBP re
 
 “Light-independent”是说 Calvin 反应本身不直接吸收光，并不表示它与光反应无关。它仍依赖光反应产物及酶调节。刚进入黑暗时，现有 ATP 和 reduced NADP 可能支持短暂活动，却不能让这条途径无限运行。若初期 GP 还原比固碳下降更快，GP 可积累；随后 RuBP 耗竭，固碳也会下降。解释变化时必须说明时间尺度。
 
+{% include study_step.html %}
+
 ## 限制因素：用干预检验解释 {#limiting-factors}
 
 限制因素限制的是**当前条件下**的速率。增加该因素只能使速率上升至另一个过程成为限制。弱光可限制 ATP／reduced NADP 的供应；低 CO₂ 可限制固碳；温度会影响酶控制的反应。过高温度可破坏酶和膜，缺水导致的气孔关闭还可减少 CO₂ 进入。看到平台本身，不能确定到底是哪一个因素在限制。
@@ -186,6 +188,8 @@ Retry: oxygen uptake and release are equal at one light intensity. Predict the s
 净交换会变为吸收氧：光合产氧下降，而呼吸继续耗氧。原补偿点处，相反方向的速率相等，虽净量为零，代谢仍在进行。
 
 </details>
+
+{% include study_step.html after_check=true %}
 
 ## 来源与继续学习 {#sources}
 

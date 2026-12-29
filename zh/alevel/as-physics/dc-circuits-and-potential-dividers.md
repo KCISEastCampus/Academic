@@ -43,6 +43,8 @@ A 9.0 V ideal supply feeds a 3.0 kΩ upper resistor and 6.0 kΩ lower resistor i
 空载输出 $9(6)/(3+6)=6.0$ V。接负载后下部等效 $6\parallel6=3$ kΩ，输出 4.5 V。上部电流 $(9-4.5)/3000=1.5$ mA；负载电流 $4.5/6000=0.75$ mA，另 0.75 mA 通过下部分压电阻。节点检查能防止把电源电流当作负载电流。
 </div>
 
+{% include study_step.html %}
+
 <h2 id="network-check">陌生组合</h2>
 
 <div class="lesson-check" markdown="1">
@@ -70,6 +72,8 @@ A 6.0 V unloaded divider has a 2.0 kΩ fixed upper resistor and an NTC lower res
 NTC 两端输出由 $6(4)/6=4.0$ V 降至 $6(1)/3=2.0$ V。改取上部固定电阻两端，则由 2.0 升至 4.0 V，趋势反转。下部 LDR 随亮度增大而降阻，也使所定义输出降低。变阻器改变电阻比；跨电源的电阻轨道配滑动抽头可取可调比例。本范围不要求电位差计零示测量。若趋势反了，重画端点，再做下方带负载 LDR 新题。
 </details>
 </div>
+
+{% include study_step.html after_check=true %}
 
 <h2 id="cells-check">电池也取决于连接</h2>
 

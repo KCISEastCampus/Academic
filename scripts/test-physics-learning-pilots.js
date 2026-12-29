@@ -47,7 +47,8 @@ for (const [subject, slug, scheme, taskCount, label, helpCount, record, imageCou
       assert(built(src).includes('<svg'), 'plotted asset exists');
     }
     for (const [, href] of body.matchAll(/href="([/#][^"]*)"/g)) {
-      const [target, fragment] = href.split('#');
+      const [pathAndQuery, fragment] = href.split('#');
+      const [target] = pathAndQuery.split('?');
       if (fragment) assert(ids(target ? built(target) : html).includes(decodeURI(fragment)), 'link target: ' + href);
       else if (target) built(target);
     }

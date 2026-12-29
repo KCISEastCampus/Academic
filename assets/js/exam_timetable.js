@@ -71,6 +71,42 @@
   var studyLink = document.getElementById('modalStudyLink');
   var studyUnits = JSON.parse(document.getElementById('study-units')?.textContent || '{}');
 
+  var practice = document.getElementById('paperpickPractice');
+  var paperpickUnits = JSON.parse(document.getElementById('paperpick-units')?.textContent || '{}');
+
+  function showPractice(code) {
+    if (!practice) return;
+    var entry = paperpickUnits[code];
+    practice.hidden = !entry;
+    var questions = document.getElementById('paperpickQuestions');
+    var daily = document.getElementById('paperpickDaily');
+    if (!entry) {
+      questions.removeAttribute('href');
+      daily.removeAttribute('href');
+      return;
+    }
+
+    var course = entry[0], unit = entry[1];
+    function destination(view, placement) {
+      var url = new URL('https://paperpick.app/' + course + '/');
+      url.searchParams.set('unit', unit);
+      url.searchParams.set('view', view);
+      if (view === 'questions') url.searchParams.set('units', unit);
+      url.searchParams.set('lesson_lang', locale === 'zh-CN' ? 'zh' : 'en');
+      url.searchParams.set('utm_source', 'academic');
+      url.searchParams.set('utm_medium', 'referral');
+      url.searchParams.set('utm_content', placement);
+      return url;
+    }
+    questions.href = destination('questions', 'timetable_questions').href;
+    // Daily review uses a fragment. The query-string study field is reserved for PH03 parts.
+    var review = destination('overview', 'timetable_daily');
+    review.hash = 'study=daily&minutes=15&reserve=0';
+    daily.href = review.href;
+    questions.setAttribute('aria-label', code + ' · ' + ui.questions + ' · PaperPick · ' + ui.external);
+    daily.setAttribute('aria-label', code + ' · ' + ui.quick_practice + ' · PaperPick · ' + ui.external);
+  }
+
   function escapeHtml(str) {
     return String(str == null ? '' : str)
       .replace(/&/g, '&amp;')
@@ -121,6 +157,7 @@
       }
     }
 
+    showPractice(exam.code);
     modalBackdrop.classList.add('is-open');
     modalBackdrop.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -599,4 +636,11 @@
     }
   }
   render();
+
+  // A shared timetable link can open a single published entry, e.g. /timetable/#PH03.
+  var initialCode = window.location?.hash.slice(1).toUpperCase();
+  if (initialCode && /^[A-Z]{2}\d{2}$/.test(initialCode)) {
+    var initialExam = findExamById(initialCode);
+    if (initialExam) openExamModal(initialExam);
+  }
 })();

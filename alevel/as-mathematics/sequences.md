@@ -48,6 +48,8 @@ Here $a=20,d=5$. Thus $u_6=20+5(5)=45$ dollars, whereas $S_6=3[40+5(5)]=195$ dol
 
 </div>
 
+{% include study_step.html %}
+
 <div class="lesson-check" markdown="1">
 
 ### Complete a supported attempt {#l10-scaffold}
@@ -91,6 +93,8 @@ $5a+10d=100$ and $10a+45d=325$ give $d=5,a=10$. Now $S_n=(5n^2+15n)/2$. Since $S
 </details>
 
 </div>
+
+{% include study_step.html after_check=true %}
 
 ### Diagnose and repair {#l10-diagnosis}
 

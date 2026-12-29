@@ -44,6 +44,8 @@ RP1–10 的操作摘要沿用 OxfordAQA 9610《实验手册》（©2019）的�
 
 有用的评价写清：**具体问题 → 对读数或推断的影响 → 可实施的改动 → 仍存在的限制**。重复使用漏气装置，并不能修好漏气。
 
+{% include study_step.html %}
+
 ## RP1 · 温度与胰蛋白酶 {#rp1}
 
 [OxfordAQA 学生操作页，第 56–57 页](https://www.oxfordaqa.com/oaqaresources/science/teaching/a-level-practical-handbook-biology.pdf#page=56)
@@ -358,6 +360,8 @@ Rf = 36/60 = 0.60，无单位。换溶剂会改变相对迁移距离。应在同
 读数一致说明结果在这些条件下有重复性。漏水可能使弯月面位移系统性偏离枝条的实际吸水量。重新密封接头，再按教师认可的装置检查漏水，确认后重新测量。
 
 </details>
+
+{% include study_step.html after_check=true %}
 
 ## 来源与下一步 {#sources}
 

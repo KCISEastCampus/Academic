@@ -28,6 +28,8 @@ reading_layout: true
 
 单凭浓度记录变平不能证明平衡，也可能只是反应极慢或试剂耗尽。还须结合可逆、条件稳定及两过程继续的证据判断。
 
+{% include study_step.html %}
+
 <div class="lesson-check" markdown="1">
 <h3 id="dynamic-check">解释稳定的混合物</h3>
 <!-- task:dynamic-check -->
@@ -40,6 +42,8 @@ A closed reversible gas system H2(g) + I2(g) ⇌ 2HI(g) is kept at constant temp
 两方向等速且非零地继续，解释浓度恒定却不相等。图中正向初始为正、逆向初始为零，随后趋于同一正值。条件是速率相等，不是浓度相等；浓度平稳本身还可能是反应停滞，所以需附加的可逆／动态证据及封闭、受控条件。若画成两速率最终都零，回看[动态平衡](#dynamic-model)，再[检查相等浓度](#retry-dynamic)。
 </details>
 </div>
+
+{% include study_step.html after_check=true %}
 
 <h2 id="disturbances">分清外加改变与随后响应</h2>
 

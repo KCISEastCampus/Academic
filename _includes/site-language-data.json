@@ -1,6 +1,7 @@
 {%- assign paired_pages = site.pages | where_exp: 'item', 'item.translation_of' | sort: 'translation_of' -%}
 {
   "ui": {{ site.data.ui | jsonify }},
+  "questions": {{ site.data.study_questions | jsonify }},
   "pairs": [
     {%- for item in paired_pages -%}
     {"en": {{ item.translation_of | relative_url | jsonify }}, "zh-CN": {{ item.url | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}

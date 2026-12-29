@@ -26,6 +26,8 @@ The equilibrium concentrations need not be equal. A mixture may contain much mor
 
 A flat concentration record alone is not proof of equilibrium: the reaction might have become extremely slow or a reactant exhausted. Interpret it with evidence that the reaction is reversible, conditions are steady and both processes continue.
 
+{% include study_step.html %}
+
 <div class="lesson-check" markdown="1">
 <h3 id="dynamic-check">Interpret a stable mixture</h3>
 <!-- task:dynamic-check -->
@@ -38,6 +40,8 @@ Use the tracer evidence as well as the flat trace. Distinguish zero net change f
 Both directions continue at equal nonzero rates, explaining constant but unequal concentrations. Sketch forward rate initially positive and reverse initially zero, then approaching the same positive level. The concentration values are allowed to differ: rate equality is the condition. A flat trace alone could instead indicate a stalled reaction, so it is the added reversibility/dynamic evidence under controlled closed conditions that supports the conclusion. If you drew both rates ending at zero, revisit [dynamic equilibrium](#dynamic-model), then [check equal concentrations](#retry-dynamic).
 </details>
 </div>
+
+{% include study_step.html after_check=true %}
 
 <h2 id="disturbances">Separate an imposed change from the response</h2>
 

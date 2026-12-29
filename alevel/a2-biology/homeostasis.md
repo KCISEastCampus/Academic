@@ -37,6 +37,8 @@ Core temperature and blood pH matter because enzyme activity depends on molecula
 
 **Positive feedback** reinforces an initial change. It can contribute to loss of control, such as a temperature disturbance being amplified when normal regulation fails. It can also serve a bounded biological process: platelet activation recruits further platelets at an injury until the initiating problem is contained. Always identify what stops such amplification; do not call every positive loop a normal homeostatic correction.
 
+{% include study_step.html %}
+
 ## Blood glucose: sources, sinks and liver pathways {#glucose}
 
 Digestion and absorption after a meal supply glucose. Liver glycogen breakdown and synthesis of new glucose also supply blood glucose. Cellular uptake and respiration remove it; exercise changes demand, while meals, fasting and stress alter inputs and hormonal signals. Adequate glucose supports ATP production, including in the nervous system. Excess dissolved glucose also makes blood water potential more negative, disturbing water balance.
@@ -216,6 +218,8 @@ The sign of feedback describes the effect on the disturbance, not whether an eff
 The disturbance is increased CO₂/decreased pH. Faster circulation can assist its correction by transporting CO₂ for removal, so the effect opposes the disturbance: negative feedback. Platelet recruitment enhances the initiating platelet response, so that local process is positive feedback; it needs a limiting endpoint rather than restoring its own activation to the initial value.
 
 </details>
+
+{% include study_step.html after_check=true %}
 
 ## Sources and connections {#sources}
 

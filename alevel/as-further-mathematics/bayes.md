@@ -68,6 +68,8 @@ Check with a constructed population of 10,000: sources contribute 5,000, 3,000 a
 
 </section>
 
+{% include study_step.html %}
+
 ## Demonstration: recover an unknown rate {#inverse}
 
 <section class="worked-example" markdown="1">
@@ -329,6 +331,8 @@ If every alert rate is zero, the alert event has probability zero. The correspon
 </details>
 
 </section>
+
+{% include study_step.html after_check=true %}
 
 ## Decide your next step {#next-step}
 

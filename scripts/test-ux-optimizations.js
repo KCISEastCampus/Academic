@@ -284,6 +284,8 @@ const server = http.createServer((req, res) => {
       }
     }
     assert.deepEqual(scriptErrors, [], 'Shared language resource failure preserves static content, TOC and search');
+    await require('./check-study-routes')(browser, origin);
+    console.log('Bilingual question search, lesson checks, PaperPick filters and revision routes passed.');
     console.log('UX browser checks passed for TMUA chapter controls, conditional fonts, images, print, PDFs, clipboard, keyboard and mobile controls, no-JS lessons, and static language, TOC and search fallbacks.');
   } finally {
     if (browser) await browser.close();

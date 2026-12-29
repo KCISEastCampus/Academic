@@ -103,7 +103,10 @@ for(const [page,lang] of [[html,'en'],[zhHtml,'zh']]){
   for(const ref of refs)assert(links.some(m=>m[1]===ref),ref);
   for(const [,ref,url] of links){
     const u=new URL(url.replaceAll('&amp;','&'));
-    assert.equal(u.origin+u.pathname,'https://ericstone.top/exams/physics/');
+    assert.equal(u.origin+u.pathname,'https://paperpick.app/physics/');
+    assert.equal(u.searchParams.get('utm_source'),'academic');
+    assert.equal(u.searchParams.get('utm_content'),'ph03');
+    assert.equal(u.searchParams.get('utm_medium'),'referral');
     assert.equal(u.searchParams.get('lesson_lang'),lang);
     assert.equal(u.searchParams.get('chapters'),'U3:3.9.1');
     assert.equal(u.searchParams.get('study')+'.'+u.searchParams.get('part'),ref);

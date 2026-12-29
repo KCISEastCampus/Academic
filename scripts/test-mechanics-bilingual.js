@@ -51,7 +51,8 @@ for (const slug of [...slugs, 'course-entry']) {
     for (const [, formula] of (lang === 'en' ? en : zh).matchAll(/\$\$([\s\S]*?)\$\$/g))
       assert(decoded.includes(formula.trim()), `${slug}: intact display formula ${formula}`);
     for (const [, href] of content.matchAll(/href="([/#][^"]*)"/g)) {
-      const [url, fragment] = href.split('#');
+      const [pathAndQuery, fragment] = href.split('#');
+      const [url] = pathAndQuery.split('?');
       const destination = url ? built(url) : html;
       if (fragment && !url.endsWith('.pdf')) assert(ids(destination).includes(decodeURI(fragment)), `Missing anchor ${href}`);
     }

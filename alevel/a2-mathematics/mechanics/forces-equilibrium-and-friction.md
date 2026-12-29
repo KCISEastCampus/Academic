@@ -307,6 +307,8 @@ Since $12<20$, equilibrium is possible and friction is **not** limiting. If the 
 
 </div>
 
+{% include study_step.html %}
+
 <div class="worked-example" markdown="1">
 
 ### Example 7 — An angled pull reduces the reaction
@@ -804,6 +806,8 @@ The arrows are not to a force scale. If your reaction was vertical, revisit [nor
 </details>
 
 </div>
+
+{% include study_step.html after_check=true %}
 
 ## Sources and Scope
 

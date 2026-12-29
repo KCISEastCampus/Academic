@@ -26,7 +26,7 @@
 <div class="ph-library" id="ph03-papers" data-pagefind-ignore>
   <span class="ph-meta">OxfordAQA　·　2018 – 2026</span>
   <strong>{% if zh03 %}27 道真题 · 55 个小问{% else %}27 exam questions · 55 parts{% endif %}</strong>
-  <p>{% if zh03 %}按考季选择整题，在组卷站切换小问。原题与评分标准沿用组卷站的阅读权限。{% else %}Choose a paper, then switch between parts in Exams. Access to papers and mark schemes follows your Exams permissions.{% endif %}</p>
+  <p>{% if zh03 %}按考季选择整题，在 PaperPick 切换小问。原题与评分标准沿用 PaperPick 的阅读权限。{% else %}Choose a paper, then switch between parts in PaperPick. Access to questions and mark schemes depends on your PaperPick account.{% endif %}</p>
   {% for section in site.data.ph03_practice %}
   <details class="ph-paper-group">
     <summary>{% if zh03 %}{{ section.zh }}{% else %}{{ section.en }}{% endif %} <span>{{ section.items.size }}</span></summary>

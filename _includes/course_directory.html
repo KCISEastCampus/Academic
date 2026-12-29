@@ -13,6 +13,17 @@
           {% if group == 'A2' and subject.math_family %}{% continue %}{% endif %}
           {% include subject_card.html subject=subject %}
         {% endfor %}
+        {% if group == 'Tools' %}
+          <a href="https://paperpick.app/?utm_source=academic&amp;utm_medium=referral&amp;utm_content=tools" id="paperpick-tool" class="modern-subject-card paperpick-tool" target="_blank" rel="noopener noreferrer">
+            {% include subject_icon.html path="paperpick" %}
+            <div class="card-copy">
+              <div class="card-title">PaperPick <i class="bi bi-arrow-up-right" aria-hidden="true"></i></div>
+              <div class="card-scope">{% if page.lang == 'zh-CN' %}按考点找真题，导出试卷和评分标准{% else %}Build past papers by topic and export mark schemes{% endif %}</div>
+              <span id="paperpick-offer" hidden data-paperpick-offer="{% if page.lang == 'zh-CN' %}康桥学生首次用校邮注册，赠 {days} 天 Plus{% else %}KCIS students get {days} days of Plus when they first sign up with a school email{% endif %}"></span>
+            </div>
+          </a>
+          <script defer src="{{ '/assets/js/paperpick-offer.js' | relative_url }}?v=20261229"></script>
+        {% endif %}
       </div>
     </section>
   {% endfor %}

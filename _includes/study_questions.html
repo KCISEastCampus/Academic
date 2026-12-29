@@ -1,0 +1,32 @@
+<section class="study-questions" aria-labelledby="study-questions-heading" data-pagefind-ignore>
+  <div class="study-bar">
+    <h2 id="study-questions-heading" class="study-heading" tabindex="-1">{{ ui.study_questions }}</h2>
+    <div class="study-options">
+      <a href="{{ locale_root }}student-council/#feature-heading">{{ ui.forum_link }}</a>
+      <a href="{{ locale_root }}questions/">{{ ui.all_questions }} <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <div class="study-list">
+    {% for question in site.data.study_questions %}
+      {% unless question.featured %}{% continue %}{% endunless %}
+      {% assign copy = question[page.lang] %}
+      {% assign lesson = question.lessons.en %}
+      {% if page.lang == 'zh-CN' %}{% assign lesson = question.lessons.zh %}{% endif %}
+      <article class="study-item" aria-labelledby="question-{{ question.code }}">
+        <div class="study-meta">{{ question.code }} <span>{{ copy.subject }}</span></div>
+        <h3 id="question-{{ question.code }}"><a href="{{ lesson }}#{{ question.learn }}">{{ copy.question }}</a></h3>
+        {% if include.revision %}<p>{{ copy.task }}</p>{% endif %}
+        <div class="study-options">
+          {% if include.revision %}
+            <a href="{{ lesson }}#{{ question.check }}" aria-label="{{ ui.self_check }} · {{ question.code }}">{{ ui.self_check }}</a>
+            <a href="{{ lesson }}#{{ question.learn }}" aria-label="{{ ui.read_step }} · {{ question.code }}">{{ ui.read_step }}</a>
+            {% include exam_topic_practice.html topic=question.topic compact=true %}
+          {% else %}
+            <a href="{{ lesson }}#{{ question.learn }}" aria-label="{{ ui.read_step }} · {{ question.code }}">{{ ui.read_step }}</a>
+            <a href="{{ lesson }}#{{ question.check }}" aria-label="{{ ui.self_check }} · {{ question.code }}">{{ ui.self_check }} <span aria-hidden="true">→</span></a>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>

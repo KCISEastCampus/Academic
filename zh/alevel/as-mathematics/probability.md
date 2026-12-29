@@ -53,6 +53,8 @@ $$P(A\cup B)=P(A)+P(B)-P(A\cap B),\qquad P(A\mid B)=\frac{P(A\cap B)}{P(B)}\quad
 
 </div>
 
+{% include study_step.html %}
+
 <div class="lesson-check" markdown="1">
 
 ### 带支架尝试 {#l18-scaffold}
@@ -148,6 +150,8 @@ $P(C\mid D)=0/0.3=0$。由于 $0\ne0.2(0.3)=0.06$，二者不独立。
 </details>
 
 </div>
+
+{% include study_step.html after_check=true %}
 
 ## 学完之后 {#next-step}
 

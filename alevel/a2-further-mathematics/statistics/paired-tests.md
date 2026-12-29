@@ -105,6 +105,8 @@ The same evidence still supports an increase in output. We have described the sa
 
 </section>
 
+{% include study_step.html %}
+
 ## Close the demonstration and choose {#practice}
 
 Keep the hints and solutions closed until you have tried each question. If you use help, record the step it helped you complete.
@@ -185,6 +187,8 @@ For each proposal, identify the independently sampled unit, the origin of its pa
 </details>
 
 </section>
+
+{% include study_step.html after_check=true %}
 
 ## Repair the unit of information {#retry}
 

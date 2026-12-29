@@ -107,6 +107,8 @@ The lower endpoint is included; the upper endpoint is excluded. The half-width i
 
 ![Number line from 2.30 to 2.50 kg, with a filled endpoint at 2.35 and an open endpoint at 2.45 joined by a highlighted segment. The recorded label 2.4 is at the centre.](/assets/img/igcse-number-rounding-interval.svg)
 
+{% include study_step.html %}
+
 <div class="lesson-check" markdown="1">
 
 ### Read the interval {#practice-limits}
@@ -130,6 +132,8 @@ $$8.15\le L<8.25\text{ cm}.$$
 </details>
 
 </div>
+
+{% include study_step.html after_check=true %}
 
 ## combine uncertain measurements {#calculated-bounds}
 

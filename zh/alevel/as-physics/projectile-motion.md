@@ -105,6 +105,8 @@ $$t=\sqrt{\frac{2\times19.62}{9.81}}=2.00\,\mathrm{s},\qquad u_x=\frac{16.0}{2.0
 
 </details>
 
+{% include study_step.html %}
+
 <h2 id="representations">把同一次飞行读成轨迹与分量图</h2>
 
 **理想化构造记录：**质点初速度分量为水平向右 8.0 m/s、竖直向上 6.0 m/s。本任务取 g = 10 m/s²，忽略阻力，运动到返回同高水平面时结束。每个时间标签对应同一时刻的 x、y，而非两个独立计时器。
@@ -283,6 +285,8 @@ $$-5.0=6.0t-5.0t^2,\qquad t=\frac{6+\sqrt{136}}{10}=1.766\ldots\,\mathrm{s}$$
 另一个根为负，属于发射前。水平距离为 14.13… m，竖直速度为 −11.66… m/s，取两位有效数字约为 14 m、−12 m/s。速度指向右下方。到最高点时间的两倍为 1.2 s，那是返回发射高度的时刻；地面更低，因此之后还要继续下落。
 
 </details>
+
+{% include study_step.html after_check=true %}
 
 <h2 id="same-height-range">有用公式也有明确落地条件</h2>
 

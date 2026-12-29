@@ -179,7 +179,8 @@ for (const slug of slugs) {
     assert(!/<details\b[^>]*\bopen(?:\s|=|>)/.test(html), `${slug}: exposed answer`);
     assert.equal((source.match(/<details\b/g) || []).length, (content.match(/<details\b/g) || []).length, `${slug}: rendered disclosures`);
     for (const [, href] of content.matchAll(/(?:href|src)="([/#][^"]*)"/g)) {
-      const [local, fragment] = href.split('#');
+      const [pathAndQuery, fragment] = href.split('#');
+      const [local] = pathAndQuery.split('?');
       const destination = local ? built(local) : html;
       if (fragment) assert(ids(destination).includes(decodeURI(fragment)), `${slug}: missing anchor ${href}`);
       if (lang === 'zh-CN' && local.startsWith(`/${course}/`)) assert.fail(`${slug}: Chinese learning link points to English ${href}`);

@@ -49,11 +49,13 @@ module AcademicCourses
         subject["units"].each do |code, anchor|
           raise "Duplicate study unit: #{code}" if entries.key?(code)
 
+          scope = subject[lang == "en" ? "scope" : "scope_zh"]
+          scope = nil if subject["scope_unit"] && code != subject["scope_unit"]
           entries[code] = {
             "url" => anchor.empty? ? index.url : "#{index.url}##{anchor}",
             "title" => index.data.fetch("title"),
             "lang" => index.data["lang"] || "en",
-            "scope" => subject[lang == "en" ? "scope" : "scope_zh"]
+            "scope" => scope
           }.compact
         end
       end

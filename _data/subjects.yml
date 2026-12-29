@@ -89,6 +89,7 @@ alevel:
     description_zh: PH03 部分学习页与笔记；PH04 三节学习页 · 中文
     icon: "📕"
     units: { PH03: start-learning, PH04: ph04-thermal-physics }
+    scope_unit: PH04
     scope: 3 PH04 lessons available
     scope_zh: PH04 已收录 3 节
     path: /alevel/a2-physics/

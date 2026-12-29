@@ -128,6 +128,8 @@ The moment is clockwise. The perpendicular to a vertical line is horizontal, so 
 
 </details>
 
+{% include study_step.html %}
+
 <h2 id="levers">Balance moments, then check the forces</h2>
 
 For a stationary rigid body, clockwise and anticlockwise moments about the same pivot balance. The resultant force must also be zero:
@@ -235,6 +237,8 @@ $$F_{\mathrm{effort}}\times1.20=300\times0.40,\qquad F_{\mathrm{effort}}=100\,\m
 With the handles to the right in a side-view sketch, load acts clockwise and effort anticlockwise. The ground force is 200 N upward, so total upward force equals 300 N. At the new load position the effort is 150 N and ground force 150 N. The load’s moment increases although its weight stays the same; the effort must increase if its arm is unchanged.
 
 </details>
+
+{% include study_step.html after_check=true %}
 
 **Constructed geometry record:** for four separate held positions of the same rigid object, the table gives the horizontal projection of its centre of mass onto the floor. The retained contact edge is at x = 0.60 m and the original base spans 0 to 0.60 m. Values are supplied model geometry, not experimental readings.
 

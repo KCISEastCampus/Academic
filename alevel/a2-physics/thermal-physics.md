@@ -84,6 +84,8 @@ $$\Delta U=Q+W=20-350=\boxed{-330\,\mathrm J}.$$
 
 **3. Check:** Its internal energy decreases by 330 J, even though it receives energy by heating. The 350 J output is supplied by 20 J of heating and 330 J from the internal energy store.
 
+{% include study_step.html %}
+
 ## Temperature change and change of state {#specific-heat-and-latent-heat}
 
 **Specific heat capacity** $c$ is the energy needed per kilogram per kelvin temperature rise, without a change of state. For constant $c$, with no additional work to include in the energy balance:
@@ -584,6 +586,8 @@ $$\Delta U=-60+200=+140\,\mathrm J$$
 The internal energy increases. A single energy transfer crosses the boundary once. Classify it according to the chosen boundary rather than adding it twice.
 
 </details>
+
+{% include study_step.html after_check=true %}
 
 ### Question 2: a two-stage heating process {#question-2}
 

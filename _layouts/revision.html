@@ -1,0 +1,61 @@
+---
+layout: none
+---
+{% assign ui = site.data.ui[page.lang] %}
+{% assign locale_root = '/' %}{% if page.lang == 'zh-CN' %}{% assign locale_root = '/zh/' %}{% endif %}
+{% assign units = site.data.study_units[page.lang] %}
+{% assign stages = 'AS,A2' | split: ',' %}
+{% assign exams = site.data.exam_timetable.exams | sort: 'date' %}
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+<head>
+  {% include head.html system_mono=true %}
+  <link rel="stylesheet" href="/assets/css/home.css?v={{ site.data.frontend_asset_versions['assets/css/home.css'] }}">
+</head>
+<body class="home-page revision-page">
+  <a class="skip-link" href="#main-content">{{ ui.skip_content }}</a>
+  {% include nav.html %}
+  <main class="container" id="main-content" tabindex="-1" data-pagefind-body>
+    <div class="study-bar">
+      <a href="{{ locale_root }}">← {{ ui.home }}</a>
+      <a href="{{ locale_root }}timetable/">{{ ui.timetable }} →</a>
+    </div>
+    <header>
+      <span class="study-kicker">OxfordAQA <span>·</span> {{ ui.exam_session }}</span>
+      <h1>{{ ui.revision_title }}</h1>
+      <p>{{ ui.revision_intro }}</p>
+      <nav class="study-actions" aria-label="{{ ui.jump_to }}">
+        {% for stage in stages %}<a href="#stage-{{ stage }}">{{ stage }} ↓</a>{% endfor %}
+        <a href="#study-questions-heading">{{ ui.self_check }} ↓</a>
+      </nav>
+    </header>
+    <div class="revision-units">
+      {% for stage in stages %}
+        <section class="directory-column revision-{{ stage | downcase }}" aria-labelledby="stage-{{ stage }}">
+          <h2 class="course-group-title" id="stage-{{ stage }}" tabindex="-1">{{ stage }}</h2>
+          {% for exam in exams %}
+            {% assign unit = units[exam.code] %}
+            {% unless unit and exam.cohort == stage %}{% continue %}{% endunless %}
+            {% assign focus = site.data.study_questions | where: 'code', exam.code | first %}
+            <div class="revision-row">
+            <a class="revision-material" id="{{ exam.code }}" href="{{ unit.url }}" data-language-explicit>
+              <strong>{{ exam.code }}</strong>
+              <span><span lang="{{ unit.lang }}">{{ unit.title | escape }}{% if unit.lang != page.lang %} · English{% endif %}</span>
+                {% if unit.scope %}<small>{{ unit.scope | escape }}</small>{% endif %}
+              </span>
+              <time datetime="{{ exam.date }}">{% if page.lang == 'zh-CN' %}{{ exam.date | date: '%-m月%-d日' }}{% else %}{{ exam.date | date: '%-d %b' }}{% endif %}</time>
+            </a>
+            {% if focus %}
+              {% assign lesson = focus.lessons.en %}{% if page.lang == 'zh-CN' %}{% assign lesson = focus.lessons.zh %}{% endif %}
+              <a class="revision-check" href="{{ lesson }}#{{ focus.check }}" aria-label="{{ ui.self_check }} · {{ exam.code }} · {{ focus[page.lang].section | escape }}" title="{{ focus[page.lang].question | escape }}">{{ ui.self_check }}</a>
+            {% endif %}
+            </div>
+          {% endfor %}
+        </section>
+      {% endfor %}
+    </div>
+    {% include study_questions.html revision=true %}
+  </main>
+  {% include footer.html %}
+</body>
+</html>

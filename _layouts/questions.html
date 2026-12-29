@@ -1,0 +1,76 @@
+---
+layout: none
+---
+{% assign ui = site.data.ui[page.lang] %}
+{% assign locale_root = '/' %}{% if page.lang == 'zh-CN' %}{% assign locale_root = '/zh/' %}{% endif %}
+{% assign stages = 'AS,A2,IGCSE' | split: ',' %}
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+<head>
+  {% include head.html system_mono=true %}
+  <link rel="stylesheet" href="/assets/css/home.css?v={{ site.data.frontend_asset_versions['assets/css/home.css'] }}">
+</head>
+<body class="home-page question-page">
+  <a class="skip-link" href="#main-content">{{ ui.skip_content }}</a>
+  {% include nav.html %}
+  <main class="container" id="main-content" tabindex="-1" data-pagefind-body>
+    <div class="study-bar">
+      <a href="{{ locale_root }}">← {{ ui.home }}</a>
+      <a href="{{ locale_root }}revision/">{{ ui.revise }} →</a>
+    </div>
+    <header>
+      <span class="study-kicker" lang="en">OxfordAQA <span>·</span> A-level &amp; IGCSE</span>
+      <h1>{{ ui.question_library }}</h1>
+      <p>{{ ui.question_intro }}</p>
+      <div id="question-filter" role="search" aria-label="{{ ui.question_library }}" data-pagefind-ignore hidden>
+        <div class="question-controls">
+          <label>
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input type="search" autocomplete="off" aria-label="{{ ui.filter_questions }}" placeholder="{{ ui.filter_questions }}">
+          </label>
+          <select aria-label="{{ ui.filter_subjects }}"><option value="">{{ ui.filter_subjects }}</option></select>
+          <button type="button">{{ ui.reset_questions }}</button>
+        </div>
+        <p role="status" data-format="{{ ui.matching_questions }}" data-empty="{{ ui.no_questions }}"></p>
+      </div>
+      <nav class="question-quick" aria-label="{{ ui.jump_to }}">
+        {% for stage in stages %}<a href="#{{ stage }}">{{ stage }}</a>{% endfor %}
+        <a href="#ask">{{ ui.missing_question }}</a>
+      </nav>
+    </header>
+    {% for stage in stages %}
+      {% assign entries = site.data.study_questions | where: 'stage', stage | sort: 'id' %}
+      <section class="question-group" aria-labelledby="{{ stage }}">
+        <h2 id="{{ stage }}" tabindex="-1" class="study-heading">{{ stage }}</h2>
+        <div class="question-rows">
+          {% for q in entries %}
+            {% assign copy = q[page.lang] %}
+            {% assign lesson = q.lessons.en %}{% if page.lang == 'zh-CN' %}{% assign lesson = q.lessons.zh %}{% endif %}
+            <article class="question-row" id="{{ q.id }}" tabindex="-1" aria-labelledby="title-{{ q.id }}">
+              <div class="study-meta">{% unless stage == 'IGCSE' %}{{ q.code }}{% endunless %}<span>{{ copy.subject }}</span></div>
+              <div>
+                <h3 id="title-{{ q.id }}"><a href="{{ lesson }}#{{ q.learn }}">{{ copy.question | escape }}</a></h3>
+                <p>{{ copy.task | escape }}</p>
+              </div>
+              <div class="study-options" data-pagefind-ignore>
+                <a href="{{ lesson }}#{{ q.learn }}" aria-label="{{ ui.read_step }} · {{ copy.section | escape }}">{{ ui.read_step }}</a>
+                <a href="{{ lesson }}#{{ q.check }}" aria-label="{{ ui.self_check }} · {{ copy.section | escape }}">{{ ui.self_check }} →</a>
+                {% if q.topic %}{% include exam_topic_practice.html topic=q.topic compact=true %}{% endif %}
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+    <section class="question-ask" aria-labelledby="ask">
+      <h2 id="ask" class="study-heading" tabindex="-1">{{ ui.missing_question }}</h2>
+      <p>{{ ui.question_help }}</p>
+      <div class="study-actions">
+        <a href="{{ locale_root }}student-council/feedback/?topic=academic">{{ ui.suggest_question }} →</a>
+        <a href="{{ locale_root }}student-council/#feature-heading">{{ ui.forum_link }} →</a>
+      </div>
+    </section>
+  </main>
+  {% include footer.html %}
+</body>
+</html>

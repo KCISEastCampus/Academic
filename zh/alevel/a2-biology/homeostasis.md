@@ -38,6 +38,8 @@ A room becomes colder and a heater switches on. Identify the disturbance, respon
 
 **正反馈（positive feedback）**加强初始变化。正常体温调节失效时，扰动被放大可导致失控；它也可用于有终点的过程，例如损伤处血小板活化再招募更多血小板，直到问题受到控制。解释时要指出放大何时停止，不能把所有正反馈都当作普通稳态纠偏。
 
+{% include study_step.html %}
+
 ## 血糖的来源、去向与肝脏途径 {#glucose}
 
 餐后消化吸收提供葡萄糖，肝糖原分解及新生葡萄糖也向血液供糖。细胞摄取和呼吸消耗葡萄糖；运动改变需求，进食、禁食和压力改变输入与激素信号。足够葡萄糖支持包括神经系统在内的 ATP 供应，而过多溶解葡萄糖使血液水势更负，也会扰乱水分平衡。
@@ -217,6 +219,8 @@ A rising CO₂ concentration lowers blood pH. Heart rate increases, improving tr
 扰动是 CO₂ 增加、pH 降低。循环加快可帮助把 CO₂ 运走并排出，作用抵消扰动，所以为负反馈。血小板招募加强原来的活化反应，是局部正反馈；它需要限制终点，而不是靠自身响应把活化恢复到原值。
 
 </details>
+
+{% include study_step.html after_check=true %}
 
 ## 来源与连接 {#sources}
 

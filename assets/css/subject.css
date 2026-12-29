@@ -1950,3 +1950,105 @@ body:not(.tmua-notes) #content-container img {
   #main-container #content-container .lesson-routes li { font-size: .95rem; }
   #main-container #content-container h2 { padding-inline-start: .86rem; }
 }
+
+/* Keep the title link light and the full practice step outside all feedback. */
+.exam-topic-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.4rem;
+}
+.subject-header a.exam-topic-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  font: 600 .9rem/1.45 var(--font-heading);
+  color: var(--subject-accent);
+  text-decoration: none;
+}
+.exam-topic-shortcut > :first-child {
+  padding-inline-end: .55rem;
+  border-inline-end: 1px solid var(--border-hover);
+  font-weight: 740;
+  letter-spacing: -.02em;
+}
+.exam-topic-shortcut:is(:hover,:focus-visible) > :nth-child(2) {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+#content-container .exam-topic-practice {
+  box-sizing: border-box;
+  margin: 2rem 0 1rem;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  scroll-margin-top: 6rem;
+  border: 1px solid color-mix(in srgb, var(--subject-accent) 23%, var(--bg));
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--subject-accent) 5%, var(--bg));
+  font: 450 .97rem/1.6 var(--font-heading);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.exam-topic-board {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  color: var(--subject-accent);
+  font-size: .85rem;
+  font-weight: 680;
+}
+#content-container .exam-topic-title {
+  display: block;
+  margin-top: .45rem;
+  font: 710 clamp(1.15rem, 2vw, 1.35rem)/1.42 var(--font-heading);
+  color: var(--ink);
+  letter-spacing: -.015em;
+}
+.exam-topic-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .8rem 1.25rem;
+  padding-block: 1rem;
+}
+.exam-topic-info {
+  flex: 1 1 16rem;
+  min-width: 0;
+  display: grid;
+  gap: .12rem;
+  color: var(--muted-strong);
+}
+#content-container .exam-topic-info strong { color: var(--ink); }
+#content-container a.exam-topic-action:any-link {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: .62rem 1rem;
+  font: 630 .94rem/1.5 var(--font-heading);
+  border-radius: var(--radius);
+  background: var(--link-text);
+  color: var(--on-accent);
+  text-decoration: none;
+}
+#content-container a.exam-topic-action:is(:hover,:focus-visible) { background: var(--link-hover); }
+.subject-header a.exam-topic-shortcut:focus-visible,
+#content-container .exam-topic-action:focus-visible {
+  outline: 3px solid var(--link-text);
+  outline-offset: 4px;
+}
+.exam-topic-row + .exam-topic-row, .exam-topic-practice > small { border-top: 1px solid var(--border); }
+#content-container .exam-topic-practice > small {
+  display: block;
+  padding-top: .8rem;
+  color: var(--muted-strong);
+  font: 430 .85rem/1.65 var(--font-heading);
+}
+@media (max-width: 540px) {
+  .exam-topic-action { width: 100%; }
+}
+@media print {
+  #content-container .exam-topic-practice, .subject-header .exam-topic-shortcuts { display: none; }
+}

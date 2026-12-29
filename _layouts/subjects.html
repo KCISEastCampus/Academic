@@ -38,6 +38,7 @@ layout: none
       <div class="subject-header-text">
         {% include breadcrumb.html skip_parent=page.breadcrumb_skip_parent %}
         <h1 class="subject-page-title" data-pagefind-body>{{ page.title | default: site.title }}</h1>
+        {% if page.url contains '/alevel/' %}{% include exam_topic_practice.html compact=true %}{% endif %}
         {% if page.lesson_nav %}{% include lesson_nav.html %}{% endif %}
         {% if page.tmua_notes %}
         <div class="notes-controls">
@@ -56,6 +57,7 @@ layout: none
     {% if page.tmua_notes %}{% assign content_tag = 'div' %}{% else %}{% assign content_tag = 'main' %}{% endif %}
     <{{ content_tag }} id="content-container" tabindex="-1" data-pagefind-body data-toc-headings="{{ page.toc_headings | default: 'h1, h2, h3, h4' }}"{% if page.reading_layout or page.lesson_nav or page.course_index %} data-toc-compact="true"{% endif %}>
       {% if page.course_index %}{% include course_entry.html %}{% endif %}
+      {% if page.course_questions %}{% include course_questions.html %}{% endif %}
       {% include lazy_content.html content=content %}
       {% if page.lesson_nav.number %}{% include lesson_continue.html %}{% endif %}
     </{{ content_tag }}>

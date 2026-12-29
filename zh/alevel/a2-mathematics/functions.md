@@ -223,6 +223,8 @@ $$f^{-1}(f(x))=1+\sqrt{(x-1)^2}=1+\lvert x-1\rvert=x,\qquad x\geq1.$$
 
 </section>
 
+{% include study_step.html %}
+
 ### 图像会发生什么变化？ {#what-happens-to-the-graph}
 
 把 $y=f(x)$ 的图像沿直线 $y=x$ 反射，就得到 $y=f^{-1}(x)$ 的图像。点 $(a,b)$ 会变成 $(b,a)$。
@@ -402,6 +404,8 @@ $$f^{-1}(f(x))=-2-\sqrt{(x+2)^2}=-2-\lvert x+2\rvert.$$
 </details>
 
 </section>
+
+{% include study_step.html after_check=true %}
 
 <section class="lesson-check" markdown="1">
 

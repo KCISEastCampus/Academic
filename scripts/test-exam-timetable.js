@@ -48,6 +48,23 @@ for (const [page, lang, target] of [[html, 'en', '/zh/timetable/'], [zhHtml, 'zh
 }
 assert.deepEqual(JSON.parse(zhHtml.match(/<script id="exam-timetable-data"[^>]*>([\s\S]*?)<\/script>/)[1]), data, 'Both languages must share the same examination data');
 
+// Published OxfordAQA entry codes do not always have the same names in the finder.
+const practiceUnits = page => JSON.parse(page.match(/<script [^>]*id="paperpick-units"[^>]*>([\s\S]*?)<\/script>/)[1]);
+const routes = practiceUnits(html);
+assert.deepEqual(practiceUnits(zhHtml), routes);
+assert.equal(Object.keys(routes).length, 37);
+const mapping = {
+  PH: ['physics', 'U1 U2 U3 U4 U5'], MA: ['mathematics', 'P1 PSM1 P2 S2 M2'],
+  FM: ['further-math', 'FP1 FPSM1 FP2 FS2 FM2'], BL: ['biology', 'U1 U2 U3 U4 U5'],
+  CH: ['chemistry', 'U1 U2 U3 U4 U5'], EC: ['economics', 'U1 U2 U3 U4'],
+  BU: ['business', 'U1 U2 U3 U4'], PS: ['psychology', 'U1 U2 U3 U4']
+};
+for (const {code} of data.exams) {
+  if (code.startsWith('AC')) { assert.equal(routes[code], undefined); continue; }
+  const [subject, units] = mapping[code.slice(0, 2)];
+  assert.deepEqual(routes[code], [subject, units.split(' ')[Number(code.slice(2)) - 1]]);
+}
+
 // Verify language-aware navigation on every translated page, including English fallbacks.
 const translatedPages = fs.readdirSync(path.join(root, 'zh'), { recursive: true })
   .filter(file => /\.(md|markdown)$/.test(file))
@@ -57,7 +74,7 @@ const translatedPages = fs.readdirSync(path.join(root, 'zh'), { recursive: true 
     url: source.match(/^permalink: (.+)$/m)?.[1].trim()
   }))
   .filter(page => page.original && page.url);
-const navUrls = ['/', '/alevel/', '/igcse/', '/timetable/', '/student-council/', '/contributors/', 'https://ericstone.top/exams/'];
+const navUrls = ['/', '/alevel/', '/igcse/', '/timetable/', '/student-council/', '/contributors/', 'https://paperpick.app/?utm_source=academic&amp;utm_medium=referral&amp;utm_content=nav'];
 for (const page of translatedPages) {
   const nav = built(page.url).match(/<div class="site-nav-links"[^>]*>([\s\S]*?)<\/div>/)[1];
   const links = [...nav.matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);

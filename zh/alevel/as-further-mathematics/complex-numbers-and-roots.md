@@ -72,6 +72,8 @@ $$\frac{3+2i}{1-i}=\frac{(3+2i)(1+i)}{(1-i)(1+i)}
 
 检查时用所得结果乘 $1-i$，应回到 $3+2i$。一般地，只要 $x+iy\ne0$，就有 $x^2+y^2>0$，因此这个除法过程成立。
 
+{% include study_step.html %}
+
 <section class="worked-example" markdown="1">
 
 ### 把一个复数方程拆成两个实数方程 {#demonstration}
@@ -225,6 +227,8 @@ $$\frac{2-i}{1+i}=\frac{(2-i)(1-i)}2=\frac12-\frac32i.$$
 </details>
 
 </section>
+
+{% include study_step.html after_check=true %}
 
 <section class="lesson-check" markdown="1">
 

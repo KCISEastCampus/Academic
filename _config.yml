@@ -19,11 +19,12 @@
 # in the templates via {{ site.myvariable }}.
 
 # Site metadata
-title: A-level Homepage
-description: "IGCSE & A-level study resources for Kang Chiao International School, East Campus - subject notes, revision materials and exam links aligned to OxfordAQA."
+title: KCISEC Academic
+description: "Free bilingual OxfordAQA A-level and IGCSE lessons, self-checks and revision resources from KCISEC students."
 url: "https://academic.kcisec.site"
 baseurl: ""
-tagline: KCISEC A-level Study Resources
+paperpick_url: "https://paperpick.app"
+tagline: OxfordAQA A-level and IGCSE in English and Chinese
 
 # Build settings
 markdown: kramdown

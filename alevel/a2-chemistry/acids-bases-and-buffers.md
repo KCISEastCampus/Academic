@@ -126,6 +126,8 @@ Only if **$x\ll c$** can we use $c-x\approx c$, giving $[\mathrm H^+]\approx\sqr
 
 **Independent check:** Retaining the decrease in the denominator and solving the quadratic gives H⁺ concentration about 9.95 × 10⁻⁴ mol dm⁻³ and pH about 3.002. This agrees with the approximation to two decimal places.
 
+{% include study_step.html %}
+
 <span id="真题从-pka-得到-ka"></span>
 
 ### Q2 Exam question: Finding Ka from pKa {#q2}
@@ -376,6 +378,8 @@ Use the equilibrium in [Example 2](#example-2). Estimate first, then check.
 Self-written task; no official marks. Approximate H⁺ concentration is 3.16 × 10⁻⁴ mol dm⁻³ and pH ≈ **3.50**; about 3.16% dissociates. The full quadratic gives 3.11 × 10⁻⁴ mol dm⁻³ and pH ≈ **3.51**. The small-dissociation approximation is reasonably good here, but differs by about 0.01 in pH to two decimal places. Do not claim exactness without checking.
 
 </details>
+
+{% include study_step.html after_check=true %}
 
 ### Q6 Adding a little strong alkali to a buffer (self-written) {#q6}
 

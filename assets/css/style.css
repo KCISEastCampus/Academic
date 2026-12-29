@@ -1994,3 +1994,70 @@ body.scheme-alevel {
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
+
+/* One result, with the Academic reading link first in the keyboard order. */
+#search-results .search-practice {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem .75rem;
+  padding: .68rem .85rem;
+  margin-bottom: .45rem;
+  background: color-mix(in srgb, var(--link-text) 6%, var(--surface));
+  border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--link-text) 22%, var(--surface));
+}
+#search-results .search-practice :is(.search-practice-heading,.search-practice-link) {
+  display: flex;
+  min-width: 0;
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  border: 0;
+  line-height: 1.4;
+  text-decoration: none;
+  color: var(--ink);
+}
+#search-results .search-practice .search-practice-heading {
+  flex: 1 1 13rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: .24rem;
+  padding: .2rem .3rem;
+  background: transparent;
+  overflow-wrap: anywhere;
+}
+#search-results .search-practice-heading span {
+  font-size: .9rem;
+  color: var(--link-text);
+  font-weight: 580;
+}
+#search-results .search-practice-heading:is(:hover,:focus-visible) span {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+#search-results .search-practice .search-practice-link {
+  padding: .55rem .9rem;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: .38rem;
+  font-size: .93rem;
+  font-weight: 620;
+  color: var(--on-accent);
+  background: var(--link-text);
+}
+#search-results .search-practice a.search-practice-link:is(:hover,:focus-visible) {
+  background: var(--link-hover);
+}
+#search-results .search-practice a:focus-visible {
+  outline: 3px solid var(--link-text);
+  outline-offset: 2px;
+}
+@media (max-width: 530px) {
+  .site-search-body:has(#search-input:not(:placeholder-shown)) #search-help { display: none; }
+  #search-results .search-practice { padding: .65rem; gap: .5rem; }
+  #search-results .search-practice .search-practice-link { flex: 1 1 100%; }
+}

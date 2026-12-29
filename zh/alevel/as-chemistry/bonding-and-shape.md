@@ -118,6 +118,8 @@ NH₄⁺ 四键零孤对，四面体109.5°（5−1−4=0剩余中心电子）�
 
 CO₂ 两条极性 C=O 方向相反、大小相同，抵消后无永久偶极；V形 H₂O 不抵消。对称四面体 CCl₄ 也抵消，CHCl₃ 周围不同则有永久偶极。先画形状，再向较强电负性原子画偶极方向。键偶极箭头表示电荷分离，不是整个电子转移或发生反应。非极性分子仍有瞬时诱导偶极，见[下一页](/zh/alevel/as-chemistry/structure-and-forces/)。
 
+{% include study_step.html %}
+
 <div class="lesson-check" markdown="1">
 <h3 id="polarity-check">检验分子判断</h3>
 <!-- task:polarity-check -->
@@ -130,6 +132,8 @@ Define electronegativity. Draw shape and partial charges for BF3, NH3 and CH2Cl2
 电负性是吸引共价键电子对的能力。BF₃ 平面三角，Bδ⁺/Fδ⁻，三个对称等大偶极抵消；NH₃ 三角锥，Nδ⁻/Hδ⁺，有永久偶极；CH₂Cl₂ 四面体，每条 C–Cl 分别标 Cδ⁺–Clδ⁻（逐键的部分电荷），两条指向 Cl 的 C–Cl 偶极不正好反向，仍有永久偶极。不同元素组成的分子也可能抵消，所有分子都有色散力。若把 CH₂Cl₂ 压成平面来抵消，先修补[形状](#shape)，再试 CO₂。
 </details>
 </div>
+
+{% include study_step.html after_check=true %}
 
 <h2 id="retry">修复表示，再换一种情境</h2>
 

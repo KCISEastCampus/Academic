@@ -71,6 +71,8 @@ $$\frac{3+2i}{1-i}=\frac{(3+2i)(1+i)}{(1-i)(1+i)}
 
 Check by multiplying the result by $1-i$: you recover $3+2i$. In general $x^2+y^2>0$ whenever $x+iy\ne0$, so the division is valid.
 
+{% include study_step.html %}
+
 <section class="worked-example" markdown="1">
 
 ### Turn a complex equation into real equations {#demonstration}
@@ -224,6 +226,8 @@ For the quadratic, $(z-1)^2=-9$, so $z=1\pm3i$. They are conjugates; the coeffic
 </details>
 
 </section>
+
+{% include study_step.html after_check=true %}
 
 <section class="lesson-check" markdown="1">
 

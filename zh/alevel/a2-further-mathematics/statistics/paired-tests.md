@@ -106,6 +106,8 @@ $$
 
 </section>
 
+{% include study_step.html %}
+
 ## 收起示范，自己判断 {#practice}
 
 先尝试，再展开提示与解答。若使用帮助，记下它帮助你完成了哪一步。
@@ -186,6 +188,8 @@ $$
 </details>
 
 </section>
+
+{% include study_step.html after_check=true %}
 
 ## 修正独立信息的单位 {#retry}
 

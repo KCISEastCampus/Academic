@@ -84,7 +84,8 @@ for (const slug of slugs) {
       assert(/\balt="[^"]+"/.test(attributes), slug + ': missing image description');
     }
     for (const [, href] of content.matchAll(/(?:href|src)="([/#][^"]*)"/g)) {
-      const [route, fragment] = href.split('#');
+      const [pathAndQuery, fragment] = href.split('#');
+      const [route] = pathAndQuery.split('?');
       const targetFile = route ? built(route) : built(lang === 'en' ? url : '/zh' + url);
       assert(fs.existsSync(targetFile), slug + ': missing ' + href);
       if (fragment) assert(ids(read(targetFile)).includes(decodeURIComponent(fragment)), slug + ': missing anchor ' + href);

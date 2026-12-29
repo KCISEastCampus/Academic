@@ -42,6 +42,11 @@ en:
   pdf: Official PDF
   close: Close
   study: Revise
+  questions: Past questions
+  quick_practice: 15-minute practice
+  practice_label: Practise on PaperPick
+  sign_in: Sign in to practise
+  external: Opens in a new tab
   row_title: Click to view full paper details
   view_details: View details for
   empty_title: No examinations match your filter
@@ -97,6 +102,11 @@ zh-CN:
   month: 2027 年 1 月
   pdf: 官方 PDF
   close: 关闭
+  questions: 历年真题
+  quick_practice: 15 分钟练习
+  practice_label: 在 PaperPick 练习
+  sign_in: 登录后练习
+  external: 在新标签页打开
   study: 复习
   row_title: 点击查看完整试卷详情
   view_details: 查看考试详情：

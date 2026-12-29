@@ -1,0 +1,17 @@
+{% assign step = page.study_question %}
+{% assign step_lang = page.lang | default: 'en' %}
+{% assign step_ui = site.data.ui[step_lang] %}
+<div class="study-step" data-pagefind-ignore>
+  {% if include.after_check %}
+    <a href="#{{ step.learn }}">← {{ step_ui.review_step }}</a>
+    <a class="study-request" href="{% if step_lang == 'zh-CN' %}/zh{% endif %}/student-council/feedback/?topic=academic">{{ step_ui.ask_step }}</a>
+    {% if step.topic %}
+      {% include exam_topic_practice.html topic=step.topic compact=true %}
+    {% else %}
+      <a href="{% if step_lang == 'zh-CN' %}/zh{% endif %}/questions/#{{ step.id }}">{{ step_ui.more_questions }} →</a>
+    {% endif %}
+  {% else %}
+    <span>{{ step[step_lang].task }}</span>
+    <a href="#{{ step.check }}">{{ step_ui.self_check }} →</a>
+  {% endif %}
+</div>

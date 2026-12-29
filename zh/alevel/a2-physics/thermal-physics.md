@@ -86,6 +86,8 @@ $$\Delta U=Q+W=20-350=\boxed{-330\,\mathrm J}.$$
 
 **3. 检查：**即使吸收了热量，它的内能仍减少 330 J，因为对外做功更多。350 J 输出来自 20 J 吸热与 330 J 内能减少，能量平衡。
 
+{% include study_step.html %}
+
 ## 温度变化与物态变化 {#specific-heat-and-latent-heat}
 
 **比热容（specific heat capacity）** $c$ 是不发生物态变化时，单位质量物质升温一开尔文所需的能量。若 $c$ 恒定，且能量平衡中没有另需计入的做功项：
@@ -592,6 +594,8 @@ $$\Delta U=-60+200=+140\,\mathrm J$$
 内能增加。同一次能量输入只跨过系统边界一次，应根据边界归类，不能重复相加。
 
 </details>
+
+{% include study_step.html after_check=true %}
 
 ### 练习 2：分两阶段加热 {#question-2}
 

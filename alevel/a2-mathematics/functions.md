@@ -221,6 +221,8 @@ The last step uses $x\geq1$. In general, $\sqrt{a^2}=\lvert a\rvert$, not always
 
 </section>
 
+{% include study_step.html %}
+
 ### What happens to the graph?
 
 Reflect the graph of $y=f(x)$ in the line $y=x$ to obtain the graph of $y=f^{-1}(x)$. A point $(a,b)$ becomes $(b,a)$.
@@ -400,6 +402,8 @@ Check a pair: $f(-4)=3$ and $f^{-1}(3)=-4$.
 </details>
 
 </section>
+
+{% include study_step.html after_check=true %}
 
 <section class="lesson-check" markdown="1">
 

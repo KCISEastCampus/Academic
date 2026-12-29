@@ -18,6 +18,8 @@ if (canonical) assert.deepEqual(mapping, fs.readFileSync(canonical), 'Copy the c
 assert.equal(createHash('sha256').update(mapping).digest('hex'),
   '3d6a40883ca11c16dc71cd6c0998803e80b3f1b19517238b3ed6474c5a16406a', 'Canonical mapping changed: verify source and evidence before repinning');
 const topics = JSON.parse(mapping);
+const cards = JSON.parse(read('_data/paperpick_practice.json'));
+assert.deepEqual(Object.keys(cards).sort(), topics.map(t => t.id).sort());
 assert(topics.length > 0);
 assert.equal(new Set(topics.map(topic => topic.id)).size, topics.length, 'Unique, stable mapping IDs');
 const courses = ['further-math', 'mathematics', 'physics'];
@@ -90,19 +92,30 @@ function checkLinks(html, selected, lang) {
   for (const topic of selected) {
     const found = links.filter(href => {
       const url = new URL(href);
-      return url.pathname === `/exams/${topic.course}/` && url.searchParams.get('unit') === topic.unit &&
+      return url.pathname === `/${topic.course}/` && url.searchParams.get('unit') === topic.unit &&
         url.searchParams.get('chapters') === codesOf(topic).join(',');
     });
     assert.equal(found.length, 1, topic.id + ': exact mapped filter URL');
     const url = new URL(found[0]);
-    assert.equal(url.origin, 'https://ericstone.top');
+    assert.equal(url.origin, 'https://paperpick.app');
     assert.equal(url.hash, '');
     assert.deepEqual([...url.searchParams], [
       ['unit', topic.unit], ['view', 'questions'], ['units', topic.unit],
-      ['chapters', codesOf(topic).join(',')], ['lesson_lang', lang]
-    ], 'Only filters/language; never reset or replace an existing draft');
+      ['chapters', codesOf(topic).join(',')], ['lesson_lang', lang], ['lesson_topic', topic.id],
+      ['utm_source', 'academic'], ['utm_medium', 'referral'], ['utm_content', 'topic']
+    ], 'Only filters, language, mapped topic and placement; never reset or replace an existing draft');
+    const card = cards[topic.id];
+    assert.match(card.code, /^(MA|FM|PH)0[1-5]$/);
+    assert(Number.isSafeInteger(card.count) && card.count > 0);
+    assert(html.includes(card.code + ' · ' + (lang === 'zh' ? card.zh : topic.title).replaceAll('&', '&amp;').replaceAll("'", '&#39;')));
+    assert(html.includes(' ' + card.count + (lang === 'zh' ? ' 道相关真题' : ' matching questions')));
+    const shared = topics.filter(t => t.course === topic.course && t.unit === topic.unit && codesOf(t).join(',') === codesOf(topic).join(',')).length > 1;
+    assert.equal(!!card.shared, shared);
+    if (shared) assert(html.includes(lang === 'zh' ? topic.chapter + ' 整章筛选' : 'across chapter ' + topic.chapter));
     if (topic.chapters) assert(found[0].includes('%2C'), 'Encode the complete chapter list');
   }
+  assert.match(html, /id="paperpick-practice"/);
+  assert.match(html, /data-pagefind-ignore/);
   assert.match(html, lang === 'en' ? /whole questions.*other chapters/ : /跨章.*整题/);
   assert.match(html, lang === 'en' ? /keeps your existing paper draft/ : /保留已有组卷草稿/);
   assert.doesNotMatch(html, /difficulty|难度/);
@@ -123,7 +136,7 @@ if (sourceOnly) {
 const contexts = [], expectations = [];
 function fixture(selected, lang, route, expected, include = {}) {
   contexts.push({ page: { url: route, lang: lang === 'zh' ? 'zh-CN' : 'en' }, include,
-    site: { data: { exam_topics: selected } } });
+    site: { paperpick_url: 'https://paperpick.app', data: { exam_topics: selected } } });
   expectations.push({ selected: expected, lang });
 }
 for (const page of pages.values()) fixture(page.topics, page.lang, page.route, page.topics);
@@ -138,8 +151,8 @@ for (const topic of topics) for (const lang of ['en', 'zh']) {
   fixture([topic], lang, '/course/', [topic], { topic: topic.id });
 }
 const rendered = JSON.parse(execFileSync('ruby', ['-EUTF-8', '-rbundler/setup', '-rjekyll', '-rjson', '-ryaml', '-e',
-  'template = Liquid::Template.parse(File.read(ARGV[0])); ui = YAML.safe_load(File.read(ARGV[1])); puts JSON.generate(JSON.parse(STDIN.read).map { |context| context["site"]["data"]["ui"] = ui; template.render!(context, filters: [Jekyll::Filters]) })',
-  path.join(root, '_includes/exam_topic_practice.html'), path.join(root, '_data/ui.yml')],
+  'template = Liquid::Template.parse(File.read(ARGV[0])); ui = YAML.safe_load(File.read(ARGV[1])); cards = JSON.parse(File.read(ARGV[2])); puts JSON.generate(JSON.parse(STDIN.read).map { |context| context["site"]["data"]["ui"] = ui; context["site"]["data"]["paperpick_practice"] = cards; template.render!(context, filters: [Jekyll::Filters]) })',
+  path.join(root, '_includes/exam_topic_practice.html'), path.join(root, '_data/ui.yml'), path.join(root, '_data/paperpick_practice.json')],
   { cwd: root, input: JSON.stringify(contexts), encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }));
 rendered.forEach((html, index) => {
   const { selected, lang } = expectations[index];
@@ -153,7 +166,21 @@ for (const page of pages.values()) {
   const html = built(page.route), content = body(html), blocks = components(content);
   assert.equal(blocks.length, 1, page.route + ': one generated component');
   checkLinks(blocks[0], page.topics, page.lang);
-  assert(content.indexOf(blocks[0]) > content.lastIndexOf('</details>'), 'Generated entry follows every practice/retry and disclosure');
+  const head = html.match(/<header class="subject-header">[\s\S]*?<\/header>/)[0];
+  const shortcuts = head.match(/<div class="exam-topic-shortcuts"[^>]*>[\s\S]*?<\/div>/g) || [];
+  assert.equal(shortcuts.length, 1, page.route);
+  assert(head.indexOf(shortcuts[0]) > head.indexOf('</h1>'));
+  assert.deepEqual(hrefs(shortcuts[0]), hrefs(blocks[0]), page.route + ' shortcuts and cards match');
+  assert.equal(html.split('id="paperpick-practice"').length, 2);
+  const [before, after] = content.split(blocks[0]);
+  const closed = (before.match(/<\/details>/g) || []).length;
+  assert(closed > 0 && closed === (before.match(/<details\b/g) || []).length, page.route + ' after closed feedback');
+  for (const disclosure of after.split(/<details\b/).slice(1)) {
+    assert.match(disclosure, /^[^>]*>\s*<summary>[^<]*(?:sources|scope|references|来源|范围|官方依据)[^<]*<\/summary>/i,
+      page.route + ' only source notes may follow the practice card');
+  }
+  assert.doesNotMatch(before, /<h2 id="(?:next-step|quick-reference|sources|sources-and-scope|sources-and-next|next-study-session|examination-connection-and-next-step)"/,
+    page.route + ' practice before closing material');
   assert(!/<details\b[^>]*\bopen(?:\s|=|>)/.test(content));
   if (/^reading_layout: true$/m.test(page.source)) assert.match(html, /class="reading-layout"/);
   assert.match(html, /id="languageSwitch"/);
@@ -167,10 +194,11 @@ for (const [route, id] of [['/alevel/a2-further-mathematics/', 'polar-coordinate
   assert.equal(blocks.length, 1);
   checkLinks(blocks[0], [topics.find(topic => topic.id === id)], lang);
 }
-for (const [route, label] of [['/', 'Questions & papers'], ['/zh/', '找题组卷']]) {
+for (const [route, label] of [['/', 'PaperPick'], ['/zh/', 'PaperPick 真题组卷']]) {
   const html = built(route);
-  assert.match(html, /href="https:\/\/ericstone\.top\/exams\/" class="site-nav-link" data-ui="question_finder"/);
+  assert(html.includes('href="https://paperpick.app/?utm_source=academic&amp;utm_medium=referral&amp;utm_content=nav" class="site-nav-link" data-ui="question_finder"'));
   assert(html.includes(`>${label}</a>`));
+  assert(!built(route + "alevel/a2-mathematics/mathematical-proof/").includes('class="exam-topic-shortcuts"'));
   assert.equal(components(body(built(`${route}alevel/a2-mathematics/mathematical-proof/`))).length, 0);
 }
 console.log(`Rendered checks passed: ${pages.size} lesson pages, four pilot course links and ${contexts.length} real Liquid fixtures.`);

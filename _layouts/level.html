@@ -20,8 +20,11 @@ layout: none
   {% include site_header.html title=page.title subtitle=page.subtitle %}
   <main id="main-content" class="container" tabindex="-1">
     <nav class="course-shortcuts" data-ui-aria="browse_courses" aria-label="{{ ui.browse_courses }}">
+      {% assign locale_root = '/' %}{% if page.lang == 'zh-CN' %}{% assign locale_root = '/zh/' %}{% endif %}
       <a href="{% if page.lang == 'zh-CN' %}/zh/{% else %}/{% endif %}" data-ui="home" data-ui-aria="back_home" aria-label="{{ ui.back_home }}">{{ ui.home }}</a>
+      <a href="{{ locale_root }}questions/{% if page.level == 'igcse' %}#IGCSE{% endif %}">{{ ui.question_library }}</a>
       {% if page.level == 'alevel' %}
+      <a href="{{ locale_root }}revision/">{{ ui.revise }}</a>
       <a href="#as-courses">AS</a>
       <a href="#a2-courses">A2</a>
       <a href="#tools-courses">Casio fx-CG50</a>

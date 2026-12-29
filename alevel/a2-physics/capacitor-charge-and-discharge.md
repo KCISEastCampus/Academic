@@ -158,6 +158,8 @@ After each additional $T_{1/2}$, the remaining charge, voltage and current halve
 
 At $5RC$, the discharge voltage fraction is $e^{-5}\approx0.00674$, or 0.674%. Charging from zero reaches about 99.3% of its final voltage. This is a useful estimate of “effectively complete”; the ideal exponential never reaches its limit at a finite time.
 
+{% include study_step.html %}
+
 ### Example 3: reaching a specified voltage
 
 For $R=100\,\mathrm{k\Omega}$ and $C=100\,\mathrm{\mu F}$, $RC=10\,\mathrm s$.
@@ -407,6 +409,8 @@ $$I=1.2e^{-1}=\boxed{0.44\,\mathrm{mA}}.$$
 As capacitor voltage rises, voltage across the fixed resistor decreases, so current decreases. The supply voltage stays fixed, but the resistor voltage does not.
 
 </details>
+
+{% include study_step.html after_check=true %}
 
 ### Question 2: voltage halves twice
 

@@ -1,0 +1,346 @@
+# Each rule needs one match from every group. Keep both languages in the same
+# rule so that a student can use Chinese and English in a single query.
+- code: PH03
+  featured: true
+  topic: physics-a2-capacitor-charge-and-discharge
+  learn: time-constant-and-time-to-halve
+  check: question-1-one-time-constant
+  en:
+    subject: Physics
+    question: Why is 37% of the charge left after one time constant?
+    section: Capacitor discharge and the time constant
+    task: Find the voltage and current during charging and explain how the current changes.
+  zh-CN:
+    subject: 物理
+    question: 电容放电一个时间常数后，电荷量为什么只剩 37%？
+    section: 电容放电与时间常数
+    task: 求充电时的电压和电流，并解释电流的变化。
+  rules:
+    - [[电容, 放电, 充电, capacitor, discharge, discharging, charging, RC, 时间常数, time constant], ['37%', '63%', '36.8%', '0.37', '0.368', '1/e', 'e^-1']]
+    - [[时间常数, time constant], [减半, 半衰期, half, halving]]
+- code: FM03
+  featured: true
+  topic: further-math-a2-second-order-differential-equations
+  learn: pi-overlap-check
+  check: pi-target-retry
+  en:
+    subject: Further Mathematics
+    question: When do I multiply the PI by x or x²?
+    section: Repeated roots and the particular integral
+    task: Choose a trial solution and verify it by substitution.
+  zh-CN:
+    subject: 高等数学
+    question: 特解 PI 什么时候乘 x，什么时候乘 x²？
+    section: 重根与特解的选择
+    task: 选择试探形式，解释理由并代回验证。
+  rules:
+    - [[PI, 特解, particular integral, particular solution], [乘, multiply, multiplying, multiplied, times, extra, factor], [x, x², x^2]]
+    - [[PI, 特解, particular integral, particular solution], [重合, 重复, 重根, 共振, overlap, coincides, repeated root, resonance]]
+- code: MA05
+  featured: true
+  topic: mathematics-a2-mechanics-forces-equilibrium-and-friction
+  learn: friction-and-limiting-equilibrium
+  check: wall-check
+  en:
+    subject: Mechanics
+    question: Is friction always equal to μR?
+    section: Friction and limiting equilibrium
+    task: Decide whether the object can stay at rest against a wall.
+  zh-CN:
+    subject: 力学
+    question: 摩擦力一定等于 μR 吗？
+    section: 摩擦力与极限平衡
+    task: 改变外力，判断物体能否在竖直墙面上保持静止。
+  rules:
+    - [[摩擦, friction], [μR, 最大, 极限, 上限, 方向, limiting, maximum, limit, direction]]
+    - [['F=μR', 'F≤μR']]
+- code: MA01
+  topic: mathematics-as-sequences
+  learn: l10-concept
+  check: l10-independent
+  en:
+    subject: Mathematics
+    question: "Does the question ask for the nth term or the sum of n terms?"
+    section: "One deposit or the running total"
+    task: "Use two totals to recover a savings pattern and find when a target is reached."
+  zh-CN:
+    subject: 数学
+    question: "第 n 项和前 n 项的和，题目到底问哪个？"
+    section: "一笔存款与累计存款"
+    task: "用两次累计金额反推存款规律，再找达到目标的月份。"
+  rules:
+    - [["第n项","第 n 项","数列","通项","等差","nth term","arithmetic sequence","un"],["求和","项和","项的和","总和","累计","sum","sn","总共"]]
+- code: MA02
+  topic: mathematics-as-probability
+  learn: l18-concept
+  check: l18-retry-conditional
+  en:
+    subject: Mathematics
+    question: "Which probability goes in the denominator of a conditional probability?"
+    section: "The restricted sample space"
+    task: "Reverse the condition and calculate both probabilities from the same group."
+  zh-CN:
+    subject: 数学
+    question: "条件概率的分母到底选谁？"
+    section: "已知条件与样本空间"
+    task: "在同一组数据里交换已知条件，分别计算两次概率。"
+  rules:
+    - [["条件概率","已知b","已知 b","conditional probability","p(a|b)"],["分母","顺序","反过来","谁除","除以","denominator","order","divide","reverse"]]
+- code: MA03
+  topic: mathematics-a2-functions
+  learn: find-an-inverse
+  check: q5--choose-the-negative-square-root
+  en:
+    subject: Mathematics
+    question: "Which square root should I use for the inverse function?"
+    section: "Choosing a branch of the inverse"
+    task: "Give the inverse, its domain and its range. Check by composing the functions."
+  zh-CN:
+    subject: 数学
+    question: "求反函数时，开方用正号还是负号？"
+    section: "原定义域与反函数的取值"
+    task: "写出反函数及其定义域和值域，代回去检查。"
+  rules:
+    - [["反函数","inverse function","inverse of","inverse quadratic"],["正负","正号","负号","开方","根号","正根","负根","square root","negative","positive","branch"]]
+- code: MA04
+  topic: mathematics-a2-statistics-hypothesis-testing
+  learn: hypotheses
+  check: task-language
+  en:
+    subject: Mathematics
+    question: "How do I choose a one-tailed or two-tailed test?"
+    section: "Choosing the alternative hypothesis"
+    task: "Choose a test for a germination study and justify the choice after seeing a sample."
+  zh-CN:
+    subject: 数学
+    question: "假设检验什么时候用单尾，什么时候用双尾？"
+    section: "研究问题与备择假设"
+    task: "为种子发芽率的研究选定检验方向，并说明数据会不会改变选择。"
+  rules:
+    - [["单尾","单侧检验","one-tailed","one tailed","双尾","双侧检验","two-tailed","two tailed"]]
+- code: FM01
+  topic: further-math-as-complex-numbers-and-roots
+  learn: conjugate
+  check: practice-2
+  en:
+    subject: Further Mathematics
+    question: "Why multiply by the conjugate when dividing complex numbers?"
+    section: "Complex division and the conjugate"
+    task: "Write a quotient in the form x + iy, then explain how two roots are related."
+  zh-CN:
+    subject: 高等数学
+    question: "复数作除法时，为什么要乘共轭？"
+    section: "分母与共轭复数"
+    task: "把商写成实部加虚部的形式，再解释一对方程根的关系。"
+  rules:
+    - [["共轭","conjugate"],["除","分母","有理化","乘","divide","dividing","denominator","multiply"]]
+- code: FM02
+  topic: further-math-as-bayes
+  learn: model
+  check: later-review
+  en:
+    subject: Further Mathematics
+    question: "Why can’t I reverse the conditional in Bayes’ theorem?"
+    section: "Inferring a source from an observation"
+    task: "Draw a three-supplier tree and compare the cases with and without an alert."
+  zh-CN:
+    subject: 高等数学
+    question: "贝叶斯公式里，两个条件概率为什么不能互换？"
+    section: "从观察结果反推来源"
+    task: "画出三家供应商的概率树，比较收到和没有收到警报时的判断。"
+  rules:
+    - [["贝叶斯","贝叶斯公式","bayes","bayesian"],["反","互换","分母","顺序","条件概率","reverse","swap","denominator","conditional"]]
+- code: FM04
+  topic: further-math-a2-statistics-paired-tests
+  learn: conditions
+  check: task-b
+  en:
+    subject: Further Mathematics
+    question: "What has to be normally distributed for a paired t-test?"
+    section: "Paired observations and differences"
+    task: "Check each study design and identify any missing assumptions for a small-sample paired test."
+  zh-CN:
+    subject: 高等数学
+    question: "配对 t 检验要检查哪组数据的正态性？"
+    section: "配对设计与差值"
+    task: "判断给出的研究设计是否适合小样本配对检验，指出缺失条件。"
+  rules:
+    - [["配对","paired"],["正态","差值","独立性","条件","normal","normally","assumptions","differences","independence"]]
+- code: PH01
+  topic: physics-as-projectile-motion
+  learn: projectile-model
+  check: practice-ledge
+  en:
+    subject: Physics
+    question: "Does horizontal speed change the time a projectile takes to land?"
+    section: "Horizontal and vertical motion"
+    task: "Find the flight time, range and final vertical velocity for a launch from a ledge."
+  zh-CN:
+    subject: 物理
+    question: "平抛时，水平速度会改变落地时间吗？"
+    section: "水平与竖直分运动"
+    task: "从高台斜抛，确定落地时间、水平距离和落地前的竖直速度。"
+  rules:
+    - [["平抛","抛体","水平速度","horizontal speed","horizontal velocity","projectile"],["时间","落地","先落","同时","time","land","lands","flight"]]
+- code: PH02
+  topic: physics-as-dc-circuits-and-potential-dividers
+  learn: divider
+  check: sensor-check
+  en:
+    subject: Physics
+    question: "Does a lower resistance always mean a lower output voltage?"
+    section: "Where the output is measured"
+    task: "Predict the output of a heated thermistor circuit and consider how to reverse the trend."
+  zh-CN:
+    subject: 物理
+    question: "分压器里，电阻变小，输出电压一定变小吗？"
+    section: "取输出的两点与电路连接"
+    task: "求热敏电阻升温前后的输出，判断如何改变输出趋势。"
+  rules:
+    - [["分压","热敏","电阻变","potential divider","voltage divider","thermistor","lower resistance"],["输出","升温","变大","变小","output","heating","voltage"]]
+- code: PH04
+  topic: physics-a2-thermal-physics
+  learn: internal-energy
+  check: question-1
+  en:
+    subject: Physics
+    question: "Which sign does work take in the first law of thermodynamics?"
+    section: "System boundary and energy transfers"
+    task: "Calculate the internal energy change of a gas and check for double counting."
+  zh-CN:
+    subject: 物理
+    question: "热力学第一定律里，做功的正负号怎么定？"
+    section: "系统边界与能量转移"
+    task: "在气体放热又有外力做功时求内能变化，并检查是否重复计入能量。"
+  rules:
+    - [["热力学","第一定律","内能","气体","first law","thermodynamics","internal energy"],["做功","正负","符号","work","sign"]]
+- code: CH01
+  lesson: /alevel/as-chemistry/bonding-and-shape/
+  learn: polarity
+  check: polarity-check
+  en:
+    subject: Chemistry
+    question: "Do polar bonds always make a molecule polar?"
+    section: "Bond polarity and molecular shape"
+    task: "Draw three molecules, mark partial charges and decide which have permanent dipoles."
+  zh-CN:
+    subject: 化学
+    question: "有极性键的分子一定有极性吗？"
+    section: "键的极性与分子形状"
+    task: "画出三个分子的形状和部分电荷，再判断有没有永久偶极。"
+  rules:
+    - [["极性键","键有极性","键的极性","polar bonds","polar bond","bond polarity"],["分子","一定","molecule","molecular","always"]]
+- code: CH02
+  lesson: /alevel/as-chemistry/equilibrium/
+  learn: dynamic-model
+  check: dynamic-check
+  en:
+    subject: Chemistry
+    question: "Have the reactions stopped at dynamic equilibrium?"
+    section: "Rates and concentrations at equilibrium"
+    task: "Interpret constant concentration readings for a reversible reaction."
+  zh-CN:
+    subject: 化学
+    question: "化学平衡时，正反应和逆反应都停了吗？"
+    section: "动态平衡中的速率与浓度"
+    task: "从恒定的浓度读数出发，解释混合物中发生的过程。"
+  rules:
+    - [["化学平衡","动态平衡","平衡时","equilibrium"],["停止","停了","反应速率","浓度相等","正反应","逆反应","stop","stopped","rates","equal concentrations"]]
+- code: CH03
+  lesson: /alevel/a2-chemistry/acids-bases-and-buffers/
+  learn: weak-acids
+  check: q5
+  en:
+    subject: Chemistry
+    question: "When can I use the weak acid approximation for pH?"
+    section: "Weak acid dissociation"
+    task: "Compare an estimate with the quadratic solution and check the fraction dissociated."
+  zh-CN:
+    subject: 化学
+    question: "算弱酸 pH 时，什么时候可以用近似？"
+    section: "弱酸电离与近似条件"
+    task: "比较近似解与二次方程的结果，检查电离比例。"
+  rules:
+    - [["弱酸","weak acid"],["近似","忽略","二次方程","approximation","approximate","ignore","quadratic"]]
+- code: BL03
+  lesson: /alevel/a2-biology/photosynthesis/
+  learn: calvin
+  check: practice
+  en:
+    subject: Biology
+    question: "How do GP and RuBP change when carbon dioxide falls?"
+    section: "Tracking molecules in the Calvin cycle"
+    task: "Predict the immediate effects of changing the carbon dioxide supply at constant light."
+  zh-CN:
+    subject: 生物
+    question: "二氧化碳突然减少，GP 和 RuBP 会怎样变？"
+    section: "卡尔文循环中物质的去向"
+    task: "在光照不变时，预测改变二氧化碳供应的即时影响。"
+  rules:
+    - [["rubp","卡尔文循环","calvin cycle"],["gp","二氧化碳","co2","carbon dioxide"]]
+- code: BL04
+  lesson: /alevel/a2-biology/homeostasis/
+  learn: feedback
+  check: retry
+  en:
+    subject: Biology
+    question: "Can a rise in heart rate be part of negative feedback?"
+    section: "The regulated variable and the response"
+    task: "Explain a response to changing blood pH and compare it with clotting."
+  zh-CN:
+    subject: 生物
+    question: "心率上升也可能是负反馈吗？"
+    section: "调节变量与效应器的反应"
+    task: "解释血液 pH 变化后的调节过程，再与凝血比较。"
+  rules:
+    - [["负反馈","negative feedback"],["心率","升高","增加","上升","heart rate","increase","rise"]]
+- code: BL05
+  lesson: /alevel/a2-biology/experimental-design/
+  learn: design
+  check: independent-design
+  en:
+    subject: Biology
+    question: "How is a control treatment different from a controlled variable?"
+    section: "Making a fair experimental comparison"
+    task: "Check whether two bubble counts are comparable and explain the waiting period."
+  zh-CN:
+    subject: 生物
+    question: "实验设了对照组，还要控制哪些变量？"
+    section: "对照处理与控制变量"
+    task: "检查两次气泡计数是否可比，并解释等待时间的作用。"
+  rules:
+    - [["对照组","对照实验","对照处理","control group","control treatment"],["控制变量","变量","可比","controlled variable","control variable","fair test"]]
+- code: IGCSE
+  id: accuracy-and-bounds
+  lesson: /igcse/mathematics/accuracy-and-bounds/
+  learn: limits
+  check: practice-limits
+  en:
+    subject: Mathematics
+    question: "Why is one end of a rounding interval excluded?"
+    section: "Rounding and interval endpoints"
+    task: "Write the possible range of a length from its recorded precision."
+  zh-CN:
+    subject: 数学
+    question: "写误差区间时，为什么一端不取等号？"
+    section: "舍入精度与区间端点"
+    task: "从长度的记录精度写出原值的可能范围。"
+  rules:
+    - [["误差区间","上下界","舍入","四舍五入","rounding","error interval","upper bound"],["等号","端点","上界","取等","excluded","inclusive","equal","endpoint"]]
+- code: IGCSE
+  id: centre-of-mass-and-moments
+  lesson: /igcse/physics/centre-of-mass-and-moments/
+  learn: moments
+  check: practice-lever
+  en:
+    subject: Physics
+    question: "Which distance should I use to calculate a moment?"
+    section: "Pivot, line of action and moment arm"
+    task: "Find the effort and the support force for a wheelbarrow and explain a change in position."
+  zh-CN:
+    subject: 物理
+    question: "算力矩用的是哪一段距离？"
+    section: "支点、作用线与力臂"
+    task: "计算手推车所需的力和地面支持力，并解释改变位置的影响。"
+  rules:
+    - [["力矩","力臂","moment","moments","torque"],["距离","长度","垂直","哪一段","distance","perpendicular","length"]]

@@ -47,6 +47,9 @@ for (const file of ['index.html', 'zh/index.html', 'alevel/index.html', 'igcse/i
   const html = read(file);
   const chinese = file.startsWith('zh/');
   const homepage = file === 'index.html' || file === 'zh/index.html';
+  const tools = [...html.matchAll(/<a [^>]*class="modern-subject-card paperpick-tool"[^>]*>/g)];
+  assert.equal(tools.length, file.includes('igcse/') ? 0 : 1);
+  if (tools.length) assert(tools[0][0].includes('https://paperpick.app/?utm_source=academic&amp;utm_medium=referral&amp;utm_content=tools'));
   const cards = Array.from(html.matchAll(/<a\b([^>]*class="modern-subject-card"[^>]*)>([\s\S]*?)<\/a>/g));
   assert.equal(cards.length, homepage ? 19 : file.includes('alevel/') ? 15 : 4, `${file}: preserve existing cards and expose FM04`);
   if (homepage) {

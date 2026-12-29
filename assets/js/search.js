@@ -20,12 +20,106 @@
 
   const units = JSON.parse(document.getElementById('study-units')?.textContent || '{}');
   const resultLimit = 10;
+  const unitCode = /(?<![a-z0-9])[a-z]{2}\d{2}(?![a-z0-9])/i;
 
   function splitQuery(query) {
-    const code = query.match(/(?<![a-z0-9])[a-z]{2}\d{2}(?![a-z0-9])/i)?.[0];
+    query = query.normalize('NFKC').replace(/^([a-z]{2})[ -](\d{2})$/i, '$1$2');
+    const code = query.match(unitCode)?.[0];
     const unit = code?.toUpperCase();
     if (!units[unit]) return { text: query };
     return { unit, text: query.replace(code, ' ').replace(/\s+/g, ' ').trim() };
+  }
+
+  // Both indexes are local. Neither the query nor a URL from the text index
+  // can become a PaperPick destination.
+  const practiceSource = searchInput.getAttribute('data-practice-source');
+  const practiceBase = searchInput.getAttribute('data-paperpick-url');
+  let practiceReady;
+
+  function loadPracticeIndex() {
+    if (!practiceSource || !practiceBase) return null;
+    return practiceReady ||= fetch(practiceSource)
+      .then(response => {
+        if (!response.ok) throw new Error('Practice index unavailable');
+        return response.json();
+      })
+      .catch(() => { practiceReady = null; return null; });
+  }
+
+  function practiceMatch(index, { unit, text }) {
+    if (!index?.units || !index?.subjects || !Array.isArray(index.topics)) return;
+    const language = pageLanguage === 'zh-CN' ? 'zh' : 'en';
+    const normalize = s => s.normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ');
+    const term = normalize(text);
+    let code = unit || term.toUpperCase(), topic;
+    if (term && (unit || !Object.hasOwn(index.units, code))) {
+      const found = index.topics.filter(t => (!unit || t.code === unit) &&
+        [t.zh, t.en, ...t.aliases].some(name => normalize(name) === term));
+      // Ambiguous or partial text stays an ordinary Academic search.
+      if (found.length !== 1) return;
+      topic = found[0];
+      code = topic.code;
+    }
+    if (!Object.hasOwn(index.units, code)) return;
+    const [course, bankUnit] = index.units[code];
+    const subject = index.subjects[course]?.[language];
+    if (!subject || !/^[a-z-]+$/.test(course) || !/^[A-Z]+\d+$/.test(bankUnit)) return;
+    const landing = units[code];
+    const lesson = resultUrl(topic ? topic.lessons[language] : landing?.url);
+    const title = code + ' · ' + (topic?.[language] || landing?.title || subject);
+    const target = new URL(course + '/', practiceBase);
+    const params = target.searchParams;
+    params.set('unit', bankUnit);
+    params.set('view', 'questions');
+    params.set('units', bankUnit);
+    if (topic) params.set('chapters', topic.chapters);
+    params.set('lesson_lang', language);
+    if (topic) params.set('lesson_topic', topic.id);
+    params.set('utm_source', 'academic');
+    params.set('utm_medium', 'referral');
+    params.set('utm_content', 'search');
+    return {
+      title, lesson, url: target.href, topic: !!topic,
+      key: lesson && new URL(lesson).pathname.replace(/^\/zh\//, '/'),
+      lang: topic ? pageLanguage : landing?.lang || pageLanguage
+    };
+  }
+
+  function practiceRow(match) {
+    const row = document.createElement('div');
+    row.className = 'search-practice';
+    const heading = document.createElement(match.lesson ? 'a' : 'div');
+    heading.className = 'search-practice-heading';
+    heading.lang = match.lang;
+    const title = document.createElement('strong');
+    title.textContent = match.title;
+    heading.appendChild(title);
+    if (match.lesson) {
+      heading.classList.add('list-group-item');
+      heading.href = match.lesson;
+      heading.setAttribute('data-language-explicit', '');
+      const note = document.createElement('span');
+      const key = match.topic ? 'search_lesson' : 'search_unit_notes';
+      note.textContent = message(key);
+      note.setAttribute('data-ui', key);
+      heading.appendChild(note);
+    }
+    const practice = document.createElement('a');
+    practice.className = 'list-group-item search-practice-link';
+    practice.href = match.url;
+    practice.target = '_blank';
+    practice.rel = 'noopener noreferrer';
+    practice.setAttribute('data-language-explicit', '');
+    practice.setAttribute('aria-label', match.title + ' · PaperPick ' + message('search_practice') + ' (' + message('search_external') + ')');
+    const label = document.createElement('span');
+    label.textContent = message('search_practice');
+    label.setAttribute('data-ui', 'search_practice');
+    const arrow = document.createElement('span');
+    arrow.textContent = '↗';
+    arrow.setAttribute('aria-hidden', 'true');
+    practice.append('PaperPick ', label, arrow);
+    row.append(heading, practice);
+    return row;
   }
 
   let pagefindReady;
@@ -56,11 +150,112 @@
     }
   }
 
+  // Match the student's wording, even if Pagefind only indexed the textbook term.
+  // Use whole tokens for short Latin symbols, e.g. "PI" must not match "pilot".
+  function normalized(value) {
+    return value.normalize('NFKC').toLowerCase()
+      .replace(/(?:μ|\bmu)\s*r\b/g, 'μr')
+      .replace(/\s*([=≤%/^])\s*/g, '$1')
+      .replace(/\s+/g, ' ').trim();
+  }
+
+  function matchedQuestions({ text, unit }) {
+    if (!text) return [];
+    const q = normalized(text);
+    // A remaining code is an unknown or second unit. Leave it to full-text search.
+    if (unitCode.test(q)) return [];
+    const words = new Set(q.match(/[a-z0-9]+/g));
+    const quantities = new Set(q.match(/\d+(?:\.\d+)?%?/g));
+    const matches = term => {
+      const key = normalized(term);
+      if (/^\d+(?:\.\d+)?%?$/.test(key)) return quantities.has(key);
+      return /^[a-z0-9]+$/.test(key) ? words.has(key) : q.includes(key);
+    };
+    return (window.siteLanguage?.questions || []).filter(route => {
+      if (unit && route.code !== unit) return false;
+      const exact = ['en', 'zh-CN'].some(lang => normalized(route[lang]?.question || '').replace(/[?。]$/, '') === q.replace(/[?。]$/, ''));
+      return exact || route.rules.some(groups => groups.every(group => group.some(matches)));
+    });
+  }
+
+  function questionMatches(filter) {
+    const results = [];
+    for (const route of matchedQuestions(filter)) {
+      const copy = route[pageLanguage];
+      const path = route.lessons[pageLanguage === 'zh-CN' ? 'zh' : 'en'];
+      const url = resultUrl(path);
+      if (!url) continue;
+      const target = new URL(url);
+      target.hash = route.learn;
+      results.push({
+        key: target.pathname.replace(/^\/zh\//, '/'), url: target.href, lang: pageLanguage,
+        question: true, title: copy.question, section: route.code + ' · ' + copy.section,
+        course: true, relevance: 6, preferred: true
+      });
+    }
+    return results;
+  }
+
+  // The directory also accepts partial terms, without downloading either full-text index.
+  const library = document.getElementById('question-filter');
+  if (library && window.siteLanguage?.questions?.length) {
+    const field = library.querySelector('input');
+    const subject = library.querySelector('select');
+    const reset = library.querySelector('button');
+    const count = library.querySelector('[role=status]');
+    const subjects = new Map();
+    const rows = window.siteLanguage.questions.map(q => {
+      const key = q.en.subject === 'Mechanics' ? 'Mathematics' : q.en.subject;
+      if (q.en.subject === key) subjects.set(key, q[pageLanguage].subject);
+      const terms = [q.code, q.stage, ...Object.values(q.en), ...Object.values(q['zh-CN']), ...q.rules.flat(2)];
+      return { q, key, item: document.getElementById(q.id), text: normalized(terms.join(' ')) };
+    });
+    // A stale script should never make the static directory inaccessible.
+    if (rows.every(row => row.item?.classList.contains('question-row'))) {
+      const groups = [...document.querySelectorAll('.question-group')];
+      for (const [key, name] of [...subjects].sort()) subject.add(new Option(name, key));
+      function filterDirectory() {
+        const query = normalized(field.value);
+        const filter = splitQuery(query);
+        const terms = filter.text.split(/\s+/);
+        const questions = matchedQuestions(filter);
+        let visible = 0;
+        for (const {q, key, item, text} of rows) {
+          const matches = questions.includes(q) || terms.every(term => text.includes(term));
+          item.hidden = Boolean((subject.value && key !== subject.value) || (filter.unit && filter.unit !== q.code) || !matches);
+          if (!item.hidden) visible++;
+        }
+        for (const group of groups) {
+          group.hidden = !group.querySelector('.question-row:not([hidden])');
+          const link = document.querySelector('.question-quick a[href="#' + group.getAttribute('aria-labelledby') + '"]');
+          if (link) link.hidden = group.hidden;
+        }
+        count.textContent = visible ? count.dataset.format.replace('%count%', visible).replace('%total%', rows.length) : count.dataset.empty;
+        reset.disabled = !query && !subject.value;
+      }
+      function clearFilters() {
+        field.value = subject.value = '';
+        filterDirectory();
+      }
+      field.addEventListener('input', filterDirectory);
+      subject.addEventListener('change', filterDirectory);
+      reset.addEventListener('click', () => { clearFilters(); field.focus(); });
+      window.addEventListener('hashchange', () => {
+        const target = document.getElementById(location.hash.slice(1));
+        if (!target?.closest('[hidden]')) return;
+        clearFilters();
+        target.scrollIntoView({block: 'start'});
+      });
+      library.hidden = false;
+      filterDirectory();
+    }
+  }
+
   // Prefer a definition or unit heading to an incidental mention in an exercise.
-  function rankResults(entries, { text, unit }) {
+  function rankResults(entries, { text, unit }, questions) {
     const q = text.toLowerCase();
     const showSources = /来源|出处|大纲|参考资料|sources?|references?|specification/.test(q);
-    const candidates = [];
+    const candidates = [...questions];
     if (unit && !q) {
       const landing = units[unit];
       const url = new URL(landing.url, location.origin);
@@ -167,11 +362,16 @@
     return null;
   }
 
-  function renderResults(ranked) {
+  function renderResults(ranked, practice) {
+    if (practice) {
+      ranked = [practice, ...ranked.filter(item => item.question || item.key !== practice.key)];
+    }
     searchResults.innerHTML = '';
-    const matches = ranked.slice(0, resultLimit);
-    const countKey = ranked.length > resultLimit ? 'search_limit' : 'search_count';
-    announce(matches.length ? countKey : 'no_matches', matches.length);
+    // Each keyboard destination uses one slot, even when two links share a row.
+    const extraLink = practice?.lesson ? 1 : 0;
+    const matches = ranked.slice(0, resultLimit - extraLink);
+    const countKey = ranked.length + extraLink > resultLimit ? 'search_limit' : 'search_count';
+    announce(matches.length ? countKey : 'no_matches', matches.length + extraLink);
 
     if (!matches.length) {
       searchResults.style.display = 'block';
@@ -192,6 +392,10 @@
 
     searchResults.style.display = 'block';
     matches.forEach(result => {
+      if (result === practice) {
+        searchResults.appendChild(practiceRow(practice));
+        return;
+      }
       const item = document.createElement('a');
       item.href = result.url;
       item.lang = result.lang;
@@ -272,9 +476,23 @@
     debounceTimer = setTimeout(async () => {
       try {
         const filter = splitQuery(query);
-        const entries = await searchPages(filter);
+        const questions = questionMatches(filter);
+        // The curated question list and the practice index can both work
+        // when Pagefind and the fallback page index are unavailable.
+        const [pages, index] = await Promise.all([
+          searchPages(filter).then(entries => ({ entries }), error => ({ error })),
+          loadPracticeIndex()
+        ]);
         if (searchId !== currentSearchId) return;
-        renderResults(rankResults(entries, filter));
+        let practice;
+        try {
+          practice = practiceMatch(index, filter);
+        } catch {
+          // A stale optional index must not take away site search.
+          practiceReady = null;
+        }
+        if (pages.error && !questions.length && !practice) throw pages.error;
+        renderResults(rankResults(pages.entries || [], filter, questions), practice);
         renderedQuery = query;
         searchResults.scrollTop = 0;
         if (restore && document.activeElement === searchInput) restoreResultPosition(restore);
@@ -446,6 +664,16 @@
         }
       });
     });
+    // Open shared unit links without writing typed queries to the URL.
+    function openUnitSearch() {
+      const code = /^#search=([a-z]{2}\d{2})$/i.exec(location.hash)?.[1];
+      if (!code) return;
+      openSearch(fallbackLauncher());
+      searchInput.value = code.toUpperCase();
+      runSearch(searchInput.value);
+    }
+    window.addEventListener('hashchange', openUnitSearch);
+    openUnitSearch();
     // The directory has a full-width search field near the top. Keep just
     // one visible launcher and leave the toolbar control alone while focused.
     if ('IntersectionObserver' in window) {
@@ -475,6 +703,7 @@
       searchResults.style.display = 'none';
       if (status) status.textContent = '';
       searchInput.value = '';
+      if (/^#search=[a-z]{2}\d{2}$/i.test(location.hash)) history.replaceState(history.state, '', location.pathname + location.search);
       if (samePageTarget) {
         const target = samePageTarget;
         samePageTarget = null;

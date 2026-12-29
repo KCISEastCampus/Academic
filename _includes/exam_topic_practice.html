@@ -9,23 +9,48 @@
       {%- assign exam_unit = topic.unit | default: false -%}
       {%- assign exam_chapter = topic.chapter | default: false -%}
       {%- assign exam_lesson = topic.lessons[exam_lang] | default: false -%}
+      {%- assign exam_card = site.data.paperpick_practice[topic.id] -%}
+      {%- assign exam_name = topic.title -%}
+      {%- if exam_lang == 'zh' -%}{%- assign exam_name = exam_card.zh | default: topic.title -%}{%- endif -%}
       {%- if topic.chapters -%}
         {%- assign exam_chapters = topic.chapters | join: ',' -%}
       {%- else -%}
         {%- assign exam_chapters = topic.chapter -%}
       {%- endif -%}
       {%- if exam_course and exam_unit and exam_chapter and exam_lesson and exam_chapters != empty -%}
-        {%- capture exam_url -%}https://ericstone.top/exams/{{ exam_course | uri_escape }}/?unit={{ exam_unit | url_encode }}&view=questions&units={{ exam_unit | url_encode }}&chapters={{ exam_chapters | url_encode }}&lesson_lang={{ exam_lang }}{%- endcapture -%}
-  <p><a href="{{ exam_url | escape }}">{{ topic.title | escape }} · {{ exam_ui.exam_topic_questions }} ({{ topic.chapter | escape }})</a></p>
+        {%- capture exam_url -%}{{ site.paperpick_url | default: 'https://paperpick.app' }}/{{ exam_course | uri_escape }}/?unit={{ exam_unit | url_encode }}&view=questions&units={{ exam_unit | url_encode }}&chapters={{ exam_chapters | url_encode }}&lesson_lang={{ exam_lang }}&lesson_topic={{ topic.id | url_encode }}&utm_source=academic&utm_medium=referral&utm_content=topic{%- endcapture -%}
+        {%- assign exam_code = exam_card.code | default: exam_unit -%}
+        {%- if include.compact and include.topic -%}
+  <a href="{{ exam_url | escape }}" aria-label="{{ exam_ui.topic_papers | escape }} · {{ exam_code | escape }} {{ exam_name | escape }}">{{ exam_ui.topic_papers }}</a>
+        {%- elsif include.compact -%}
+<a href="{{ exam_url | escape }}" class="exam-topic-shortcut"><span>PaperPick</span><span>{{ exam_code }}{% if exam_lesson contains '#' %} {{ exam_name | escape }}{% endif %} {{ exam_ui.exam_topic_short }}</span><span aria-hidden="true">↗</span></a>
+        {%- else -%}
+<div class="exam-topic-row">
+  <div class="exam-topic-info">
+    <strong>{{ exam_code }} · {{ exam_name | escape }}</strong>
+    {% assign exam_count_text = exam_ui.exam_topic_count %}
+    {% if exam_card.shared %}{% assign exam_count_text = exam_ui.exam_topic_shared_count %}{% endif %}
+    {% if exam_card.count %}<span>{{ exam_count_text | replace: 'CHAPTER', exam_chapters | replace: 'COUNT', exam_card.count }}</span>{% endif %}
+  </div>
+  <a class="exam-topic-action" href="{{ exam_url | escape }}" aria-label="{{ exam_ui.exam_topic_questions | escape }} · {{ exam_code }} {{ exam_name | escape }}">{{ exam_ui.exam_topic_questions }} <span aria-hidden="true">↗</span></a>
+</div>
+        {%- endif -%}
       {%- endif -%}
     {%- endif -%}
   {%- endfor -%}
 {%- endcapture -%}
 {%- assign exam_links = exam_links | strip -%}
 {%- if exam_links != empty -%}
-<aside class="exam-topic-practice lesson-notes small" aria-label="{{ exam_ui.exam_topic_questions | escape }}">
+{% if include.compact and include.topic %}
   {{ exam_links }}
-  <p>{{ exam_ui.exam_topic_scope }}</p>
-  <p>{{ exam_ui.exam_topic_drafts }}</p>
+{% elsif include.compact %}
+<div class="exam-topic-shortcuts" data-pagefind-ignore>{{ exam_links }}</div>
+{% else %}
+<aside class="exam-topic-practice" id="paperpick-practice" aria-label="{{ exam_ui.exam_topic_questions | escape }}" data-pagefind-ignore>
+  <div class="exam-topic-board"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 14l2.5 2.5L16 11"/></svg>OxfordAQA</div>
+  <strong class="exam-topic-title">{{ exam_ui.exam_topic_title }}</strong>
+  {{ exam_links }}
+  <small>{{ exam_ui.exam_topic_scope }} {{ exam_ui.exam_topic_drafts }}</small>
 </aside>
+{% endif %}
 {%- endif -%}

@@ -160,6 +160,8 @@ $$\boxed{T_{1/2}=RC\ln2\approx0.693RC}.$$
 
 在 $5RC$ 时，放电电压比例为 $e^{-5}\approx0.00674$，即 0.674%；从零充电约达末值的 99.3%，可视为实际中“基本完成”，但理想指数在有限时间内不会真正达到极限。
 
+{% include study_step.html %}
+
 ### 例题 3：达到指定电压 {#example-3-reaching-a-specified-voltage}
 
 For $R=100\,\mathrm{k\Omega}$ and $C=100\,\mathrm{\mu F}$, $RC=10\,\mathrm s$.
@@ -411,6 +413,8 @@ $$I=1.2e^{-1}=\boxed{0.44\,\mathrm{mA}}.$$
 电容电压升高，固定电阻上的电压降低，因此电流减小。电源电压虽固定，电阻电压并不固定。
 
 </details>
+
+{% include study_step.html after_check=true %}
 
 ### 练习 2：电压两次减半 {#question-2-voltage-halves-twice}
 

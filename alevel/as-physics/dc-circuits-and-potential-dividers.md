@@ -41,6 +41,8 @@ A 9.0 V ideal supply feeds a 3.0 kΩ upper resistor and 6.0 kΩ lower resistor i
 Unloaded output is $9(6)/(3+6)=6.0$ V. With the load, lower equivalent resistance is $6\parallel6=3$ kΩ, so output is 4.5 V. Upper current is $(9-4.5)/3000=1.5$ mA; load current is $4.5/6000=0.75$ mA. The other 0.75 mA passes through the lower divider resistor. The junction check prevents calling source current “load current”.
 </div>
 
+{% include study_step.html %}
+
 <h2 id="network-check">An unfamiliar combination</h2>
 
 <div class="lesson-check" markdown="1">
@@ -68,6 +70,8 @@ Name the two points across which output is taken before predicting a trend.
 Across the NTC, output changes from $6(4)/6=4.0$ V to $6(1)/3=2.0$ V. Taking output across the upper fixed resistor reverses that trend: 2.0 to 4.0 V. A lower LDR becoming less resistive in brighter light lowers the stated output. A variable resistor changes the ratio; a sliding contact on a track across the supply taps an adjustable fraction. Using a potentiometer for null measurement is outside this scope. If the trend was reversed, redraw the endpoints and retry with the loaded LDR below.
 </details>
 </div>
+
+{% include study_step.html after_check=true %}
 
 <h2 id="cells-check">The connections matter for cells too</h2>
 

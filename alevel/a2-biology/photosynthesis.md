@@ -80,6 +80,8 @@ Each RuBP has five carbons; each GP or TP has three. Use the three-CO₂ demonst
 
 “Light-independent” means that the Calvin reactions do not directly absorb light. They still depend on products of the light reactions and on enzyme regulation. After darkness begins, existing ATP and reduced NADP may support brief activity, but indefinite synthesis in darkness is not possible by this pathway. Initially, if GP reduction slows more than fixation, GP can accumulate; once RuBP becomes depleted, continued fixation also falls. Always specify the timescale.
 
+{% include study_step.html %}
+
 ## Limiting factors: test a proposed explanation {#limiting-factors}
 
 A limiting factor restricts the rate under the **current** conditions. Raising that factor increases rate only until another process limits it. Low light can limit ATP/reduced NADP supply; low CO₂ can limit fixation; temperature affects enzyme-controlled reactions. Excessive temperature can disrupt enzymes and membranes, while stomatal closure during water stress can reduce CO₂ entry. A plateau alone does not identify which factor limits the rate.
@@ -185,6 +187,8 @@ Switching off light removes one contribution to the balance; it does not remove 
 Net exchange becomes uptake: photosynthetic oxygen production falls while respiration continues consuming oxygen. At the original compensation point, equal opposing rates gave zero net change despite active metabolism.
 
 </details>
+
+{% include study_step.html after_check=true %}
 
 ## Sources and next steps {#sources}
 

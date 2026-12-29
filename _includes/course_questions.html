@@ -1,0 +1,10 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign root_path = '/' %}{% if lang == 'zh-CN' %}{% assign root_path = '/zh/' %}{% endif %}
+{% assign labels = site.data.ui[lang] %}
+<nav class="course-questions" aria-label="{{ labels.study_questions }}" data-pagefind-ignore>
+  <a href="{{ root_path }}questions/#{{ page.course_questions.first.id }}">{{ labels.question_library }} →</a>
+  {% for q in page.course_questions %}
+    {% assign path = q.lessons.en %}{% if lang == 'zh-CN' %}{% assign path = q.lessons.zh %}{% endif %}
+    <a href="{{ path }}#{{ q.learn }}">{{ q[lang].question | escape }}</a>
+  {% endfor %}
+</nav>

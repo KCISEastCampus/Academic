@@ -36,6 +36,8 @@ H_1&:p\ne0.2\quad\text{(two tails)}.
 
 “Increased” looks for large counts; “decreased” looks for small counts. “Changed” looks in both directions. For Poisson counts, use the population mean λ for the specified interval, rather than a proportion. The same direction rule applies.
 
+{% include study_step.html %}
+
 ## A rule and a measure of surprise {#decision}
 
 A **test statistic** is a quantity calculated from a sample and used to decide: here it may be the number of successes. Its observed value is one number; its **null distribution** describes all values it could take if H0 were true.
@@ -144,6 +146,8 @@ Use two tails: the question was about any change. Choosing direction after seein
 </details>
 
 </section>
+
+{% include study_step.html after_check=true %}
 
 <section class="lesson-check" markdown="1">
 

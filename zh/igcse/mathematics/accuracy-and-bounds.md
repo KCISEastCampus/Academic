@@ -109,6 +109,8 @@ $$2.35\le m<2.45.$$
 
 ![质量数轴从 2.30 到 2.50 kg；2.35 为实心端点，2.45 为空心端点，两点之间用线段连接，中央标有记录值 2.4。](/assets/img/igcse-number-rounding-interval.svg)
 
+{% include study_step.html %}
+
 <div class="lesson-check" markdown="1">
 
 ### 由记录值写出范围 {#practice-limits}
@@ -132,6 +134,8 @@ $$8.15\le L<8.25\text{ cm}.$$
 </details>
 
 </div>
+
+{% include study_step.html after_check=true %}
 
 ## 把有范围的量放进计算 {#calculated-bounds}
 

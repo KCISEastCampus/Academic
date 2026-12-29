@@ -309,6 +309,8 @@ $$\mu R=0.4(50)=20\,\mathrm N.$$
 
 </div>
 
+{% include study_step.html %}
+
 <div class="worked-example" markdown="1">
 
 ### 例题 7 — 斜向拉力减小反力 {#example-7--an-angled-pull-reduces-the-reaction}
@@ -806,6 +808,8 @@ $$U+f-40=0,\qquad f=40-U.$$
 </details>
 
 </div>
+
+{% include study_step.html after_check=true %}
 
 ## 来源与范围 {#sources-and-scope}
 

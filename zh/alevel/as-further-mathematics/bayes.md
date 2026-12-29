@@ -69,6 +69,8 @@ $$
 
 </section>
 
+{% include study_step.html %}
+
 ## 示范：反求未知发生率 {#inverse}
 
 <section class="worked-example" markdown="1">
@@ -346,6 +348,8 @@ $$
 </details>
 
 </section>
+
+{% include study_step.html after_check=true %}
 
 ## 决定下一步 {#next-step}
 

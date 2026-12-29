@@ -43,6 +43,8 @@ Use these distinctions when evaluating results:
 
 A useful evaluation names **the problem → its effect on the measurement or inference → a feasible change → a remaining limit**. Repeating a leaky gas collection method does not repair the leak.
 
+{% include study_step.html %}
+
 ## RP1 · Temperature and trypsin {#rp1}
 
 [OxfordAQA student method, pp. 56–57](https://www.oxfordaqa.com/oaqaresources/science/teaching/a-level-practical-handbook-biology.pdf#page=56)
@@ -331,6 +333,8 @@ Ask whether the same fault can affect every run in a similar way.
 Agreement suggests repeatability under those conditions. The leak can systematically distort the meniscus movement as a measure of shoot uptake. Reseal the joint and check the apparatus for leakage using the teacher-approved setup before retaking the readings.
 
 </details>
+
+{% include study_step.html after_check=true %}
 
 ## Sources and next step {#sources}
 

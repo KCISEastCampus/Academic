@@ -64,7 +64,7 @@ layout: null
     if (fallback) fallback.hidden = !!select;
   }
 
-  window.siteLanguage = { text, apply };
+  window.siteLanguage = { text, apply, questions: config.questions };
   function init() {
     apply();
     const select = document.getElementById('siteLanguage');

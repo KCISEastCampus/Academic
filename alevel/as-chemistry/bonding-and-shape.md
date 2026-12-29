@@ -116,6 +116,8 @@ NH₄⁺: 4 bonding/0 lone, tetrahedral 109.5° (5−1−4=0 remaining central e
 
 CO₂ has two polar C=O bonds in opposite directions; equal dipoles cancel, so no permanent dipole. Bent H₂O has polar bonds that do not cancel. Symmetric tetrahedral CCl₄ also cancels, whereas CHCl₃ has unequal bond surroundings and a permanent dipole. Sketch the shape before adding arrows towards the more electronegative atom. The arrow for a bond dipole describes charge separation, not transfer of a whole electron or a reaction. Nonpolar molecules still have temporary induced dipoles, explored [next](/alevel/as-chemistry/structure-and-forces/).
 
+{% include study_step.html %}
+
 <div class="lesson-check" markdown="1">
 <h3 id="polarity-check">Test a molecular claim</h3>
 <!-- task:polarity-check -->
@@ -128,6 +130,8 @@ Add directions, not a count of polar bonds.
 Electronegativity is ability to attract a covalent bonding pair. BF₃ is trigonal planar; Bδ⁺/Fδ⁻ with three equal symmetric dipoles cancelling. NH₃ is pyramidal, Nδ⁻/Hδ⁺, nonzero permanent dipole. CH₂Cl₂ is tetrahedral with each C–Cl bond labelled Cδ⁺–Clδ⁻ (these are bond-specific partial charges), and C–Cl dipoles towards Cl; the two C–Cl directions do not oppose exactly, so a permanent dipole remains. Mixed elements can have cancelling dipoles, and all molecules have dispersion forces. If you flattened tetrahedral CH₂Cl₂ to cancel its bonds, repair [the shape](#shape) before retrying CO₂.
 </details>
 </div>
+
+{% include study_step.html after_check=true %}
 
 <h2 id="retry">Repair a representation and try a new one</h2>
 

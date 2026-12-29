@@ -3,6 +3,6 @@ layout: index
 lang: zh-CN
 translation_of: /
 permalink: /zh/
-title: A-level 学习资源
-description: 康桥国际学校东校区 A-Level 与 IGCSE 学习资源，包含学科课程、复习材料、考试信息和计算器指南。
+title: OxfordAQA A-level 与 IGCSE 双语学习站
+description: 康桥学生共建的 OxfordAQA A-level 与 IGCSE 双语学习站。按问题查讲解，独立练习，按考试单元复习。
 ---

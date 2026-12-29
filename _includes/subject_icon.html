@@ -2,7 +2,9 @@
 {% assign path_key = include.path %}
 <span class="resource-symbol" aria-hidden="true">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" focusable="false">
-    {% if path_key contains 'statistics' %}
+    {% if path_key == 'paperpick' %}
+      <path d="M6 17H4a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h11m-6 4h7l5 5v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Zm7 0v5h5m-9.5 5 2 2 4-4"/>
+    {% elsif path_key contains 'statistics' %}
       <path d="M3 3v18h18M7 17v-5m5 5V4m5 13V8"/>
     {% elsif path_key contains 'mechanics' %}
       <path d="M3 19h18M4 16 20 5v11M6 5h6v6m0-6-8 6"/>

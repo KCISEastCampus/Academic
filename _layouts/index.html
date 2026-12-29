@@ -17,11 +17,14 @@ layout: none
 <body class="home-page">
   <a class="skip-link" href="#main-content" data-ui="skip_content">{{ ui.skip_content }}</a>
   {% include nav.html %}
+  {% assign locale_root = '/' %}{% if page.lang == 'zh-CN' %}{% assign locale_root = '/zh/' %}{% endif %}
   {% include site_header.html home=true
      title=ui.homepage_title
      subtitle=ui.homepage_subtitle %}
 
   <main id="main-content" class="container" tabindex="-1">
+    {% include study_questions.html %}
+    <h2 id="courses" class="study-heading" tabindex="-1">{{ ui.directory }}</h2>
     <nav class="course-shortcuts" data-ui-aria="browse_courses" aria-label="{{ ui.browse_courses }}">
       <a href="#as-courses">AS</a>
       <a href="#a2-courses">A2</a>

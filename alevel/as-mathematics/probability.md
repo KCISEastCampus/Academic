@@ -51,6 +51,8 @@ Thus $P(A\mid B)=20/50=0.4$. Also $P(A\cap B)=0.2=0.4(0.5)=P(A)P(B)$, so they ar
 
 </div>
 
+{% include study_step.html %}
+
 <div class="lesson-check" markdown="1">
 
 ### Complete a supported attempt {#l18-scaffold}
@@ -146,6 +148,8 @@ They are not independent: $P(A\mid B)=2/5\ne22/50=P(A)$. The counts are consiste
 </details>
 
 </div>
+
+{% include study_step.html after_check=true %}
 
 ## After this lesson {#next-step}
 

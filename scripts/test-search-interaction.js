@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '../assets/js/search.js'), 'utf8')
   .replace("return import(/* webpackIgnore: true */ '/pagefind/pagefind.js')", 'return Promise.resolve(window.pagefind)');
 
-function setup({ fallback = false, lang = 'en', state = null, current = '/', units = {}, directory = false } = {}) {
+function setup({ fallback = false, lang = 'en', state = null, current = '/', units = {}, directory = false, practice = null } = {}) {
   const document = new EventTarget();
   function element(tag = 'div') {
     const node = new EventTarget();
@@ -18,7 +18,8 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/', uni
     node.setAttribute = (key, value) => { attrs[key] = value; };
     node.getAttribute = key => attrs[key] ?? null;
     node.appendChild = child => node.children.push(child);
-    node.querySelectorAll = () => node.children.filter(child => child.tagName === 'a');
+    node.append = (...children) => node.children.push(...children);
+    node.querySelectorAll = () => node.children.flatMap(child => child.tagName === 'a' ? [child] : child.querySelectorAll?.() || []);
     node.focus = () => { document.activeElement = node; };
     node.getClientRects = () => node.hidden ? [] : [{}];
     node.getBoundingClientRect = () => ({ top: 0, bottom: 100 });
@@ -29,6 +30,10 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/', uni
     return node;
   }
   const input = element('input'), results = element(), status = element(), dialog = element(), trigger = element('button'), close = element('button');
+  if (practice) {
+    input.setAttribute('data-practice-source', '/assets/practice-search.json');
+    input.setAttribute('data-paperpick-url', 'https://paperpick.app/');
+  }
   dialog.showModal = () => { dialog.open = true; };
   dialog.close = () => { dialog.open = false; dialog.dispatchEvent(new Event('close')); };
   document.getElementById = id => ({
@@ -84,7 +89,8 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/', uni
     IntersectionObserver: window.IntersectionObserver,
     document, window, history, performance: { getEntriesByType: () => [{ type: 'back_forward' }] },
     URL, location, console: { error() {} }, setTimeout: fn => { timer = fn; }, clearTimeout() {},
-    fetch: async () => {
+    fetch: async url => {
+      if (url === '/assets/practice-search.json') return { ok: true, json: async () => practice };
       fetches++;
       return { ok: !failFetch, json: async () => [
         { title: '直流电路', lang: 'zh-CN', unit: 'PH02', url: '/zh/circuits/', content: '' },
@@ -304,11 +310,69 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/', uni
   assert.equal(paths(unitSearch)[0], '/zh/review/#sources-and-next');
   assert.deepEqual(calls, [[null, 'PH02'], ['电路', 'PH02'], ['来源', 'PH02']]);
 
+
+  const practice = {
+    units: { PH02: ['physics', 'U2'], EC01: ['economics', 'U1'] },
+    subjects: { physics: { zh: '物理' }, economics: { zh: '经济学' } },
+    topics: [{ code: 'PH02', id: 'circuits', en: 'Circuits', zh: '直流电路', aliases: ['DC Circuits'],
+      lessons: { zh: '/zh/circuits/' }, chapters: 'U2:3.4.4,U2:3.4.5' }]
+  };
+  const paired = setup({ lang: 'zh-CN', units, practice, fallback: true });
+  for (const term of ['ph02', 'ＰＨ０２', 'PH 02', 'PH-02']) {
+    await (await paired.start(term)).done;
+    const links = paired.results.querySelectorAll('a.list-group-item');
+    assert.equal(links.length, 3);
+    assert.equal(links[0].href, 'https://academic.example/zh/physics/#unit-2');
+    assert.equal(links[1].href, 'https://paperpick.app/physics/?unit=U2&view=questions&units=U2&lesson_lang=zh&utm_source=academic&utm_medium=referral&utm_content=search');
+    assert.equal(links[1].target, '_blank');
+    assert.equal(links[1].rel, 'noopener noreferrer');
+    assert.equal(links[2].href, 'https://academic.example/zh/circuits/');
+    assert.equal(paired.status.textContent, '3 results');
+    paired.key(paired.input, 'ArrowDown');
+    assert.equal(paired.document.activeElement, links[0]);
+    paired.key(paired.results, 'ArrowDown');
+    assert.equal(paired.document.activeElement, links[1]);
+  }
+  for (const term of ['PH02 直流电路', 'DC Circuits', 'circuits']) {
+    await (await paired.start(term)).done;
+    const links = paired.results.querySelectorAll('a.list-group-item');
+    assert.equal(links.length, 2);
+    assert.equal(links[0].href, 'https://academic.example/zh/circuits/');
+    assert.equal(links[1].href, 'https://paperpick.app/physics/?unit=U2&view=questions&units=U2&chapters=U2%3A3.4.4%2CU2%3A3.4.5&lesson_lang=zh&lesson_topic=circuits&utm_source=academic&utm_medium=referral&utm_content=search');
+  }
+  await (await paired.start('EC01')).done;
+  const only = paired.results.querySelectorAll('a.list-group-item');
+  assert.equal(only.length, 1);
+  assert.match(only[0].href, /^https:\/\/paperpick\.app\/economics\//);
+  for (const term of ['AC01','PH02 unrelated','未知词','PH02&tag=unknown','PH02 直流']) {
+    await (await paired.start(term)).done;
+    assert(!paired.results.querySelectorAll('a.list-group-item').some(a => a.target === '_blank'));
+  }
+  const damaged = setup({ lang: 'zh-CN', units, practice: { ...practice, topics: [null] }, fallback: true });
+  await (await damaged.start('直流电路')).done;
+  assert.deepEqual(paths(damaged), ['/zh/circuits/']);
+
   const offline = setup({ lang: 'zh-CN', units, fallback: true });
   await (await offline.start('PH02')).done;
   assert.deepEqual(paths(offline), ['/zh/physics/#unit-2', '/zh/circuits/']);
   await (await offline.start('电路PH02')).done;
   assert.deepEqual(paths(offline), ['/zh/circuits/']);
+
+  const questions = setup({ lang: 'zh-CN', units, fallback: true });
+  questions.window.siteLanguage.questions = [{
+    code: 'PH03', lessons: { zh: '/zh/capacitors/' }, learn: 'time-constant',
+    'zh-CN': { question: '还剩多少？', section: '时间常数' },
+    rules: [[['电容', 'RC'], ['37%', '0.368']]]
+  }];
+  for (const query of ['PH02 电容 37%', 'PH99 RC 37%', '电容137%', 'arc 37%', '电容0.3685']) {
+    await (await questions.start(query)).done;
+    assert.equal(questions.status.textContent, 'No matches', query);
+  }
+  const unavailable = setup({ lang: 'zh-CN', fallback: true });
+  unavailable.window.siteLanguage.questions = questions.window.siteLanguage.questions;
+  unavailable.setFailure(true);
+  await (await unavailable.start('电容放电 ３７ ％')).done;
+  assert.deepEqual(paths(unavailable), ['/zh/capacitors/#time-constant']);
 
   const local = setup({ current: '/lesson/#heat', state: { other: 'preserved' } });
   const heading = { tabIndex: -1, hasAttribute: () => false,
