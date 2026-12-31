@@ -455,6 +455,12 @@ async function outlineFallback(page) {
       'Do not show an empty outline, a dead toggle or progress without its script');
     assert(await page.locator('.lesson-home').isVisible());
     assert(await page.locator('#content-container h2').first().isVisible());
+    if (viewport === desktop && await page.evaluate(() => matchMedia('(scripting: none)').matches)) {
+      const title = await page.locator('.subject-page-title').boundingBox();
+      const content = await page.locator('#content-container').boundingBox();
+      assert(Math.abs(title.x - content.x) < 2 && content.width <= 800,
+        'Without a sidebar the lesson and heading share one reading column');
+    }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
   }
 }

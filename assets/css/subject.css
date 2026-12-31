@@ -2071,7 +2071,7 @@ body:not(:has(#toc [data-toc-link])) :is(#toc, #tocToggle) {
 }
 
 @media screen and (scripting: none) {
-  #main-container, .subject-header .subject-header-inner {
+  #main-container, body #main-container.reading-layout, .subject-header .subject-header-inner {
     display: block;
     max-width: 800px;
   }

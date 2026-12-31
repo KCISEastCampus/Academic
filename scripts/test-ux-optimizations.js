@@ -221,7 +221,10 @@ const server = http.createServer((req, res) => {
         assert.equal(new URL(staticPage.url()).pathname, prefix + '/study-methods/');
       }
       for (const path of ['/alevel/as-biology/', '/alevel/fx-cg50/', '/admissions/tmua-esat/']) {
-        await staticPage.goto(origin + path, { waitUntil: 'domcontentloaded' });
+        // With scripting disabled DOMContentLoaded can precede the linked CSS.
+        // Measure the styled document after the fonts, even on a cold build.
+        await staticPage.goto(origin + path, { waitUntil: 'load' });
+        await staticPage.evaluate(async () => { await document.fonts.ready; });
         assert(await staticPage.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), path + ' at ' + width);
       }
     }
