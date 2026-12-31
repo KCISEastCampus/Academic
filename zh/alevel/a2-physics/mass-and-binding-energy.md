@@ -56,7 +56,7 @@ $$\frac{1.4949\times10^{-10}}{1.60\times10^{-13}}\,\mathrm{MeV}\approx934\,\math
 
 $$\delta m=Z m_p+(A-Z)m_n-M_{\mathrm{nuc}},\qquad B=\delta m c^2,\qquad b=\frac BA.$$
 
-<img src="/assets/img/physics-nuclear-binding-levels.svg" alt="结合能讲解示意：相同核子完全分离时的静能高于结合成核后的静能。向上拆核需要能量 B，反向结合释放同样大小的 B；图中未给出数值答案。" width="520" height="330" data-lazy-ignore="true">
+<img src="/assets/img/physics-nuclear-binding-levels.svg" alt="结合能讲解示意：相同核子完全分离时的静能高于结合成核后的静能。向上拆核需要能量 B，反向结合释放同样大小的 B；图中未给出数值答案。" width="520" height="286" data-lazy-ignore="true">
 
 总量 $B$ 对应一个核；$b$ 是每核子的平均量。两者都不能不指定反应就直接当作燃料可释放的能量。较大的 $b$ 可用于广泛比较核子结合紧密程度，但不能单独证明所有衰变渠道都被禁止。
 
@@ -104,7 +104,7 @@ $$\delta m=2(3.016029)-4.002603-2(1.007823)=0.013809\,\mathrm u,\qquad Q=0.01380
 
 ## 结合能曲线：先看清纵轴 {#binding-energy-graph}
 
-<img src="/assets/img/physics-nuclear-binding-curve.svg" alt="教学构造图：横轴为核子数，纵轴为每核子的平均结合能，单位 MeV。标记点为 A=100 时 8.6 MeV、A=200 时 7.9 MeV。曲线不是同位素实测数据，也未给出反应释能答案。" width="520" height="360" data-lazy-ignore="true">
+<img src="/assets/img/physics-nuclear-binding-curve.svg" alt="教学构造图：横轴为核子数，纵轴为每核子的平均结合能，单位 MeV。标记点为 A=100 时 8.6 MeV、A=200 时 7.9 MeV。曲线不是同位素实测数据，也未给出反应释能答案。" width="520" height="312" data-lazy-ignore="true">
 
 教学示意曲线在铁、镍附近较高。若末态**总**结合能增加，轻核聚变或重核裂变可以释放能量。图像不是适用于任意反应的万能规则：仍需检查可能产物、守恒和核子总数。纵轴不直接给出整个核的结合能，也不表示反应速率或反应堆条件。
 

@@ -54,7 +54,7 @@ For a **nuclear mass** $M_{\mathrm{nuc}}$, define positive mass defect and total
 
 $$\delta m=Z m_p+(A-Z)m_n-M_{\mathrm{nuc}},\qquad B=\delta m c^2,\qquad b=\frac BA.$$
 
-<img src="/assets/img/physics-nuclear-binding-levels.svg" alt="Explanation schematic: separated nucleons have higher rest energy than the bound nucleus. The upward separation energy and downward formation energy have the same magnitude B. No numerical answers are supplied." width="520" height="330" data-lazy-ignore="true">
+<img src="/assets/img/physics-nuclear-binding-levels.svg" alt="Explanation schematic: separated nucleons have higher rest energy than the bound nucleus. The upward separation energy and downward formation energy have the same magnitude B. No numerical answers are supplied." width="520" height="286" data-lazy-ignore="true">
 
 The total $B$ belongs to one nucleus; $b$ is the average per nucleon. Neither is stored fuel energy available without choosing a possible reaction. A larger $b$ indicates more tightly bound nucleons as a broad comparison, but does not by itself prove that every decay channel is forbidden.
 
@@ -102,7 +102,7 @@ The nuclei have four protons in total on either side; the corresponding neutral-
 
 ## Binding-energy graph: read the vertical quantity {#binding-energy-graph}
 
-<img src="/assets/img/physics-nuclear-binding-curve.svg" alt="Constructed teaching graph of average binding energy per nucleon in MeV against nucleon number. Marked raw points are A=100 at 8.6 MeV per nucleon and A=200 at 7.9 MeV per nucleon. The curve is illustrative, not measured isotope data; no reaction-energy answer is drawn." width="520" height="360" data-lazy-ignore="true">
+<img src="/assets/img/physics-nuclear-binding-curve.svg" alt="Constructed teaching graph of average binding energy per nucleon in MeV against nucleon number. Marked raw points are A=100 at 8.6 MeV per nucleon and A=200 at 7.9 MeV per nucleon. The curve is illustrative, not measured isotope data; no reaction-energy answer is drawn." width="520" height="312" data-lazy-ignore="true">
 
 This illustrative curve is high near the iron/nickel region. Light-nucleus fusion and heavy-nucleus fission can release energy when the final **total** binding energy is greater. The graph is not a universal reaction rule: check possible products, conservation and all nucleon counts. It does not give total nuclear binding energy directly, and it does not show reaction rates or conditions for a reactor.
 

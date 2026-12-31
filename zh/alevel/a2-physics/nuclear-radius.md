@@ -34,7 +34,7 @@ A positively charged particle passes a heavy positive nucleus and bends away. At
 
 $$K_\infty=K(r)+\frac{k(2e)(Ze)}{r},\qquad k=\frac{1}{4\pi\varepsilon_0}.$$
 
-<img src="/assets/img/physics-nuclear-approach.svg" alt="讲解示意图，不按比例绘制：正碰的 α 粒子在固定重核前转向，偏心路径则弯曲掠过。图中所标距离为粒子与靶核的中心间距，不是核半径的测量值。" width="520" height="340" data-lazy-ignore="true">
+<img src="/assets/img/physics-nuclear-approach.svg" alt="讲解示意图，不按比例绘制：正碰的 α 粒子在固定重核前转向，偏心路径则弯曲掠过。图中所标距离为粒子与靶核的中心间距，不是核半径的测量值。" width="520" height="295" data-lazy-ignore="true">
 
 对于**正碰**，$K(r_{\min})=0$，于是：
 
@@ -58,7 +58,7 @@ $$K_\infty=8.0\times10^{-13}\,\mathrm J,\qquad r_{\min}=\frac{(8.99\times10^9)(2
 
 电子的 de Broglie 波长为 $\lambda=h/p$。使用动量范围很窄的电子束、薄靶，以及沿散射角扫描的探测器。要分辨核尺度结构，波长需与核尺寸相当。高能电子受正核吸引，与 α 粒子受到斥力不同。角强度图有很强的前向峰、极小值和较弱的侧峰结构。
 
-<img src="/assets/img/physics-nuclear-diffraction.svg" alt="电子强度—散射角教学示意：零角度处强度最大，随后出现不为零的极小值及较弱侧峰。此图用于解释图样，不是实测数据，也不表示极小值必须为零。" width="520" height="340" data-lazy-ignore="true">
+<img src="/assets/img/physics-nuclear-diffraction.svg" alt="电子强度—散射角教学示意：零角度处强度最大，随后出现不为零的极小值及较弱侧峰。此图用于解释图样，不是实测数据，也不表示极小值必须为零。" width="520" height="295" data-lazy-ignore="true">
 
 这是参考 June 2024 Q15（键 B）的定性教学示意，不是复制原图或实测记录；不能坚持实测极小值一定为零。在相同散射模型及波长下，更大的核尺寸通常使对应极小角变小。波长分散会使特征变模糊。定量推断尺寸必须先说明模型和角度约定。
 

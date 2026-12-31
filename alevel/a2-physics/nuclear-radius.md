@@ -32,7 +32,7 @@ A nucleus has charge $+Ze$ and an alpha particle charge $+2e$. Treat the heavy t
 
 $$K_\infty=K(r)+\frac{k(2e)(Ze)}{r},\qquad k=\frac{1}{4\pi\varepsilon_0}.$$
 
-<img src="/assets/img/physics-nuclear-approach.svg" alt="Explanation diagram, not to scale: a head-on alpha path turns back before a heavy fixed nucleus; an off-centre path curves past it. The marked distance is centre-to-centre separation, not a radius measurement." width="520" height="340" data-lazy-ignore="true">
+<img src="/assets/img/physics-nuclear-approach.svg" alt="Explanation diagram, not to scale: a head-on alpha path turns back before a heavy fixed nucleus; an off-centre path curves past it. The marked distance is centre-to-centre separation, not a radius measurement." width="520" height="295" data-lazy-ignore="true">
 
 For **head-on** approach, $K(r_{\min})=0$, so:
 
@@ -56,7 +56,7 @@ The energy account is appropriate because this is head-on with a fixed heavy tar
 
 Electrons have de Broglie wavelength $\lambda=h/p$. Use a narrow momentum range, a thin target and a detector scanned through scattering angle. Nuclear-scale structure requires wavelength comparable with nuclear dimensions. High-energy electrons are attracted by the positive nucleus, unlike alpha particles. The angular intensity contains a strong forward peak, a minimum and weaker side structure.
 
-<img src="/assets/img/physics-nuclear-diffraction.svg" alt="Teaching schematic of electron intensity against scattering angle: strongest at zero angle, then a nonzero minimum and a weaker side maximum. This is an explanatory pattern, not a measured dataset or a universal zero-intensity rule." width="520" height="340" data-lazy-ignore="true">
+<img src="/assets/img/physics-nuclear-diffraction.svg" alt="Teaching schematic of electron intensity against scattering angle: strongest at zero angle, then a nonzero minimum and a weaker side maximum. This is an explanatory pattern, not a measured dataset or a universal zero-intensity rule." width="520" height="295" data-lazy-ignore="true">
 
 This is a qualitative teaching sketch, informed by June 2024 Q15 (key B), not a copied graph or real readings. Do not insist that a measured minimum must reach zero. For a fixed wavelength, a larger nuclear size generally places the corresponding minimum at a smaller angle in the same scattering model. A spread of wavelengths can blur the feature. Quantitative size extraction needs a specified model and angle convention.
 

@@ -86,6 +86,16 @@ for (const [slug, source] of [['nuclear-radius', radius], ['mass-and-binding-ene
   }
   for (const prefix of ['', 'zh/']) {
     const html = read('_site/' + prefix + 'alevel/a2-physics/' + slug + '/index.html');
+    // The browser uses the authored ratio before the SVG loads and its own
+    // intrinsic ratio afterwards. Reserve the same height to the nearest pixel.
+    const diagrams = [...html.matchAll(/<img\b[^>]*src="\/(assets\/img\/physics-nuclear-[^"]+\.svg)"[^>]*>/g)];
+    assert.equal(diagrams.length, 2, prefix + slug);
+    for (const [tag, path] of diagrams) {
+      const [, w, h] = read(path).match(/viewBox="0 0 (\d+) (\d+)"/);
+      const width = Number(tag.match(/\bwidth="(\d+)"/)[1]);
+      const height = Number(tag.match(/\bheight="(\d+)"/)[1]);
+      assert.equal(height, Math.round(width * h / w), prefix + slug + ' reserve ' + path);
+    }
     for (const formula of html.match(/\$[^$\n]+\$/g) || []) assert(!/<\/?(?:em|strong)>/.test(formula), slug + ': Markdown must not split a formula');
     if (slug === 'mass-and-binding-energy') {
       assert.equal((html.match(/\\\[[^\n]+\\rightarrow[^\n]+\\\]/g) || []).length, 2, 'both reaction equations must survive Markdown');
