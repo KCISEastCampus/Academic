@@ -114,6 +114,7 @@ function generateTOC() {
   });
 
   let scrollTimer;
+  let focusedJump;
   let currentActiveId = null;
   let syncPending = false;
   // Closed descendants may still report rectangles. Keep them out of the
@@ -167,6 +168,7 @@ function generateTOC() {
     target.scrollIntoView({ behavior, block: "start" });
     if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
     target.focus({ preventScroll: true });
+    focusedJump = { target, width: window.innerWidth, y: window.scrollY };
   }
 
   function restoreFragment() {
@@ -191,8 +193,33 @@ function generateTOC() {
       setActiveLink(tocLinkMap.get(activeHeading?.id), true);
     });
   }
-  window.addEventListener("scroll", syncPosition, { passive: true, signal });
-  window.addEventListener("resize", syncPosition, { passive: true, signal });
+  window.addEventListener("scroll", () => {
+    // Fonts and diagrams may move the document while the same heading
+    // stays at the reading line. Track the adjusted position in that case.
+    if (focusedJump && focusedJump.width === window.innerWidth) {
+      const { target } = focusedJump;
+      const top = target.getBoundingClientRect().top;
+      if (top >= 0 && top <= readingOffset(target)) focusedJump.y = window.scrollY;
+      else if (!scrollTimer) focusedJump = null;
+    }
+    syncPosition();
+  }, { passive: true, signal });
+  window.addEventListener("resize", () => {
+    // Reflow above an open resource can move a focused fragment several
+    // screens away. Preserve that jump only until the reader moves on.
+    if (focusedJump && focusedJump.width !== window.innerWidth) {
+      const { target, y } = focusedJump;
+      if (document.activeElement === target && currentActiveId === target.id &&
+          Math.abs(window.scrollY - y) <= 1 && !target.closest("details:not([open])") &&
+          target.getClientRects().length) {
+        target.scrollIntoView({ behavior: "instant", block: "start" });
+        focusedJump = { target, width: window.innerWidth, y: window.scrollY };
+      } else {
+        focusedJump = null;
+      }
+    }
+    syncPosition();
+  }, { passive: true, signal });
   contentContainer.addEventListener?.("toggle", event => {
     if (event.target.tagName !== "DETAILS") return;
     readable = visibleHeadings();

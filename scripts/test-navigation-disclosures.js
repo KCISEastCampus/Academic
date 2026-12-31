@@ -258,9 +258,19 @@ async function longOutline(page) {
     return box.top >= pane.top - 1 && box.bottom <= pane.bottom + 1;
   });
   await page.setViewportSize(mobile);
+  await page.waitForFunction(() => document.getElementById('toc').inert);
+  await checkDestination(page, 'reactions-of-alcohols');
   await page.locator('#tocToggle').tap();
   assert(await page.locator('[data-toc-link][aria-current]').evaluate(link =>
-    link === document.activeElement && link.getBoundingClientRect().bottom <= innerHeight));
+    link.hash === '#reactions-of-alcohols' && link === document.activeElement &&
+    link.getBoundingClientRect().top >= 0 && link.getBoundingClientRect().bottom <= innerHeight));
+
+  // A reader who has already scrolled away must not be returned to the hash.
+  await open(page, '/alevel/as-chemistry/#reactions-of-alcohols', desktop);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.setViewportSize(mobile);
+  await page.waitForFunction(() => document.getElementById('toc').inert);
+  assert.equal(await page.evaluate(() => window.scrollY), 0);
 }
 
 async function lessonControls(page) {
