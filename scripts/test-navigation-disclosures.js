@@ -273,6 +273,24 @@ async function longOutline(page) {
   assert.equal(await page.evaluate(() => window.scrollY), 0);
 }
 
+async function exerciseFragments(page) {
+  for (const [prefix, viewport] of [['', desktop], ['/zh', mobile]]) {
+    const path = prefix + '/alevel/as-further-mathematics/linear-combinations/';
+    await open(page, path + '#retry-feasibility', viewport);
+    for (const id of ['retry-feasibility', 'retry-3']) {
+      if (id === 'retry-3') await page.locator('main a[href="#retry-3"]').first().click();
+      assert.equal(new URL(page.url()).hash, '#' + id);
+      const task = page.locator('.lesson-check#' + id);
+      const state = await task.evaluate(el => {
+        const nav = document.querySelector('.site-nav').getBoundingClientRect();
+        const start = el.firstElementChild.getBoundingClientRect();
+        return { uncovered: start.top >= nav.bottom && start.top < innerHeight, open: !!el.querySelector('details[open]') };
+      });
+      assert.deepEqual(state, { uncovered: true, open: false }, path + '#' + id + ' first line must clear the sticky navigation');
+    }
+  }
+}
+
 async function lessonControls(page) {
   for (const prefix of ['', '/zh']) {
     for (const route of [methods, '/alevel/as-chemistry/atomic-structure/']) {
@@ -494,6 +512,7 @@ const cases = [
   ['#24 immediate scroll and enlarged text', zoomedReading],
   ['#25 filter Escape', escapeFilter],
   ['#25 keyboard filter in a short drawer', shortFilter],
+  ['#30 exercise fragments show the start of the question', exerciseFragments],
   ['#39 print from both themes', printStyles],
   ['#42 single reading progress', progress],
   ['#42 ordinary page progress and print', ordinaryPage]

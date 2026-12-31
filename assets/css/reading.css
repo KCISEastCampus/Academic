@@ -166,6 +166,7 @@
   background: var(--surface);
   border-left: 2px solid var(--border-hover);
   border-radius: 0 var(--radius) var(--radius) 0;
+  scroll-margin-top: max(5rem, var(--nav-height, 0px) + .5rem);
 }
 
 .reading-layout #content-container .lesson-check > :is(h3, h4):first-child {
