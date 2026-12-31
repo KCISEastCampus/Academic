@@ -9,12 +9,25 @@ const read = route => fs.readFileSync(path.join(site, route, 'index.html'), 'utf
 const base = '/admissions/tmua-esat/';
 const routes = [...read(base).matchAll(/class="tmua-chapter-card" href="([^"]+)"/g)].map(m => m[1]);
 assert.equal(new Set(routes).size, 22);
+assert(!read(base).includes('在右侧面板'));
 const counts = { example: 0, exercise: 0 };
+let figures = 0;
 for (const route of routes) {
   const html = read(route);
   const problems = JSON.parse(html.match(/const PROBLEMS = (.*);/)[1]);
   for (const mode of ['full', 'concise']) {
     const section = html.split('class="ver-' + mode + '">')[1].split('</section>')[0];
+    assert(!section.includes('在右侧查看'), route);
+    const practice = Object.values(problems).some(p => p.kind === 'exercise');
+    assert(section.includes(practice ? '先作答，再分别展开过程和答案' : '选择例题查看过程和答案'), route);
+    for (const [figure] of section.matchAll(/<img\b[^>]*>/g)) {
+      assert.match(figure, / src="\/assets\/img\/tmua-esat\//);
+      assert.match(figure, / width="\d+"/);
+      assert.match(figure, / height="\d+"/);
+      assert.match(figure, / loading="lazy"/);
+      assert(!figure.includes('data-fig='), route);
+      figures++;
+    }
     const ids = [...section.matchAll(/data-pid="([^"]+)"/g)].map(match => match[1]);
     assert.deepEqual(ids.sort(), Object.keys(problems).sort(), route + mode);
   }
@@ -24,6 +37,8 @@ for (const route of routes) {
   }
 }
 assert(counts.example && counts.exercise);
+assert(figures > 0);
+console.log('Static lesson figures with sources and dimensions:', figures);
 const article = route => read(route).match(/<article id="original-text" lang="zh-CN">[\s\S]*?<\/article>/)?.[0];
 const original = article('/study-methods/');
 assert(original && original.includes('id="original-96"'));
@@ -40,7 +55,7 @@ async function checkBrowser() {
     });
     let nativeOnly = false;
     // Serve the built files directly. No server, CDN or API is contacted.
-    await context.route('**/*', route => {
+    const localFiles = route => {
       const url = new URL(route.request().url());
       if (url.origin !== origin || route.request().method() !== 'GET') return route.abort();
       if (nativeOnly && url.pathname.startsWith('/assets/vendor/mathjax/')) return route.abort();
@@ -50,7 +65,20 @@ async function checkBrowser() {
       const file = path.resolve(site, '.' + decodeURIComponent(url.pathname), url.pathname.endsWith('/') ? 'index.html' : '');
       if (!file.startsWith(site + path.sep) || !fs.existsSync(file)) return route.abort();
       return route.fulfill({ path: file });
+    };
+    await context.route('**/*', localFiles);
+    const noJS = await browser.newContext({
+      viewport: { width: 320, height: 760 }, javaScriptEnabled: false, serviceWorkers: 'block'
     });
+    await noJS.route('**/*', localFiles);
+    const staticPage = await noJS.newPage();
+    await staticPage.goto(origin + base + 'm2_number/');
+    assert.equal(await staticPage.locator('#mode-toggle:visible, .prob-btn:visible, .prob-head:visible').count(), 0);
+    assert.match(await staticPage.locator('body').innerText(), /当前显示详细版/);
+    const firstImage = staticPage.locator('.ver-full figure.fig img').first();
+    await firstImage.scrollIntoViewIfNeeded();
+    assert(await firstImage.evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }));
+    await noJS.close();
     const page = await context.newPage();
     page.setDefaultTimeout(7000);
     page.setDefaultNavigationTimeout(25000);
@@ -66,6 +94,11 @@ async function checkBrowser() {
       const top = target.getBoundingClientRect().top;
       return top > 0 && top < innerHeight;
     });
+
+    await go('?from=guide#m2_number_c');
+    await page.waitForURL(origin + base + 'm2_number/?from=guide#m2_number_c');
+    await atTarget();
+    assert(await page.locator('.ver-concise').isVisible());
 
     await page.goto(origin + '/study-methods/#original-96');
     await atTarget();

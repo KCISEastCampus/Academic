@@ -105,6 +105,9 @@ html:has(.tmua-notes #panel:modal) { overflow: hidden; }
   .tmua-notes .prob-list { grid-template-columns: minmax(0, 1fr); }
   .tmua-notes #panel-body { padding-inline: 20px; }
 }
+@media (scripting: none) {
+  .tmua-notes #mode-toggle, .tmua-notes .prob-head, .tmua-notes .prob-list { display: none; }
+}
 @media print {
   .tmua-notes .site-nav, .tmua-notes #toc, .tmua-notes .toc-toggle, .tmua-notes #panel, .tmua-notes > footer:not(.notes-credit) { display: none; }
   .tmua-notes #main-container { display: block; }

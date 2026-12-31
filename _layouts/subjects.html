@@ -58,7 +58,9 @@ layout: none
     {% unless page.tmua_notes %}{{ subject_header }}{% endunless %}
     {% if page.tmua_notes %}{% assign content_tag = 'div' %}{% else %}{% assign content_tag = 'main' %}{% endif %}
     <{{ content_tag }} id="content-container" tabindex="-1" data-pagefind-body data-toc-headings="{{ page.toc_headings | default: 'h1, h2, h3, h4' }}"{% if page.reading_layout or page.lesson_nav or page.course_index %} data-toc-compact="true"{% endif %}>
-      {% if page.mathjax and page.tmua_landing != true %}
+      {% if page.tmua_notes %}
+      <noscript><p class="text-body-secondary" data-pagefind-ignore>{% unless page.tmua_landing %}当前显示详细版，正文和配图可直接阅读。{% endunless %}切换版本和打开题目需要启用 JavaScript。</p></noscript>
+      {% elsif page.mathjax %}
       <noscript><p class="text-body-secondary" data-pagefind-ignore>{% if page.lang == 'zh-CN' %}启用 JavaScript 后可查看排版后的公式。{% else %}Enable JavaScript to see typeset formulas.{% endif %}</p></noscript>
       {% endif %}
       {% if page.course_index %}{% include course_entry.html %}{% endif %}

@@ -36,9 +36,13 @@ for (const [heading, prefix, count] of [
     const chapter = read(href);
     assert(chapter.includes('<div class="chapter" id="' + slug + '">'), href);
     assert(chapter.includes('id="mode-toggle"') && chapter.includes('class="ver-concise"'), href);
-    let destination;
-    vm.runInNewContext(redirect, { location: { hash: '#' + slug, replace: url => { destination = url; } } });
-    assert.equal(destination, href + '#' + slug, 'Legacy link for ' + slug);
+    for (const suffix of ['', '_f', '_c']) {
+      const hash = '#' + slug + suffix;
+      assert(chapter.includes('id="' + hash.slice(1) + '"'));
+      let destination;
+      vm.runInNewContext(redirect, { location: { hash, search: '?from=notes', replace: url => { destination = url; } } });
+      assert.equal(destination, href + '?from=notes' + hash, 'Legacy link for ' + hash);
+    }
   }
 }
 assert.equal(visited.size, 22);
