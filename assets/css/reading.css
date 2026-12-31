@@ -266,6 +266,23 @@
     padding: 16px;
   }
 
+  /* Leave room for wider fallback fonts without shrinking the touch targets. */
+  .reading-layout .lesson-check {
+    padding-inline: .625rem;
+  }
+
+  .reading-layout #content-container .lesson-check > details:not([open]):last-of-type {
+    margin-inline-end: 0;
+  }
+
+  .reading-layout #content-container .lesson-check > details:not([open]) > summary {
+    padding-inline: 1.35rem .5rem;
+  }
+
+  .reading-layout #content-container .lesson-check > details:not([open]) > summary::before {
+    left: .5rem;
+  }
+
   .reading-layout .lesson-notes {
     font-size: 0.875rem;
   }
