@@ -130,13 +130,22 @@ $\,{}\_8^{15}\mathrm O\to{}\_7^{15}\mathrm N+{}\_{+1}^0e+\nu_e$；$\,{}\_1^3\mat
 
 <div class="lesson-check" markdown="1">
 <!-- task:absorber-data-check -->
-Constructed equal-duration rates are background 20 counts/min; with the source, no absorber gives 820, paper gives 420, thin aluminium gives 120, thick lead gives 35 counts/min. Infer which radiation components are supported and identify one limitation. Retry: another source gives 220 without absorber, 218 with paper, and 22 with aluminium under the same background. What component is supported, and why is 'no alpha at all' stronger than these records establish?
+Constructed equal-duration rates are background 20 counts/min; with the source, no absorber gives 820, paper gives 420, thin aluminium gives 120, thick lead gives 35 counts/min. Infer which radiation components are supported and identify one limitation.
 <!-- /task:absorber-data-check -->
 <details markdown="1"><summary>提示</summary>
 每点扣背景，比较变化并考虑计数不确定度。
 </details>
 <details markdown="1"><summary>解答与修复</summary>
-首组净值 800、400、100、15，按吸收体模型依次减少，支持 α、β、穿透 γ 成分。余量不能证明所有 γ 都被停止，需考虑不确定度、几何、散射和厚度。重试净值 200、198、2 支持 β 为主；没有计数误差时，纸前后差 2 不足以证实 α，低于灵敏度不等于绝对不存在。
+首组净值 800、400、100、15，按吸收体模型依次减少，支持 α、β、穿透 γ 成分。余量不能证明所有 γ 都被停止，需考虑不确定度、几何、散射和厚度。
+</details>
+</div>
+
+<div class="lesson-check" markdown="1">
+<!-- task:absorber-data-retry -->
+Retry with another source. The readings in counts/min are 220 without an absorber, 218 with paper and 22 with aluminium. The background is 20 counts/min. What component is supported, and why is 'no alpha at all' stronger than these records establish?
+<!-- /task:absorber-data-retry -->
+<details markdown="1"><summary>再尝试反馈</summary>
+各读数都扣除 20 counts/min 的本底。净值依次为 200、198、2 counts/min，支持以 β 为主。缺少计数不确定度估计时，不能凭加纸后下降的 2 counts/min 确认有可检测的 α 成分。较弱的成分也可能低于探测限。
 </details>
 </div>
 

@@ -200,7 +200,7 @@ A 0.500 kg block starts at room temperature. The heater voltage is 12.0 V and cu
 </details>
 
 <details markdown="1">
-<summary>分析与再尝试</summary>
+<summary>分析</summary>
 
 可以折中选择 60–150 s，避开最明显的初始滞后与后段弯曲。这是近似选择，不是唯一正确区间。拟合其中四个读数得到：
 
@@ -221,7 +221,14 @@ $$c_{\mathrm{app}}\approx1.42\times10^3\,\mathrm{J\,kg^{-1}\,K^{-1}}.$$
 
 改善测温接触并考虑响应时间，针对起始滞后；改善保温，针对后段损失。重复能显示散布，不能校正这些偏差。可在相近温度测冷却速率以估计热损失，并独立测装置热容以作装置修正；两种修正都要说明假设。
 
-**再尝试：**同一块体、相同温度范围内，降低功率一定改进估计吗？不一定。加热时间变长、损失占输入的比例增大，可能使偏差更大，即使温度变化更容易跟踪。
+</details>
+
+**再尝试（自拟题）** For the same block and temperature range, would reducing heater power necessarily improve the estimate? Explain.
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+不一定。温度变化较慢可能更容易记录，但散热持续更久。若损失占输入能量的比例增大，把全部输入算作块体吸热会进一步高估比热容。
 
 </details>
 
@@ -360,7 +367,7 @@ $$W_{\mathrm{by}}=p_{\mathrm{ext}}\Delta V,\qquad W_{\mathrm{on}}=-p_{\mathrm{ex
 
 <img src="/assets/img/physics-thermal-pv.svg" alt="恒压膨胀的压强—体积图：100千帕下，体积从0.002增至0.005立方米；阴影面积为300焦耳，表示气体对外做功，外界对气体做功为负300焦耳。" width="560" height="330" loading="lazy">
 
-**读图：**膨胀沿箭头向右，图下面积给出气体对外做功的大小。把它代入第一定律时，先转换为外界对气体做功的符号。图中数据用于[练习 6](#question-6)。
+**读图：**膨胀沿箭头向右，图下面积给出气体对外做功的大小。把它代入第一定律时，先转换为外界对气体做功的符号。
 
 ### 例题 7：压缩与能量守恒 {#example-gas-work}
 
@@ -380,7 +387,7 @@ $$W_{\mathrm{on}}=-(150\times10^3)(-2.0\times10^{-3})=\boxed{+300\,\mathrm J}.$$
 
 $$\Delta U=Q+W=-750+300=\boxed{-450\,\mathrm J}.$$
 
-**3. 检查。**向外传出的 750 J 来自外界做功输入的 300 J 与内能减少的 450 J。压缩不一定升温，过程中也可能向外传能。与[练习 6](#question-6)的膨胀比较，功的符号正好反过来。
+**3. 检查。**向外传出的 750 J 来自外界做功输入的 300 J 与内能减少的 450 J。压缩不一定升温，过程中也可能向外传能。另取一张纸，独立完成[练习 6](#question-6)。
 
 ## 必做实验 9：玻意耳定律与查理定律 {#required-practical-9}
 
@@ -428,7 +435,7 @@ A sealed gas sample settles at 296 K after each slow volume change. The pressure
 </details>
 
 <details markdown="1">
-<summary>分析与再尝试</summary>
+<summary>分析</summary>
 
 先加连接管体积：$V=V_{\mathrm{syringe}}+2.0\,\mathrm{cm^3}$。乘积约为 $4.20\times10^3\,\mathrm{kPa\,cm^3}$，舍入引起的散布远小于给定测量不确定度。对修正后体积的倒数拟合，斜率约为 $4.20\times10^3\,\mathrm{kPa\,cm^3}$，截距与零相容。换为 SI 单位：
 
@@ -443,7 +450,14 @@ n&\approx\frac{4.20}{8.31\times296}\\
 
 快速压缩时，外界做功后能量尚未来得及充分传出，温度与压强升高。最终体积不变时，冷却到 296 K 附近使压强下降。需等待热平衡、监测温度并排查漏气，再将读数作为等温数据。
 
-**再尝试：**若传感器给的是表压，只加 2.0 cm³ 就够了吗？不够，还要加大气压得到绝对压强。
+</details>
+
+**再尝试（自拟题）** Suppose the sensor reads gauge pressure. Would adding 2.0 cm³ to the indicated volume be enough to test the model?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+不够。补上连接管体积只修正了体积。还要给表压加上大气压，才能用绝对压强计算乘积。
 
 </details>
 
@@ -478,7 +492,7 @@ A fixed air sample is trapped in a uniform capillary by a movable liquid marker.
 </details>
 
 <details markdown="1">
-<summary>分析与再尝试</summary>
+<summary>分析</summary>
 
 用 10–70 °C 检验恒压模型，同时调查并重做已有独立卡滞观察的末次读数。拟合得到：
 
@@ -492,7 +506,14 @@ $$\frac{l}{\mathrm{mm}}\approx0.200\frac{T}{\mathrm K}+0.01.$$
 
 标记卡住会使恒压条件失效，末次读数不能直接检验题设条件下的查理定律。恢复自由移动且不丢失封闭气样，检查压强条件，等待温度平衡后重测。保留故障及重测记录，不悄悄替换。
 
-**再尝试：**若温度计始终高读 2 K，图仍可为直线，但摄氏横截距向较不负的方向移动 2 K。重复实验不能消除这一校准偏差。
+</details>
+
+**再尝试（自拟题）** A thermometer consistently reads 2 K too high. What happens to the straight line and the Celsius temperature intercept? Would repeats remove the error?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+各点向右平移 2 K，斜率不变，摄氏横截距升高 2 °C。重复读数仍带有相同的校准偏差。
 
 </details>
 
@@ -771,7 +792,7 @@ Now heat two separate fixed samples of the same ideal gas, initially at the same
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 可见对象是烟尘颗粒；随机运动的空气分子不均匀撞击它们，引起不规则运动。等温压缩时，平均分子动能及均方根速率不变。数密度增大，单位时间、单位壁面积的动量转移增大，压强上升。
 
@@ -781,7 +802,14 @@ Now heat two separate fixed samples of the same ideal gas, initially at the same
 
 活塞移动不要求气体泄漏。恒压并不表示速率不变：气体升温并膨胀。箭头表示随机分子速度的代表值，不应画成整齐的向外宏观气流。
 
-**再尝试：**绝对温度加倍。刚性容器压强加倍；恒压下体积加倍、数密度减半。两者均方根速率都变为原来的 $\sqrt2$。
+</details>
+
+**再尝试（自拟题）** Double the absolute temperature of each sample. Compare the pressure, volume, number density and rms speed in each vessel with their initial values.
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+定容时压强加倍，数密度不变。恒压时体积加倍，数密度减半。平均平动动能正比于绝对温度，因此两者的均方根速率都变为原来的 $\sqrt2$。
 
 </details>
 

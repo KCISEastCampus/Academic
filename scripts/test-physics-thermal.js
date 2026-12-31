@@ -44,7 +44,7 @@ const source = fs.readFileSync('alevel/a2-physics/thermal-physics.md', 'utf8');
 for (const id of ['internal-energy', 'conduction', 'ideal-gases', 'kinetic-theory', 'required-practical-8', 'required-practical-9', 'continuous-flow']) assert(source.includes(`{#${id}}`));
 assert.deepEqual([...source.matchAll(/^#{3,4} Example (\d+):/gm)].map(m => Number(m[1])), [1, 2, 3, 4, 5, 6, 7, 8]);
 assert.equal((source.match(/^### Question \d+:/gm) || []).length, 10);
-assert.equal((source.match(/<details/g) || []).length, 32);
+assert.equal((source.match(/<details/g) || []).length, 32 + 4);
 assert(!/^\$(?!\$)[^\n]+\$$/m.test(source), 'standalone calculations must use display math');
 assert(source.indexOf('{#required-practical-8}') < source.indexOf('{#latent-heat-measurement}'));
 assert(source.indexOf('{#latent-heat-measurement}') < source.indexOf('{#example-latent-heat}'));

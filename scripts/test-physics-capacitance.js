@@ -55,7 +55,7 @@ const html=fs.readFileSync('_site/alevel/a2-physics/capacitance/index.html','utf
 assert(!/[\u3400-\u9fff]/u.test(source));
 assert.equal((source.match(/### Example /g)||[]).length,5);
 assert.equal((source.match(/### Question /g)||[]).length,8);
-assert.equal((html.match(/<details\b/g)||[]).length,18);
+assert.equal((html.match(/<details\b/g)||[]).length,18 + 1);
 assert.equal((html.match(/<img[^>]*data-lazy-ignore="true"/g)||[]).length,3);
 for(const id of ['charge-and-capacitance','graphs-and-constant-current','parallel-plate-capacitors','energy-stored','dielectrics-and-polar-molecules','connected-or-isolated','practice','quick-reference']) assert(html.includes(`id="${id}"`),id);
 assert(html.includes('A2 Physics</a>'));

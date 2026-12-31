@@ -5,6 +5,7 @@ title: IG Chemistry
 mathjax: true
 subject: igcse-chemistry
 permalink: /igcse/chemistry/
+toc_headings: h2, h3
 course_index:
   label: "OxfordAQA · 9202 · Revision notes"
   start: "Start Unit 1"
@@ -28,17 +29,19 @@ course_index:
 10. [Unit 10: Organic chemistry](#-unit-10-organic-chemistry)
 {: .course-topics role="list"}
 
+For each Quick Check, answer the whole set before opening any answers. Close the answers to try again.
+
 > **Exam info**: OxfordAQA 9202 · Linear qualification · 2 papers (1h 30m each, 90 marks each) · 9-point grading (1–9)
 >
 > **Assessment Objectives**: AO1 Knowledge 30% · AO2 Application 40% · AO3 Data analysis 20% · AO4 Scientific procedures 10%
 
 ---
 
-# ⚛️ Unit 1: Atomic structure and the periodic table
+## Unit 1: Atomic structure and the periodic table
+{: id="️-unit-1-atomic-structure-and-the-periodic-table"}
 
-
-## 🧊 1.1 Solids, liquids and gases
-
+### 1.1 Solids, liquids and gases
+{: id="-11-solids-liquids-and-gases"}
 
 | State | Arrangement | Movement |
 |---|---|---|
@@ -50,8 +53,8 @@ course_index:
 
 **Evidence for particles** comes from diffusion experiments (e.g. Br₂/air, NH₃/HCl, KMnO₄/water).
 
-## 🔬 1.2 A simple model of the atom
-
+### 1.2 A simple model of the atom
+{: id="-12-a-simple-model-of-the-atom"}
 
 | Particle | Relative mass | Relative charge |
 |---|---|---|
@@ -65,28 +68,49 @@ course_index:
 - Electrons occupy particular **energy levels (shells)**, innermost first (e.g. sodium = 2,8,1).
 - **Relative atomic mass (Aᵣ)**: average mass of isotopes compared with the ¹²C isotope.
 
-## 📊 1.3 The Periodic Table
-
+### 1.3 The Periodic Table
+{: id="-13-the-periodic-table"}
 
 - Arranged in order of **atomic (proton) number**. Elements with similar properties are in **groups** (columns).
 - Based on the work of **Mendeleev**; it allowed prediction of undiscovered elements.
 - Elements in the same group have the same number of **outer electrons** → similar chemical properties.
 - **Group 0 (noble gases)**: unreactive — stable arrangements of electrons (8 outer electrons, except helium with 2).
 
-## ✅ Unit 1 Quick Check
+### Unit 1 Quick Check
+{: id="-unit-1-quick-check"}
 
+1. What is an isotope?
+2. How many electrons in the outer shell of a noble gas?
+3. What does the atomic number tell you?
 
-1. What is an isotope? **(Atoms of the same element with different numbers of neutrons)**
-2. How many electrons in the outer shell of a noble gas? **(8, except helium with 2)**
-3. What does the atomic number tell you? **(Number of protons)**
+<details markdown="1">
+<summary>Unit 1 · Answer 1</summary>
+
+Isotopes are atoms of the same element with different numbers of neutrons.
+
+</details>
+
+<details markdown="1">
+<summary>Unit 1 · Answer 2</summary>
+
+8, except helium with 2.
+
+</details>
+
+<details markdown="1">
+<summary>Unit 1 · Answer 3</summary>
+
+Number of protons.
+
+</details>
 
 ---
 
-# 🔗 Unit 2: Structure, bonding and the properties of matter
+## Unit 2: Structure, bonding and the properties of matter
+{: id="-unit-2-structure-bonding-and-the-properties-of-matter"}
 
-
-## 🧲 2.1 Chemical bonds: ionic, covalent and metallic
-
+### 2.1 Chemical bonds: ionic, covalent and metallic
+{: id="-21-chemical-bonds-ionic-covalent-and-metallic"}
 
 **Ionic bonding** (metal + non-metal): electrons are **transferred** → ions with noble gas arrangements. Metals form positive ions; non-metals form negative ions.
 
@@ -100,8 +124,8 @@ course_index:
 
 **Metallic bonding**: positive ions in a "sea" of **delocalised electrons**.
 
-## 📏 2.2 How bonding and structure relate to properties
-
+### 2.2 How bonding and structure relate to properties
+{: id="-22-how-bonding-and-structure-relate-to-properties"}
 
 | Substance | Melting/boiling point | Conductivity |
 |---|---|---|
@@ -110,33 +134,54 @@ course_index:
 | **Giant covalent (diamond, SiO₂)** | very high | diamond doesn't conduct; graphite does |
 | **Metals** | high | conduct (delocalised electrons) |
 
-## 💎 2.3 Structure and bonding of carbon
-
+### 2.3 Structure and bonding of carbon
+{: id="-23-structure-and-bonding-of-carbon"}
 
 - **Diamond**: each carbon forms 4 covalent bonds → giant structure → very hard.
 - **Graphite**: each carbon bonds to 3 others → layers slide over each other → soft, slippery; delocalised electrons → conducts.
 - **Fullerenes**: based on hexagonal rings of carbon atoms; used for drug delivery, lubricants, catalysts, nanotubes.
 
-## 🔬 2.4 Nanoparticles
-
+### 2.4 Nanoparticles
+{: id="-24-nanoparticles"}
 
 - **Nanoscience**: structures 1–100 nm in size (a few hundred atoms).
 - Nanoparticles have a high **surface area to volume ratio** → new catalysts, coatings, sensors, stronger/lighter materials, cosmetics.
 
-## ✅ Unit 2 Quick Check
+### Unit 2 Quick Check
+{: id="-unit-2-quick-check"}
 
+1. What type of bond forms between a metal and a non-metal?
+2. Why does graphite conduct electricity?
+3. Why do simple molecules have low boiling points?
 
-1. What type of bond forms between a metal and a non-metal? **(Ionic)**
-2. Why does graphite conduct electricity? **(Delocalised electrons)**
-3. Why do simple molecules have low boiling points? **(Weak intermolecular forces)**
+<details markdown="1">
+<summary>Unit 2 · Answer 1</summary>
+
+Ionic.
+
+</details>
+
+<details markdown="1">
+<summary>Unit 2 · Answer 2</summary>
+
+Delocalised electrons can move along the layers and carry charge.
+
+</details>
+
+<details markdown="1">
+<summary>Unit 2 · Answer 3</summary>
+
+Little energy is needed to overcome the weak forces between molecules. The covalent bonds within molecules stay intact.
+
+</details>
 
 ---
 
-# ⚙️ Unit 3: Chemical changes
+## Unit 3: Chemical changes
+{: id="️-unit-3-chemical-changes"}
 
-
-## 🥄 3.1 Metals
-
+### 3.1 Metals
+{: id="-31-metals"}
 
 - Metals are good conductors of heat and electricity; layers of atoms slide → can be bent/hammered (malleable).
 - **Alloy** = mixture of at least two elements, at least one a metal (e.g. steel = iron + carbon). Alloys often have different/better properties.
@@ -152,8 +197,8 @@ Potassium > Sodium > Lithium > Calcium > Magnesium > Zinc > Iron > Copper
 
 **Metal carbonates**: decompose on heating (thermal decomposition); react with acids → carbon dioxide + salt + water.
 
-## ⚡ 3.2 Electrolysis
-
+### 3.2 Electrolysis
+{: id="-32-electrolysis"}
 
 - **Electrolysis**: passing current through molten/dissolved ionic substances (the **electrolyte**) breaks them into elements.
 - Positive ions → **cathode** (negative electrode); negative ions → **anode** (positive electrode).
@@ -163,29 +208,50 @@ Potassium > Sodium > Lithium > Calcium > Magnesium > Zinc > Iron > Copper
 - **Aluminium**: electrolysis of molten aluminium oxide + **cryolite** (lowers melting point). Carbon anode reacts with oxygen → CO₂.
 - **Electrolysis of sodium chloride solution** → hydrogen + chlorine + sodium hydroxide (important industrial reagents).
 
-🔬 **Required practical**: Investigate the products at the anode and cathode in the electrolysis of copper sulfate solution.
+**Required practical**: Investigate the products at the anode and cathode in the electrolysis of copper sulfate solution.
 
-## ✅ Unit 3 Quick Check
+### Unit 3 Quick Check
+{: id="-unit-3-quick-check"}
 
+1. What is OIL RIG?
+2. Which metal is extracted by electrolysis: iron or aluminium?
+3. What is an alloy?
 
-1. What is OIL RIG? **(Oxidation Is Loss, Reduction Is Gain — of electrons)**
-2. Which metal is extracted by electrolysis: iron or aluminium? **(Aluminium — more reactive than carbon)**
-3. What is an alloy? **(A mixture of elements, at least one a metal)**
+<details markdown="1">
+<summary>Unit 3 · Answer 1</summary>
+
+Oxidation Is Loss, Reduction Is Gain — of electrons.
+
+</details>
+
+<details markdown="1">
+<summary>Unit 3 · Answer 2</summary>
+
+Aluminium — more reactive than carbon.
+
+</details>
+
+<details markdown="1">
+<summary>Unit 3 · Answer 3</summary>
+
+A mixture of elements, at least one a metal.
+
+</details>
 
 ---
 
-# 🔍 Unit 4: Chemical analysis
+## Unit 4: Chemical analysis
+{: id="-unit-4-chemical-analysis"}
 
-
-## 🧪 4.1 Purity and chromatography
-
+### 4.1 Purity and chromatography
+{: id="-41-purity-and-chromatography"}
 
 - A **pure** element/compound contains only one substance. Purity can be assessed from melting/boiling points.
 - **Mixture**: two or more elements/compounds not chemically combined — separated by physical methods (distillation, filtration, crystallisation).
 - **Paper chromatography**: separates substances (stationary phase + mobile phase). Components identified using **Rf values**.
 
-## 🎈 4.2 Identification of common gases
-
+### 4.2 Identification of common gases
+{: id="-42-identification-of-common-gases"}
 
 | Gas | Test |
 |---|---|
@@ -195,8 +261,8 @@ Potassium > Sodium > Lithium > Calcium > Magnesium > Zinc > Iron > Copper
 | **Ammonia** | sharp smell; damp red litmus → blue |
 | **Chlorine** | sharp smell; damp blue litmus → red, then bleached white |
 
-## 🔥 4.3 Identification of ions
-
+### 4.3 Identification of ions
+{: id="-43-identification-of-ions"}
 
 **Flame tests**:
 
@@ -210,24 +276,51 @@ Potassium > Sodium > Lithium > Calcium > Magnesium > Zinc > Iron > Copper
 
 **Precipitates with NaOH**: aluminium/calcium/magnesium → white (only aluminium hydroxide dissolves in excess); copper(II) → blue; iron(II) → green; iron(III) → brown.
 
-**Other ion tests**: carbonates → CO₂ (limewater cloudy); halides with silver nitrate → chloride white, bromide cream, iodide yellow; sulfates with barium chloride → white precipitate.
+**Other ion tests** — use a fresh portion of the solution for each test.
 
-🔬 **Required practical**: Identify the metal ion in an unknown compound using flame testing techniques.
+- **Carbonate** — add dilute acid. The gas evolved turns limewater cloudy, supporting identification of CO₂.
+- **Halides** — add dilute nitric acid, then silver nitrate solution. A white precipitate indicates chloride, cream indicates bromide and yellow indicates iodide.
+- **Sulfate** — add dilute hydrochloric acid, then barium chloride solution. A white precipitate of barium sulfate forms if sulfate is present.
 
-## ✅ Unit 4 Quick Check
+Acid removes carbonate, which could otherwise form a precipitate with silver or barium ions. Hydrochloric acid would introduce chloride into a halide test and could give a false positive for chloride.
 
+**Required practical**: Identify the metal ion in an unknown compound using flame testing techniques.
 
-1. What colour flame does potassium give? **(Lilac)**
-2. What is the test for oxygen? **(Glowing splint relights)**
-3. What test identifies a sulfate? **(White precipitate with barium chloride)**
+### Unit 4 Quick Check
+{: id="-unit-4-quick-check"}
+
+1. What colour flame does potassium give?
+2. What is the test for oxygen?
+3. A solution may contain sulfate, chloride and carbonate. How would you test for sulfate and chloride separately? Give each acid, the next reagent and the positive observation. Explain why you need acid and why the choice matters.
+
+<details markdown="1">
+<summary>Unit 4 · Answer 1</summary>
+
+Lilac.
+
+</details>
+
+<details markdown="1">
+<summary>Unit 4 · Answer 2</summary>
+
+A glowing splint relights in oxygen.
+
+</details>
+
+<details markdown="1">
+<summary>Unit 4 · Answer 3</summary>
+
+For sulfate, add dilute hydrochloric acid to one portion, then barium chloride solution. A white precipitate of BaSO₄ indicates sulfate. For chloride, add dilute nitric acid to a fresh portion, then silver nitrate solution. A white precipitate of AgCl indicates chloride. Acid removes interfering carbonate. Reusing the first portion or adding hydrochloric acid to the second would introduce chloride, so the AgCl could come from the reagents.
+
+</details>
 
 ---
 
-# 🧂 Unit 5: Acids, bases and salts
+## Unit 5: Acids, bases and salts
+{: id="-unit-5-acids-bases-and-salts"}
 
-
-## 🧪 5.1 Properties of acids and bases
-
+### 5.1 Properties of acids and bases
+{: id="-51-properties-of-acids-and-bases"}
 
 - Metal oxides and hydroxides are **bases**. Soluble hydroxides are **alkalis**.
 - **Neutralisation**: acid + base → salt + water. The salt depends on the acid used and the metal in the base.
@@ -236,41 +329,62 @@ Potassium > Sodium > Lithium > Calcium > Magnesium > Zinc > Iron > Copper
 - Neutralisation: $$H^+(aq) + OH^-(aq) \rightarrow H_2O(l)$$
 - **Limewater** (calcium hydroxide solution) reacts with CO₂ → calcium carbonate.
 
-## 🧂 5.2 Preparation of salts
-
+### 5.2 Preparation of salts
+{: id="-52-preparation-of-salts"}
 
 - **Soluble salts** from acids reacting with: metals, insoluble bases (add until no more reacts, filter off excess), alkalis (use an indicator).
 - Salt solutions can be **crystallised** to produce solid salts.
 - **Insoluble salts** made by precipitation (mixing solutions of ions). Precipitation also removes unwanted ions (e.g. water treatment).
 
-## ✅ Unit 5 Quick Check
+### Unit 5 Quick Check
+{: id="-unit-5-quick-check"}
 
+1. What is an alkali?
+2. What salt does nitric acid produce?
+3. What is pH 7?
 
-1. What is an alkali? **(A soluble base)**
-2. What salt does nitric acid produce? **(A nitrate)**
-3. What is pH 7? **(Neutral)**
+<details markdown="1">
+<summary>Unit 5 · Answer 1</summary>
+
+A soluble base.
+
+</details>
+
+<details markdown="1">
+<summary>Unit 5 · Answer 2</summary>
+
+A nitrate.
+
+</details>
+
+<details markdown="1">
+<summary>Unit 5 · Answer 3</summary>
+
+Neutral.
+
+</details>
 
 ---
 
-# ⚖️ Unit 6: Quantitative chemistry
+## Unit 6: Quantitative chemistry
+{: id="️-unit-6-quantitative-chemistry"}
 
-
-## ⚖️ 6.1 Conservation of mass
-
+### 6.1 Conservation of mass
+{: id="️-61-conservation-of-mass"}
 
 - Chemical reactions can be shown as word equations or balanced symbol equations (with state symbols: (g), (l), (s), (aq)).
 - **No atoms are lost or made** in a reaction → mass of products = mass of reactants.
 - The calculated mass of product may not be obtained because: the reaction may be reversible, some product lost during separation, some reactants react differently than expected.
 
-## ⚖️ 6.2 Amount of substance
-
+### 6.2 Amount of substance
+{: id="️-62-amount-of-substance"}
 
 - **Relative formula mass (Mᵣ)** = sum of relative atomic masses of the atoms in the formula.
 - **Percentage by mass** of an element in a compound can be calculated from Aᵣ and Mᵣ.
 - **Empirical formula** calculated from masses/percentages of elements.
 
-## 🧮 6.3 The mole concept & 6.4 Molar concentrations
-
+### 6.3 The mole concept & 6.4 Molar concentrations
+{: id="-63-the-mole-concept--64-molar-concentrations"}
 
 - **One mole** of a substance = its relative formula mass in grams.
 - One mole contains **6.02 × 10²³** atoms or molecules (**Avogadro's constant**).
@@ -281,22 +395,43 @@ $$\text{Concentration (mol/dm}^3\text{)} = \frac{\text{number of moles}}{\text{v
 - **Titration**: volumes of acid and alkali that react are measured using an indicator; concentration of one reactant can be found if the other is known.
 - **Molar gas volume** at room temperature and pressure = **24 dm³**.
 
-🔬 **Required practical**: Establish the concentration of an unknown strong acid through titration with a strong base.
+**Required practical**: Establish the concentration of an unknown strong acid through titration with a strong base.
 
-## ✅ Unit 6 Quick Check
+### Unit 6 Quick Check
+{: id="-unit-6-quick-check"}
 
+1. What is one mole?
+2. What is Avogadro's constant?
+3. What is the molar gas volume at RTP?
 
-1. What is one mole? **(Relative formula mass in grams)**
-2. What is Avogadro's constant? **(6.02 × 10²³)**
-3. What is the molar gas volume at RTP? **(24 dm³)**
+<details markdown="1">
+<summary>Unit 6 · Answer 1</summary>
+
+The amount of substance containing approximately 6.02 × 10²³ specified particles.
+
+</details>
+
+<details markdown="1">
+<summary>Unit 6 · Answer 2</summary>
+
+Approximately 6.02 × 10²³ mol⁻¹.
+
+</details>
+
+<details markdown="1">
+<summary>Unit 6 · Answer 3</summary>
+
+Approximately 24 dm³ mol⁻¹ at room temperature and pressure.
+
+</details>
 
 ---
 
-# 📊 Unit 7: Trends within the periodic table
+## Unit 7: Trends within the periodic table
+{: id="-unit-7-trends-within-the-periodic-table"}
 
-
-## 🌐 7.1 Group properties
-
+### 7.1 Group properties
+{: id="-71-group-properties"}
 
 **Group 1 (alkali metals)**:
 - Low density (first three float on water); react with non-metals to form +1 ionic compounds (white solids, colourless solutions); react with water releasing hydrogen; form alkaline hydroxides.
@@ -307,27 +442,48 @@ $$\text{Concentration (mol/dm}^3\text{)} = \frac{\text{number of moles}}{\text{v
 - **Further down the group → less reactive**, higher melting/boiling point.
 - A more reactive halogen **displaces** a less reactive one from its salt solution.
 
-## 🔧 7.2 Transition metals
-
+### 7.2 Transition metals
+{: id="-72-transition-metals"}
 
 - In the centre of the periodic table (between Groups 2 and 3).
 - Many have ions with different charges, form **coloured compounds**, are useful as **catalysts**.
 - Compared with Group 1: higher melting points (except mercury), higher densities, stronger/harder, much less reactive.
 
-## ✅ Unit 7 Quick Check
+### Unit 7 Quick Check
+{: id="-unit-7-quick-check"}
 
+1. Does reactivity increase or decrease down Group 1?
+2. Does reactivity increase or decrease down Group 7?
+3. Name a property of transition metals.
 
-1. Does reactivity increase or decrease down Group 1? **(Increases)**
-2. Does reactivity increase or decrease down Group 7? **(Decreases)**
-3. Name a property of transition metals. **(Form coloured compounds / act as catalysts)**
+<details markdown="1">
+<summary>Unit 7 · Answer 1</summary>
+
+Increases.
+
+</details>
+
+<details markdown="1">
+<summary>Unit 7 · Answer 2</summary>
+
+Decreases.
+
+</details>
+
+<details markdown="1">
+<summary>Unit 7 · Answer 3</summary>
+
+Form coloured compounds / act as catalysts.
+
+</details>
 
 ---
 
-# ⏱️ Unit 8: The rate and extent of chemical change
+## Unit 8: The rate and extent of chemical change
+{: id="️-unit-8-the-rate-and-extent-of-chemical-change"}
 
-
-## ⚡ 8.1 Rate of reaction
-
+### 8.1 Rate of reaction
+{: id="-81-rate-of-reaction"}
 
 $$\text{Rate of reaction} = \frac{\text{amount of reactant used}}{\text{time}} = \frac{\text{amount of product formed}}{\text{time}}$$
 
@@ -342,10 +498,10 @@ $$\text{Rate of reaction} = \frac{\text{amount of reactant used}}{\text{time}} =
 
 - **Catalysts** speed up reactions but are **not used up**. Different reactions need different catalysts.
 
-🔬 **Required practical**: Investigate factors affecting the rate of a reaction.
+**Required practical**: Investigate factors affecting the rate of a reaction.
 
-## ⚖️ 8.2 Factors affecting equilibrium
-
+### 8.2 Factors affecting equilibrium
+{: id="️-82-factors-affecting-equilibrium"}
 
 - In a reversible reaction in a **closed system**, equilibrium is reached when the forward and backward reactions occur at the same rate.
 
@@ -356,8 +512,8 @@ $$\text{Rate of reaction} = \frac{\text{amount of reactant used}}{\text{time}} =
 
 - **Pressure ↑** (gases): favours the side with **fewer molecules**; **pressure ↓** favours the side with **more molecules**.
 
-## 🏭 8.3 Production of ammonia and sulfuric acid
-
+### 8.3 Production of ammonia and sulfuric acid
+{: id="-83-production-of-ammonia-and-sulfuric-acid"}
 
 **Haber process**: nitrogen + hydrogen ⇌ ammonia. Iron catalyst, ~450°C, ~200 atm. Exothermic, reversible; ammonia liquefies on cooling, remaining gases recycled. Ammonia is a raw material for **fertilizers**.
 
@@ -366,27 +522,48 @@ $$\text{Rate of reaction} = \frac{\text{amount of reactant used}}{\text{time}} =
 2. SO₂ + oxygen ⇌ SO₃ (vanadium(V) oxide catalyst, ~450°C, atmospheric pressure, exothermic, reversible): $$2SO_2 + O_2 \rightleftharpoons 2SO_3$$
 3. SO₃ + water → sulfuric acid: $$H_2O + SO_3 \rightarrow H_2SO_4$$
 
-## 🔄 8.4 Redox reactions
-
+### 8.4 Redox reactions
+{: id="-84-redox-reactions"}
 
 - **Oxidation** = gain of oxygen / **loss of electrons**.
 - **Reduction** = loss of oxygen / **gain of electrons**.
 - When both happen together → **redox reaction** (e.g. Fe₂O₃ + 3CO → 2Fe + 3CO₂).
 
-## ✅ Unit 8 Quick Check
+### Unit 8 Quick Check
+{: id="-unit-8-quick-check"}
 
+1. What is activation energy?
+2. Raising temperature favours which reaction (endothermic or exothermic)?
+3. What catalyst is used in the Haber process?
 
-1. What is activation energy? **(Minimum energy particles need to react)**
-2. Raising temperature favours which reaction (endothermic or exothermic)? **(Endothermic)**
-3. What catalyst is used in the Haber process? **(Iron)**
+<details markdown="1">
+<summary>Unit 8 · Answer 1</summary>
+
+Minimum energy particles need to react.
+
+</details>
+
+<details markdown="1">
+<summary>Unit 8 · Answer 2</summary>
+
+Endothermic.
+
+</details>
+
+<details markdown="1">
+<summary>Unit 8 · Answer 3</summary>
+
+Iron.
+
+</details>
 
 ---
 
-# 🔥 Unit 9: Energy changes
+## Unit 9: Energy changes
+{: id="-unit-9-energy-changes"}
 
-
-## 🌡️ 9.1 Exothermic and endothermic reactions
-
+### 9.1 Exothermic and endothermic reactions
+{: id="️-91-exothermic-and-endothermic-reactions"}
 
 | Reaction type | Energy transfer | Examples |
 |---|---|---|
@@ -395,8 +572,8 @@ $$\text{Rate of reaction} = \frac{\text{amount of reactant used}}{\text{time}} =
 
 - Everyday uses: self-heating cans, hand warmers (exothermic); sports injury packs (endothermic).
 
-## 📐 9.2 Calculating and explaining energy change
-
+### 9.2 Calculating and explaining energy change
+{: id="-92-calculating-and-explaining-energy-change"}
 
 - **Calorimetry**: $$Q = mc\Delta T$$
 - **Energy level diagrams** show relative energies of reactants/products, activation energy, and overall energy change.
@@ -405,27 +582,48 @@ $$\text{Rate of reaction} = \frac{\text{amount of reactant used}}{\text{time}} =
 - **Endothermic**: energy needed to break existing bonds > energy released from forming new bonds.
 - **Catalysts** provide a different pathway with **lower activation energy**.
 
-## 🔋 9.3 Chemical cells and fuel cells
-
+### 9.3 Chemical cells and fuel cells
+{: id="-93-chemical-cells-and-fuel-cells"}
 
 - A **chemical cell** produces a potential difference until the reactants are used up.
 - **Fuel cells** produce electricity through reaction of a fuel with oxygen. **Hydrogen–oxygen fuel cells** (cars, spacecraft) produce only water as waste → less pollution.
 - Compare benefits/disadvantages of hydrogen fuel: storage and use, products of combustion.
 
-## ✅ Unit 9 Quick Check
+### Unit 9 Quick Check
+{: id="-unit-9-quick-check"}
 
+1. Is combustion exothermic or endothermic?
+2. What is the only waste product of a hydrogen–oxygen fuel cell?
+3. What do catalysts do to activation energy?
 
-1. Is combustion exothermic or endothermic? **(Exothermic)**
-2. What is the only waste product of a hydrogen–oxygen fuel cell? **(Water)**
-3. What do catalysts do to activation energy? **(Lower it)**
+<details markdown="1">
+<summary>Unit 9 · Answer 1</summary>
+
+Exothermic.
+
+</details>
+
+<details markdown="1">
+<summary>Unit 9 · Answer 2</summary>
+
+Water.
+
+</details>
+
+<details markdown="1">
+<summary>Unit 9 · Answer 3</summary>
+
+Lower it.
+
+</details>
 
 ---
 
-# 🧪 Unit 10: Organic chemistry
+## Unit 10: Organic chemistry
+{: id="-unit-10-organic-chemistry"}
 
-
-## 🛢️ 10.1 Carbon compounds as fuels
-
+### 10.1 Carbon compounds as fuels
+{: id="️-101-carbon-compounds-as-fuels"}
 
 - **Crude oil** is a mixture of hydrocarbons (molecules of hydrogen and carbon only).
 - Separated by **fractional distillation** — evaporating the oil and condensing at different temperatures into **fractions** with similar numbers of carbon atoms.
@@ -435,8 +633,8 @@ $$\text{Rate of reaction} = \frac{\text{amount of reactant used}}{\text{time}} =
 - **Ethanol** can be made by: hydration of ethene (C₂H₄ + H₂O → C₂H₅OH, phosphoric acid catalyst, continuous, non-renewable) OR fermentation of sugar (C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂, yeast enzymes, batch, renewable).
 - **Biofuels** (biodiesel, ethanol) from plant material: renewable but impact land use and carbon footprint.
 
-## 🔗 10.2 Cracking and polymers
-
+### 10.2 Cracking and polymers
+{: id="-102-cracking-and-polymers"}
 
 - **Cracking**: heating hydrocarbons to vaporise → passed over a hot catalyst or mixed with steam at high temperature → smaller molecules including **alkenes** (unsaturated, general formula **CₙH₂ₙ**, double C=C bond).
 - Alkenes turn **bromine water from orange to colourless** (test for a double bond).
@@ -444,26 +642,46 @@ $$\text{Rate of reaction} = \frac{\text{amount of reactant used}}{\text{time}} =
 - **Thermosoftening polymers**: tangled chains (melt on heating). **Thermosetting polymers**: cross-linked (do not melt).
 - Many polymers are **not biodegradable** → waste disposal problems. Biodegradable plastics made from cornstarch exist.
 
-## 🍶 10.3 Organic compounds: structure and reactions
-
+### 10.3 Organic compounds: structure and reactions
+{: id="-103-organic-compounds-structure-and-reactions"}
 
 - **Alcohols** (functional group –OH): methanol, ethanol, propanol. Dissolve in water (neutral), react with sodium (hydrogen), burn in air; used as fuels and solvents.
 - **Carboxylic acids** (functional group –COOH): ethanoic acid (vinegar). Dissolve in water (acidic), react with carbonates (CO₂), react with alcohols → esters. **Weak acids** — don't ionise completely.
 - **Esters** (functional group –COO–): e.g. **ethyl ethanoate** (ethanol + ethanoic acid). Volatile compounds with distinctive smells — used as **flavourings and perfumes**.
 
-🔬 **Required practical**: Test for the presence of a double bond in an unknown hydrocarbon.
+**Required practical**: Test for the presence of a double bond in an unknown hydrocarbon.
 
-## ✅ Unit 10 Quick Check
+### Unit 10 Quick Check
+{: id="-unit-10-quick-check"}
 
+1. What is the general formula of alkanes?
+2. How is crude oil separated into fractions?
+3. What test identifies an alkene?
 
-1. What is the general formula of alkanes? **(CₙH₂ₙ₊₂)**
-2. How is crude oil separated into fractions? **(Fractional distillation)**
-3. What test identifies an alkene? **(Turns bromine water from orange to colourless)**
+<details markdown="1">
+<summary>Unit 10 · Answer 1</summary>
+
+CₙH₂ₙ₊₂.
+
+</details>
+
+<details markdown="1">
+<summary>Unit 10 · Answer 2</summary>
+
+Fractional distillation.
+
+</details>
+
+<details markdown="1">
+<summary>Unit 10 · Answer 3</summary>
+
+An alkene decolourises orange bromine water at room temperature without UV light. This distinguishes an alkene from an alkane under these conditions.
+
+</details>
 
 ---
 
-# Key Equations Summary
-
+## Key Equations Summary
 
 | Equation | Formula |
 |---|---|
@@ -475,8 +693,7 @@ $$\text{Rate of reaction} = \frac{\text{amount of reactant used}}{\text{time}} =
 
 ---
 
-# Topic Test Revision Guide (Archived)
-
+## Topic Test Revision Guide (Archived)
 
 > The previous topic-test revision guide (molar concentrations, rate & extent of change, energy changes) has been superseded by the full syllabus guide above.
 

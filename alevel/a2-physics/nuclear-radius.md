@@ -112,9 +112,18 @@ Try a power transformation of nucleon number. Convert the fitted length from fem
 </details>
 
 <details markdown="1">
-<summary>Analysis and retry</summary>
+<summary>Analysis</summary>
 
-Plot $R/\mathrm{fm}$ against $A^{1/3}$. A least-squares line has gradient 1.20 and intercept 0.006, so the length scale is about 1.20 fm; radius residuals are within 0.05 fm. The small intercept is consistent with zero at this illustrative precision. The predicted density is about $2.3\times10^{17}\,\mathrm{kg\,m^{-3}}$. This supports an approximate average-density model, not point-by-point internal uniformity. **Retry:** add a fixed +0.20 fm zero error to every radius: a free-intercept slope stays the same while the intercept shifts; forcing the fit through zero biases the length scale high and the inferred density low.
+Plot $R/\mathrm{fm}$ against $A^{1/3}$. A least-squares line has gradient 1.20 and intercept 0.006, so the length scale is about 1.20 fm; radius residuals are within 0.05 fm. The small intercept is consistent with zero at this illustrative precision. The predicted density is about $2.3\times10^{17}\,\mathrm{kg\,m^{-3}}$. This supports an approximate average-density model, not point-by-point internal uniformity.
+
+</details>
+
+**Retry (self-written)** Add a fixed +0.20 fm zero error to every radius. Compare the changes for a free-intercept fit and a fit forced through the origin. What happens to the inferred density?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+The free fit moves up 0.20 fm with unchanged gradient and density estimate. Forcing the line through zero makes it steeper. The larger inferred length scale gives too large a volume and too low a density.
 
 </details>
 
@@ -134,15 +143,24 @@ Write mass and volume separately before dividing.
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 $$\rho=\frac{A m_u}{(4/3)\pi(R_0A^{1/3})^3}=\frac{3m_u}{4\pi R_0^3}.$$
 
-No nucleon number remains. Eightfold nucleon number gives twice the radius and eight times the volume. **Retry:** radius is three times larger: nucleon number is 27 times larger within this model.
+No nucleon number remains. Eightfold nucleon number gives twice the radius and eight times the volume.
 
 </details>
 
-### Question 2: do not stop the off-centre particle {#question-2}
+**Retry (self-written)** If the radius triples, by what factor must the nucleon number change?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+Nucleon number is proportional to the cube of radius, so the factor is 27.
+
+</details>
+
+### Question 2: an off-centre approach {#question-2}
 
 *Adapted from OxfordAQA 9630 PH04 January 2024 Q10; QP p.20 original path viewed and MS p.19 key C read. Open calculation restates the geometry; the head-on comparison is self-written.*
 
@@ -156,11 +174,20 @@ Conserve total kinetic plus electrostatic potential energy; the path is not head
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 $$K_{\min}=2.1\times10^{-12}-\frac{(8.99\times10^9)(2)(82)(1.60\times10^{-19})^2}{4.5\times10^{-14}}\approx1.3\times10^{-12}\,\mathrm J.$$
 
-Tangential motion remains at closest approach. A zero radial velocity is not zero total speed. **Retry:** for a head-on path with the same initial energy, closest separation is about 18 fm, smaller than the off-centre value.
+Tangential motion remains at closest approach. A zero radial velocity is not zero total speed.
+
+</details>
+
+**Retry (self-written)** Repeat the calculation for a head-on approach with the same initial energy. Compare the closest separations.
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+At head-on reversal the kinetic energy is zero. Divide the Coulomb energy coefficient by the initial kinetic energy to obtain about 18 fm, less than the off-centre 45 fm.
 
 </details>
 
@@ -178,11 +205,20 @@ Cube the radius ratio before applying it to nucleon number.
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 $$A_2=64(1.50)^3=216.$$
 
-The average densities are equal within the model. **Retry:** doubling radius requires eight times the mass, not twice the mass.
+The average densities are equal within the model.
+
+</details>
+
+**Retry (self-written)** If the radius doubles instead, what happens to the mass in this model?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+At constant density the mass scales with the volume. Doubling the radius multiplies mass by eight.
 
 </details>
 
@@ -200,9 +236,18 @@ Separate a blurred feature from a shifted feature. Keep target radius fixed in t
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
-A range of wavelengths blurs minima and side structure. Doubling momentum halves wavelength, so $\sin\theta_{\min}$ halves in the supplied model. From an initial $20^\circ$, the new angle is about $9.8^\circ$; it need not halve exactly unless a small-angle approximation applies. **Retry:** at fixed wavelength a larger target shifts the corresponding minimum towards the forward direction.
+A range of wavelengths blurs minima and side structure. Doubling momentum halves wavelength, so $\sin\theta_{\min}$ halves in the supplied model. From an initial $20^\circ$, the new angle is about $9.8^\circ$; it need not halve exactly unless a small-angle approximation applies.
+
+</details>
+
+**Retry (self-written)** Keep the wavelength fixed and use a larger target nucleus. Where does the corresponding first minimum move?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+The size relation gives a smaller sine of the angle. In the forward angular range the minimum moves closer to the beam direction.
 
 </details>
 
@@ -220,9 +265,18 @@ A free-intercept line distinguishes an offset from a proportional change.
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
-An offset raises every vertical coordinate. A forced-origin fit absorbs it into a larger gradient. Since $\rho\propto R_0^{-3}$, the inferred density is too small. Compare free- and forced-intercept fits and residuals; a positive intercept suggests an offset but is not unique proof of its cause. **Retry:** a pure multiplicative calibration error changes the gradient even with a free intercept.
+An offset raises every vertical coordinate. A forced-origin fit absorbs it into a larger gradient. Since $\rho\propto R_0^{-3}$, the inferred density is too small. Compare free- and forced-intercept fits and residuals; a positive intercept suggests an offset but is not unique proof of its cause.
+
+</details>
+
+**Retry (self-written)** Instead of a fixed offset, every radius reads 5% high. Can allowing an intercept recover the true gradient?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+No. Multiplying every ordinate by 1.05 multiplies the gradient by 1.05 as well. A free intercept can absorb a constant shift but cannot correct this scale error.
 
 </details>
 
@@ -240,11 +294,20 @@ Compute spherical volume in cubic metres. Decide what each experiment measures.
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 $$R=1.20(216)^{1/3}=7.20\,\mathrm{fm},\qquad \rho=\frac{216(1.66\times10^{-27})}{(4/3)\pi(7.20\times10^{-15})^3}\approx2.3\times10^{17}\,\mathrm{kg\,m^{-3}}.$$
 
-The 7.20 fm value is the stated empirical radius model; 30 fm is the external turning separation, not another measured radius. **Retry:** why would inserting 30 fm as radius underestimate density?
+The 7.20 fm value is the stated empirical radius model; 30 fm is the external turning separation, not another measured radius.
+
+</details>
+
+**Retry (self-written)** Use 30 fm as the radius at the same mass. By what factor would the calculated density change relative to the radius model?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+The turning separation exceeds the model radius, so the volume is overestimated. The density becomes $(7.20/30)^3\approx0.014$ of the model value.
 
 </details>
 

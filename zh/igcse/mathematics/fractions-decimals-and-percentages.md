@@ -16,6 +16,7 @@ toc_headings: "h2"
 {:.lesson-meta}
 
 “半瓶水”和“一瓶水的 50%”说的是同样多的水。这一课先把这些不同的写法连起来，再用它们解决生活中的问题。
+{: #start}
 
 只需要会乘法、除法和读简单的小数。如果有些生疏，可以先看[小回顾](#before-start)。题目保留英文，先在纸上做，再打开提示或解答。
 
@@ -372,7 +373,9 @@ A 组步行的学生**多一人**。两组比例分别是 $5/8=0.625=62.5\%$ 和
 
 </div>
 
-[返回 IGCSE 数学](/zh/igcse/mathematics/#learning-start)。接着学[百分数变化](/zh/igcse/mathematics/percentage-change/#start)；如果分数运算还不熟，可以先补[数与运算](/zh/igcse/mathematics/number-operations/#start)。需要速查时，仍可看原有的[英文参考笔记](/igcse/mathematics/#fractions-decimals-and-percentages)。
+接着学[{{ page.lesson_nav.next.title }}]({{ page.lesson_nav.next.url }}#start)。
+
+需要回补时，先看[数与运算](/zh/igcse/mathematics/number-operations/#start)或[英文参考笔记](/igcse/mathematics/#fractions-decimals-and-percentages)。[返回 IGCSE 数学](/zh/igcse/mathematics/#learning-start)。
 
 ## 范围与来源 {#sources}
 

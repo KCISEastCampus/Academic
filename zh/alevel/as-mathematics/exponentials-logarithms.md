@@ -150,7 +150,9 @@ $(1/2)^t=1/8=(1/2)^3$，故 $t=3$。图像递减、始终为正，随时间增�
 
 [上一课：三角函数](/zh/alevel/as-mathematics/trigonometry/) · [课程目录](/zh/alevel/as-mathematics/#learning-route) · [下一课：概率](/zh/alevel/as-mathematics/probability/)
 
-学完这条路线后，做[综合题](/zh/alevel/as-mathematics/#mixed-further)。在之后一次学习中，关掉解答完成[回顾题](/zh/alevel/as-mathematics/#later-further)。
+用[两次读数](/zh/alevel/as-mathematics/#mixed-readings)检查自己能否建立模型。学过另一主题后，收起提示和解答，做[两个得分](/zh/alevel/as-mathematics/#later-scores)。
+
+跨章综合还可以做[圆的问题](/zh/alevel/as-mathematics/#mixed-further)和[三角方程](/zh/alevel/as-mathematics/#later-further)。
 
 ## 来源与范围 {#sources}
 

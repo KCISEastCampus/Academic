@@ -405,7 +405,9 @@ $$N=300(1.2)^t,\quad N_3=518.4;\qquad M=100(0.9)^t,\quad M_3=72.9.$$
 
 ## 离开章节标题后再选择 {#next-step}
 
-接着做[数的综合回顾](/zh/igcse/mathematics/mixed-review/#number-review)。学过另一分支后，再从[代数综合](/zh/igcse/mathematics/mixed-review/#algebra-review)或[数据综合](/zh/igcse/mathematics/mixed-review/#data-review)返回，判断证据真正支持什么关系；穿过数据的一条直线不自动证明正比定律。
+接着做[数的综合回顾](/zh/igcse/mathematics/mixed-review/#number-review)。
+
+需要回补时，做[代数综合](/zh/igcse/mathematics/mixed-review/#algebra-review)或[数据综合](/zh/igcse/mathematics/mixed-review/#data-review)，判断数据能否支持正比关系。
 
 ## 范围与来源 {#sources}
 

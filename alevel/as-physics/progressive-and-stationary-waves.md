@@ -160,13 +160,22 @@ Three loops means three half-wavelengths. Use the ratio before recalculating.
 
 <div class="lesson-check" markdown="1">
 <!-- task:phase-sound-check -->
-A travelling sinusoidal wave has wavelength 1.20 m. Points P and Q are 0.90 m apart along propagation. Find their phase difference in degrees and radians. A microphone then scans a stationary sound field and finds adjacent pressure-amplitude minima 0.17 m apart. Find sound wavelength and explain whether these pressure minima are particle-displacement nodes or antinodes. Retry with adjacent pressure minima 0.25 m apart and a wave-point separation λ/2.
+A travelling sinusoidal wave has wavelength 1.20 m. Points P and Q are 0.90 m apart along propagation. Find their phase difference in degrees and radians. A microphone then scans a stationary sound field and finds adjacent pressure-amplitude minima 0.17 m apart. Find sound wavelength and explain whether these pressure minima are particle-displacement nodes or antinodes.
 <!-- /task:phase-sound-check -->
 <details markdown="1"><summary>Hint</summary>
 Use the spatial fraction of a cycle; a microphone responds to pressure.
 </details>
 <details markdown="1"><summary>Solution and repair</summary>
-P–Q phase difference = 270° = 3π/2 rad, equivalent to −90° modulo 360° (reversing the ordered phase difference instead changes its sign). Adjacent pressure nodes are λ/2 apart, so sound λ = 0.34 m; they are displacement antinodes in the ideal longitudinal stationary model. Retry λ = 0.50 m and phase difference 180° = π rad. Equal pressure and displacement nodes should not be drawn at the same position.
+P–Q phase difference = 270° = 3π/2 rad, equivalent to −90° modulo 360° (reversing the ordered phase difference instead changes its sign). Adjacent pressure nodes are λ/2 apart, so sound λ = 0.34 m; they are displacement antinodes in the ideal longitudinal stationary model.
+</details>
+</div>
+
+<div class="lesson-check" markdown="1">
+<!-- task:phase-sound-retry -->
+Retry with adjacent pressure minima 0.25 m apart in stationary sound. Find the sound wavelength. For a travelling wave, find the phase difference of two points separated by λ/2.
+<!-- /task:phase-sound-retry -->
+<details markdown="1"><summary>Retry feedback</summary>
+Adjacent pressure minima are half a wavelength apart, so the sound wavelength is 2 × 0.25 = 0.50 m. Points separated by half a travelling wavelength differ in phase by 180° = π rad. Pressure and displacement nodes occur at different positions.
 </details>
 </div>
 

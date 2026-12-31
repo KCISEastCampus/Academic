@@ -239,7 +239,9 @@ The second needs an extra shift to pass its non-repeating 3. The denominator com
 
 ## Keep exact values in later calculations {#next-step}
 
-Continue to [percentage change](/igcse/mathematics/percentage-change/#start). After another topic, return through [mixed number review](/igcse/mathematics/mixed-review/#number-review). When two quantities look equal on a short display, check whether exact fractions agree before concluding equality.
+Continue to [{{ page.lesson_nav.next.title }}]({{ page.lesson_nav.next.url }}#start).
+
+After another topic, return through [mixed number review](/igcse/mathematics/mixed-review/#number-review). When two quantities look equal on a short display, compare exact fractions before concluding equality.
 
 ## Scope and sources {#sources}
 

@@ -196,7 +196,7 @@ Check the changes over successive intervals. The thermometer need not respond in
 </details>
 
 <details markdown="1">
-<summary>Analysis and retry</summary>
+<summary>Analysis</summary>
 
 A possible compromise interval is 60–150 s, after the strongest initial lag and before the late curvature is pronounced. It is an approximation, not a uniquely correct selection. Fitting its four readings gives:
 
@@ -217,7 +217,14 @@ The gradient first grows as the thermometer responds, then falls. The late chang
 
 Improve thermometer contact and allow for its response; improve insulation to reduce late heat loss. Repeats can reveal scatter but do not correct these biases. Cooling-rate records at comparable temperatures can inform heat-loss estimates, while independently determining the apparatus heat capacity can inform an apparatus correction. State the assumptions of either correction.
 
-**Retry:** for the same block and temperature range, would using a smaller power necessarily improve the estimate? No: longer heating and a larger fractional heat-loss contribution can worsen the bias even if the temperature is easier to follow.
+</details>
+
+**Retry (self-written)** For the same block and temperature range, would reducing heater power necessarily improve the estimate? Explain.
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+No. Slower heating can make temperatures easier to follow, but heat escapes for longer. If losses take a larger fraction of the input, attributing the whole input to the block overestimates its specific heat capacity by more.
 
 </details>
 
@@ -356,7 +363,7 @@ An expansion has positive $\Delta V$: the gas does positive work **by** it, and 
 
 <img src="/assets/img/physics-thermal-pv.svg" alt="Constant-pressure expansion at 100 kPa from 0.002 to 0.005 cubic metres. The shaded area is 300 J of work by the gas, so work on it is minus 300 J." width="560" height="330" loading="lazy">
 
-**Read the graph:** expansion follows the arrow to the right. The area gives the magnitude of work by the gas; convert to the sign of work on it before using the first law. These values are used in [Question 6](#question-6).
+**Read the graph:** expansion follows the arrow to the right. The area gives the magnitude of work by the gas; convert to the sign of work on it before using the first law.
 
 ### Example 7: compression and energy conservation {#example-gas-work}
 
@@ -376,7 +383,7 @@ $$W_{\mathrm{on}}=-(150\times10^3)(-2.0\times10^{-3})=\boxed{+300\,\mathrm J}.$$
 
 $$\Delta U=Q+W=-750+300=\boxed{-450\,\mathrm J}.$$
 
-**3. Check.** The 750 J transferred out is supplied by 300 J of work input and a 450 J decrease in internal energy. Compression does not always raise temperature: energy can leave during the process. Compare with expansion in [Question 6](#question-6), where the work sign reverses.
+**3. Check.** The 750 J transferred out is supplied by 300 J of work input and a 450 J decrease in internal energy. Compression does not always raise temperature: energy can leave during the process. Try [Question 6](#question-6) on a fresh sheet.
 
 ## Required Practical 9: Boyle and Charles {#required-practical-9}
 
@@ -422,7 +429,7 @@ Use total trapped volume, absolute pressure and a fixed amount. Keep graph units
 </details>
 
 <details markdown="1">
-<summary>Analysis and retry</summary>
+<summary>Analysis</summary>
 
 Add the tube volume first: $V=V_{\mathrm{syringe}}+2.0\,\mathrm{cm^3}$. The products are about $4.20\times10^3\,\mathrm{kPa\,cm^3}$, with rounding scatter much smaller than the stated measurement uncertainty. Fitting corrected inverse volume gives a slope of about $4.20\times10^3\,\mathrm{kPa\,cm^3}$ and an intercept consistent with zero. In SI units:
 
@@ -437,7 +444,14 @@ The uncorrected plot curves because the horizontal variable excludes some gas; i
 
 Rapid compression does work on the gas before sufficient energy escapes, raising temperature and pressure. At unchanged final volume, cooling toward 296 K lowers pressure. Wait for thermal equilibrium, monitor temperature and check for leaks before treating the reading as isothermal.
 
-**Retry:** if the sensor instead read gauge pressure, would adding 2.0 cm³ fix everything? No: atmospheric pressure must also be added to obtain absolute pressure.
+</details>
+
+**Retry (self-written)** Suppose the sensor reads gauge pressure. Would adding 2.0 cm³ to the indicated volume be enough to test the model?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+No. The extra volume corrects the gas volume only. Add atmospheric pressure to the gauge reading to get the absolute pressure needed for the product.
 
 </details>
 
@@ -470,7 +484,7 @@ Uniform cross-section makes length proportional to volume. A stuck marker can pr
 </details>
 
 <details markdown="1">
-<summary>Analysis and retry</summary>
+<summary>Analysis</summary>
 
 Use 10–70 °C for a model test while investigating and repeating the independently observed sticking event. A fit gives:
 
@@ -484,7 +498,14 @@ The small kelvin intercept is consistent with zero within the reading uncertaint
 
 With a stuck marker the fixed-pressure condition can fail, so the final reading is not an independent test under the stated model conditions. Restore free motion without losing the sealed sample, check the pressure condition, allow temperature to equilibrate and repeat the reading. Record the fault and repeat result rather than silently replacing it.
 
-**Retry:** a thermometer that reads 2 K too high leaves a straight line but shifts its Celsius intercept to a less negative temperature by 2 K. Repetition does not remove this calibration bias.
+</details>
+
+**Retry (self-written)** A thermometer consistently reads 2 K too high. What happens to the straight line and the Celsius temperature intercept? Would repeats remove the error?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+Each point moves 2 K to the right. The slope stays the same and the Celsius intercept is 2 °C less negative. Repeats share the calibration error.
 
 </details>
 
@@ -763,7 +784,7 @@ Separate the visible suspended particles from the invisible molecules that strik
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 The visible objects are smoke particles. Uneven impacts from randomly moving air molecules cause their irregular motion. In isothermal compression, average molecular kinetic energy and rms speed stay constant. Number density rises, increasing the rate of momentum transfer per unit wall area and therefore pressure.
 
@@ -773,7 +794,14 @@ The visible objects are smoke particles. Uneven impacts from randomly moving air
 
 The piston can move without gas leaking out. Constant pressure does not mean constant speed: the gas expands while becoming hotter. Draw arrows as representative random molecular velocities, not as an organised outward bulk flow.
 
-**Retry:** double the absolute temperature. In the rigid container pressure doubles; under constant pressure volume doubles and number density halves. Both rms speeds increase by $\sqrt2$.
+</details>
+
+**Retry (self-written)** Double the absolute temperature of each sample. Compare the pressure, volume, number density and rms speed in each vessel with their initial values.
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+At fixed volume, pressure doubles and number density is unchanged. At fixed pressure, volume doubles and number density halves. Both rms speeds increase by a factor of $\sqrt2$ because mean translational kinetic energy is proportional to absolute temperature.
 
 </details>
 

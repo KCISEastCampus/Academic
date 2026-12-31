@@ -426,9 +426,9 @@ $$d\approx\tfrac12(1+3)(2)+\tfrac12(3+9)(2)=16\text{ m},\quad a\approx(4.5-0.5)/
 
 ## 下一步与稍后回顾 {#next-step}
 
-学过其他主题后，收起答案重做[两曲线任务](#practice-stationary)，再与[图像族](/zh/igcse/mathematics/functions-and-graphs/#families)比较。
+学过另一主题后，收起示范和提示，做[新曲线任务](/zh/igcse/mathematics/mixed-review/#later-extension)。先写下理由，再核对解答。
 
-[学过其他主题后，再做代数混合回顾。](/zh/igcse/mathematics/mixed-review/#algebra-review) 收起解答，记录哪些能无帮助完成。
+需要回补时，重做[两曲线任务](#practice-stationary)，对照[图像族](/zh/igcse/mathematics/functions-and-graphs/#families)。跨章练习可选[代数混合回顾](/zh/igcse/mathematics/mixed-review/#algebra-review)。
 
 ## 范围与来源 {#sources}
 

@@ -67,7 +67,7 @@ layout: none
       <p>{{ ui.question_help }}</p>
       <div class="study-actions">
         <a href="{{ locale_root }}student-council/feedback/?topic=academic">{{ ui.suggest_question }} →</a>
-        <a href="{{ locale_root }}student-council/#feature-heading">{{ ui.forum_link }} →</a>
+        {% include student-council/forum-link.html %}
       </div>
     </section>
   </main>

@@ -14,6 +14,7 @@ toc_headings: "h2"
 {:.lesson-meta}
 
 Half a bottle and 50% of a bottle describe the same amount. In this lesson, you will connect these different ways of writing a share, then use them to answer everyday questions.
+{: #start}
 
 You need multiplication, division and simple decimals. Use the [short recap](#before-start) if those feel rusty. Work on paper before opening a hint or solution.
 
@@ -370,7 +371,9 @@ Group A has **one more student** walking. The shares are $5/8=0.625=62.5\%$ and 
 
 </div>
 
-[Return to IGCSE Mathematics](/igcse/mathematics/#learning-start). [Continue with percentage change](/igcse/mathematics/percentage-change/#start), or revisit [fraction arithmetic](/igcse/mathematics/number-operations/#start) first. The existing [reference notes](/igcse/mathematics/#fractions-decimals-and-percentages) remain available for revision.
+Continue to [{{ page.lesson_nav.next.title }}]({{ page.lesson_nav.next.url }}#start).
+
+For a refresher, revisit [fraction arithmetic](/igcse/mathematics/number-operations/#start) or [the reference notes](/igcse/mathematics/#fractions-decimals-and-percentages). [Return to IGCSE Mathematics](/igcse/mathematics/#learning-start).
 
 ## Scope and sources {#sources}
 

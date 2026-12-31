@@ -15,7 +15,7 @@ layout: student_council_base
     </div>
   </header>
   <article class="post-content">{{ content }}</article>
-  <div class="sc-post-end"><a class="sc-link" href="{{ hub }}news/">{{ ui.sc_view_news }}</a><a class="sc-link" href="{{ hub }}feedback/?topic=correction">{{ sc.feedback }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+  <div class="sc-post-end"><a class="sc-link" href="{{ hub }}news/">{{ ui.sc_view_news }}</a><a class="sc-link" href="{{ hub }}feedback/?topic=correction">{% if zh %}报告错误{% else %}Report a correction{% endif %} <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
 </div>
 <script>
     (function () {
@@ -26,10 +26,19 @@ layout: student_council_base
       var fromArchiveParam = params.get('from') === 'news_archive';
       var fromArchiveReferrer = document.referrer && document.referrer.indexOf('/student-council/news/') !== -1;
 
-      if (fromArchiveParam || fromArchiveReferrer) {
-        backButton.setAttribute('href', '{{ council_prefix }}/student-council/news/');
-        backButton.setAttribute('aria-label', {{ ui.sc_back_news | jsonify }});
-        document.getElementById('post-back-label').textContent = {{ ui.sc_back_news | jsonify }};
+      var fromEvents = params.get('from') === 'events';
+      if (!fromEvents && !fromArchiveParam && !fromArchiveReferrer) return;
+      var tag = params.get('filter');
+      var allowed = [{% for tag in page.tags %}'tag-{{ tag | slugify }}'{% unless forloop.last %},{% endunless %}{% endfor %}];
+      var href = '{{ hub }}news/' + (allowed.includes(tag) ? '#' + tag : '');
+      var label = {{ ui.sc_back_news | jsonify }};
+      if (allowed.includes(tag)) label = '{% if zh %}返回筛选结果{% else %}Back to filtered news{% endif %}';
+      if (fromEvents) {
+        href = '{{ hub }}events/#past-events';
+        label = '{% if zh %}返回活动回顾{% else %}Back to past events{% endif %}';
       }
+      backButton.setAttribute('href', href);
+      backButton.setAttribute('aria-label', label);
+      document.getElementById('post-back-label').textContent = label;
     })();
   </script>

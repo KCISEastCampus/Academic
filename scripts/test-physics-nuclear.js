@@ -90,7 +90,7 @@ for (const [slug, source] of [['nuclear-radius', radius], ['mass-and-binding-ene
     if (slug === 'mass-and-binding-energy') {
       assert.equal((html.match(/\\\[[^\n]+\\rightarrow[^\n]+\\\]/g) || []).length, 2, 'both reaction equations must survive Markdown');
     }
-    assert.equal((html.match(/<details\b/g) || []).length, 15);
+    assert.equal((html.match(/<details\b/g) || []).length, 15 + 7);
     assert(!/<details\b[^>]*\bopen\b/.test(html));
     assert.equal((html.match(/<h3\b[^>]*id="question-/g) || []).length, 6);
     assert.equal((html.match(/<img[^>]*data-lazy-ignore="true"/g) || []).length, 2);

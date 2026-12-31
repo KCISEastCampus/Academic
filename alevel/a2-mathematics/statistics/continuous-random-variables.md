@@ -21,7 +21,7 @@ You will use areas, build cumulative probabilities, and find the average and spr
 
 A continuous random variable models values throughout intervals. In a density model a single exact value has probability zero, because its width is zero. This does not say that the value is impossible. A rounded reading such as “2.1 s” represents a small interval and may have positive probability.
 
-The density $f(x)$ describes how tightly probability is packed near $x$. A thin strip has approximate probability $f(x)\Delta x$: height times width. Adding strips becomes an integral. If $x$ is in seconds, density has units per second; probability has no units.
+The density $f(x)$ describes how tightly probability is packed near $x$. At a point of continuity, a thin strip has approximate probability $f(x)\Delta x$: height times width. Adding strips becomes an integral. If $x$ is in seconds, density has units per second; probability has no units.
 
 $$P(a<X<b)=\int_a^b f(x)\,dx.$$
 
@@ -81,12 +81,11 @@ $0.25c=1$, so $c=4$. The height is allowed. $P(X=0.1)=0$ and $P(X>0.1)=4(0.25-0.
 
 ## Keep a running total {#cdf}
 
-The cumulative distribution function (CDF) $F(x)$ is the probability already collected at or below $x$. It starts at 0, never decreases, and ends at 1. For a density model it is continuous even if the density jumps. Where differentiable, its slope is the density.
+The cumulative distribution function (CDF) $F(x)$ is the probability already collected at or below $x$. It starts at 0, never decreases, and ends at 1. For a density model it is continuous even if the density jumps. At each point where the density $f$ is continuous, the slope satisfies $F^{\prime}(x)=f(x)$. Changing the density at one point leaves all interval probabilities and the CDF unchanged.
 
 $$\begin{aligned}
 F(x)&=P(X\le x)\\
- &=\int_{-\infty}^x f(t)\,dt,\\
-f(x)&=F'(x).
+ &=\int_{-\infty}^x f(t)\,dt.
 \end{aligned}$$
 
 $$P(a<X\le b)=F(b)-F(a).$$
@@ -126,7 +125,27 @@ $$F_T(t)=\begin{cases}
 1,&t>6.
 \end{cases}$$
 
-The joins give 0, $4/5$, and 1. Differentiating each interior branch recovers the density. A derivative at a corner is not needed to calculate probabilities.
+The joins give 0, $4/5$, and 1. Differentiating each interior branch recovers the density. At $t=4$ the left slope is $64/75$ and the right slope is $1/10$. The CDF is continuous there but has no derivative.
+
+</section>
+
+<section class="lesson-check" markdown="1">
+
+### One change (self-written) {#density-point-check}
+
+**Question:** A uniform density is 1 on $[0,1]$ and zero elsewhere. Change only $f(1/2)$ to 2. Find $P(1/4<X<3/4)$, $P(X=1/2)$ and $F^{\prime}(1/2)$ for the new density. Explain your answers.
+
+<details markdown="1"><summary>Hint</summary>
+
+Compare the areas up to any point before and after the change.
+
+</details>
+
+<details markdown="1"><summary>Answer and feedback</summary>
+
+A single point has zero width. The interval probability is $3/4-1/4=1/2$ and $P(X=1/2)=0$. The CDF still satisfies $F(x)=x$ for $0<x<1$, so $F^{\prime}(1/2)=1$ even though $f(1/2)=2$. If you used the new height as the slope, revisit [the area rule](#cdf) and try [a change of branch](#retry-cdf).
+
+</details>
 
 </section>
 
@@ -158,7 +177,7 @@ Reject the negative root because $0\le q\le2$. A high boundary makes sense for a
 
 ### Try it {#check-cdf}
 
-**Question:** A CDF is 0 for $x<0$, $ax^2$ for $0\le x\le1$, $1-b(2-x)^2$ for $1<x\le2$, and 1 for $x>2$. Its density at $x=0.5$ is $0.6$. Find $a,b$, its density on the interior intervals, $P(0.5<X<1.5)$ and its median.
+**Question:** A CDF is 0 for $x<0$, $ax^2$ for $0\le x\le1$, $1-b(2-x)^2$ for $1<x\le2$, and 1 for $x>2$. Its density is continuous on each open interval between joins and has value $0.6$ at $x=0.5$. Find $a,b$, its density on the interior intervals, $P(0.5<X<1.5)$ and its median.
 
 <details markdown="1"><summary>Hint</summary>
 
@@ -176,7 +195,7 @@ $$f(x)=\begin{cases}
 0,&x<0\text{ or }x>2.
 \end{cases}$$
 
-Density values at the isolated joins may be assigned arbitrarily without changing areas. $F(0.5)=0.15$, $F(1.5)=0.9$, giving probability $0.75$. Since $F(1)=0.6$, the median lies below 1:
+The density at each isolated join can take any non-negative value without changing areas. $F(0.5)=0.15$, $F(1.5)=0.9$, giving probability $0.75$. Since $F(1)=0.6$, the median lies below 1:
 
 $$m=\sqrt{5/6}\approx0.913.$$
 
@@ -328,14 +347,19 @@ If you averaged the input before squaring, revisit [functions](#functions), then
 
 ## Add different results, or repeat the same one? {#combinations}
 
-A sum adds contributions to the mean. Subtracting a result reverses its contribution to the mean, but does not remove its uncertainty. For independent variables with finite variances, squared coefficients multiply the variances, which then add. Independence is required for this variance rule; linearity of expectation does not require it.
+Assume finite variances. Subtraction reverses a contribution to the mean. For a variance, square the deviations from the mean first. Expanding that square produces a cross term involving the covariance $\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)$.
 
 $$\begin{aligned}
 E(aX\pm bY)&=aE(X)\pm bE(Y),\\
 \operatorname{Var}(aX\pm bY)
  &=a^2\operatorname{Var}(X)\\
- &\quad+b^2\operatorname{Var}(Y).
+ &\quad+b^2\operatorname{Var}(Y)\\
+ &\quad\pm2ab\operatorname{Cov}(X,Y).
 \end{aligned}$$
+
+For the independent variables in MA04, $E(XY)=E(X)E(Y)$, so the cross term vanishes. Independence is sufficient. Zero covariance alone also suffices, even for dependent variables. Linearity of expectation always applies here.
+
+For several variables, each pair contributes a cross term. If the $X_i$ are pairwise uncorrelated, every one of those terms is zero, giving
 
 $$\begin{aligned}
 S&=\sum_{i=1}^n a_iX_i+c,\\
@@ -344,7 +368,7 @@ E(S)&=\sum_{i=1}^n a_iE(X_i)+c,\\
  &=\sum_{i=1}^n a_i^2\operatorname{Var}(X_i).
 \end{aligned}$$
 
-The last rule assumes mutually independent $X_i$. Without independence, covariance terms may be needed, so these moments alone do not determine the variance of the total. Knowing a mean and variance does not determine a distribution shape.
+If covariances are unknown, the separate variances alone generally do not determine the variance of the total. Nor do a mean and variance determine a distribution shape.
 
 <section class="worked-example" markdown="1">
 
@@ -389,6 +413,32 @@ $E(D)=0$, $\operatorname{Var}(D)=4+4+4+4=16$. $E(M)=10$, $\operatorname{Var}(M)=
 
 </section>
 
+<section class="lesson-check" markdown="1">
+
+### Check the condition (self-written extension) {#covariance-check}
+
+**Question:** Let $X$ take $-2,-1,1,2$ with equal probabilities. Let $Z$ be an independent copy of $X$. For each of $Y=Z$, $Y=X^2$ and $Y=2X$, decide whether $X$ and $Y$ are independent and whether their variances can be added to find $\operatorname{Var}(X+Y)$. Justify each decision and find the three variances of the sum.
+
+<details markdown="1"><summary>Hint</summary>
+
+Compare a joint probability with a product of marginals. Separately calculate $E(XY)-E(X)E(Y)$.
+
+</details>
+
+<details markdown="1"><summary>Answer and feedback</summary>
+
+By symmetry $E(X)=E(X^3)=0$ and $E(X^2)=5/2$.
+
+1. $Y=Z$ is independent of $X$, so the variances add to $5/2+5/2=5$.
+2. For $Y=X^2$, $P(X=2,Y=4)=1/4$ whereas $P(X=2)P(Y=4)=1/8$. The variables are dependent. Yet $E(XY)=E(X^3)=0$, so the covariance is zero. With $E(X^4)=17/2$, $\operatorname{Var}(Y)=17/2-(5/2)^2=9/4$. The sum has variance $5/2+9/4=19/4$.
+3. For $Y=2X$, $\operatorname{Cov}(X,Y)=2\operatorname{Var}(X)=5$, which rules out independence. Include the cross term. The variance is $5/2+10+2(5)=45/2$, also obtained from $X+Y=3X$.
+
+If the second case surprised you, revisit [the two tests](/alevel/as-further-mathematics/linear-combinations/#practice-3). Close this answer and test correlation and independence separately with [new values and a different event](/alevel/as-further-mathematics/linear-combinations/#retry-3).
+
+</details>
+
+</section>
+
 ## Repair the difficulty, then try a new task {#retry}
 
 Close the previous solutions. Choose the new task that matches your difficulty and record whether you needed help.
@@ -417,7 +467,7 @@ The height is 5 and the interval probability is $5(0.1)=0.5$. Height needs a wid
 
 ### Try it {#retry-cdf}
 
-**Question:** The density is $1/3$ on $[0,1]$, $2/3$ on $(1,2]$, and zero elsewhere. Write the full CDF and find $q$ such that $P(X>q)=1/3$.
+**Question:** The density is $1/3$ on $[0,1]$, $2/3$ on $(1,2]$, and zero elsewhere. Write the full CDF and find $q$ such that $P(X>q)=1/3$. Is the CDF differentiable at $x=1$? Justify your answer.
 
 <details markdown="1"><summary>Hint</summary>
 
@@ -438,7 +488,7 @@ x/3,&0\le x\le1,\\
 1,&x>2.
 \end{cases}$$
 
-$F(q)=2/3$, so the second branch gives $q=1.5$. The joins give 0, $1/3$, 1. If you restarted at zero, revisit [CDF](#cdf).
+$F(q)=2/3$, so the second branch gives $q=1.5$. The joins give 0, $1/3$, 1. At $x=1$ the left slope is $1/3$ and the right slope is $2/3$, so the CDF is continuous but not differentiable there. If you inferred differentiability from continuity, revisit [the piecewise example](#cdf).
 
 </details>
 

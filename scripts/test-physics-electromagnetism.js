@@ -107,7 +107,7 @@ for (const prefix of ['', 'zh/']) {
   for (const [i, slug] of chapters.entries()) {
     const html = read(`_site/${prefix}alevel/a2-physics/${slug}/index.html`);
     assert(index.includes(`](/${prefix}alevel/a2-physics/${slug}/)`));
-    assert.equal((html.match(/<details\b/g) || []).length, [14, 12, 14][i]);
+    assert.equal((html.match(/<details\b/g) || []).length, [14 + 7, 12 + 6, 14 + 7][i]);
     assert(!/<details\b[^>]*\bopen\b/.test(html));
     assert.equal((html.match(/<img[^>]*data-lazy-ignore="true"/g) || []).length, [3, 1, 2][i]);
     assert(!/<\/?em>[^<]*\\(?:varepsilon|eta)/.test(html));

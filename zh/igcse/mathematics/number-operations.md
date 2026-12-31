@@ -408,7 +408,9 @@ $$\operatorname{LCM}=2\times3^2\times5=90,\qquad\operatorname{HCF}=2\times3=6.$$
 
 ## 把检查习惯带到下一课 {#next-step}
 
-接着学[幂、根与标准式](/zh/igcse/mathematics/powers-roots-and-standard-form/#start)。隔一个主题后收起本页，做[数与运算综合回顾](/zh/igcse/mathematics/mixed-review/#number-review)；若卡在选运算，回补具体概念。
+接着学[{{ page.lesson_nav.next.title }}]({{ page.lesson_nav.next.url }}#start)。
+
+隔一个主题后收起本页，做[数的综合回顾](/zh/igcse/mathematics/mixed-review/#number-review)。
 
 ## 范围与来源 {#sources}
 

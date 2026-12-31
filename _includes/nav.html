@@ -41,22 +41,23 @@
         <i class="bi bi-search" aria-hidden="true"></i>
       </button>
       <div id="siteNavPreferences" class="site-nav-preferences">
-      {% unless translation %}
+      {% unless translation and page.original_language == nil %}
       {% assign content_language_note = 'no_chinese_version' %}
       {% if page.lang == 'zh-CN' %}{% assign content_language_note = 'no_english_version' %}{% endif %}
+      {% if page.original_language == 'zh-CN' %}{% assign content_language_note = 'original_language_note' %}{% endif %}
       <div class="site-language-settings">
         <label for="siteLanguage" data-ui="interface_language">{{ ui.interface_language }}</label>
       {% endunless %}
-      <select id="siteLanguage" class="site-language-select"{% if translation %} data-ui-aria="choose_language" aria-label="{{ ui.choose_language }}"{% else %} aria-describedby="siteLanguageScope"{% endif %} hidden>
+      <select id="siteLanguage" class="site-language-select"{% if translation and page.original_language == nil %} data-ui-aria="choose_language" aria-label="{{ ui.choose_language }}"{% else %} aria-describedby="siteLanguageScope"{% endif %} hidden>
         <option value="en" lang="en"{% unless page.lang == 'zh-CN' %} selected{% endunless %}>English</option>
         <option value="zh-CN" lang="zh-CN"{% if page.lang == 'zh-CN' %} selected{% endif %}>中文</option>
       </select>
-      {% unless translation %}
+      {% unless translation and page.original_language == nil %}
         <span id="siteLanguageScope" data-ui="{{ content_language_note }}">{{ ui[content_language_note] }}</span>
       </div>
       {% endunless %}
       {% if translation %}
-      <a class="site-nav-link" id="languageSwitch" href="{{ translation.url | relative_url }}" lang="{{ translation.lang | default: 'en' }}" hreflang="{{ translation.lang | default: 'en' }}" aria-label="{{ ui.switch_label }}">{{ ui.switch_language }}</a>
+      <a class="site-nav-link" id="languageSwitch" href="{{ translation.url | relative_url }}" lang="{{ translation.lang | default: 'en' }}" hreflang="{{ translation.lang | default: 'en' }}" aria-label="{% if page.original_language %}{{ ui.interface_language }} · {{ ui.switch_language }}{% else %}{{ ui.switch_label }}{% endif %}">{{ ui.switch_language }}</a>
       {% endif %}
       <button class="site-nav-theme-btn" id="navThemeBtn" type="button" data-ui-aria="dark_theme" aria-label="{{ ui.dark_theme }}" aria-pressed="false">
         <i class="bi bi-moon-fill theme-icon-nav-moon" aria-hidden="true"></i>
@@ -84,11 +85,11 @@
     var links = document.getElementById('siteNavLinks');
     var navThemeBtn = document.getElementById('navThemeBtn');
     var preferences = document.getElementById('siteNavPreferences');
-    if (preferences && links && toggle) {
+    var mobileNav = toggle && links && window.matchMedia && window.matchMedia('(max-width: 1024px)');
+    if (preferences && mobileNav) {
       var actions = preferences.parentElement;
       var navInner = links.parentElement;
       var preferenceNext = preferences.nextSibling;
-      var mobileNav = window.matchMedia('(max-width: 1024px)');
       function placeNavigation() {
         var focused = links.contains(document.activeElement) || actions.contains(document.activeElement)
           ? document.activeElement : null;
@@ -112,41 +113,51 @@
         var target = new URL(languageSwitch.href);
         target.search = window.location.search;
         target.hash = window.location.hash;
-        languageSwitch.href = target.href;
+        languageSwitch.href = window.siteLanguage && window.siteLanguage.readingHref
+          ? window.siteLanguage.readingHref(target.href) : target.href;
       });
     }
 
-    // Mobile menu toggle
+    // Both mobile panels start below the sticky bar, including after text zoom.
     if (toggle && links) {
+      var nav = toggle.closest('.site-nav');
+      if (nav && window.ResizeObserver) {
+        var measureNav = function() {
+          document.documentElement.style.setProperty('--nav-height', nav.offsetHeight + 'px');
+        };
+        measureNav();
+        new ResizeObserver(measureNav).observe(nav, { box: 'border-box' });
+      }
+
+      function closeMenu() {
+        links.classList.remove('show');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+
       toggle.addEventListener('click', function() {
         if (typeof window.toggleTOC === 'function') window.toggleTOC(false);
         toggle.focus();
         var expanded = toggle.getAttribute('aria-expanded') === 'true';
         toggle.setAttribute('aria-expanded', String(!expanded));
-        links.classList.toggle('show');
+        links.classList.toggle('show', !expanded);
+        if (!expanded) links.scrollTop = 0;
       });
 
-      // Close on link click
       links.querySelectorAll('.site-nav-link').forEach(function(link) {
-        link.addEventListener('click', function() {
-          links.classList.remove('show');
-          toggle.setAttribute('aria-expanded', 'false');
-        });
+        link.addEventListener('click', closeMenu);
       });
-
-      // Close on outside click
       document.addEventListener('click', function(e) {
-        if (!e.target.closest('.site-nav')) {
-          links.classList.remove('show');
-          toggle.setAttribute('aria-expanded', 'false');
-        }
+        if (!e.target.closest('.site-nav')) closeMenu();
       });
 
-      // Close on Escape key
+      // Tab out without pulling focus back from the next page control.
+      document.addEventListener('focusin', function(e) {
+        if ((!mobileNav || mobileNav.matches) && links.classList.contains('show') &&
+            !toggle.contains(e.target) && !links.contains(e.target)) closeMenu();
+      });
       document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && links.classList.contains('show')) {
-          links.classList.remove('show');
-          toggle.setAttribute('aria-expanded', 'false');
+        if (e.key === 'Escape' && links.classList.contains('show') && (!mobileNav || mobileNav.matches)) {
+          closeMenu();
           toggle.focus();
         }
       });
@@ -174,7 +185,7 @@
           try { localStorage.setItem('site-theme', newTheme); } catch(e) {}
           syncThemeBtn();
         }
-        if (document.startViewTransition && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        if (document.startViewTransition && window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
           document.startViewTransition(applyTheme);
         } else {
           applyTheme();

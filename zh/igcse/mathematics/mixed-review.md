@@ -301,33 +301,38 @@ $$P\times1.2\times0.8=96,\qquad0.96P=96,\qquad P=100.$$
 
 <div class="lesson-check" markdown="1">
 
-### 稍后检查 B {#later-extension}
+### 稍后检查 B（自拟题） {#later-extension}
 
-**Question:** The curve $y=x^3-3x$ has stationary points. Find and classify them by checking the sign of the gradient on each side, then state the equation of its tangent at $x=0$. Explain why a zero gradient does not always mean a maximum or minimum, using $y=x^3$.
+**Question:** A student claims that every horizontal tangent to $y=3x^4-8x^3+7$ marks a turning point. Find the coordinates and nature of all stationary points and assess the claim. Find the equation of the tangent at $x=1$. Show your reasoning.
+{: lang="en"}
 
 <details markdown="1">
 <summary>提示</summary>
 
-驻点的斜率为零，但类型要看它两边怎样变化。
+找出斜率为零的位置。每个候选点两侧的变化如何？最后一问的直线必须经过哪个点？
 
 </details>
 
 <details markdown="1">
 <summary>解答与检查</summary>
 
-$$\frac{dy}{dx}=3x^2-3=3(x-1)(x+1),\qquad x=-1,1.$$
+切线水平时，斜率为零。
 
-$$y(-1)=2,\qquad y(1)=-2.$$
+$$\frac{dy}{dx}=12x^3-24x^2=12x^2(x-2).$$
 
-$$x<-1:\ y^{\prime}>0;\quad-1<x<1:\ y^{\prime}<0;\quad x>1:\ y^{\prime}>0.$$
+$$y(0)=7,\qquad y(2)=-9.$$
 
-$$y(0)=0,\qquad y^{\prime}(0)=-3,\qquad\text{tangent: }y=-3x.$$
+当 $x<0$ 或 $0<x<2$ 时，斜率为负。到 $x>2$ 时，斜率为正。曲线经过 $(0,7)$ 前后都在下降，且 $y-7=x^3(3x-8)$ 在此变号，说明曲线穿过水平切线。这个驻点拐点推翻了原说法。曲线在 $(2,-9)$ 处由下降变为上升，所以这是极小点。
 
-$$y=x^3:\quad y^{\prime}=3x^2,\qquad y^{\prime}(0)=0,\qquad y^{\prime}>0\text{ on both sides of }0.$$
+在 $x=1$ 处，用函数值确定切点，用导数确定斜率。
 
-在负 1 处，斜率由正变负，是极大点（负 1，2）；在 1 处由负变正，是极小点（1，负 2）。最后的立方函数在原点两侧仍递增，但弯曲方向改变，是驻点拐点。草图应符合这些变化。
+$$\begin{aligned}
+y(1)&=2,\qquad y^{\prime}(1)=-12,\\
+y-2&=-12(x-1),\\
+y&=-12x+14.
+\end{aligned}$$
 
-如果把零斜率直接判成转折点，回看[驻点分类](/zh/igcse/mathematics/differentiation-and-motion/#stationary)，再做[分类重试](/zh/igcse/mathematics/differentiation-and-motion/#retry-stationary)。切线截距不对时，回看[点与斜率](/zh/igcse/mathematics/differentiation-and-motion/#tangent)，再做[切线重试](/zh/igcse/mathematics/differentiation-and-motion/#retry-tangent)。
+若除以 $x^2$ 后漏掉一个点，回看[驻点分类](/zh/igcse/mathematics/differentiation-and-motion/#stationary)，再做[分类重试](/zh/igcse/mathematics/differentiation-and-motion/#retry-stationary)。若直线没有通过 $(1,2)$，回看[点与斜率](/zh/igcse/mathematics/differentiation-and-motion/#tangent)，再做[切线重试](/zh/igcse/mathematics/differentiation-and-motion/#retry-tangent)。
 
 </details>
 

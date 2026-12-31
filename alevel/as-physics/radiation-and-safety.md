@@ -128,13 +128,22 @@ $\,{}\_8^{15}\mathrm O\to{}\_7^{15}\mathrm N+{}\_{+1}^0e+\nu_e$; $\,{}\_1^3\math
 
 <div class="lesson-check" markdown="1">
 <!-- task:absorber-data-check -->
-Constructed equal-duration rates are background 20 counts/min; with the source, no absorber gives 820, paper gives 420, thin aluminium gives 120, thick lead gives 35 counts/min. Infer which radiation components are supported and identify one limitation. Retry: another source gives 220 without absorber, 218 with paper, and 22 with aluminium under the same background. What component is supported, and why is 'no alpha at all' stronger than these records establish?
+Constructed equal-duration rates are background 20 counts/min; with the source, no absorber gives 820, paper gives 420, thin aluminium gives 120, thick lead gives 35 counts/min. Infer which radiation components are supported and identify one limitation.
 <!-- /task:absorber-data-check -->
 <details markdown="1"><summary>Hint</summary>
 Correct every rate and compare changes, allowing counting uncertainty.
 </details>
 <details markdown="1"><summary>Solution and repair</summary>
-First net rates are 800, 400, 100, 15. The successive reductions support alpha, beta and penetrating gamma components under the stated absorber model. The remainder need not mean every gamma photon is stopped; uncertainty, geometry, scattering and absorber thickness matter. Retry net rates 200, 198, 2 support a beta-dominated source. A 2-count/min change with paper is not convincing alpha evidence without counting uncertainties; absence below sensitivity does not prove absolute absence.
+First net rates are 800, 400, 100, 15. The successive reductions support alpha, beta and penetrating gamma components under the stated absorber model. The remainder need not mean every gamma photon is stopped; uncertainty, geometry, scattering and absorber thickness matter.
+</details>
+</div>
+
+<div class="lesson-check" markdown="1">
+<!-- task:absorber-data-retry -->
+Retry with another source. The readings in counts/min are 220 without an absorber, 218 with paper and 22 with aluminium. The background is 20 counts/min. What component is supported, and why is 'no alpha at all' stronger than these records establish?
+<!-- /task:absorber-data-retry -->
+<details markdown="1"><summary>Retry feedback</summary>
+Subtract 20 counts/min from each reading. The net rates of 200, 198 and 2 counts/min support a mainly beta source. A decrease of 2 counts/min with paper cannot establish a detectable alpha component without an uncertainty estimate. A weaker component could be below the detection limit.
 </details>
 </div>
 

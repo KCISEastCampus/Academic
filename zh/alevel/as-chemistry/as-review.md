@@ -40,7 +40,7 @@ An unknown aqueous sample may contain carbonate, sulfate and chloride, separatel
 先检查加入试剂会不会自己带来待检离子。
 </details>
 <details markdown="1"><summary>解答与检查</summary>
-碳酸根：新份加稀酸冒泡，气体通石灰水变浑浊支持 CO₂，避免过量久通；CO₃²⁻+2H⁺→CO₂+H₂O，CO₂+Ca(OH)₂→CaCO₃+H₂O。硫酸根：另份先稀 HCl 除碳酸根，再 BaCl₂ 白色 BaSO₄；Ba²⁺+SO₄²⁻→BaSO₄。氯离子：新份先稀 HNO₃，再 AgNO₃ 白色 AgCl，稀 NH₃ 可溶；Ag⁺+Cl⁻→AgCl。同法空白及已知阳性参考检查试剂与方法。HCl 自带 Cl⁻，不能证明原样有氯，重复只重现污染。护目镜与受监督少量操作防飞溅，Ba/Ag 废物分类。重复用同份的错误回[鉴别决策](/zh/alevel/as-chemistry/qualitative-analysis/)，再做延后B。
+碳酸根：新份加稀酸冒泡，气体通石灰水变浑浊支持 CO₂，避免过量久通；CO₃²⁻+2H⁺→CO₂+H₂O，CO₂+Ca(OH)₂→CaCO₃+H₂O。硫酸根：另份先稀 HCl 除碳酸根，再 BaCl₂ 白色 BaSO₄；Ba²⁺+SO₄²⁻→BaSO₄。氯离子：新份先稀 HNO₃，再 AgNO₃ 白色 AgCl，稀 NH₃ 可溶；Ag⁺+Cl⁻→AgCl。两项沉淀检验都要先酸化除去碳酸根，以免碳酸银或碳酸钡沉淀干扰判断。用相同条件下的试剂空白和已知阳性样品检查试剂与方法。HCl 会引入 Cl⁻，因此白色沉淀不能证明原样含 Cl⁻，重复同样的操作仍会引入污染。护目镜与受监督少量操作防飞溅，Ba/Ag 废物分类。重复用同份的错误回[鉴别决策](/zh/alevel/as-chemistry/qualitative-analysis/)，再做延后B。
 </details>
 </div>
 
@@ -103,13 +103,17 @@ Ethene is used industrially to make epoxyethane. Give the oxidant, catalyst and 
 <div class="lesson-check" markdown="1">
 <h3 id="later-a">延后任务A</h3>
 <!-- task:later-a -->
-A constructed elemental spectrum has mononuclear 1+ peaks at 63 and 65 with signals 3:1. Find Ar and explain why there need be no peak there. A 0.3980 g hydrated salt loses 0.1800 g water on complete heating without decomposition and leaves 0.2180 g anhydrous salt of molar mass 218.0g mol−1. Find waters per formula unit using 18.0g mol−1. Explain why residual water would affect this inference. Separately, the same final solution state is reached by dissolving anhydrous salt (ΔH1) or its hydrate (ΔH2=+12 kJ mol−1). Hydration anhydrous+nH2O(l)→hydrate has ΔH=−45 kJ mol−1. Construct the Hess relation and find ΔH1; do not infer an actual salt identity from these constructed numbers.
+A constructed sample has only two isotopes, with relative isotopic masses 69.0 and 71.0. Its relative atomic mass is 69.8. Determine both percentage abundances and their simplest whole-number ratio in order of increasing mass. Check your ratio against the given mean.
+
+A 0.3980 g hydrated salt loses 0.1800 g water on complete heating without decomposition and leaves 0.2180 g anhydrous salt of molar mass 218.0g mol−1. Find waters per formula unit using 18.0g mol−1. Explain why residual water would affect this inference. Separately, the same final solution state is reached by dissolving anhydrous salt (ΔH1) or its hydrate (ΔH2=+12 kJ mol−1). Hydration anhydrous+nH2O(l)→hydrate has ΔH=−45 kJ mol−1. Construct the Hess relation and find ΔH1; do not infer an actual salt identity from these constructed numbers.
 <!-- /task:later-a -->
 <details markdown="1"><summary>提示</summary>
-同位素用加权；能量循环要让起终态一致。
+设较重同位素的丰度为 x，两种同位素的丰度之和为 1。能量循环要让起终态一致。
 </details>
 <details markdown="1"><summary>解答与检查</summary>
-Ar=(63×3+65)/4=**63.5**，是混合均值不是新同位素。n水=.0100mol，n盐=.00100mol，n=**10**；残水使失重偏小、表观无水盐偏多，水合数偏小。直接溶解等于先水合再溶解水合物：ΔH₁=−45+12=**−33 kJ mol−1**，必须最终溶液状态及水量记账相同。按错误回[加权](/zh/alevel/as-chemistry/atomic-structure/#isotope-evidence)、[化学式](/zh/alevel/as-chemistry/formulae-and-gases/)或[Hess](/zh/alevel/as-chemistry/hess-and-bond-enthalpies/)，收答案换峰比或方向重试。
+设质量为 71.0 的同位素所占比例为 $x$，则另一种占 $1-x$。由 $69.0(1-x)+71.0x=69.8$ 得 $2x=0.8$，所以 $x=0.40$。按质量从小到大，丰度为 **60% 和 40%**，比例为 **3∶2**。代回核对，$(69.0\times3+71.0\times2)/5=69.8$。若比例写反，均值会更靠近 71.0，与题意不符。
+
+n水=.0100mol，n盐=.00100mol，n=**10**；残水使失重偏小、表观无水盐偏多，水合数偏小。直接溶解等于先水合再溶解水合物：ΔH₁=−45+12=**−33 kJ mol−1**，必须最终溶液状态及水量记账相同。按错误回[加权](/zh/alevel/as-chemistry/atomic-structure/#isotope-evidence)、[化学式](/zh/alevel/as-chemistry/formulae-and-gases/)或[Hess](/zh/alevel/as-chemistry/hess-and-bond-enthalpies/)，合上解答，将平均相对原子质量改为 70.2，再求一次丰度，用新均值核对。也可以反向重做能量循环。
 </details>
 </div>
 

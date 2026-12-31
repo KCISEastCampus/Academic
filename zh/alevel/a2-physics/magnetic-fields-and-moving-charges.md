@@ -179,7 +179,7 @@ A magnet rests on a balance. A straight horizontal wire is fixed to a separate s
 </details>
 
 <details markdown="1">
-<summary>分析与再尝试</summary>
+<summary>分析</summary>
 
 电流向左、磁场入纸面，导线受力向下，磁体受到向上的反作用力。天平所需的向上支持力减小，调零后的等效质量示数为负。带符号的示数变化满足：
 
@@ -193,7 +193,14 @@ $$B=-\frac{(s\times10^{-3})g}{L}\approx\boxed{0.080\,\mathrm T}.$$
 
 分母误用 0.050 m 时，估计值为适当值的 0.040/0.050 = 0.80，即偏低 20%。应检查实际场区和导线方向，重复读数不能修正错误的有效长度。真实实验须限制电源发热、读数间断电，并由教师检查低压装置。
 
-**再尝试：**改为向右的电流，同时保留纵轴向上表示显示质量的正值。力的方向与示数斜率反转，推得的 $B$ 大小不变。
+</details>
+
+**再尝试（自拟题）** Repeat the experiment with the current physically reversed at each nonzero setting. Plot change of reading against current magnitude. Predict the directions of the two forces, the gradient sign and the inferred field magnitude.
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+电流向右、磁场向纸内，导线受力向上，磁体受力向下。示数增加，斜率变正，其绝对值给出相同的 $B$。若只改变正方向的约定，实际受力方向不会改变。
 
 </details>
 
@@ -205,7 +212,7 @@ $$B=-\frac{(s\times10^{-3})g}{L}\approx\boxed{0.080\,\mathrm T}.$$
 
 *自拟题。*
 
-Particles A, B and C enter the field shown with the same rightward velocity. A is positive, B negative and C neutral; A and B have equal masses and equal charge magnitudes. Copy the diagram, add the initial magnetic forces and sketch the subsequent paths. State what changes if the field is reversed.
+Particles A, B and C enter a uniform field pointing out of the page with the same rightward velocity. A is positive, B negative and C neutral; A and B have equal masses and equal charge magnitudes. Copy the diagram, add the initial magnetic forces and sketch the subsequent paths. State what changes if the field is reversed.
 
 <img src="/assets/img/physics-magnetic-track-task.svg" alt="待作答轨迹图：正电粒子 A、负电粒子 B 与中性粒子 C 以相同的向右速度射入垂直纸面向外的匀强磁场；受力箭头和后续路径留待学生补画。" width="520" height="410" data-lazy-ignore="true">
 
@@ -217,9 +224,18 @@ Particles A, B and C enter the field shown with the same rightward velocity. A i
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
-A 初始向下弯，B 向上弯，本模型中半径相等；C 直行。磁力始终垂直轨迹、指向各自圆心。反转场时 A、B 转向交换，半径大小及 C 的路径不变。**再尝试：**使 A 在进入前静止，静止时没有磁力。
+A 初始向下弯，B 向上弯，本模型中半径相等；C 直行。磁力始终垂直轨迹、指向各自圆心。反转场时 A、B 转向交换，半径大小及 C 的路径不变。
+
+</details>
+
+**再尝试（自拟题）** Place particle A at rest inside the magnetic field with no other force acting. How does it move?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+静止电荷受到的磁力为零，没有其他力时会保持静止。
 
 </details>
 
@@ -237,13 +253,22 @@ A uniform wire of density $8.9\times10^3\,\mathrm{kg\,m^{-3}}$ and cross-section
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 常规电流须向右。刚离开支架时支持力为零：
 
 $$BIL=\rho ALg\quad\Rightarrow\quad I=\frac{\rho Ag}{B}\approx\boxed{0.44\,\mathrm A}.$$
 
-磁力与重力都正比于同一个完整长度。若只有部分导线在场中，不能这样约去。**再尝试：**密度与场不变，横截面积加倍，所需电流也加倍。
+磁力与重力都正比于同一个完整长度。若只有部分导线在场中，不能这样约去。
+
+</details>
+
+**再尝试（自拟题）** Double the wire's cross-sectional area at the same density, length and field. What current would now support the wire?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+单位长度的质量加倍，每安培产生的磁力不变，因此需要原来两倍的电流。
 
 </details>
 
@@ -261,7 +286,7 @@ Positive ions start with negligible kinetic energy and are accelerated through $
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 $$\frac{m}{\lvert q\rvert}=\frac{(0.20)^2(0.112)^2}{2(1000)}\approx\boxed{2.5\times10^{-7}\,\mathrm{kg\,C^{-1}}}.$$
 
@@ -269,7 +294,14 @@ $$\frac{m}{\lvert q\rvert}=\frac{(0.20)^2(0.112)^2}{2(1000)}\approx\boxed{2.5\ti
 
 $$m=(2.5088\times10^{-7})(3.20\times10^{-19})\approx\boxed{8.0\times10^{-26}\,\mathrm{kg}}.$$
 
-**再尝试：**加速电压不变，分析场加倍，入射速率不变、半径减半；将新的场与半径代入，质量电荷比不变。
+</details>
+
+**再尝试（自拟题）** Double the analyser field at the same accelerating voltage. What changes in the entry speed, radius and inferred mass-to-charge ratio?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+电压决定获得的动能，入射速率不变。半径减半，磁场与半径的乘积不变，反算仍得到同一离子的质量电荷比。
 
 </details>
 
@@ -287,13 +319,22 @@ An alpha particle and a beta-minus electron enter the same uniform field with th
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 两者电荷异号，因此转向相反。
 
 $$\frac{r_\alpha}{r_\beta}=\frac{m_\alpha/(2e)}{m_e/e}=\frac{6.64\times10^{-27}}{2(9.11\times10^{-31})}\approx\boxed{3.6\times10^3}.$$
 
-α 轨迹弯曲得少得多。质量的增加主导了比较，不能只看电荷。该判断与原选择题 B 一致。**再尝试：**改为等动量比较，固定量改变，此时 α 半径为电子的一半。
+α 轨迹弯曲得少得多。质量的增加主导了比较，不能只看电荷。该判断与原选择题 B 一致。
+
+</details>
+
+**再尝试（自拟题）** Now give the two particles equal momentum magnitudes perpendicular to the field. Compare the radii.
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+动量大小和磁场固定时，半径与电荷量的绝对值成反比。α 粒子的电荷量绝对值是电子的两倍，半径是电子的一半。
 
 </details>
 
@@ -313,7 +354,7 @@ Determine the selected speed and explain its independence of ion charge. Find th
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 $$v=\frac{E}{B_s}=\frac{2.0\times10^4}{0.14}\approx\boxed{1.4\times10^5\,\mathrm{m\,s^{-1}}}.$$
 
@@ -325,7 +366,16 @@ $$B_a=\frac{m_{58}v}{er_{58}}\approx\boxed{0.63\,\mathrm T}.$$
 
 $$r_{60}=\frac{60}{58}r_{58},\qquad \Delta s=2(r_{60}-r_{58})\approx\boxed{9.7\times10^{-3}\,\mathrm m}.$$
 
-结果与配套评分标准范围一致。把 0.28 m 当半径，会使推得的场减半。**再尝试：**选定速率不变，分析场加倍，两半径及探测器间距均减半。
+结果与配套评分标准范围一致。把 0.28 m 当半径，会使推得的场减半。
+
+</details>
+
+**再尝试（自拟题）** Keep the selector unchanged but double the analyser field. Predict both radii and the separation of the detector hits relative to their previous values.
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+选择器给出的速率不变，两个半径均减半，因此两条直径之差也减半。
 
 </details>
 
@@ -343,7 +393,7 @@ A proton cyclotron has uniform field $0.50\,\mathrm T$ and maximum usable radius
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 dee 内的磁力改变速度方向却不做功。每半圈后间隙电压须反转，使下一次跨隙仍增能；这与原 Q30 的 A 一致。
 
@@ -353,7 +403,16 @@ $$E_k=40e(1000)=\boxed{6.4\times10^{-15}\,\mathrm J}=40\,\mathrm{keV}.$$
 
 $$v=\sqrt{\frac{2E_k}{m_p}}\approx2.8\times10^6\,\mathrm{m\,s^{-1}},\qquad r=\frac{m_pv}{Be}\approx\boxed{0.058\,\mathrm m}.$$
 
-半径小于 0.20 m，速率也远小于光速。**再尝试：**跨隙次数仍为 40、场不变，将间隙电压加倍。动能加倍，速率与半径都变为原来的 $\sqrt2$，理想驱动频率不变。
+半径小于 0.20 m，速率也远小于光速。
+
+</details>
+
+**再尝试（自拟题）** Double the gap voltage with the same field and 40 crossings. Compare the energy, speed, radius and required drive frequency. Does the orbit still fit?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+每次跨隙获得的能量加倍，总动能加倍，速率与半径都变为原来的 $\sqrt2$。新半径约 0.082 m，小于 0.20 m。非相对论模型中频率由磁场和比荷决定，二者均不变。
 
 </details>
 
@@ -371,11 +430,20 @@ Two positive ions have the same charge; ion B has twice the mass of ion A. Each 
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 $$\frac{v_B}{v_A}=\frac1{\sqrt2},\qquad \frac{r_B}{r_A}=\sqrt2,\qquad \frac{T_B}{T_A}=2.$$
 
-相同电荷与电压给出相同动能。重离子更慢，但动量与半径更大。理想周期由质量电荷比决定，与速率无关。选择器按 A 的速率调节，B 的磁力与电场力不抵消，因此偏转。**再尝试：**若改为等速率，半径比变为 2，且可通过同一选择器；应说清改变了哪种制备条件。
+相同电荷与电压给出相同动能。重离子更慢，但动量与半径更大。理想周期由质量电荷比决定，与速率无关。选择器按 A 的速率调节，B 的磁力与电场力不抵消，因此偏转。
+
+</details>
+
+**再尝试（自拟题）** Prepare both ions at A's original speed. How must the accelerating voltages compare? Find the new radius ratio and decide whether both ions pass the same selector.
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+速率相同时，B 需要两倍的动能，电荷相同，故加速电压须为两倍。半径之比 B 比 A 为 2，此时两种离子都可通过同一选择器。
 
 </details>
 

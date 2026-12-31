@@ -83,7 +83,7 @@ A line should be fitted to the full processed record. Show uncertainties and com
 
 <div class="lesson-check" markdown="1">
 <!-- task:practical-data -->
-For a spring, the constructed raw times for **20 complete oscillations** are:
+For a light spring, the constructed raw times for **20 complete oscillations** are shown below. The mass column includes the hanger.
 
 | Mass / kg | Time 1 / s | Time 2 / s | Time 3 / s |
 | --- | --- | --- | --- |
@@ -92,17 +92,32 @@ For a spring, the constructed raw times for **20 complete oscillations** are:
 | 0.30 | 15.3 | 15.4 | 15.5 |
 | 0.40 | 17.7 | 17.8 | 17.9 |
 
-Choose a graph to estimate spring stiffness. Process the first and last rows, use their line as an estimate, and explain what an intercept might reveal. Use half the repeat range as the timing uncertainty estimate. Find the first row's uncertainty in T².
+Choose a graph to estimate spring stiffness. First estimate it from the two end rows. Then use all four rows to fit a straight line allowing a free intercept (you may use linear regression). Compare the estimates and explain what an intercept might reveal. Use half the repeat range as the timing uncertainty estimate. Find the first row's uncertainty in T².
 
-For a pendulum, constructed lengths 0.25, 0.49, 0.81 m give mean times for 20 cycles of 20.0, 28.0, 36.0 s. Choose and use a different graph to estimate g. Design **both** methods: define length/mass, timing landmarks, controls and risk reduction. Explain why one repeated bob is not 20 independent apparatus setups.
+For a pendulum, constructed lengths 0.25, 0.49, 0.81 m give mean times for 20 cycles of 20.0, 28.0, 36.0 s. Choose axes for the pendulum and estimate g from the gradient. Design **both** methods: define length/mass, timing landmarks, controls and risk reduction. Explain why one repeated bob is not 20 independent apparatus setups.
 <!-- /task:practical-data -->
 <details markdown="1"><summary>Hint</summary>
 Square the period, not the time for 20 cycles. For a squared quantity, use about twice its fractional uncertainty.
 </details>
 <details markdown="1"><summary>Solution and repair</summary>
-Spring means are 8.9, 12.6, 15.4, 17.8 s; T = 0.445, 0.630, 0.770, 0.890 s. The endpoint T² values are 0.1980 and 0.7921 s². Their slope is 1.9803 s²/kg, giving k ≈ 19.9 N/m and an almost zero intercept. The first timing estimate is ±0.1 s, hence ΔT = 0.005 s and Δ(T²) ≈ 2(0.445)(0.005) = 0.00445 s². This is an uncertainty on one plotted ordinate, not the fitted k.
+**Spring data.** Plot period squared vertically against total suspended mass. The means of the three times are 8.9, 12.6, 15.4 and 17.8 s. Divide each by 20 before squaring. Keep the extra digits for the fit.
 
-Pendulum T = 1.0, 1.4, 1.8 s; T² = 1.00, 1.96, 3.24 s². Plot T² vertically against L: gradient 4.0 s²/m gives g ≈ 9.87 m/s². A nonzero intercept can indicate an offset or an omitted effective mass/length; it does not prove the cause. Compare models and remeasure. Twenty cycles improve timing resolution; they share one apparatus and its systematic errors.
+| m / kg | T / s | T² / s² |
+| --- | --- | --- |
+| 0.10 | 0.445 | 0.198025 |
+| 0.20 | 0.630 | 0.396900 |
+| 0.30 | 0.770 | 0.592900 |
+| 0.40 | 0.890 | 0.792100 |
+
+- The endpoints give (0.792100 − 0.198025) / 0.30 = 1.98025 s²/kg and zero intercept. Divide 4π² by the gradient to get k ≈ 19.9 N/m.
+- Enter m and T² as the two columns for an equally weighted least-squares line with a free intercept. All four points give gradient 1.978225 s²/kg, intercept 0.000425 s² and k ≈ 20.0 N/m. The middle readings sit slightly off the endpoint line. The fit accounts for those deviations too. Use the unrounded estimates of k (about 19.93608 and 19.95649 N/m). Divide their absolute difference by their mean and multiply by 100% to get a percentage difference of about 0.102%. Rounding first to 19.9 and 20.0 N/m inflates this to about 0.5%.
+- The first timing half-range is 0.10 s, so ΔT = 0.005 s and Δ(T²) ≈ 2(0.445)(0.005) = 0.00445 s². This estimates uncertainty in one ordinate. The small positive intercept alone cannot diagnose a bias or give the uncertainty in k.
+
+**Spring apparatus.** Vary the added mass and weigh it with the hanger. Omitting a fixed hanger shifts every mass left and gives a positive vertical intercept. Use the same spring within its elastic limit. Release vertically from the same small displacement without sideways motion. Secure the stand and put a tray under the masses.
+
+**Pendulum.** T = 1.0, 1.4, 1.8 s and T² = 1.00, 1.96, 3.24 s². Plot T² against L. The gradient is (3.24 − 1.00) / (0.81 − 0.25) = 4.0 s²/m, so g = 4π²/4.0 ≈ 9.87 m/s². Vary the distance from the pivot to the centre of the bob and read at eye level. Measuring only to the top of the bob makes every L too short and gives a positive intercept. Keep the same bob and small release angle. Release without pushing. Secure the pivot and clear the swing path.
+
+**Timing both systems.** Set a marker at equilibrium. Count zero at the first crossing in a chosen direction and stop after 20 further crossings in the same direction. Release afresh and repeat at each setting. Counting both directions would mistake half-cycles for full ones. Timing 20 cycles reduces the fractional effect of reaction time. All share one setup and its length bias. Close this feedback and test the intercept explanation in the retry below.
 </details>
 </div>
 

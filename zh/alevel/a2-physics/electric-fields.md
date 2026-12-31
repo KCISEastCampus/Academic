@@ -253,7 +253,7 @@ $$v_y=a_yt\approx1.76\times10^6\,\mathrm{m\,s^{-1}}.$$
 
 $$\theta=\tan^{-1}\left(\frac{v_y}{u}\right)\approx\boxed{5.0^\circ}.$$
 
-离场方向为水平上方 $5.0^\circ$；计算角度时使用未取整值。
+离场方向为水平上方 $5.0^\circ$；计算角度时使用未舍入值。
 
 **检查：**动能增加 $m_ev_y^2/2$。向上移动使 $\Delta V=Ey>0$，电子势能减少 $eEy$，两种结果一致。
 
@@ -337,7 +337,7 @@ $$\boxed{V=\frac{9kQ}{d}}.$$
 
 </details>
 
-### 练习 3：异号电荷之间的零电势 {#question-3-zero-potential-between-unlike-charges}
+### 练习 3：两电荷的中点 {#question-3-zero-potential-between-unlike-charges}
 
 Point charges $+Q$ and $-Q$ are separated by distance $2a$. Find the potential and field-strength magnitude at their midpoint. State the force direction on an electron there.
 
@@ -371,6 +371,22 @@ The upper graph shows the potential of a fixed negative point source, with zero 
 2. A $+3.0\,\mathrm{nC}$ test charge moves from $0.10\,\mathrm m$ to $0.30\,\mathrm m$. Use graph readings to find its potential-energy change and the work done by the field.
 3. The lower panel shows equipotential circles for the same source. Draw a field arrow through A, explain what the spacing says about field strength, and find the work done by the field when the same charge moves from A to B. Does this imply zero field at A?
 
+**Graph samples** (upper panel, smooth trace)
+
+| r / m | V / V | Point |
+| --- | --- | --- |
+| 0.10 | −359.6 | — |
+| 0.18 | −199.8 | — |
+| 0.19 | −189.3 | — |
+| 0.20 | −179.8 | P |
+| 0.21 | −171.2 | — |
+| 0.22 | −163.5 | — |
+| 0.30 | −119.9 | — |
+| 0.40 | −89.9 | — |
+| 0.50 | −71.9 | — |
+
+Lower panel, from the source outwards, the circles have radii about 0.12, 0.18 and 0.36 m and labels −300, −200 and −100 V respectively. A is directly to the right of the source and B directly above it, both on the middle circle.
+
 <img src="/assets/img/physics-electric-practice.svg" alt="上图为负源电荷的电势随径向距离变化，P 点位于 0.20 m。下图为标记 −100 V、−200 V、−300 V 的同心等势线，A、B 都在 −200 V 圆周上；场方向箭头留待补画。" width="520" height="920" data-lazy-ignore="true">
 
 <details markdown="1">
@@ -381,7 +397,7 @@ The upper graph shows the potential of a fixed negative point source, with zero 
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 P 点电势切线斜率为正，约为 $+9.0\times10^2\,\mathrm{V\,m^{-1}}$。因此：
 
@@ -401,7 +417,14 @@ $$W_{\text{field}}=-\Delta E_p\approx\boxed{-7.2\times10^{-7}\,\mathrm J}.$$
 
 A、B 均为 $-200\,\mathrm V$，所以 $\Delta V=0$，两点之间电场做功为零。A 处电场不为零：沿圆的切向移动与力垂直。零功不能证明零力。
 
-**再尝试：**将测试电荷改为等量负电荷，电势与电场不变，势能变化和电场做功反号。
+</details>
+
+**再尝试（自拟题）** Use a negative test charge of the same magnitude on the same paths. What changes in the potential, field, potential-energy change and work done by the field?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+电势与电场由源电荷决定。测试电荷变号，沿径向运动的势能变化与电场做功均变号。沿等势线路径，两者仍为零。
 
 </details>
 

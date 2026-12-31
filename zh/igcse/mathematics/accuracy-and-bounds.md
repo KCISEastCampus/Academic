@@ -293,7 +293,9 @@ $$7.5\times2.5\le A<8.5\times3.5,\qquad18.75\le A<29.75\text{ cm}^2.$$
 
 ## 把准确度用到下一个主题 {#next-step}
 
-接着学[百分变化](/zh/igcse/mathematics/percentage-change/#start)。学完后进入[数与运算综合回顾](/zh/igcse/mathematics/mixed-review/#number-review)，判断何时只需近似答案，何时必须用界才能保证。
+接着学[{{ page.lesson_nav.next.title }}]({{ page.lesson_nav.next.url }}#start)。
+
+隔一个主题再做[数的综合回顾](/zh/igcse/mathematics/mixed-review/#number-review)，判断何时只需近似答案，何时必须用界才能保证。
 
 ## 范围与来源 {#sources}
 

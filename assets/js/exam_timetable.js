@@ -29,8 +29,28 @@
     return;
   }
 
-  var exams = timetableData.exams || [];
-  var subjects = timetableData.subjects || [];
+  function normalize(value) {
+    return value.normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase();
+  }
+
+  // Keep the original English subject on the shared data. The selector and
+  // exact aliases use the same ID, so "PH" won't match "Physical" in Chemistry.
+  var subjectTerms = new Map();
+  timetableData.subjects.forEach(function (subject) {
+    [subject.name, subject.name_zh].concat(subject.aliases || []).filter(Boolean).forEach(function (term) {
+      subjectTerms.set(normalize(term), subject);
+    });
+  });
+
+  var exams = timetableData.exams.map(function (exam) {
+    var subject = subjectTerms.get(normalize(exam.subject));
+    var fields = [exam.code, exam.paper, exam.title, exam.cohort, exam.grade, subject.name, subject.name_zh];
+    return Object.assign({}, exam, {
+      subjectId: subject.id,
+      subject: locale === 'zh-CN' && subject.name_zh ? subject.name_zh : subject.name,
+      searchText: normalize(fields.concat(subject.aliases || []).join(' '))
+    });
+  });
   var currentCohort = 'ALL';
   var currentSubject = 'ALL';
   var searchTerm = '';
@@ -53,6 +73,8 @@
   var subjectSelect = root.querySelector('[data-subject-filter]');
   var searchInput = root.querySelector('[data-timetable-search]');
   var countDisplay = root.querySelector('[data-filter-count]');
+  var emptyState = root.querySelector('[data-timetable-empty]');
+  var clearFilters = root.querySelector('[data-clear-filters]');
   var viewModeButtons = root.querySelectorAll('[data-view-mode]');
 
   // Modal Elements
@@ -220,21 +242,11 @@
 
   // Filter matching exams
   function getMatchingExams() {
+    var exactSubject = subjectTerms.get(searchTerm);
     return exams.filter(function (exam) {
-      var matchesCohort = (currentCohort === 'ALL' || exam.cohort === currentCohort);
-      var matchesSubject = (currentSubject === 'ALL' || exam.subject === currentSubject);
-
-      var haystack = [
-        exam.subject,
-        exam.code,
-        exam.paper,
-        exam.title,
-        exam.cohort,
-        exam.grade
-      ].join(' ').toLowerCase();
-
-      var matchesSearch = !searchTerm || haystack.indexOf(searchTerm) !== -1;
-      return matchesCohort && matchesSubject && matchesSearch;
+      if (currentCohort !== 'ALL' && exam.cohort !== currentCohort) return false;
+      if (currentSubject !== 'ALL' && exam.subjectId !== currentSubject) return false;
+      return exactSubject ? exam.subjectId === exactSubject.id : exam.searchText.includes(searchTerm);
     });
   }
 
@@ -273,13 +285,7 @@
     if (!daysContainer) return;
 
     if (!matched.length) {
-      daysContainer.innerHTML = [
-        '<div class="timetable-empty">',
-          '<i class="bi bi-calendar-x" aria-hidden="true"></i>',
-          '<h4>' + escapeHtml(ui.empty_title) + '</h4>',
-          '<p>' + escapeHtml(ui.empty_hint) + '</p>',
-        '</div>'
-      ].join('');
+      daysContainer.innerHTML = '';
       return;
     }
 
@@ -344,7 +350,9 @@
 
     mobileCalendar.hidden = !matched.length;
     if (!matched.length) {
-      calendarGrid.innerHTML = '<div class="timetable-empty"><h4>' + escapeHtml(ui.empty_title) + '</h4><p>' + escapeHtml(ui.empty_hint) + '</p></div>';
+      calendarGrid.innerHTML = '';
+      mobileMatrix.innerHTML = '';
+      agendaCards.innerHTML = '';
       return;
     }
 
@@ -564,6 +572,12 @@
   // Master Render function
   function render() {
     var matched = getMatchingExams();
+    if (emptyState) emptyState.hidden = matched.length > 0;
+    cohortButtons.forEach(function (button) {
+      var active = button.getAttribute('data-cohort') === currentCohort;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
     viewModeButtons.forEach(function (button) {
       var active = button.getAttribute('data-view-mode') === currentViewMode;
       button.classList.toggle('active', active);
@@ -577,14 +591,8 @@
       countDisplay.textContent = String(matched.length);
     }
 
-    // Toggle container display based on currentViewMode
-    if (currentViewMode === 'calendar') {
-      if (calendarContainer) calendarContainer.style.display = 'block';
-      if (daysContainer) daysContainer.style.display = 'none';
-    } else {
-      if (calendarContainer) calendarContainer.style.display = 'none';
-      if (daysContainer) daysContainer.style.display = 'block';
-    }
+    calendarContainer.style.display = matched.length && currentViewMode === 'calendar' ? 'block' : 'none';
+    daysContainer.style.display = matched.length && currentViewMode === 'list' ? 'block' : 'none';
   }
 
   // View Switcher (Calendar vs List)
@@ -599,12 +607,6 @@
   cohortButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       currentCohort = btn.getAttribute('data-cohort');
-      cohortButtons.forEach(function (b) {
-        b.classList.remove('active');
-        b.setAttribute('aria-pressed', 'false');
-      });
-      btn.classList.add('active');
-      btn.setAttribute('aria-pressed', 'true');
       render();
     });
   });
@@ -612,7 +614,7 @@
   // Subject Dropdown Change
   if (subjectSelect) {
     subjectSelect.addEventListener('change', function () {
-      currentSubject = subjectSelect.value;
+      currentSubject = subjectTerms.get(normalize(subjectSelect.value))?.id || subjectSelect.value;
       render();
     });
   }
@@ -620,10 +622,20 @@
   // Search Input
   if (searchInput) {
     searchInput.addEventListener('input', function () {
-      searchTerm = searchInput.value.trim().toLowerCase();
+      searchTerm = normalize(searchInput.value);
       render();
     });
   }
+
+  clearFilters?.addEventListener('click', function () {
+    currentCohort = 'ALL';
+    currentSubject = subjectSelect.value = 'ALL';
+    searchTerm = searchInput.value = '';
+    mobileDateChosen = false;
+    selectedMobileDate = exams[0]?.date;
+    render();
+    searchInput.focus();
+  });
 
   // Keep filters on this history entry only. Back may restore a live page
   // from the browser cache or run this script again from scratch.
@@ -641,18 +653,14 @@
     var saved = history.state?.timetable;
     if (saved) {
       currentCohort = saved.cohort;
-      subjectSelect.value = saved.subject;
+      // Earlier history entries stored the English name instead of the ID.
+      subjectSelect.value = subjectTerms.get(normalize(saved.subject))?.id || saved.subject;
       currentSubject = subjectSelect.value || 'ALL';
       searchInput.value = saved.query;
-      searchTerm = saved.query.trim().toLowerCase();
+      searchTerm = normalize(saved.query);
       currentViewMode = saved.mode;
       selectedMobileDate = saved.date;
       mobileDateChosen = saved.chosen;
-      cohortButtons.forEach(function (button) {
-        var active = button.getAttribute('data-cohort') === currentCohort;
-        button.classList.toggle('active', active);
-        button.setAttribute('aria-pressed', String(active));
-      });
     }
   }
   render();

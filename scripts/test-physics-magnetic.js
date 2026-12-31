@@ -95,7 +95,7 @@ close((2 * mp * speedB) / (mp * speedA), Math.sqrt(2));
 // Rendered tasks keep answers closed, and the bilingual course chain reaches this lesson.
 for (const prefix of ['', 'zh/']) {
   const html = fs.readFileSync(`_site/${prefix}alevel/a2-physics/magnetic-fields-and-moving-charges/index.html`, 'utf8');
-  assert.equal((html.match(/<details\b/g) || []).length, 17);
+  assert.equal((html.match(/<details\b/g) || []).length, 17 + 8);
   assert(!/<details\b[^>]*\bopen\b/.test(html));
   assert.equal((html.match(/<img[^>]*data-lazy-ignore="true"/g) || []).length, 4);
   for (const image of html.matchAll(/<img[^>]*src="(\/assets\/img\/physics-[^"]+)"[^>]*alt="([^"]+)"/g)) assert(image[2].length > 40);

@@ -209,9 +209,39 @@ $$T\cos\theta=mg,\qquad T\sin\theta=m\omega^2r.$$
 
 ### MA05：力矩：每个力乘自己的垂直距离 {#ma05-moments}
 
-**Q5，英文题意改写：An 11 m rod of mass 25 kg makes $65^\circ$ with the horizontal. A horizontal string of tension 40 N acts 3 m above the smooth floor. The other end touches a rough vertical wall with coefficient of friction 0.4, in limiting equilibrium. Find the distance $d$ from the floor end to the centre of mass.** MS p11；受力位置见 QP Q5 的图。
+**Q5（改编题，英文题意改写）** A non-uniform rod XY of length 11 m and mass 25 kg rests at $65^\circ$ to the horizontal, with X on smooth horizontal ground and Y against a rough vertical wall to the left. A horizontal string pulls the rod towards the wall with tension 40 N at a height of 3 m. The coefficient of friction at Y is 0.4. The rod is on the point of slipping down the wall. Find the normal reaction at Y and, by taking moments about X, find the distance $d$ from X to the centre of mass C.
 
-水平平衡给墙的支持力 $40\text{ N}$，极限摩擦为 $0.4\times40=16\text{ N}$，方向沿墙向下。以地面端 X 为力矩中心：
+原卷 MA05 January 2025 QP pp.10–11 说明摩擦力达到上限。本题把 MS p.11 采用的下滑趋势写明，便于先画受力图。
+
+水平平衡给出墙对杆向右的支持力 $40\text{ N}$。Y 有下滑趋势，所以**墙对杆的摩擦力沿墙向上**，大小为 $0.4\times40=16\text{ N}$。
+
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 318" width="100%" style="max-width: 28rem; display: block; margin: auto" role="img" aria-labelledby="ma05-rod-title ma05-rod-desc">
+  <title id="ma05-rod-title">杆 XY 的受力与摩擦力对 X 的力矩</title>
+  <desc id="ma05-rod-desc">Y 在 X 的左上方。Y 处向上的 16 N 摩擦力和向右的 40 N 支持力对 X 均为顺时针。杆上向左的绳张力与 C 处向下的重力对 X 均为逆时针。地面支持力通过 X。</desc>
+  <g stroke="currentColor" fill="none" stroke-width="2">
+    <path d="M73 12V286H315" opacity=".5"/>
+    <path d="M73 76L171 286" stroke-width="4"/>
+    <path d="M73 76V18M73 76H158M144.3 228.8H80M140.6 220.9V273M171 286V208" stroke-width="3"/>
+    <path d="M151 286A20 20 0 0 1 162.5 267.9M191 245A46 46 0 0 1 215 274"/>
+    <path d="M30 229H73M30 286H73M40 229V286" stroke-dasharray="4 3"/>
+  </g>
+  <g fill="currentColor">
+    <path d="M73 11l-6 13h12zM165 76l-13 -6v12zM73 228.8l13 -6v12zM140.6 280l-6 -13h12zM171 201l-6 13h12zM217 280l-9 -11 12 -3z"/>
+    <circle cx="73" cy="76" r="4"/><circle cx="171" cy="286" r="4"/><circle cx="140.6" cy="220.9" r="4"/>
+    <g font-size="15">
+      <text x="54" y="80">Y</text><text x="164" y="306">X</text><text x="114" y="207">C</text>
+      <text x="86" y="34">16 N 摩擦力</text><text x="175" y="81">40 N 墙的支持力</text>
+      <text x="78" y="220">40 N</text><text x="3" y="260">3 m</text>
+      <text x="77" y="254">25g N</text><text x="184" y="206">地面支持力</text>
+      <text x="104" y="278">65°</text><text x="225" y="254">摩擦力对 X</text><text x="225" y="274">为顺时针</text>
+    </g>
+  </g>
+</svg>
+<figcaption>受力示意图，箭头长度不代表力的大小。右侧弧形箭头表示转向。</figcaption>
+</figure>
+
+Y 位于 X 左侧，向上的摩擦力使杆绕 X **顺时针**转动，力臂是水平距离 $11\cos65^\circ$。墙的支持力也产生顺时针力矩，力臂是竖直距离 $11\sin65^\circ$。地面支持力通过 X，力矩为零。令逆时针力矩之和等于顺时针力矩之和，
 
 $$\begin{aligned}
 &25gd\cos(65^\circ)+40(3)\\

@@ -86,9 +86,8 @@ const html=fs.readFileSync('_site/alevel/a2-physics/capacitor-charge-and-dischar
 assert(!/[\u3400-\u9fff]/u.test(source));
 assert.equal((source.match(/^#{3,4} Example /gm)||[]).length,6);
 assert.equal((source.match(/### Question /g)||[]).length,8);
-// Keep the original twenty learning disclosures. Check the new controls
-// separately so a missing worked explanation cannot be masked by a new menu.
-assert.equal((html.match(/<details\b(?![^>]*class="ph-(?:start|paper-group)")/g)||[]).length,20);
+// Twenty original learning disclosures plus two independent retries. Count menus separately.
+assert.equal((html.match(/<details\b(?![^>]*class="ph-(?:start|paper-group)")/g)||[]).length,20 + 2);
 const zhHtml=fs.readFileSync('_site/zh/alevel/a2-physics/capacitor-charge-and-discharge/index.html','utf8');
 const papers=JSON.parse(fs.readFileSync('_data/ph03_practice.json','utf8'));
 assert.deepEqual(papers.map(g=>g.items.length),[7,20]);

@@ -293,6 +293,18 @@ The two methods agree. The gradient unit is inverse seconds because the logarith
 
 The upper graph shows total detector count rate, including constant background of 4.0 counts per second. The lower graph shows the natural logarithm of the background-corrected source rate divided by a reference rate of 1 count per second. Detection conditions are fixed.
 
+**Graph samples** (upper curve and lower line, rounded)
+
+| t / s | Total / counts per second | ln(r / r_ref) |
+| --- | --- | --- |
+| 0 | 28.00 | 3.18 |
+| 25 | 20.97 | 2.83 |
+| 50 | 16.00 | 2.48 |
+| 75 | 12.49 | 2.14 |
+| 100 | 10.00 | 1.79 |
+| 125 | 8.24 | 1.45 |
+| 150 | 7.00 | 1.10 |
+
 <img src="/assets/img/physics-decay-graph-practice.svg" alt="Two graphs for an independent reading task. The upper panel plots total count rate against time with a horizontal background line at 4 counts per second. The lower panel plots natural log of corrected rate divided by reference rate against time. Both panels have labelled axes and grids; no half-life or gradient is supplied." width="460" height="720" data-lazy-ignore="true">
 
 1. Estimate the half-life from the upper curve. State the two total-rate levels you used and explain the background correction.
@@ -464,11 +476,11 @@ Find the remaining fraction before taking a logarithm. Both activities use the s
 
 $$t=\frac{6.0}{\ln2}\ln\left(\frac{4.8}{0.70}\right)\approx\boxed{17\,\mathrm h}.$$
 
-The unrounded time is about 16.7 h. Check: after 12 h the activity is 1.2 kBq, and after 18 h it is 0.60 kBq. The threshold lies between these values, so neither two nor three whole half-lives gives the specified activity.
+To one decimal place the time is 16.7 h. Check: after 12 h the activity is 1.2 kBq, and after 18 h it is 0.60 kBq. The threshold lies between these values, so neither two nor three whole half-lives gives the specified activity.
 
 </details>
 
-### Question 3: activity is a rate {#question-3}
+### Question 3: a gallium-67 sample {#question-3}
 
 *Adapted from OxfordAQA 9630 PH03, January 2020, Q26; QP p.36 and MS p.9 read. The original multiple-choice format is removed and a further task is added.*
 

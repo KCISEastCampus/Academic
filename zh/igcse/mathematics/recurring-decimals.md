@@ -241,7 +241,9 @@ $$990y=315,\qquad y=\frac{315}{990}=\frac7{22}.$$
 
 ## 后面的计算继续保留精确值 {#next-step}
 
-接着学[百分变化](/zh/igcse/mathematics/percentage-change/#start)。隔一个主题再做[数的综合回顾](/zh/igcse/mathematics/mixed-review/#number-review)。两数在短屏幕上看起来相同，先比较精确分数，再判断是否相等。
+接着学[{{ page.lesson_nav.next.title }}]({{ page.lesson_nav.next.url }}#start)。
+
+隔一个主题再做[数的综合回顾](/zh/igcse/mathematics/mixed-review/#number-review)。两数在短屏幕上看起来相同，先比较精确分数，再判断是否相等。
 
 ## 范围与来源 {#sources}
 

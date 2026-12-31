@@ -1,0 +1,56 @@
+{% assign roster = include.roster %}
+{% assign leaders_count = roster.groups | where_exp: "group", "group.leader_name_cn" | size %}
+{% assign total_members = roster.members | size | plus: leaders_count %}
+<section id="directory" aria-labelledby="directory-heading">
+  <h2 class="sc-subtitle" id="directory-heading">{{ ui.sc_directory }}</h2>
+  <div class="members-page-summary-card">
+    {% if include.historical %}
+      <div><span>{{ ui.sc_session }}</span><span class="value">{{ roster.council.session }}</span></div>
+    {% endif %}
+    <div><span>{{ ui.sc_total }}</span><span class="value">{{ total_members }}</span></div>
+    {% if include.historical %}
+      <div><span>{{ ui.sc_graduated }}</span><span class="value">{{ roster.members | where: "status", "Graduated" | size }}</span></div>
+      <div><span>{{ ui.sc_active }}</span><span class="value">{{ roster.members | where: "status", "Active" | size }}</span></div>
+    {% else %}
+      <div><span>{{ ui.sc_department_count }}</span><span class="value">{{ roster.groups | size }}</span></div>
+    {% endif %}
+  </div>
+  <nav class="sc-jump" aria-label="{{ ui.sc_departments }}">
+    {% for group in roster.groups %}
+      <a href="#team-{{ group.id }}" class="sc-link">{{ ui.sc_groups[group.name] | default: group.name }} <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+    {% endfor %}
+  </nav>
+  <div class="members-page-grid">
+    {% for group in roster.groups %}
+      {% assign group_members = roster.members | where_exp: "member", "member.groups contains group.name" %}
+      {% assign group_member_count = group_members.size %}
+      {% if group.leader_name_cn %}{% assign group_member_count = group_member_count | plus: 1 %}{% endif %}
+      <article class="members-page-card" id="team-{{ group.id }}" tabindex="-1">
+        <div class="members-page-card-header">
+          <i class="bi {{ group.icon }}" aria-hidden="true"></i>
+          <h3>{{ ui.sc_groups[group.name] | default: group.name }}</h3>
+          <p class="members-page-card-subtitle">{{ group_member_count }} {{ ui.sc_members_unit | downcase }}</p>
+        </div>
+        {% unless include.historical %}<p class="sc-remit">{{ sc.departments[group.id] }}</p>{% endunless %}
+        {% if group.leader_name_cn %}
+          <p class="members-page-leader"><span>{{ ui.sc_leader }}</span> {% if include.historical %}<span lang="zh-CN">{{ group.leader_name_cn }}</span>{% else %}{% include student-council/person-name.html name=group.leader_name_cn lang=council_lang %}{% endif %}</p>
+        {% endif %}
+        <ul class="members-page-list">
+          {% for member in group_members %}
+            <li class="members-page-list-item">
+              {% if include.historical %}
+                <span class="name" lang="zh-CN">{{ member.name }}</span>
+                <span class="grade-badge{% if member.status == 'Graduated' %} graduated{% endif %}">
+                  {{ member.grade }}
+                  {% if member.status == 'Graduated' %}<i class="bi bi-mortarboard-fill" aria-hidden="true"></i> {{ ui.sc_graduated }}{% endif %}
+                </span>
+              {% else %}
+                {% include student-council/person-name.html name=member.name lang=council_lang class="name" %}
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </article>
+    {% endfor %}
+  </div>
+</section>

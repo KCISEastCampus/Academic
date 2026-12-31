@@ -42,6 +42,7 @@ en:
   view_english_notes: View English notes
   choose_language: Choose language
   interface_language: Interface language
+  original_language_note: Chinese original
   no_english_version: No English version
   no_chinese_version: No Chinese version
   back_to_top: Back to top
@@ -206,6 +207,7 @@ zh-CN:
   view_english_notes: 查看英文笔记
   choose_language: 选择语言
   interface_language: 界面语言
+  original_language_note: 正文为中文原文
   no_english_version: 本页没有英文版
   no_chinese_version: 本页没有中文版
   back_to_top: 返回顶部

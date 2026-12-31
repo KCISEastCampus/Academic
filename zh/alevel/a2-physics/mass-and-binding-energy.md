@@ -132,11 +132,20 @@ Use the table of total nuclear binding energies. A specified cycle contains **tw
 </details>
 
 <details markdown="1">
-<summary>分析与再尝试</summary>
+<summary>分析</summary>
 
 $$Q_{\mathrm{event}}=(1.23489-0.35593)\,\mathrm{pJ}=0.87896\,\mathrm{pJ},\qquad Q_{\mathrm{cycle}}=2Q_{\mathrm{event}}=1.75792\times10^{-12}\,\mathrm J.$$
 
-乘二来自反应次数，不是单位换算或核子数。三次反应贡献约 2.64 pJ。**再尝试：**若表里给的是每核子结合能，应先把每个核转为总量，再相减。
+乘二来自反应次数，不是单位换算或核子数。三次反应贡献约 2.64 pJ。
+
+</details>
+
+**再尝试（改编题）** Suppose the supplied values were energies per nucleon. How would you reconstruct the energy released per event before allowing for the number of reactions?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+先把各核的每核子结合能乘以各自的核子数。用产物总结合能减去反应物总结合能，得到单次释放量，最后才乘反应次数。
 
 </details>
 
@@ -156,11 +165,20 @@ For a neutral carbon-12 atom take mass exactly $12\,\mathrm u$, neutral hydrogen
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 $$\delta m=6(1.007825)+6(1.008665)-12=0.098940\,\mathrm u,\quad B\approx92.2\,\mathrm{MeV},\quad b\approx7.68\,\mathrm{MeV}.$$
 
-六个氢原子与一个中性碳原子都含六个电子；忽略电子结合能后，电子质量贡献抵消。**再尝试：**为什么把裸质子质量直接与 12 u 混用，会低估结合能？
+六个氢原子与一个中性碳原子都含六个电子；忽略电子结合能后，电子质量贡献抵消。
+
+</details>
+
+**再尝试（自拟题）** Replace the neutral hydrogen masses by bare proton masses but keep 12 u for carbon. Which way would the calculated binding energy shift, and why?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+结果偏小。分离粒子一侧少了六个电子的质量，碳原子一侧仍包含六个电子，算出的质量亏损因此偏小。
 
 </details>
 
@@ -178,19 +196,28 @@ A nucleus contains eight protons and eight neutrons and has total binding energy
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 $$M_{\mathrm{nuc}}=8(1.00728)+8(1.00867)-\frac{127.6}{931.5}\approx15.99062\,\mathrm u.$$
 
-结合核比同一组自由核子轻。多列出的中间位数用于复算，不代表实验精度。**再尝试：**组成固定时，结合能增大使核静质量减小。
+结合核比同一组自由核子轻。多列出的中间位数用于复算，不代表实验精度。
 
 </details>
 
-### 练习 3：从图高转为反应总量 {#question-3}
+**再尝试（自拟题）** For two states of the same nucleus, which has the smaller rest mass if one state has greater binding energy? Justify the sign.
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+两种状态对应的自由核子总质量相同。结合能较大的状态质量亏损更大，核静质量更小。
+
+</details>
+
+### 练习 3：一次模拟裂变 {#question-3}
 
 *改编自 OxfordAQA 9630 PH04 June 2024 Q14；已核对 QP p.24 已查看原图与MS p.20 答案 D。 核素标签、产物和图上数值改为明确的简化模型，并使用原创教学图。*
 
-Use the two marked points on the teaching binding-energy graph. In a simplified model, a nucleus with nucleon number 200 splits into two identical nuclei of nucleon number 100, with no free neutrons emitted. Estimate total energy release in MeV and explain why subtracting the two graph heights alone is insufficient.
+Use the two marked points on the teaching binding-energy graph. Their coordinates (nucleon number, binding energy per nucleon in MeV) are (100, 8.6) and (200, 7.9). In a simplified model, a nucleus with nucleon number 200 splits into two identical nuclei of nucleon number 100, with no free neutrons emitted. Estimate total energy release in MeV and explain why subtracting the two graph heights alone is insufficient.
 
 <details markdown="1">
 <summary>提示</summary>
@@ -200,11 +227,20 @@ Use the two marked points on the teaching binding-energy graph. In a simplified 
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 $$Q=2(100)(8.6)-200(7.9)=140\,\mathrm{MeV}.$$
 
-图高差是每核子 0.7 MeV，不是一次裂变的总释能。这里已经为简化模型说明产物数和核子总数。**再尝试：**若实际产物含自由中子，须重新列总结合能账；自由中子的核结合能为零。
+图高差是每核子 0.7 MeV，不是一次裂变的总释能。这里已经为简化模型说明产物数和核子总数。
+
+</details>
+
+**再尝试（自拟题）** If free neutrons were also emitted, could you still use two identical products of nucleon number 100? How would you revise the energy account?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+不能。所有产物连同自由中子合计仍须为 200 个核子。要改用实际碎片的核子数和结合能，自由中子的核结合能为零。
 
 </details>
 
@@ -222,11 +258,20 @@ An excited nucleus emits a 2.0 MeV photon. Neglect recoil energy for this estima
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 $$\Delta M\approx-\frac{2.0(1.60\times10^{-13})}{(3.00\times10^8)^2}\approx-3.6\times10^{-30}\,\mathrm{kg}.$$
 
-核静能降低，光子把能量带走；把两者都包含在内，总能量守恒。**再尝试：**若计入反冲，核静能减少量应包含光子能量和反冲动能。
+核静能降低，光子把能量带走；把两者都包含在内，总能量守恒。
+
+</details>
+
+**再尝试（自拟题）** Allow the initially stationary nucleus to recoil. How does the rest-energy decrease compare with the photon energy?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+动量守恒要求原子核反冲。静能的减少量须同时提供光子能量和反冲动能，因而大于光子能量。
 
 </details>
 
@@ -244,9 +289,18 @@ A student calculates helium binding energy using the mass of a neutral helium at
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
-第一条账只在原子一侧含电子。应使用核质量配裸质子，或使用中性氢原子配中性氦原子，并交代电子结合能近似。除以四后得到每核子结合能，不是总结合能。**再尝试：**原子与核即使核子数相同，质量对象也不同。
+第一条账只在原子一侧含电子。应使用核质量配裸质子，或使用中性氢原子配中性氦原子，并交代电子结合能近似。除以四后得到每核子结合能，不是总结合能。
+
+</details>
+
+**再尝试（自拟题）** An atom and its bare nucleus have the same nucleon number. Can their masses be exchanged in the calculation without correction?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+不能。原子还包含电子。可扣除电子静质量并按所需精度计入电子结合能，或在两边都用中性原子并配平电子数。
 
 </details>
 
@@ -264,9 +318,18 @@ Write a short explanation of how fusion of suitable light nuclei or fission of s
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
-可行反应的产物总结合能较大、总静质量较小，差额出现在动能与辐射中，总能量守恒。图给每核子平均结合能，因此仍须检查总量与守恒。释能为正不能单独确定速率或消除反应势垒。可参考英文表达：For a suitable reaction, the products have greater total binding energy and lower total rest mass. The difference appears as kinetic energy and radiation. **再尝试：**区分这条能量账与后续要学习的温度、中子条件。
+可行反应的产物总结合能较大、总静质量较小，差额出现在动能与辐射中，总能量守恒。图给每核子平均结合能，因此仍须检查总量与守恒。释能为正不能单独确定速率或消除反应势垒。可参考英文表达：For a suitable reaction, the products have greater total binding energy and lower total rest mass. The difference appears as kinetic energy and radiation.
+
+</details>
+
+**再尝试（自拟题）** Does a positive energy release alone show that fusion will occur readily or that a fission chain will continue? Identify one further condition for each.
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+不能。聚变需要原子核克服静电排斥的影响而足够频繁地接近，这与温度等条件有关。裂变链要持续，扣除损失后还须有足够的中子引发后续裂变。
 
 </details>
 

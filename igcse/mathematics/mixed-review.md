@@ -299,33 +299,37 @@ If you subtracted a percentage from the final price to reverse the change, revis
 
 <div class="lesson-check" markdown="1">
 
-### Later check B {#later-extension}
+### Later check B (self-written) {#later-extension}
 
-**Question:** The curve $y=x^3-3x$ has stationary points. Find and classify them by checking the sign of the gradient on each side, then state the equation of its tangent at $x=0$. Explain why a zero gradient does not always mean a maximum or minimum, using $y=x^3$.
+**Question:** A student claims that every horizontal tangent to $y=3x^4-8x^3+7$ marks a turning point. Find the coordinates and nature of all stationary points and assess the claim. Find the equation of the tangent at $x=1$. Show your reasoning.
 
 <details markdown="1">
 <summary>Hint</summary>
 
-A stationary point has zero gradient, but its type depends on what the curve does before and after it.
+Find where the gradient vanishes. What happens on either side of each candidate? For the last part, which point must the line pass through?
 
 </details>
 
 <details markdown="1">
 <summary>Solution and check</summary>
 
-$$\frac{dy}{dx}=3x^2-3=3(x-1)(x+1),\qquad x=-1,1.$$
+Horizontal tangents occur where the gradient is zero.
 
-$$y(-1)=2,\qquad y(1)=-2.$$
+$$\frac{dy}{dx}=12x^3-24x^2=12x^2(x-2).$$
 
-$$x<-1:\ y^{\prime}>0;\quad-1<x<1:\ y^{\prime}<0;\quad x>1:\ y^{\prime}>0.$$
+$$y(0)=7,\qquad y(2)=-9.$$
 
-$$y(0)=0,\qquad y^{\prime}(0)=-3,\qquad\text{tangent: }y=-3x.$$
+The gradient is negative for $x<0$ and $0<x<2$, then positive for $x>2$. The curve keeps decreasing through $(0,7)$ and crosses its horizontal tangent there because $y-7=x^3(3x-8)$ changes sign. This stationary point of inflection disproves the claim. The change from decreasing to increasing gives a minimum at $(2,-9)$.
 
-$$y=x^3:\quad y^{\prime}=3x^2,\qquad y^{\prime}(0)=0,\qquad y^{\prime}>0\text{ on both sides of }0.$$
+At $x=1$ use the height for the point and the derivative for the slope.
 
-At minus 1 the gradient changes from positive to negative, giving a maximum at (minus 1, 2). At 1 it changes from negative to positive, giving a minimum at (1, minus 2). The cubic example at the origin is a stationary inflection: it keeps increasing across the point, while its bending changes. A sketch should agree with these changes.
+$$\begin{aligned}
+y(1)&=2,\qquad y^{\prime}(1)=-12,\\
+y-2&=-12(x-1),\\
+y&=-12x+14.
+\end{aligned}$$
 
-If zero gradient automatically became a turning point, revisit [classifying stationary points](/igcse/mathematics/differentiation-and-motion/#stationary) and [retry classification](/igcse/mathematics/differentiation-and-motion/#retry-stationary). For a tangent with the wrong intercept, revisit [point and slope](/igcse/mathematics/differentiation-and-motion/#tangent) and [retry the tangent](/igcse/mathematics/differentiation-and-motion/#retry-tangent).
+If you lost a point by dividing by $x^2$, revisit [stationary points](/igcse/mathematics/differentiation-and-motion/#stationary) and [retry classification](/igcse/mathematics/differentiation-and-motion/#retry-stationary). If your line misses $(1,2)$, revisit [point and slope](/igcse/mathematics/differentiation-and-motion/#tangent) and [retry the tangent](/igcse/mathematics/differentiation-and-motion/#retry-tangent).
 
 </details>
 

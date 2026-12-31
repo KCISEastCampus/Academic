@@ -35,7 +35,7 @@ A coil has $A=7.5\times10^{-4}\,\mathrm{m^2}$ and $B=4.2\times10^{-2}\,\mathrm T
 
 $$N=\frac{2.4\times10^{-3}}{(4.2\times10^{-2})(7.5\times10^{-4})\cos51^\circ}\approx121.$$
 
-Turns must be an integer; 120 is appropriate to two significant figures. Rotation changes the angle and therefore flux linkage. Its rate of change induces emf by Faraday's law. Naming the law or copying an equation without explaining the change is incomplete.
+Turns must be an integer; 120 is appropriate to two significant figures. Rotation can change the angle between the normal and the field. When it does, the linkage varies and its rate of change determines the induced emf by Faraday's law. Naming the law or copying an equation without explaining the change is incomplete.
 
 ## Faraday: read the change, not the height {#faraday-sign}
 
@@ -89,17 +89,28 @@ In a bulk conductor, changing flux can drive closed circulating **eddy currents*
 
 ## A rotating coil connects flux to AC {#rotating-coil}
 
-Take $t=0$ when the positive normal is along the field and let $\theta=\omega t$. For uniform rotation:
+The whole coil turns in a steady uniform magnetic field. Its fixed axis lies in the coil plane and is perpendicular to the field. Take $t=0$ when the positive normal points along the field. The normal sweeps a plane containing the field direction, so at constant angular speed the rotation angle $\theta=\omega t$ gives the projection needed for the flux. Faraday's law then gives
 
 $$\Psi=NBA\cos\omega t,\qquad \varepsilon=NBA\omega\sin\omega t,\qquad \omega=2\pi f.$$
 
 Peak emf is $\varepsilon_0=NBA\omega$. At maximum linkage the gradient and emf are zero; at a zero crossing of linkage, emf magnitude is maximum. The curves are a quarter-cycle apart under this convention. Faster rotation changes **both** amplitude and period. A generator transfers mechanical input to electrical output; loading it requires additional driving torque.
+
+If the axis is parallel to the field instead, the angle between the normal and the field stays fixed. The linkage is constant and the induced emf is zero even while the coil spins. Check what happens to the flux before using the peak formula.
 
 ## Graph investigation: choose the emf {#data-flux-graph}
 
 *Self-written; constructed teaching graph, not measured records.*
 
 The graph shows total linkage $\Psi$ in Wb turns (turns dimensionless). Positive normal is out of the page; positive loop direction is anticlockwise viewed on the page. Sketch signed emf on the same time scale, calculate its value on each straight segment, and find its signed time-area. Explain why the ideal corners do not define unique instantaneous emf values. Do not multiply by the coil turn count again.
+
+**Graph samples** (join successive points with straight lines)
+
+| t / s | Total linkage / Wb turns |
+| --- | --- |
+| 0.00 | 0.000 |
+| 0.20 | 0.060 |
+| 0.50 | 0.060 |
+| 0.60 | 0.000 |
 
 <img src="/assets/img/physics-induction-flux-task.svg" alt="Task graph of total flux linkage against time: vertices at 0 s and 0 Wb, 0.20 s and 0.060 Wb, 0.50 s and 0.060 Wb, 0.60 s and 0 Wb. Only linkage is plotted; the emf graph is left for the student." width="520" height="390" data-lazy-ignore="true">
 
@@ -111,13 +122,22 @@ A horizontal segment has zero gradient. A falling segment has negative gradient;
 </details>
 
 <details markdown="1">
-<summary>Analysis and retry</summary>
+<summary>Analysis</summary>
 
 On the three open intervals the emf is respectively $-0.30\,\mathrm V$, $0$ and $+0.60\,\mathrm V$. Its signed time-area is:
 
 $$(-0.30)(0.20)+0(0.30)+(0.60)(0.10)=0\,\mathrm{V\,s}=-\Delta\Psi.$$
 
-The linkage returns to its start, so the net area is zero even though emf was nonzero during parts of the motion. The graph has abrupt changes of gradient at its corners; real apparatus rounds these transitions. **Retry:** traverse the same linkage changes in half the time. Emf magnitudes double, durations halve and each signed area is unchanged. Area conversion is a consequence of the law, not a claim of an additional named specification requirement.
+The linkage returns to its start, so the net area is zero even though emf was nonzero during parts of the motion. The graph has abrupt changes of gradient at its corners; real apparatus rounds these transitions.
+
+</details>
+
+**Retry (self-written)** Traverse the same linkage changes in half the time. Predict the effect on the emf values and the signed area of each segment.
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+Each slope doubles, so the nonzero emf values double with the same signs. Each duration halves, leaving each signed area unchanged. This area test follows from Faraday's law.
 
 </details>
 
@@ -127,7 +147,7 @@ The linkage returns to its start, so the net area is zero even though emf was no
 
 *Self-written.*
 
-A closed coil is wholly inside a uniform steady field. Compare the emf when it (a) translates without rotation, (b) rotates, and (c) leaves the field region. Explain why the presence of a field alone cannot answer the question.
+A closed coil is wholly inside a uniform steady field. Compare the emf when it (a) translates without rotation, (b) rotates about an axis in its plane, first perpendicular and then parallel to the field in separate trials, and (c) leaves the field region with its normal along the field. Explain why the presence of a field alone cannot answer the question.
 
 <details markdown="1">
 <summary>Hint</summary>
@@ -137,9 +157,18 @@ Track linkage, not simply whether the coil is moving.
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
-(a) Zero if area and orientation remain fixed. (b) Generally nonzero because the normal-field angle changes, though zero at particular instants. (c) Generally nonzero while the linked area leaves the field. **Retry:** open the coil: emf can remain, while sustained current cannot.
+(a) Zero if area and orientation remain fixed. (b) A perpendicular axis changes the normal-field angle, giving an emf except at stationary values of linkage. With the in-plane axis parallel to the field, the normal stays at right angles to the field. Linkage stays zero and emf is zero. (c) As the area inside the field decreases, flux falls and an emf is induced.
+
+</details>
+
+**Retry (self-written)** Break the conducting loop while the linkage is changing. What happens to the induced emf and sustained current?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+Changing linkage still induces emf. The gap prevents a sustained current because charge has no complete conducting path.
 
 </details>
 
@@ -157,11 +186,20 @@ Differentiate your proposed curve and apply the minus sign.
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 $$\Psi=\frac{\varepsilon_0}{\omega}\cos\omega t.$$
 
-Linkage starts at a positive maximum, crosses zero at a quarter period and reaches a negative minimum at half a period. Its amplitude is emf amplitude divided by angular frequency. **Retry:** reverse the emf polarity; the linkage curve changes sign for the same zero-mean condition.
+Linkage starts at a positive maximum, crosses zero at a quarter period and reaches a negative minimum at half a period. Its amplitude is emf amplitude divided by angular frequency.
+
+</details>
+
+**Retry (self-written)** With the same sign convention, reverse the emf waveform at every instant. How must the zero-mean linkage curve change?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+The derivative of linkage reverses sign. The zero-mean condition fixes the integration constant, so reflect the entire linkage curve in the time axis.
 
 </details>
 
@@ -179,9 +217,18 @@ Connect each part of the trace to a rate and its sign, not only the names of law
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
-The linkage first changes one way and later the other; Lenz’s law gives opposite emf signs. A zero interval indicates no linkage change in that interval, not necessarily no field. Faster passage through a comparable spatial change gives a taller, narrower lobe; the later lobe is larger/narrower if passage there is faster, and lobe separation shortens. **Retry:** reverse the measured terminals; signs reverse while widths remain.
+The linkage first changes one way and later the other; Lenz’s law gives opposite emf signs. A zero interval indicates no linkage change in that interval, not necessarily no field. Faster passage through a comparable spatial change gives a taller, narrower lobe; the later lobe is larger/narrower if passage there is faster, and lobe separation shortens.
+
+</details>
+
+**Retry (self-written)** Swap the measuring leads and repeat the same motion. Predict the signs and widths of the two lobes.
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+Both measured signs reverse. The motion sets the durations, so the widths are unchanged.
 
 </details>
 
@@ -189,7 +236,7 @@ The linkage first changes one way and later the other; Lenz’s law gives opposi
 
 *Adapted from OxfordAQA 9630 PH03 January 2020 Q32; QP p.40 and MS p.9 (key C) read. Open calculation and a transfer task replace the choices.*
 
-A 40-turn coil of area $0.20\,\mathrm{m^2}$ rotates uniformly in $1.5\,\mathrm{mT}$. Its peak emf is $0.24\,\mathrm V$. Determine its rotation frequency and predict peak emf when frequency doubles.
+A 40-turn coil of area $0.20\,\mathrm{m^2}$ rotates uniformly in a steady uniform field of $1.5\,\mathrm{mT}$. The axis is in the coil plane and perpendicular to the field. At $t=0$ the positive normal points along the field. Its peak emf is $0.24\,\mathrm V$. Determine its rotation frequency and predict peak emf when frequency doubles.
 
 <details markdown="1">
 <summary>Hint</summary>
@@ -199,11 +246,20 @@ Convert millitesla and distinguish angular frequency from frequency.
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 $$f=\frac{0.24}{2\pi(40)(0.20)(1.5\times10^{-3})}\approx\boxed{3.2\,\mathrm{Hz}}.$$
 
-Doubling frequency gives peak emf $0.48\,\mathrm V$ and half the period. **Retry:** double turns instead: amplitude doubles but period does not change.
+Doubling frequency gives peak emf $0.48\,\mathrm V$ and half the period.
+
+</details>
+
+**Retry (self-written)** Keep the original speed and double the turns. Predict the peak and period. In a separate trial, turn the rotation axis parallel to the field. What would the voltmeter detect?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+Twice as many turns link the same flux per turn. The peak becomes 0.48 V at the original period. With the parallel axis the flux per turn stays constant, so the meter reads zero regardless of the turn count.
 
 </details>
 
@@ -221,11 +277,20 @@ Motion sets emf; resistance sets the current and therefore the braking force.
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 $$\varepsilon=0.30\,\mathrm V,\quad I=0.075\,\mathrm A,\quad F_{\mathrm{ext}}=0.0075\,\mathrm N,\quad P=0.0225\,\mathrm W.$$
 
-Open circuit: terminal emf remains, but steady current and magnetic drag vanish in this model. **Retry:** close it again and release the drive; deceleration invalidates constant-speed power as a constant over time.
+Open circuit: terminal emf remains, but steady current and magnetic drag vanish in this model.
+
+</details>
+
+**Retry (self-written)** Close the circuit again and remove the drive while the rod is moving. Does the calculated heating power persist?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+Magnetic braking slows the rod. As speed falls, the motional emf, current and heating power fall. The previous constant power required a drive to maintain speed.
 
 </details>
 
@@ -243,9 +308,18 @@ Identify closed induced-current paths and resistance.
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
-Changing flux drives eddy currents in the conductor. Their magnetic effects oppose relative motion, transferring gravitational energy into resistive heating as well as kinetic energy. A slit interrupts major circulating paths and can weaken braking. A slow or steady descent does not imply energy is accumulating indefinitely in a field. **Retry:** explain why the tube need not be ferromagnetic.
+Changing flux drives eddy currents in the conductor. Their magnetic effects oppose relative motion, transferring gravitational energy into resistive heating as well as kinetic energy. A slit interrupts major circulating paths and can weaken braking. A slow or steady descent does not imply energy is accumulating indefinitely in a field.
+
+</details>
+
+**Retry (self-written)** Why can the tube brake the magnet even if the tube is not ferromagnetic?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+Conductivity allows eddy currents when the linked flux changes. Their own magnetic field opposes the motion. Permanent magnetisation of the tube is unnecessary.
 
 </details>
 
@@ -257,7 +331,7 @@ Changing flux drives eddy currents in the conductor. Their magnetic effects oppo
 | Total linkage already supplied | $\overline\varepsilon=-\Delta\Psi/\Delta t$ |
 | Rod, velocity and field mutually perpendicular | $\varepsilon=BLv$ |
 | Closed resistive loop, steady motion | $F_{\mathrm{ext}}v=I^2R$ |
-| Uniform coil rotation | $\varepsilon_0=NBA(2\pi f)$ |
+| Uniform rotation in a steady uniform field, axis in the coil plane and perpendicular to the field | $\varepsilon_0=NBA(2\pi f)$ |
 
 [Previous: Magnetic Fields and Moving Charges](/alevel/a2-physics/magnetic-fields-and-moving-charges/) · [Course index](/alevel/a2-physics/) · [Next: Alternating Current](/alevel/a2-physics/alternating-current/)
 

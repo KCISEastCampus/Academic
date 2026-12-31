@@ -9,6 +9,13 @@ translation_of: /alevel/a2-physics/quick-reference/
 permalink: /zh/alevel/a2-physics/quick-reference/
 toc_headings: h2, h3, h4
 study_page: true
+description: PH03 公式与算例速查，涵盖圆周运动、场、电容器、磁感应与核物理。
+search_unit: PH03
+search_topics:
+  42-time-constant-capacitor:
+    title: 时间常数（电容器）
+    terms: [['time constant', '时间常数'], ['电容 37%', 'capacitor 37%', '电容 36.8%', 'capacitor 36.8%']]
+    summary: 电容器放电一个时间常数后，电荷量约为初值的 36.8%，即约 37%。
 ---
 
 
@@ -19,18 +26,18 @@ study_page: true
 > **课程**：OxfordAQA International A-level Physics（9630）· 模块制<br>
 > **考试结构**：AS = Unit 1 + Unit 2 · A2 = Unit 3 + Unit 4 + Unit 5
 
-# 📕 Unit 3：场及其影响
+## Unit 3：场及其影响
 {: id="-unit-3-fields-and-their-consequences"}
 
 `（大纲章节：3.6–3.10）`
 
 ---
 
-## 1. 🔄 圆周与周期运动（3.6）
+### 1. 圆周与周期运动（3.6）
 {: id="1--circular-and-periodic-motion-36"}
 
 
-### 1.1 角量
+#### 1.1 角量
 {: id="11-angular-quantities"}
 
 * **角位移（$\theta$）**：转过的角度，单位为**弧度**。
@@ -41,13 +48,13 @@ study_page: true
 * **线速度与角速度的关系**：
     $$v = r\omega$$
 
-### 1.2 向心加速度
+#### 1.2 向心加速度
 {: id="12-centripetal-acceleration"}
 
 物体沿圆周做匀速率运动时，仍有指向圆心的**向心加速度**。
 $$a = \frac{v^2}{r} = r\omega^2$$
 
-### 1.3 向心力
+#### 1.3 向心力
 {: id="13-centripetal-force"}
 
 根据牛顿第二定律，产生向心加速度所需的合力为：
@@ -60,7 +67,7 @@ $$F = \frac{mv^2}{r} = mr\omega^2$$
     * **支持力**（倾斜弯道上的汽车）
     * **磁场力**（带电粒子垂直进入匀强磁场）
 
-### 1.4 竖直圆周运动
+#### 1.4 竖直圆周运动
 {: id="14-vertical-circular-motion"}
 
 在竖直圆周的顶端与底端，将实际受力向圆心方向分解。这里用 $F_T$ 表示张力，$T$ 留作周期。
@@ -75,7 +82,7 @@ $$F = \frac{mv^2}{r} = mr\omega^2$$
 
 绳系质点在重力场中做竖直圆周运动时，同时受到重力与绳的拉力，速率随高度改变，不能假设匀速率。对道路，$r$ 是局部曲率半径。见[受力图与接触条件](/zh/alevel/a2-physics/circular-motion/#at-the-top-and-bottom-of-a-curve)。
 
-### 1.5 简谐运动（SHM）
+#### 1.5 简谐运动（SHM）
 {: id="15-simple-harmonic-motion-shm"}
 
 [打开简谐运动完整课程](/zh/alevel/a2-physics/simple-harmonic-motion/)，学习运动与能量图像、周期推导、例题与练习。
@@ -97,22 +104,22 @@ $$F = \frac{mv^2}{r} = mr\omega^2$$
     * 周期：$T = \frac{2\pi}{\omega}$
     * 频率：$f = \frac{1}{T} = \frac{\omega}{2\pi}$
 
-### 1.6 简谐运动的例子
+#### 1.6 简谐运动的例子
 {: id="16-examples-of-shm"}
 
 
-#### 质量块—弹簧系统 {#mass-spring-system}
+##### 质量块—弹簧系统 {#mass-spring-system}
 
 质量为 $m$ 的物体连接劲度系数为 $k$ 的弹簧：
 $$\omega = \sqrt{\frac{k}{m}}, \quad T = 2\pi\sqrt{\frac{m}{k}}$$
 
-#### 单摆 {#simple-pendulum}
+##### 单摆 {#simple-pendulum}
 
 质量为 $m$ 的摆球连接长度为 $L$ 的绳，在小角度范围内摆动：
 $$\omega = \sqrt{\frac{g}{L}}, \quad T = 2\pi\sqrt{\frac{L}{g}}$$
 * 小角度条件下，周期与**质量**、**振幅**无关。
 
-### 1.7 简谐运动图像
+#### 1.7 简谐运动图像
 {: id="17-graphs-of-shm"}
 
 
@@ -126,7 +133,7 @@ $$\omega = \sqrt{\frac{g}{L}}, \quad T = 2\pi\sqrt{\frac{L}{g}}$$
     * 动能：$E_k = \frac{1}{2}mv^2$，平衡位置（$x = 0$）处最大
     * 势能：$E_p = \frac{1}{2}kx^2$，极限位置（$x = \pm A$）处最大
 
-> **📝 例题（英文题干保留；原始来源待考）**
+> **例题（英文题干保留；原始来源待考）**
 >
 > A mass of 0.20 kg is attached to a spring of spring constant 50 N m$^{-1}$. It is displaced 4.0 cm from equilibrium and released. Calculate:
 > (a) The angular frequency
@@ -140,20 +147,20 @@ $$\omega = \sqrt{\frac{g}{L}}, \quad T = 2\pi\sqrt{\frac{L}{g}}$$
 
 ---
 
-## 2. 🌍 引力场与卫星（3.7）
+### 2. 引力场与卫星（3.7）
 {: id="2--gravitational-fields-and-satellites-37"}
 
 [打开引力场与卫星完整课程](/zh/alevel/a2-physics/gravitational-fields-and-satellites/)，学习概念、图像、例题与练习。
 
 
-### 2.1 引力场强
+#### 2.1 引力场强
 {: id="21-gravitational-field-strength"}
 
 * **定义**：放在场中某点的单位质量所受的引力。
     $$g = \frac{F}{m}$$
     * $g$ 的单位为 N kg$^{-1}$（数值上等于 m s$^{-2}$）。
 
-### 2.2 万有引力定律
+#### 2.2 万有引力定律
 {: id="22-newtons-law-of-gravitation"}
 
 任意两个质点互相吸引，引力大小与质量乘积成正比，与距离平方成反比：
@@ -163,13 +170,13 @@ $$F = \frac{GMm}{r^2}$$
 * $r$ = 两物体中心间的距离
 * 这里计算力的大小。力指向另一个质量；若径向向外为正，径向分量为负。
 
-### 2.3 点质量的引力场
+#### 2.3 点质量的引力场
 {: id="23-gravitational-field-of-a-point-mass"}
 
 距源质量的距离为 $r$，点质量为 $M$ 时，场强为：
 $$g = \frac{GM}{r^2}$$
 
-### 2.4 引力势
+#### 2.4 引力势
 {: id="24-gravitational-potential"}
 
 * **定义**：将小试探质量从无穷远移到场中某点时，外力对单位质量所做的功。
@@ -177,7 +184,7 @@ $$g = \frac{GM}{r^2}$$
     * $V$ 总为**负值**（约定无穷远处 $V = 0$）。
     * 单位：J kg$^{-1}$
 
-### 2.5 引力势能
+#### 2.5 引力势能
 {: id="25-gravitational-potential-energy"}
 
 质量为 $m$ 的物体在引力势为 $V$ 处的引力势能：
@@ -187,13 +194,13 @@ $$E_p = mV = -\frac{GMm}{r}$$
 * 动能不变时，外力做功等于 $\Delta E_p$；引力做功为 $-\Delta E_p$。
 * 取径向向外为正，径向场强分量等于势梯度的负值：$g_r=-\dfrac{\mathrm dV}{\mathrm dr}$。用该点的切线读取梯度。
 
-### 2.6 引力场线
+#### 2.6 引力场线
 {: id="26-gravitational-field-lines"}
 
 * **径向场**：场线指向点质量，向质量会聚。
 * **匀强场**：场线平行且等间距（如地表附近）。
 
-### 2.7 轨道运动
+#### 2.7 轨道运动
 {: id="27-orbital-motion"}
 
 卫星绕质量为 $M$ 的行星做圆轨道运动时：
@@ -222,7 +229,7 @@ $$E_p = mV = -\frac{GMm}{r}$$
     * 高度约为 $3.6 \times 10^7$ m。
     * 用于通信与气象监测。
 
-> **📝 例题（英文题干保留；原始来源待考）**
+> **例题（英文题干保留；原始来源待考）**
 >
 > A satellite orbits Earth at a height of 400 km above the surface. Given $R_E = 6.37 \times 10^6$ m and $M_E = 5.97 \times 10^{24}$ kg, calculate the orbital speed and period.
 >
@@ -233,12 +240,12 @@ $$E_p = mV = -\frac{GMm}{r}$$
 
 ---
 
-## 3. ⚡ 电场与电容（3.8）
+### 3. 电场与电容（3.8）
 {: id="3--electric-fields-and-capacitance-38"}
 
 [打开电场完整课程](/zh/alevel/a2-physics/electric-fields/)，学习场与力方向、电势图像、叠加场、粒子偏转与练习。[打开电容完整课程](/zh/alevel/a2-physics/capacitance/)，学习电荷、能量、电介质与练习。
 
-### 3.1 电场强度
+#### 3.1 电场强度
 {: id="31-electric-field-strength"}
 
 * **定义**：放在场中某点的单位正电荷所受的力。
@@ -246,7 +253,7 @@ $$E_p = mV = -\frac{GMm}{r}$$
     * $E$ 的单位为 N C$^{-1}$ 或 V m$^{-1}$。
     * 场强是矢量。对小试探电荷 $q$，有 $\mathbf F=q\mathbf E$；负电荷所受力与场方向相反。
 
-### 3.2 库仑定律
+#### 3.2 库仑定律
 {: id="32-coulombs-law"}
 
 真空中两个点电荷之间的力的大小：
@@ -255,9 +262,9 @@ $$F = \frac{\lvert Q_1 Q_2\rvert }{4\pi\varepsilon_0 r^2}$$
 * $k = \frac{1}{4\pi\varepsilon_0} = 8.99 \times 10^9$ N m$^2$ C$^{-2}$
 * 同号相斥，异号相吸；两者受力等大反向。通常可将空气近似为真空。
 
-#### 示例：两点电荷间的力 {#example-coulomb-force}
+##### 示例：两点电荷间的力 {#example-coulomb-force}
 
-> **📝 例题（英文题干保留；原始来源待考）**
+> **例题（英文题干保留；原始来源待考）**
 >
 > Two point charges, $+4.0 \times 10^{-6}$ C and $-3.0 \times 10^{-6}$ C, are separated by 0.20 m. Calculate the force between them and state its nature.
 >
@@ -266,14 +273,14 @@ $$F = \frac{\lvert Q_1 Q_2\rvert }{4\pi\varepsilon_0 r^2}$$
 > 2. $F = 8.99 \times 10^9 \times \frac{1.2 \times 10^{-11}}{0.040}$<br>$= 8.99 \times 10^9 \times 3.0 \times 10^{-10}$<br>$= 2.7$ N
 > 3. 此力为**吸引力**（异号电荷）。
 
-### 3.3 点电荷的电场
+#### 3.3 点电荷的电场
 {: id="33-electric-field-of-a-point-charge"}
 
 $$E_r = \frac{Q}{4\pi\varepsilon_0 r^2}$$
 
 这里是以径向向外为正的有符号分量。大小为 $\lvert Q\rvert /(4\pi\varepsilon_0r^2)$；正源电荷的场向外，负源电荷的场向内。$r$ 从源电荷量起；对球对称带电球体的外部场，则从球心量起。
 
-### 3.4 电势
+#### 3.4 电势
 {: id="34-electric-potential"}
 
 * **定义**：将小试探电荷从无穷远移到场中某点时，外力对单位正电荷所做的功。
@@ -281,7 +288,7 @@ $$E_r = \frac{Q}{4\pi\varepsilon_0 r^2}$$
     * 正源电荷对应的 $V$ 为**正**，负源电荷对应的为**负**。
     * 单位：V（伏特）或 J C$^{-1}$
 
-### 3.5 电势能
+#### 3.5 电势能
 {: id="35-electric-potential-energy"}
 
 $$E_p = QV = \frac{Q_1 Q_2}{4\pi\varepsilon_0 r}$$
@@ -292,7 +299,7 @@ $$E_p = QV = \frac{Q_1 Q_2}{4\pi\varepsilon_0 r}$$
 * 选定坐标 $x$ 后，$E_x=-\mathrm dV/\mathrm dx$。切线给出该点的场强；$E_x$–$x$ 图的有符号面积为 $-\Delta V$。
 * 场线垂直穿过等势面；电荷沿等势面移动时，电场不做功。
 
-### 3.6 匀强电场
+#### 3.6 匀强电场
 {: id="36-uniform-electric-field"}
 
 两平行板相距 $d$，板间电势差为 $V$：
@@ -302,7 +309,7 @@ $$E = \frac{V}{d}$$
 * 此处 $V$ 表示电势差大小，不是沿粒子路径的有符号变化；近似适用于远离板边缘的区域。
 * 粒子以水平速度 $u$ 进入长度为 $L$ 的竖直电场，若初始竖直速度为零且无其他力，则 $t=L/u$、$y=qE_yL^2/(2mu^2)$。场内轨迹为抛物线，出场后沿切线直线运动。场内只有水平速度保持不变。
 
-### 3.7 引力场与电场比较
+#### 3.7 引力场与电场比较
 {: id="37-comparison-of-gravitational-and-electric-fields"}
 
 
@@ -316,7 +323,7 @@ $$E = \frac{V}{d}$$
 | 作用性质 | 总是吸引 | 吸引或排斥 |
 {: .wide-table}
 
-### 3.8 电容
+#### 3.8 电容
 {: id="38-capacitance"}
 
 * **定义**：元件储存电荷的能力，即单位电势差对应的储存电荷量。
@@ -326,7 +333,7 @@ $$E = \frac{V}{d}$$
     * $V$ = 电势差大小（V）
     * $1 \text{ F} = 1 \text{ C V}^{-1}$
 
-### 3.9 平行板电容器
+#### 3.9 平行板电容器
 {: id="39-parallel-plate-capacitor"}
 
 对单板有效重叠面积为 $A$、板间距为 $d$ 的宽大平行板，忽略边缘效应，电介质完全填满间隙时：
@@ -337,7 +344,7 @@ $$C = \frac{\varepsilon_0 \varepsilon_r A}{d}$$
 * 连接恒压电源时 $V$ 固定：完全插入介质使 $C$、$Q$ 和储能增为原来的 $\varepsilon_r$，而 $E=V/d$ 不变。
 * 隔离时自由极板电荷 $Q$ 固定：完全插入介质使 $C$ 增为原来的 $\varepsilon_r$，$V$、场强和储能减为原来的该倍数的倒数。这些比较假设几何条件不变。
 
-### 3.10 电容器储能
+#### 3.10 电容器储能
 {: id="310-energy-stored-in-a-capacitor"}
 
 $$E = \frac{1}{2}QV = \frac{1}{2}CV^2 = \frac{Q^2}{2C}$$
@@ -347,11 +354,11 @@ $$E = \frac{1}{2}QV = \frac{1}{2}CV^2 = \frac{Q^2}{2C}$$
 
 ---
 
-## 4. 📉 指数变化（3.9）
+### 4. 指数变化（3.9）
 {: id="4--exponential-change-39"}
 
 
-### 4.1 电容器充放电
+#### 4.1 电容器充放电
 {: id="41-capacitor-charging-and-discharging"}
 
 [打开电容器充放电完整课程](/zh/alevel/a2-physics/capacitor-charge-and-discharge/)，学习电路、例题、练习与必做实验 6。
@@ -367,9 +374,9 @@ $$E = \frac{1}{2}QV = \frac{1}{2}CV^2 = \frac{Q^2}{2C}$$
 
 充电时 $V_s=IR+V_C$。电容器电压上升，电阻电压和电流下降。放电时 $I=V_C/R$，电流随电压下降。流过电阻的传统电流方向反转。这些方程给出大小；使用同一有符号电流约定时，两过程符号相反。
 
-#### 示例：RC 放电 {#example-rc-discharge}
+##### 示例：RC 放电 {#example-rc-discharge}
 
-> **📝 例题（英文题干保留；原始来源待考）**
+> **例题（英文题干保留；原始来源待考）**
 >
 > A 4700 μF capacitor is charged to 12 V and then discharged through a 10 kΩ resistor. Calculate:
 > (a) The initial charge stored
@@ -383,17 +390,17 @@ $$E = \frac{1}{2}QV = \frac{1}{2}CV^2 = \frac{Q^2}{2C}$$
 > 4. $\frac{4.0}{12} = e^{-t/47} \implies \ln\left(\frac{1}{3}\right) = -\frac{t}{47}$
 > 5. $t = 47 \times \ln 3 = 47 \times 1.099 = 51.6$ s $\approx 52$ s
 
-### 4.2 时间常数（电容器）
+#### 4.2 时间常数（电容器）
 {: id="42-time-constant-capacitor"}
 
 $$\tau=RC,\qquad T_{1/2}=RC\ln2.$$
 
-* $t=RC$ 时，放电电荷、电压、电流降至初值的约 36.8%。
+* $t=RC$ 时，放电电荷、电压、电流降至初值的约 36.8%（约 37%）。
 * 从零充电时，电荷与电压达到终值的约 63.2%，电流降至初值的约 36.8%。
 * $5RC$ 代表过程约完成 99.3%，不是精确终点。
 * 放电能量遵循 $E_{\text{stored}}=E_0e^{-2t/RC}$，因此能量减半时间为 $RC\ln2/2$。
 
-### 4.3 充放电图像
+#### 4.3 充放电图像
 {: id="43-charging-and-discharging-graphs"}
 
 * 充电的 $Q$、$V_C$ 上升并趋近固定终值。放电的 $Q$、$V_C$ 和电流大小趋近零；其负斜率逐渐接近零。
@@ -402,7 +409,7 @@ $$\tau=RC,\qquad T_{1/2}=RC\ln2.$$
 * 必做实验 6：放电画 $\ln(V_C/1\,\mathrm V)$ 对时间，充电画 $\ln[(V_s-V_C)/1\,\mathrm V]$ 对时间。斜率为 $m=-1/(RC)$，因此 $RC=-1/m$、$C=-1/(Rm)$。
 * 跨接电容器的电压表增加了并联放电路径。输入电阻应远大于 $R$，否则须计入等效电阻。
 
-### 4.4 放射性指数衰变
+#### 4.4 放射性指数衰变
 {: id="44-exponential-decay-in-radioactivity"}
 
 [完整学习页：放射性指数变化](/zh/alevel/a2-physics/radioactive-decay/)包含随机衰变、质量与活度换算及原始计数记录分析。
@@ -422,7 +429,7 @@ $$N = N_0 e^{-\lambda t}$$
 * **选学拓展——平均寿命（$\tau$）**：原子核从开始到衰变的平均存活时间；大纲 3.9.2 未将其单独列为要求。
     $$\tau = \frac{1}{\lambda}$$
 
-### 4.5 用图像求衰变常量
+#### 4.5 用图像求衰变常量
 {: id="45-determining-decay-constants-graphically"}
 
 * 在探测条件固定、扣除本底后的计数率为正时，以无量纲自然对数比值对时间作图：
@@ -434,11 +441,11 @@ $$y=\ln\left(\frac{r}{r_{\mathrm{ref}}}\right)=y_0-\lambda t.$$
 
 ---
 
-## 5. 🧲 磁场（3.10）
+### 5. 磁场（3.10）
 {: id="5--magnetic-fields-310"}
 
 
-### 5.1 磁通密度
+#### 5.1 磁通密度
 {: id="51-magnetic-flux-density"}
 
 [打开完整学习页](/zh/alevel/a2-physics/magnetic-fields-and-moving-charges/)。
@@ -450,7 +457,7 @@ $$y=\ln\left(\frac{r}{r_{\mathrm{ref}}}\right)=y_0-\lambda t.$$
     * $I$ = 电流（A）
     * $L$ = 磁场中导线的长度（m）
 
-### 5.2 通电导线所受磁场力
+#### 5.2 通电导线所受磁场力
 {: id="52-force-on-a-current-carrying-conductor"}
 
 长度为 $L$ 的直导线通过电流 $I$，位于匀强磁场 $B$ 中：
@@ -459,14 +466,14 @@ $$F = BIL\sin\theta$$
 * $\theta = 90°$（导线垂直磁场）时力**最大**；$\theta = 0°$（导线平行磁场）时力**为零**。
 * **方向**：用**弗莱明左手定则**判断。
 
-### 5.3 弗莱明左手定则
+#### 5.3 弗莱明左手定则
 {: id="53-flemings-left-hand-rule"}
 
 * **拇指**：运动（受力）方向
 * **食指**：磁场方向（N → S）
 * **中指**：传统电流方向
 
-### 5.4 运动电荷所受磁场力
+#### 5.4 运动电荷所受磁场力
 {: id="54-force-on-a-moving-charge"}
 
 电荷量大小为 $Q=\lvert q\rvert $ 的粒子以速率 $v$ 垂直进入大小为 $B$ 的匀强磁场，受力大小为：
@@ -476,7 +483,7 @@ $$F = BQv$$
     $$BQv = \frac{mv^2}{r} \implies r = \frac{mv}{BQ}$$
 * 另用 $q$ 的符号判断受力方向。
 
-### 5.5 磁通量
+#### 5.5 磁通量
 {: id="55-magnetic-flux"}
 
 [打开完整学习页](/zh/alevel/a2-physics/electromagnetic-induction/)。
@@ -488,13 +495,13 @@ $$F = BQv$$
     * $\theta$ = $B$ 与面积**法线**之间的夹角
     * 单位：Wb（韦伯）
 
-### 5.6 磁通链
+#### 5.6 磁通链
 {: id="56-magnetic-flux-linkage"}
 
 * **磁通链** $= N\Phi = NBA\cos\theta$
     * $N$ = 线圈匝数
 
-### 5.7 法拉第电磁感应定律
+#### 5.7 法拉第电磁感应定律
 {: id="57-faradays-law-of-electromagnetic-induction"}
 
 感应电动势等于磁通链的变化率的负值：
@@ -502,9 +509,9 @@ $$\varepsilon = -N\frac{\Delta \Phi}{\Delta t} = -\frac{\Delta (N\Phi)}{\Delta t
 
 * 负号表示感应电动势方向（楞次定律）。
 
-#### 示例：磁通链变化与平均感应电动势 {#example-induced-emf}
+##### 示例：磁通链变化与平均感应电动势 {#example-induced-emf}
 
-> **📝 例题（英文题干保留；原始来源待考）**
+> **例题（英文题干保留；原始来源待考）**
 >
 > A rectangular coil of 200 turns and area $5.0 \times 10^{-3}$ m$^2$ is placed perpendicular to a uniform magnetic field of strength 0.15 T. The field is removed in 0.10 s. Calculate the average induced emf.
 >
@@ -514,33 +521,34 @@ $$\varepsilon = -N\frac{\Delta \Phi}{\Delta t} = -\frac{\Delta (N\Phi)}{\Delta t
 > 3. $\varepsilon = -N\frac{\Delta \Phi}{\Delta t} = -\frac{0 - 0.15}{0.10} = +1.5$ V
 > 4. 感应电动势大小为 **1.5 V**。
 
-### 5.8 楞次定律
+#### 5.8 楞次定律
 {: id="58-lenzs-law"}
 
 感应电流方向总是使其产生的磁场**阻碍引起感应的变化**。
 * 这是**能量守恒**的结果。
 
-### 5.9 动生电动势
+#### 5.9 动生电动势
 {: id="59-motional-emf"}
 
 长度为 $L$ 的直导体在匀强磁场中运动，导体、速度、磁场三者互相垂直时，感应电动势大小为：
 $$\lvert \varepsilon\rvert =BLv$$
 
-### 5.10 交流电
+#### 5.10 交流电
 {: id="510-alternating-currents"}
 
 [打开完整学习页](/zh/alevel/a2-physics/alternating-current/)。
 
-* 线圈在匀强磁场中以恒定角速度 $\omega$ 转动，产生正弦电动势：
+* 在恒定的匀强磁场中，转轴位于线圈平面内且垂直于磁场。线圈以恒定角速度 $\omega$ 转动，取正法线沿磁场时为 $t=0$，则
     $$\varepsilon = NBA\omega \sin(\omega t)$$
 * **峰值电动势**：$\varepsilon_0 = NBA\omega$
+* 若改为转轴与磁场平行，法线与磁场的夹角不变，磁通链恒定，感应电动势为零。
 * **正弦信号的有效值（RMS，均方根值）**：
     $$V_{\text{rms}} = \frac{V_0}{\sqrt{2}} \approx 0.707 V_0$$
     $$I_{\text{rms}} = \frac{I_0}{\sqrt{2}} \approx 0.707 I_0$$
 * **峰值因数**：$\frac{V_0}{V_{\text{rms}}} = \sqrt{2}$
 * **可选拓展——3.10.5 未单独列示的半周期平均值**：$V_{\text{mean}} = \frac{2V_0}{\pi} \approx 0.637 V_0$
 
-### 5.11 变压器
+#### 5.11 变压器
 {: id="511-the-transformer"}
 
 [打开完整学习页](/zh/alevel/a2-physics/transformers-and-power-transmission/)。
@@ -569,7 +577,7 @@ $$\lvert \varepsilon\rvert =BLv$$
     * 远距离输电采用**高电压、低电流**，减小损耗（$P_{\text{loss}} = I^2 R$）。
     * 发电站升压，居民供电前降压。
 
-> **📝 例题（英文题干保留；原始来源待考）**
+> **例题（英文题干保留；原始来源待考）**
 >
 > A step-up transformer has 400 turns on the primary coil and 8000 turns on the secondary coil. The primary voltage is 230 V. Calculate:
 > (a) The secondary voltage
@@ -581,7 +589,7 @@ $$\lvert \varepsilon\rvert =BLv$$
 
 ---
 
-## 🧪 Unit 3 必做实验
+### Unit 3 必做实验
 {: id="-key-required-practicals-unit-3"}
 
 1. **必做实验 6——电容器充放电：**记录电势差随时间的变化。放电分析画 $\ln(V/V_0)$ 对 $t$；斜率为 $-1/(RC)$，时间常数等于斜率的负倒数。
@@ -591,7 +599,7 @@ $$\lvert \varepsilon\rvert =BLv$$
 
 ---
 
-## 🔗 总结：引力场与电场比较
+### 总结：引力场与电场比较
 {: id="-summary-comparing-gravitational-fields-and-electric-fields"}
 
 
@@ -608,7 +616,7 @@ $$\lvert \varepsilon\rvert =BLv$$
 | **场强与势的关系** | $g_r = -\dfrac{dV}{dr}$ | $E_r = -\dfrac{dV}{dr}$ | 有符号径向分量，向外为正 |
 {: .wide-table}
 
-### 相似点 {#similarities}
+#### 相似点 {#similarities}
 
 
 * 点源的力大小均遵循**平方反比**定律：$F \propto \dfrac{1}{r^2}$。
@@ -619,7 +627,7 @@ $$\lvert \varepsilon\rvert =BLv$$
 * 场强是**矢量**，势是**标量**。径向场方程中，须区分大小与有符号分量。
 * 都可用**场线**与**等势面**表示。
 
-### 不同点 {#differences}
+#### 不同点 {#differences}
 
 
 * 引力**总是吸引**；电场力可**吸引或排斥**，取决于电荷符号。
@@ -629,7 +637,7 @@ $$\lvert \varepsilon\rvert =BLv$$
 
 ---
 
-## 🔗 总结：电场与磁场
+### 总结：电场与磁场
 {: id="-summary-electric-fields-and-magnetic-fields"}
 
 
@@ -647,11 +655,11 @@ $$\lvert \varepsilon\rvert =BLv$$
 | **对速率的影响** | 可以改变速率 | 不改变速率 |
 | **场线** | 开放（从 $+$ 到 $-$） | 闭合，无起点或终点 |
 
-### 电场与磁场如何联系 {#how-electric-and-magnetic-fields-are-connected}
+#### 电场与磁场如何联系 {#how-electric-and-magnetic-fields-are-connected}
 
 电流产生磁场；磁通链变化产生感应电动势（法拉第定律）；感应电流阻碍引起它的变化（楞次定律）。这些概念解释了发电机与变压器的工作。
 
-### 带电粒子在电场与磁场中的运动 {#charged-particles-in-electric-and-magnetic-fields}
+#### 带电粒子在电场与磁场中的运动 {#charged-particles-in-electric-and-magnetic-fields}
 
 
 | | 电场中 | 磁场中 |
@@ -664,7 +672,7 @@ $$\lvert \varepsilon\rvert =BLv$$
 | **主要方程** | $\mathbf a=\dfrac{q\mathbf E}{m}$ | $r=\dfrac{mv}{B\lvert q\rvert}$、$T=\dfrac{2\pi m}{B\lvert q\rvert}$ |
 {: .wide-table}
 
-### 速度选择器（电场与磁场组合） {#velocity-selector-electric--magnetic-fields-combined}
+#### 速度选择器（电场与磁场组合） {#velocity-selector-electric--magnetic-fields-combined}
 
 
 对互相垂直的电场与磁场，让粒子速度垂直于两场，并使电场力与磁场力相反。以下大小方程中，$Q=\lvert q\rvert $：
@@ -676,7 +684,7 @@ $$QE = BQv \implies v = \frac{E}{B}$$
 
 只选择速率为 $v = \dfrac{E}{B}$ 的粒子。这是质谱仪中**速度选择器**的原理。
 
-> **📝 例题（英文题干保留；原始来源待考）**
+> **例题（英文题干保留；原始来源待考）**
 >
 > A velocity selector has $E = 3.0 \times 10^4$ V m$^{-1}$ and $B = 0.20$ T. A proton ($q = 1.6 \times 10^{-19}$ C, $m = 1.67 \times 10^{-27}$ kg) enters the selector.
 >

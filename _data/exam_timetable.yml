@@ -13,33 +13,53 @@ series_info:
   pdf_link: "/assets/pdf/exam-timetable-1X27.pdf"
   waiting_time: "13:40–14:10"
 
+# Keep the English name used by exam records and the home page. The timetable
+# uses the stable id for filtering in either language.
 subjects:
   - id: "mathematics"
     name: "Mathematics"
+    name_zh: "数学"
+    aliases: ["MA", "Maths", "Math"]
     icon: "bi-calculator"
   - id: "further_mathematics"
     name: "Further Mathematics"
+    name_zh: "进阶数学"
+    aliases: ["FM", "Further Maths", "Further Math", "高等数学", "高数", "进数"]
     icon: "bi-infinity"
   - id: "physics"
     name: "Physics"
+    name_zh: "物理"
+    aliases: ["PH", "Phy", "Phys", "物理学"]
     icon: "bi-lightning-charge"
   - id: "biology"
     name: "Biology"
+    name_zh: "生物"
+    aliases: ["BL", "Bio", "生物学"]
     icon: "bi-flower1"
   - id: "chemistry"
     name: "Chemistry"
+    name_zh: "化学"
+    aliases: ["CH", "Chem"]
     icon: "bi-radioactive"
   - id: "economics"
     name: "Economics"
+    name_zh: "经济学"
+    aliases: ["EC", "Econ", "Econs", "经济"]
     icon: "bi-graph-up-arrow"
   - id: "business"
     name: "Business"
+    name_zh: "商务"
+    aliases: ["BU", "Bus", "Business Studies", "商科", "商业", "商务学"]
     icon: "bi-briefcase"
   - id: "psychology"
     name: "Psychology"
+    name_zh: "心理学"
+    aliases: ["PS", "Psych", "心理"]
     icon: "bi-headset-vr"
   - id: "accounting"
     name: "Accounting"
+    name_zh: "会计"
+    aliases: ["AC", "Acc", "Acct", "会计学"]
     icon: "bi-receipt"
 
 exams:

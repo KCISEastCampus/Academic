@@ -6,6 +6,17 @@ const siteArg = process.argv.find(arg => arg.startsWith('--site-dir='));
 const site = path.resolve(__dirname, '..', siteArg ? siteArg.slice('--site-dir='.length) : '_site');
 const read = file => fs.readFileSync(path.join(site, file), 'utf8');
 
+// The English navigation can lead to a Chinese-only text. Identify it before the click.
+assert.match(read('index.html'), /href="\/study-methods\/"[^>]*>[^<]*<span[^>]*>Study methods<\/span> · Chinese original/);
+assert.match(read('index.html'), /TMUA &amp; ESAT · Chinese notes/);
+for (const file of ['index.html', 'alevel/index.html']) {
+  assert.match(read(file), /Calculator guide · Chinese only/, file);
+}
+for (const file of ['study-methods/index.html', 'zh/study-methods/index.html']) {
+  assert.match(read(file), /aria-describedby="siteLanguageScope"/);
+  assert.match(read(file), /id="siteLanguageScope" data-ui="original_language_note"/);
+}
+
 for (const file of ['index.html', 'zh/index.html', 'alevel/index.html', 'igcse/index.html',
   'zh/alevel/a2-physics/capacitance/index.html', 'alevel/fx-cg50/index.html', 'admissions/tmua-esat/index.html']) {
   const html = read(file);
@@ -26,7 +37,7 @@ const homepageDestinations = [
   ['/alevel/as-further-mathematics/', '/zh/alevel/as-further-mathematics/'],
   ['/alevel/as-chemistry/', '/zh/alevel/as-chemistry/'],
   ['/alevel/as-physics/', '/zh/alevel/as-physics/'],
-  ['/alevel/as-economics/', null],
+  ['/alevel/as-economics/', '/zh/alevel/as-economics/'],
   ['/alevel/as-biology/', null],
   ['/alevel/a2-mathematics/', '/zh/alevel/a2-mathematics/'],
   ['/alevel/a2-mathematics/statistics', '/zh/alevel/a2-mathematics/statistics/'],

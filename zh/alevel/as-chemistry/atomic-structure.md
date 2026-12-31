@@ -56,7 +56,9 @@ A report says that the electron has charge +1 and relative mass 1, and that rare
 <div class="lesson-check" markdown="1">
 <h3 id="spectrum-check">解释一份新记录</h3>
 <!-- task:spectrum-check -->
-Read the peak positions and responses from the constructed spectrum below; all ions are mononuclear 1+. Reference isotope patterns, rounded for this task, are Mg: masses 24/25/26 with responses 79/10/11; Ne: 20/22 with 90/10; Cl: 35/37 with 75/25. Identify which candidate matches, justify the comparison, and calculate Ar. Explain why a missing peak at that mean does not refute the result. State one necessary assumption about detector response. How would the position of the 24.0 isotope change if it formed a 2+ ion?
+Read the peak positions and relative responses from the constructed spectrum below. All the ions are mononuclear and have charge 1+. The candidates have these mass numbers for their stable isotopes: Mg (24, 25, 26), Ne (20, 21, 22) and Cl (35, 37). Identify the element and justify your choice using the spectrum.
+
+Use the peak readings to calculate Ar. State the assumption about detector response and explain why there need be no peak at the mean. Which isotope gives the strongest peak? Calculate where a 2+ ion of that isotope would appear on the m/z axis.
 <!-- /task:spectrum-check -->
 <div role="region" aria-label="新质谱，可左右滚动" tabindex="0" style="overflow-x:auto" markdown="1">
 
@@ -68,7 +70,7 @@ Read the peak positions and responses from the constructed spectrum below; all i
 按信号加权，区分同位素质量与 m/z。
 </details>
 <details markdown="1"><summary>解答与检查</summary>
-峰位与相对信号符合Mg，而非Ne或Cl。$A_r=(24.0\times79+25.0\times10+26.0\times11)/100=24.32$。均值描述混合物，不是额外同位素；信号须能代表相对粒子数，或已校正响应差异。2+ 离子出现在 $m/z=12.0$，不是变成质量 12 的原子。若得 25.0，说明忽略了丰度：回看[加权](#isotope-evidence)，再做新记录重试。
+图中三个峰的 $m/z$ 分别为 24、25、26，只有 Mg 的同位素与这组峰位相符。按相同顺序读出峰高 79、10、11，得到 $A_r=(24.0\times79+25.0\times10+26.0\times11)/100=24.32$。均值描述混合物，不是额外同位素；信号须能代表相对粒子数，或已校正响应差异。最高峰的信号为 79，对应 $m/z=24$ 的 ²⁴Mg。质量不变，电荷数加倍，故 ²⁴Mg²⁺ 出现在 $m/z=24.0/2=12.0$。若得 25.0，说明忽略了丰度：回看[加权](#isotope-evidence)，再做新记录重试。
 </details>
 </div>
 
@@ -106,7 +108,8 @@ $t_B/t_A=\sqrt{40/20}=\sqrt2\approx1.41$。电离→加速→漂移→检测，�
 Sample A has an explicitly identified intact M+ ion at m/z 58.0. Sample B has an explicitly identified [M+H]+ ion at m/z 61.0; use relative proton mass 1.0. Determine the neutral Mr of each. Could an unidentified fragment peak at m/z 31 establish either molecular mass? Explain.
 <!-- /task:molecular-check -->
 <details markdown="1"><summary>提示</summary>
-先区分完整分子离子、质子化离子和碎片。</details>
+先区分完整分子离子、质子化离子和碎片。
+</details>
 <details markdown="1"><summary>解答与检查</summary>
 A的Mr约58.0；B减质子后约60.0。未知31碎片峰不能独自给出母分子的Mr。若B写61，先辨认电离时增加了什么，再把m/z换为中性质量。
 </details>
@@ -146,13 +149,15 @@ $$\ce{Mg(g) -> Mg+(g) + e-},\qquad\ce{Mg+(g) -> Mg^2+(g) + e-}$$
 <div class="lesson-check" markdown="1">
 <h3 id="energy-check">根据证据选择解释</h3>
 <!-- task:energy-check -->
-Correct the definition “first ionisation energy is the energy to remove an electron from any atom” and write the first ionisation equation for Al. Constructed approximate first-ionisation records in kJ mol−1 are Na–Ar: 500, 740, 580, 790, 1010, 1000, 1250, 1520; Be, Mg, Ca, Sr, Ba: 900, 740, 590, 550, 500. Infer the overall directions and identify the Period-3 exceptions. A constructed successive-ionisation record for a Period-3 element X is 580, 1820, 2740, 11600 kJ mol−1. Infer the number of outer electrons, identify the decisive comparison and write its outer-shell configuration. Mg has successive values 740, 1450, 7700, 10500: explain their evidence for 3s2. Write the equation for the third ionisation of X. Explain why the first ionisation energies fall from Mg to Al and from P to S, and generally fall down Group 2, using different appropriate electron arguments.
+Correct the definition “first ionisation energy is the energy to remove an electron from any atom” and write the first ionisation equation for Al. Constructed approximate first-ionisation records in kJ mol−1 are Na–Ar: 500, 740, 580, 790, 1010, 1000, 1250, 1520; Be, Mg, Ca, Sr, Ba: 900, 740, 590, 550, 500. Infer the overall trend in each series. Identify the exceptions in Period 3 by quoting adjacent values. Use electron configurations to explain each exception and the trend down Group 2.
+
+A constructed successive-ionisation record for a Period-3 element X is 580, 1820, 2740, 11600 kJ mol−1. Infer the number of outer electrons, identify the decisive comparison and write its outer-shell configuration. Mg has successive values 740, 1450, 7700, 10500: explain their evidence for 3s2. Write the equation for the third ionisation of X.
 <!-- /task:energy-check -->
 <details markdown="1"><summary>提示</summary>
-大跳跃揭示跨层，小幅周期下降则需要亚层或配对解释。
+比较 Mg → Al 和 P → S，分别检查移走电子的亚层和轨道内的配对情况。再看同一原子的逐次电离能，大幅跃升提示开始移除内层电子。
 </details>
 <details markdown="1"><summary>解答与检查</summary>
-定义须包含一摩尔气态原子，各失去一个电子，形成一摩尔气态1+离子；Al(g) → Al+(g) + e−。第三周期记录总体上升，Mg→Al及P→S下降；第2族记录向下减小。Mg在第二次后大幅跃升，符合先移走两个外层3s电子，再移内层电子。第三次之后跃升，支持三个外层电子；在第三周期外层为3s2 3p1。第三电离为 X2+(g) → X3+(g) + e−。Mg→Al：移除对象从3s变为能量更高的3p；P→S：一个3p轨道配对，电子排斥使移除较易；第2族向下：距离及内层屏蔽增强，超过核电荷增大的影响。单靠此序列不能确定层数或唯一元素。若三种变化都用同一句话，回看[不同的比较](#ionisation-evidence)。
+定义须包含一摩尔气态原子，各失去一个电子，形成一摩尔气态1+离子；Al(g) → Al+(g) + e−。第三周期总体上升，Mg → Al 从 740 降至 580，P → S 从 1010 降至 1000（单位均为 kJ mol⁻¹）。第 2 族向下总体降低。Mg在第二次后大幅跃升，符合先移走两个外层3s电子，再移内层电子。第三次之后跃升，支持三个外层电子；在第三周期外层为3s2 3p1。第三电离为 X2+(g) → X3+(g) + e−。Mg→Al：移除对象从3s变为能量更高的3p；P→S：一个3p轨道配对，电子排斥使移除较易；第2族向下：距离及内层屏蔽增强，超过核电荷增大的影响。单靠此序列不能确定层数或唯一元素。若三种变化都用同一句话，回看[不同的比较](#ionisation-evidence)。
 </details>
 </div>
 
@@ -174,10 +179,11 @@ $A_r=(63.0\times3+65.0)/4=63.5$，假设单电荷原子离子的单位粒子响�
 <div class="lesson-check" markdown="1">
 <h3 id="retry-energy">用新比较检验解释</h3>
 <!-- task:retry-energy -->
-A new Period-3 record has a large successive-ionisation jump after the first electron. Infer the outer configuration and write its first-ionisation equation using symbol Y. Predict and explain which has the greater first ionisation energy: Na or Mg, and Mg or Ca. Explain separately why S is below P. Your explanation must distinguish nuclear charge, shell shielding and paired-electron repulsion.
+A new Period-3 record has a large successive-ionisation jump after the first electron. Infer the outer configuration and write its first-ionisation equation using symbol Y. For each pair (Na and Mg, Mg and Ca, P and S), predict which element has the greater first ionisation energy. Justify each prediction using the relevant electron configurations.
 <!-- /task:retry-energy -->
 <details markdown="1"><summary>提示</summary>
-每次比较都明确正在移除哪个电子。</details>
+每次比较都明确正在移除哪个电子。
+</details>
 <details markdown="1"><summary>解答与检查</summary>
 第三周期外层为3s1；Y(g) → Y+(g) + e−。Mg高于Na：同一主层、屏蔽相近而核电荷较大；Mg高于Ca：Ca外电子在更高层、距离和屏蔽较大；S低于P：配对3p电子有额外排斥。失去一个电子后跃升不等于只有一层电子。关闭本答案后重做，仍混淆则返回ionisation-evidence。
 </details>

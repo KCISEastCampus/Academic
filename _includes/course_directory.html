@@ -31,8 +31,8 @@
   <section class="directory-extras" aria-labelledby="additional-resources">
     <h2 class="course-group-title" id="additional-resources">{% if page.lang == 'zh-CN' %}其他资源{% else %}More resources{% endif %}</h2>
     {% assign locale_root = '/' %}{% if page.lang == 'zh-CN' %}{% assign locale_root = '/zh/' %}{% endif %}
-    <a href="{{ locale_root }}study-methods/" data-ui="study_methods">{{ ui.study_methods }}</a>
-    <a href="/admissions/tmua-esat/" title="{{ ui.admissions_notes }}" data-ui-title="admissions_notes">TMUA &amp; ESAT</a>
+    <a href="{{ locale_root }}study-methods/"><span data-ui="study_methods">{{ ui.study_methods }}</span>{% if page.lang != 'zh-CN' %} · Chinese original{% endif %}</a>
+    <a href="/admissions/tmua-esat/" title="{{ ui.admissions_notes }}" data-ui-title="admissions_notes">TMUA &amp; ESAT{% if page.lang != 'zh-CN' %} · Chinese notes{% endif %}</a>
     <a href="https://gradeboundaries.com/OxfordAqa" target="_blank" rel="noopener noreferrer"><span data-ui="grade_boundaries">{{ ui.grade_boundaries }}</span> <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
   </section>
   {% endif %}

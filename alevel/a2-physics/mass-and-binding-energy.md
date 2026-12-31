@@ -130,11 +130,20 @@ These are total nuclear energies; do not multiply by mass number. Convert pJ to 
 </details>
 
 <details markdown="1">
-<summary>Analysis and retry</summary>
+<summary>Analysis</summary>
 
 $$Q_{\mathrm{event}}=(1.23489-0.35593)\,\mathrm{pJ}=0.87896\,\mathrm{pJ},\qquad Q_{\mathrm{cycle}}=2Q_{\mathrm{event}}=1.75792\times10^{-12}\,\mathrm J.$$
 
-The factor two is a reaction count, not a unit conversion or nucleon number. Three copies contribute about 2.64 pJ. **Retry:** if the table instead contained binding energy per nucleon, convert each nucleus to a total before subtracting.
+The factor two is a reaction count, not a unit conversion or nucleon number. Three copies contribute about 2.64 pJ.
+
+</details>
+
+**Retry (adapted)** Suppose the supplied values were energies per nucleon. How would you reconstruct the energy released per event before allowing for the number of reactions?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+Multiply each per-nucleon value by the nucleon number of that nucleus. Subtract the reactants' total binding energy from the products' total. Only then multiply by the number of events.
 
 </details>
 
@@ -154,11 +163,20 @@ A carbon nucleus has six protons and six neutrons. Use hydrogen atoms when the f
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 $$\delta m=6(1.007825)+6(1.008665)-12=0.098940\,\mathrm u,\quad B\approx92.2\,\mathrm{MeV},\quad b\approx7.68\,\mathrm{MeV}.$$
 
-Six hydrogen atoms and one neutral carbon atom both include six electrons. Neglecting electronic binding energies allows that electron mass contribution to cancel. **Retry:** why would free-proton masses combined with 12 u give too small a binding energy?
+Six hydrogen atoms and one neutral carbon atom both include six electrons. Neglecting electronic binding energies allows that electron mass contribution to cancel.
+
+</details>
+
+**Retry (self-written)** Replace the neutral hydrogen masses by bare proton masses but keep 12 u for carbon. Which way would the calculated binding energy shift, and why?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+It would be too small. The separated side has lost six electron masses but the carbon atom still includes six electrons. This reduces the apparent mass defect.
 
 </details>
 
@@ -176,19 +194,28 @@ Invert the positive mass-defect account, keeping guard digits.
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 $$M_{\mathrm{nuc}}=8(1.00728)+8(1.00867)-\frac{127.6}{931.5}\approx15.99062\,\mathrm u.$$
 
-The bound nucleus is lighter than its separate nucleons. The shown extra digits support checking, not an experimental precision claim. **Retry:** increasing binding energy at fixed composition decreases nuclear rest mass.
+The bound nucleus is lighter than its separate nucleons. The shown extra digits support checking, not an experimental precision claim.
 
 </details>
 
-### Question 3: turn graph heights into a reaction total {#question-3}
+**Retry (self-written)** For two states of the same nucleus, which has the smaller rest mass if one state has greater binding energy? Justify the sign.
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+The separated nucleons have the same mass in both accounts. A greater binding energy means a larger mass defect, leaving a smaller nuclear rest mass.
+
+</details>
+
+### Question 3: a model fission event {#question-3}
 
 *Adapted from OxfordAQA 9630 PH04 June 2024 Q14; QP p.24 original graph viewed and MS p.20 key D read. The nuclide label, products and plotted values are replaced by an explicit simplified model and original teaching graph.*
 
-Use the two marked points on the teaching binding-energy graph. In a simplified model, a nucleus with nucleon number 200 splits into two identical nuclei of nucleon number 100, with no free neutrons emitted. Estimate total energy release in MeV and explain why subtracting the two graph heights alone is insufficient.
+Use the two marked points on the teaching binding-energy graph. Their coordinates (nucleon number, binding energy per nucleon in MeV) are (100, 8.6) and (200, 7.9). In a simplified model, a nucleus with nucleon number 200 splits into two identical nuclei of nucleon number 100, with no free neutrons emitted. Estimate total energy release in MeV and explain why subtracting the two graph heights alone is insufficient.
 
 <details markdown="1">
 <summary>Hint</summary>
@@ -198,11 +225,20 @@ The vertical axis is energy per nucleon; account for all 200 nucleons on each si
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 $$Q=2(100)(8.6)-200(7.9)=140\,\mathrm{MeV}.$$
 
-The height difference is 0.7 MeV per nucleon, not the energy per fission. The product count and total nucleon number have been stated for this model. **Retry:** actual products with free neutrons require a fresh total binding-energy account; free neutrons have zero nuclear binding energy.
+The height difference is 0.7 MeV per nucleon, not the energy per fission. The product count and total nucleon number have been stated for this model.
+
+</details>
+
+**Retry (self-written)** If free neutrons were also emitted, could you still use two identical products of nucleon number 100? How would you revise the energy account?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+No. The products including free neutrons must still total 200 nucleons. Use the actual fragment nucleon numbers and binding energies. Each free neutron contributes zero nuclear binding energy.
 
 </details>
 
@@ -220,11 +256,20 @@ The sign of final-minus-initial mass differs from positive mass loss. Include th
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 $$\Delta M\approx-\frac{2.0(1.60\times10^{-13})}{(3.00\times10^8)^2}\approx-3.6\times10^{-30}\,\mathrm{kg}.$$
 
-Nuclear rest energy decreases while the photon carries energy away. A system including both conserves total energy. **Retry:** if recoil is included, the nuclear rest-energy decrease includes both photon and recoil kinetic energies.
+Nuclear rest energy decreases while the photon carries energy away. A system including both conserves total energy.
+
+</details>
+
+**Retry (self-written)** Allow the initially stationary nucleus to recoil. How does the rest-energy decrease compare with the photon energy?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+Momentum conservation requires recoil. The rest-energy decrease supplies the photon and the kinetic energy of the recoiling nucleus, so it exceeds the photon energy.
 
 </details>
 
@@ -242,9 +287,18 @@ Check the electron count first, then distinguish total energy from average energ
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
-The first account contains electrons only on the atom side. Either use nuclear mass with bare protons, or use neutral hydrogen atoms with neutral helium and state the electronic-binding approximation. Dividing by four produces binding energy per nucleon, not total binding energy. **Retry:** an atomic mass is not the mass of a nucleus even when both share the same nucleon number.
+The first account contains electrons only on the atom side. Either use nuclear mass with bare protons, or use neutral hydrogen atoms with neutral helium and state the electronic-binding approximation. Dividing by four produces binding energy per nucleon, not total binding energy.
+
+</details>
+
+**Retry (self-written)** An atom and its bare nucleus have the same nucleon number. Can their masses be exchanged in the calculation without correction?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+No. The atom includes electrons. Remove their rest masses and account for electronic binding at the required precision, or balance electron counts using neutral atoms on both sides.
 
 </details>
 
@@ -262,9 +316,18 @@ First account for all nucleons; then connect a larger total binding energy to a 
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
-For a suitable reaction, the products have greater total binding energy and lower total rest mass than the reactants. The difference appears as kinetic energy and radiation, conserving total energy. The graph gives average binding energy per nucleon, so totals and conservation must be checked. A positive energy release does not establish a reaction rate or overcome a reaction barrier. **Retry:** distinguish this energy account from the temperature and neutron conditions studied in later lessons.
+For a suitable reaction, the products have greater total binding energy and lower total rest mass than the reactants. The difference appears as kinetic energy and radiation, conserving total energy. The graph gives average binding energy per nucleon, so totals and conservation must be checked. A positive energy release does not establish a reaction rate or overcome a reaction barrier.
+
+</details>
+
+**Retry (self-written)** Does a positive energy release alone show that fusion will occur readily or that a fission chain will continue? Identify one further condition for each.
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+No. Fusion needs sufficiently frequent close encounters despite electrostatic repulsion, which depends on temperature among other factors. A sustained fission chain requires enough released neutrons to cause further fissions despite losses.
 
 </details>
 

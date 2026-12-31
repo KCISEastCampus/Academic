@@ -2,6 +2,17 @@
 layout: student_council_base
 ---
 {% include student-council/context.html %}
+<header class="sc-welcome">
+  <div>
+    <h1>{% if zh %}A-level <span>学生会</span>{% else %}A-level Student <span>Council</span>{% endif %}</h1>
+    <p>{% if zh %}我们为同学整理复习笔记，也在午休办答疑和游戏。你想看哪份讲义，或是想参加什么活动？{% else %}We’re the students behind KCISEC’s study guides and lunchtime events. What should we work on next?{% endif %}</p>
+    <div class="sc-actions">
+      <a class="sc-button" href="{{ hub }}feedback/"><i class="bi bi-chat-square-heart" aria-hidden="true"></i> {% if zh %}匿名提建议{% else %}Share an idea{% endif %}</a>
+      <a class="sc-link" href="#about">{% if zh %}认识我们{% else %}Meet the teams{% endif %} <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+    </div>
+  </div>
+  <img class="sc-art" src="/assets/img/council/forum.webp" width="1120" height="747" fetchpriority="high" alt="">
+</header>
 {% include student-council/feature.html %}
 <nav class="sc-services" aria-label="{{ sc.services }}">
   {% for item in sc.links %}
@@ -16,7 +27,7 @@ layout: student_council_base
 <section class="sc-block" aria-labelledby="news">
   <div class="sc-heading">
     <h2 id="news">{{ sc.news }}</h2>
-    <a href="{{ hub }}news/" class="sc-link">{{ sc.browse }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    <a href="{{ hub }}news/" class="sc-link">{{ ui.sc_view_news }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
   </div>
   <div class="sc-stories">
     {% for post in news_pages limit:3 %}
@@ -32,13 +43,16 @@ layout: student_council_base
 </section>
 
 <section class="sc-block" id="about" aria-labelledby="team">
-  <div class="sc-heading"><h2 id="team">{% if zh %}我们在做什么{% else %}What we do{% endif %}</h2></div>
+  <div class="sc-heading">
+    <h2 id="team">{% if zh %}我们在做什么{% else %}What we do{% endif %}</h2>
+    <a class="sc-link" href="{{ hub }}members/">{{ ui.sc_directory }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+  </div>
   <div class="sc-teams">
     {% for group in council.groups %}
       <div>
         <h3><i class="bi {{ group.icon }}" aria-hidden="true"></i> {{ ui.sc_groups[group.name] }}</h3>
         <p>{{ sc.departments[group.id] }}</p>
-        <a class="sc-link" href="{% if group.id == 'academic' %}{{ council_prefix }}/alevel/{% elsif group.id == 'events' %}{{ hub }}feedback/?topic=events{% else %}{{ hub }}news/{% endif %}">{{ sc.actions[group.id] }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        <a class="sc-link" href="{% if group.id == 'academic' %}{{ council_prefix }}/questions/{% elsif group.id == 'events' %}{{ hub }}feedback/?topic=events{% else %}{{ hub }}news/{% endif %}">{{ sc.actions[group.id] }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
       </div>
     {% endfor %}
   </div>
@@ -46,7 +60,6 @@ layout: student_council_base
     {% for person in council.executives %}
       <span>{{ ui.sc_roles[person.role] }} <strong class="member-name">{% include student-council/person-name.html name=person.name lang=council_lang %}</strong></span>
     {% endfor %}
-    <a class="sc-link" href="{{ hub }}members/">{{ ui.sc_directory }}</a>
     <a class="sc-link" href="{{ hub }}alumni/">{{ ui.sc_alumni }}</a>
   </div>
 </section>

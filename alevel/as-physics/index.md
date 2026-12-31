@@ -286,7 +286,7 @@ A measure of the stiffness of a material, independent of its dimensions.
 * **Resistors in series**: $$R_T = R_1 + R_2 + R_3 + \dots$$
 * **Resistors in parallel**: $$\frac{1}{R_T} = \frac{1}{R_1} + \frac{1}{R_2} + \frac{1}{R_3} + \dots$$
 * **Energy and power**: $$E = IVt, \qquad P = IV = I^2R = \frac{V^2}{R}$$
-* **Cells**: In series (voltages add); identical cells in parallel (same voltage, larger current capacity).
+* Aligned cells in series add their emfs. Two identical cells in parallel with matching polarity retain the single-cell emf $\varepsilon$. Each supplies half the total current $I$, so the internal drop is $(I/2)r$ and the equivalent internal resistance is $r/2$.
 * **Conservation** in dc circuits:
     * **Charge**: Current divides at junctions (Kirchhoff's current law).
     * **Energy**: Sum of potential differences around a loop equals the applied emf.
@@ -303,7 +303,7 @@ A measure of the stiffness of a material, independent of its dimensions.
 * **emf ($\varepsilon$)**: Energy transferred per unit charge from the source. $$\varepsilon = \frac{E}{Q}$$
 * **Internal resistance ($r$)**: $$ \varepsilon = I(R + r)$$
 * **Terminal pd** $= \varepsilon - Ir$ — internal resistance causes the terminal pd to **drop** as current increases.
-* Calculations assume internal resistance is **not negligible** unless stated.
+* Use the source model in the question. For an ideal source $r=0$. On open circuit $I=0$. In either case the terminal pd equals the emf. A real source supplying a load loses some pd across its internal resistance.
 
 > **Example Question (self-written)**
 >
@@ -313,6 +313,19 @@ A measure of the stiffness of a material, independent of its dimensions.
 > 1. Total resistance $R_{\text{total}} = 2.5 + 0.5 = 3.0 \, \Omega$.
 > 2. $I = \frac{\varepsilon}{R + r} = \frac{6.0}{3.0} = 2.0 \text{ A}$.
 > 3. Terminal pd $V = \varepsilon - Ir = 6.0 - (2.0 \times 0.5) = 5.0 \text{ V}$.
+
+**Self-written check** Two identical batteries of the type above are modelled in parallel with matching polarity across the same 2.5 Ω load. Calculate the new terminal pd. Explain why the open-circuit readings agree even though the loaded readings differ.
+
+<details markdown="1">
+<summary>Check voltage and current</summary>
+
+The load is unchanged. The equivalent internal resistance is $0.50/2=0.25\,\Omega$. The total current is $6.0/(2.5+0.25)\approx2.18\,\mathrm A$, so
+
+$$V=IR=\frac{6.0\times2.5}{2.5+0.25}\,\mathrm V\approx5.45\,\mathrm V.$$
+
+Compare 5.00 V for one battery with about 5.45 V for the pair (extra digit for comparison). Each battery supplies less current, reducing its internal drop. If you got 12 V, trace whether charge passes through both batteries in succession. With no load the internal drop vanishes and an ideal voltmeter reads 6.0 V in both cases.
+
+</details>
 
 **Required Practical 3 🧪**: Investigation of the emf and internal resistance of cells/batteries by measuring the variation of terminal pd with current.
 

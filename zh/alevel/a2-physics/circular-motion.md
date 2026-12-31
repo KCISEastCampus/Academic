@@ -62,7 +62,7 @@ $$f=\frac{120}{60}=2.0\,\mathrm{Hz}.$$
 
 $$\omega=2\pi(2.0)=4\pi\approx13\,\mathrm{rad\,s^{-1}}.$$
 
-使用未取整的 $\omega$：
+使用未舍入的 $\omega$：
 
 $$v=0.15(4\pi)\approx\boxed{1.9\,\mathrm{m\,s^{-1}}}.$$
 
@@ -363,7 +363,7 @@ $$L=\frac{10791}{\cos25^\circ}\approx\boxed{1.2\times10^4\,\mathrm N}.$$
 
 $$F=L\sin25^\circ\approx\boxed{5.0\times10^3\,\mathrm N}.$$
 
-使用未取整的数值：
+使用未舍入的数值：
 
 $$v=\sqrt{\frac{Fr}{m}}=\sqrt{rg\tan25^\circ}.$$
 

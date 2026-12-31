@@ -747,9 +747,9 @@ $$\mu R=\frac18(116)=14.5\,\mathrm N.$$
 
 <div class="lesson-check" markdown="1">
 
-### 摩擦为零说明什么 {#zero-friction-check}
+### 静止时的接触（自拟题） {#zero-friction-check}
 
-**Question:** A particle rests on a rough surface with zero friction acting. Does this prove the surface is smooth? Explain using the distinction between an actual force and an upper bound.
+**Question:** A particle is at rest on a horizontal surface. The frictional force on it is zero. Can you conclude that the surface is smooth? Explain your answer.
 
 <details markdown="1">
 <summary>提示</summary>
@@ -761,7 +761,9 @@ $$\mu R=\frac18(116)=14.5\,\mathrm N.$$
 <details markdown="1">
 <summary>解答与核对</summary>
 
-不能。如果平衡不需要切向力，粗糙面上的实际摩擦也可以为零。“光滑”表示这个接触模型不提供摩擦，即使平衡需要非零切向力也无法提供。
+不能。静摩擦力的大小满足 $0\le F\le\mu R$。例如，把质点放在 $\mu>0$ 的粗糙水平面上，不另加外力。支持力平衡重力，$R=mg$。水平方向平衡给出 $F=0$，同时 $\mu R>0$。
+
+若直接写成 $F=\mu R$，回到[摩擦重试题](#friction-retry)，判断什么条件下实际摩擦力才达到上限。
 
 </details>
 

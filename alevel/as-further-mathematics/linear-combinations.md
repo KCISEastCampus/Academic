@@ -270,7 +270,7 @@ Both variances are positive, so zero correlation is defined. The displayed joint
 
 ## Choose a retry for the missing condition {#retry}
 
-For a missing sign, write the cross term symbolically before retry 2. For a correlation denominator error, do retry 1. For a feasibility error, revisit the bounds argument, then independently complete the [feasibility retry](#retry-feasibility), including an attainable boundary example. For an independence claim based only on covariance, do retry 3 with an explicit joint event.
+If you used the wrong denominator for correlation, try [retry 1](#retry-1). If you were unsure about feasibility, revisit [the bounds](#bounds), then complete the [feasibility retry](#retry-feasibility) independently. If you missed a sign, write the cross term symbolically before [retry 2](#retry-2). To check independence using a joint event, try [retry 3](#retry-3).
 
 <section class="lesson-check" id="retry-1" markdown="1">
 

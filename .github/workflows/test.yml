@@ -52,6 +52,25 @@ jobs:
           node scripts/test-exam-timetable.js
           node scripts/test-theme-init.js
           node scripts/test-image-modal.js
+      - name: Check course structure, exam routes and worked examples
+        run: |
+          python3 scripts/test-course-structure.py
+          node scripts/test-audit-links.mjs
+          node scripts/test-chemistry-biology-audit.js
+          node scripts/test-economics-maps.js --site-dir=_site
+          node scripts/test-mathematics-audit-43.js
+          node scripts/test-physics-audit.js
+          node scripts/test-tmua-index.js
+          node scripts/test-council-portal.js
+          node scripts/test-student-council.js
+          node scripts/test-question-library.js
+      - name: Check navigation, hidden content and local student journeys
+        run: |
+          npm install --prefix "$RUNNER_TEMP/academic-ux" --no-save playwright@1.56.1
+          "$RUNNER_TEMP/academic-ux/node_modules/.bin/playwright" install --with-deps chromium --only-shell
+          export NODE_PATH="$RUNNER_TEMP/academic-ux/node_modules"
+          node scripts/test-navigation-disclosures.js
+          node scripts/test-ux-optimizations.js
       - name: Test complete AS chemistry course
         run: node scripts/test-chemistry-as-foundations.js
 

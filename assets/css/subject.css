@@ -672,8 +672,8 @@ html[data-bs-theme="dark"] .toc-header-fixed {
   height: 2px;
   background: var(--border);
   border-radius: 10px;
-  margin-bottom: 0;
-  overflow: hidden;
+  margin-block: .5rem;
+  margin-inline-end: 2.75rem;
 }
 
 .reading-progress-bar {
@@ -685,12 +685,14 @@ html[data-bs-theme="dark"] .toc-header-fixed {
 }
 
 .reading-progress-text {
-  display: none;
   position: absolute;
-  right: 6px;
-  top: -20px;
-  font-size: 0.7rem;
-  color: var(--muted);
+  left: 100%;
+  padding-left: .4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: .75rem;
+  color: var(--muted-strong);
+  font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
 
@@ -1546,12 +1548,13 @@ body.scheme-alevel #content-container tbody tr:hover {
 
   #toc.table-of-contents {
     position: fixed !important;
-    top: 44px !important;
+    top: var(--nav-height, 4rem) !important;
     left: 0 !important;
     width: min(90vw, 400px) !important;
     max-width: 400px;
-    height: calc(100vh - 44px);
-    max-height: calc(100vh - 44px) !important;
+    height: calc(100vh - var(--nav-height, 4rem));
+    height: calc(100dvh - var(--nav-height, 4rem));
+    max-height: none !important;
     border-radius: 0;
     padding: 16px;
     border-right: 1px solid var(--toc-panel-border) !important;
@@ -1763,7 +1766,7 @@ body:not(.tmua-notes) #content-container img {
   font-weight: 600;
   border-left-color: var(--subject-accent);
 }
-#main-container #content-container :is(h2,h3) { line-height: 1.42; color: var(--ink); }
+:where(#main-container) #content-container :is(h2,h3) { line-height: 1.42; color: var(--ink); }
 #main-container #content-container h2 { font-size: clamp(1.28rem, 2vw, 1.52rem); }
 #main-container #content-container > h2:first-child,
 #main-container #content-container > section:first-child > h2:first-child {
@@ -1837,16 +1840,17 @@ body:not(.tmua-notes) #content-container img {
     transform: none;
     opacity: 1;
   }
-  #main-container #content-container h3 { font-size: clamp(1.13rem, 1.6vw, 1.32rem); font-weight: 650; }
+  /* Let reading-layout set the hierarchy and compact closed exercise controls. */
+  :where(#main-container) #content-container h3 { font-size: clamp(1.13rem, 1.6vw, 1.32rem); font-weight: 650; }
   #content-container :is(p,li,summary) a { text-underline-offset: .19em; }
-  #main-container #content-container :is(details,.table-wrapper) {
+  :where(#main-container) #content-container :is(details,.table-wrapper) {
     border: 1px solid var(--border);
     border-radius: .95rem;
     background-color: var(--surface);
     box-shadow: none;
   }
   #main-container #content-container details:is(:hover,[open]) { border-color: var(--border-hover); }
-  #main-container #content-container summary {
+  :where(#main-container) #content-container summary {
     font-family: var(--font-heading);
     font-size: 1rem;
     font-weight: 550;
@@ -1922,7 +1926,7 @@ body:not(.tmua-notes) #content-container img {
     padding: clamp(1rem, 2vw, 1.45rem);
   }
   #main-container .lesson-check { border-color: var(--border); }
-  #main-container #content-container .lesson-check > details:not([open]) { padding: .6rem .95rem; }
+  #main-container:not(.reading-layout) #content-container .lesson-check > details:not([open]) { padding: .6rem .95rem; }
 }
 @media screen and (min-width: 1025px) {
   #main-container #toc.table-of-contents {
@@ -2050,5 +2054,39 @@ body:not(.tmua-notes) #content-container img {
   .exam-topic-action { width: 100%; }
 }
 @media print {
-  #content-container .exam-topic-practice, .subject-header .exam-topic-shortcuts { display: none; }
+  #toc, .toc-open::after, .image-modal-overlay, .subject-header .site-breadcrumb,
+  .subject-header .lesson-nav, .lesson-continue, .notes-controls button,
+  #content-container .exam-topic-practice, .subject-header .exam-topic-shortcuts {
+    display: none !important;
+  }
+  html { font-size: 11pt; scrollbar-gutter: auto; }
+  body.toc-open { overflow: visible !important; }
+  #main-container, .subject-header .subject-header-inner {
+    display: block !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .subject-header {
+    padding-bottom: .65rem;
+    break-after: avoid;
+  }
+  .subject-header .subject-page-title { font-size: 19pt !important; }
+  #main-container #content-container {
+    padding: 0 !important;
+    overflow: visible !important;
+    line-height: 1.5 !important;
+  }
+  #main-container #content-container h2 { font-size: 15pt; }
+  #main-container #content-container h3 { font-size: 13pt; }
+  #content-container .table-wrapper { overflow: visible; border: 0; }
+  #content-container table.wide-table { min-width: 0; }
+  #content-container thead { display: table-header-group; }
+  #content-container :is(th, td) {
+    padding: .35rem .5rem;
+    font-size: 10pt;
+    overflow-wrap: anywhere;
+    border: 1px solid var(--border) !important;
+  }
+  #content-container thead th { background: #fff !important; color: var(--ink); }
+  #content-container pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 }

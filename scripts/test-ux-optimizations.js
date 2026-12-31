@@ -212,7 +212,16 @@ const server = http.createServer((req, res) => {
     const tmuaErrors = [];
     tmuaPage.on('pageerror', error => tmuaErrors.push(error.message));
     await tmuaPage.route('**/assets/vendor/mathjax/**', route => route.abort());
-    await tmuaPage.goto(origin + chapterPath, { waitUntil: 'domcontentloaded' });
+    await tmuaPage.goto(origin + '/admissions/tmua-esat/', { waitUntil: 'domcontentloaded' });
+    assert.equal(await tmuaPage.locator('#mode-toggle').count(), 0, 'The chapter index has no inactive mode switch');
+    for (const [module, prefix, count] of [['Mathematics 1', 'M', 7], ['Mathematics 2', 'MM', 8], ['Physics', 'P', 7]]) {
+      const group = tmuaPage.locator('.tmua-chapter-group').filter({ has: tmuaPage.getByRole('heading', { name: new RegExp(module) }) });
+      const labels = await group.locator('.tmua-chapter-card-label').allInnerTexts();
+      assert.deepEqual(labels, Array.from({ length: count }, (_, i) => prefix + (i + 1)), module);
+    }
+    await tmuaPage.locator('.tmua-chapter-card[href="' + chapterPath + '"]').click();
+    await tmuaPage.waitForURL(origin + chapterPath, { waitUntil: 'domcontentloaded' });
+    assert(await tmuaPage.locator('#m2_number_f').isVisible());
     await tmuaPage.locator('.toc-content [data-toc-link]').first().waitFor({ state: 'attached' });
     assert.equal(await tmuaPage.locator('#content-container img[data-fig]').count(), 0, 'The notes script hydrates the chapter figures');
     assert(await tmuaPage.locator('figure.fig img[src]').count() > 0);
@@ -227,7 +236,14 @@ const server = http.createServer((req, res) => {
     });
     assert(concise.headings.length > 0);
     assert.deepEqual(concise.links, concise.headings, 'TOC links refresh for the selected notes mode');
+    assert(await tmuaPage.locator('#m2_number_f').isHidden());
+    assert(await tmuaPage.locator('#m2_number_c').isVisible());
+    await tmuaPage.reload({ waitUntil: 'domcontentloaded' });
+    assert(await tmuaPage.locator('#m2_number_c').isVisible(), 'The concise notes preference survives reload');
+    assert(await tmuaPage.locator('#m2_number_f').isHidden());
     await tmuaPage.locator('#mode-toggle').click();
+    assert(await tmuaPage.locator('#m2_number_f').isVisible());
+    assert(await tmuaPage.locator('#m2_number_c').isHidden());
     await tmuaPage.locator('.prob-btn[data-pid="' + illustratedProblem.id + '"]:visible').first().click();
     await tmuaPage.locator('#panel.open').waitFor();
     assert(await tmuaPage.locator('#panel-body img[src]').count() > 0, 'Problem figures hydrate when the panel opens');
@@ -284,9 +300,11 @@ const server = http.createServer((req, res) => {
       }
     }
     assert.deepEqual(scriptErrors, [], 'Shared language resource failure preserves static content, TOC and search');
+    await require('./check-exam-timetable')(browser, origin);
     await require('./check-study-routes')(browser, origin);
+    await require('./check-council-routes')(browser, origin);
     console.log('Bilingual question search, lesson checks, PaperPick filters and revision routes passed.');
-    console.log('UX browser checks passed for TMUA chapter controls, conditional fonts, images, print, PDFs, clipboard, keyboard and mobile controls, no-JS lessons, and static language, TOC and search fallbacks.');
+    console.log('UX browser checks passed for the timetable, Student Council, TMUA index and chapter controls, conditional fonts, images, print, PDFs, clipboard, keyboard and mobile controls, no-JS lessons, and static language, TOC and search fallbacks.');
   } finally {
     if (browser) await browser.close();
     await new Promise(resolve => server.close(resolve));

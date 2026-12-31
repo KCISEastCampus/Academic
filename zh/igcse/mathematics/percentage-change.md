@@ -347,7 +347,9 @@ $$600\times1.03=618,\qquad618\times1.03=636.54.$$
 
 ## 把乘数用于钱以外的问题 {#next-step}
 
-接着学[比与比例](/zh/igcse/mathematics/ratio-and-proportion/#start)，把重复乘数用于数量变化。之后进入[数的综合回顾](/zh/igcse/mathematics/mixed-review/#number-review)，练习在没有预先指出方法时自己选择。
+接着学[{{ page.lesson_nav.next.title }}]({{ page.lesson_nav.next.url }}#start)。
+
+把重复乘数用于数量变化。稍后做[数的综合回顾](/zh/igcse/mathematics/mixed-review/#number-review)，练习自己选方法。
 
 ## 范围与来源 {#sources}
 

@@ -102,7 +102,7 @@ $$V_1=-\frac{GM}{R}\approx-6.25\times10^7\,\mathrm{J\,kg^{-1}}.$$
 
 $$V_2=-\frac{GM}{R+h}\approx-5.88\times10^7\,\mathrm{J\,kg^{-1}}.$$
 
-用未取整值求差：
+用未舍入值求差：
 
 $$W_{\text{external}}=\Delta E_p.$$
 
@@ -251,7 +251,7 @@ $$r=\left(\frac{GMT^2}{4\pi^2}\right)^{1/3}.$$
 
 $$\boxed{r=4.22\times10^7\,\mathrm m}.$$
 
-使用未取整的轨道半径减去地球半径：
+使用未舍入的轨道半径减去地球半径：
 
 $$h=r-R\approx\boxed{3.59\times10^7\,\mathrm m}.$$
 
@@ -349,6 +349,23 @@ The graph shows the gravitational potential energy $U$ of a $37\,\mathrm{kg}$ te
 
 Draw a tangent at P, at $x=0.60\times10^8\,\mathrm m$. Estimate the signed force and field-strength components there. Locate the zero-field position from the curve. Is the potential zero there? Predict the initial motion after a small displacement to either side of that position along the line.
 
+**Graph samples** (smooth trace, with closer spacing near P)
+
+| x / (10⁸ m) | U / (10⁷ J) | Point |
+| --- | --- | --- |
+| 0.30 | −11.882 | — |
+| 0.50 | −8.884 | — |
+| 0.58 | −8.334 | — |
+| 0.60 | −8.226 | P |
+| 0.62 | −8.128 | — |
+| 0.70 | −7.818 | — |
+| 0.90 | −7.443 | — |
+| 1.00 | −7.404 | — |
+| 1.10 | −7.439 | — |
+| 1.30 | −7.705 | — |
+| 1.80 | −9.597 | — |
+| 2.30 | −15.175 | — |
+
 <img src="/assets/img/physics-gravity-practice.svg" alt="独立读图任务：37 kg 试探岩石在固定引力源之间的势能随位置变化。P 点位置为 0.60×10⁸ m，两轴均给出数量级因子；图中没有预画切线。" width="520" height="410" data-lazy-ignore="true">
 
 <details markdown="1">
@@ -359,7 +376,7 @@ Draw a tangent at P, at $x=0.60\times10^8\,\mathrm m$. Estimate the signed force
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 P 点切线向右上方倾斜，其斜率约为：
 
@@ -371,7 +388,14 @@ $$F_x\approx\boxed{-0.51\,\mathrm N},\qquad g_x=\frac{F_x}{37}\approx\boxed{-0.0
 
 两者均向左。水平切线在 $x=1.0\times10^8\,\mathrm m$ 附近。这里场强为零，但 $U\approx-7.4\times10^7\,\mathrm J$，引力势 $U/m\approx-2.0\times10^6\,\mathrm{J\,kg^{-1}}$ 均不为零。左侧斜率为正，力向左；右侧斜率为负，力向右，因此沿连线是不稳定平衡。
 
-**再尝试：**源质量及位置不变，测试石块质量加倍。势能曲线与力均加倍，场强及零场位置不变。曲线高度除以质量得到势，不是场强。
+</details>
+
+**再尝试（自拟题）** Double the mass of the test rock, keeping its influence negligible. How do the energy curve, force, field strength and zero-field position change?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+势能及其斜率均加倍，故力加倍。力除以同样加倍的质量，场强及零场位置都不变。若直接用势能除以质量，得到的是势。
 
 </details>
 
@@ -415,7 +439,7 @@ A satellite has the same period as Earth's rotation, but its circular orbit is i
 
 </details>
 
-### 练习 7：仅地球引力不够时 {#question-7-when-earths-field-is-not-enough}
+### 练习 7：检验轨道模型 {#question-7-when-earths-field-is-not-enough}
 
 **改编自 OxfordAQA PH03, January 2020, Question 4.**
 

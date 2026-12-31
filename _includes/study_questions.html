@@ -2,7 +2,7 @@
   <div class="study-bar">
     <h2 id="study-questions-heading" class="study-heading" tabindex="-1">{{ ui.study_questions }}</h2>
     <div class="study-options">
-      <a href="{{ locale_root }}student-council/#feature-heading">{{ ui.forum_link }}</a>
+      {% include student-council/forum-link.html %}
       <a href="{{ locale_root }}questions/">{{ ui.all_questions }} <span aria-hidden="true">→</span></a>
     </div>
   </div>

@@ -330,11 +330,29 @@ At $x=-0.020\,\mathrm m$, $a=-100(-0.020)=+2.0\,\mathrm{m\,s^{-2}}$, towards equ
 
 </details>
 
-### Question 2: starting at equilibrium
+### Question 2: a displacement record {#question-2-starting-at-equilibrium}
 
 *Self-written; constructed teaching figure, not experimental data.*
 
-The trace shows a particle undergoing SHM. Read the amplitude and period from the graph, and write an equation for $x(t)$ in SI units. From the trace alone, state the signs of velocity and acceleration at $t=0.10\,\mathrm s$. Calculate $x$, $v$ and $a$ at $t=0.20\,\mathrm s$, then sketch a velocity–time graph with a numerical vertical scale.
+The trace shows a particle undergoing SHM. Read the amplitude and period from the graph or table, and write an equation for $x(t)$ in SI units. Using these data, state the signs of velocity and acceleration at $t=0.10\,\mathrm s$. Calculate $x$, $v$ and $a$ at $t=0.20\,\mathrm s$, then sketch a velocity–time graph with a numerical vertical scale.
+
+The table includes every turning point and zero crossing in the interval.
+
+**Graph samples** (smooth trace, rounded to 0.1 mm)
+
+| t / s | x / mm |
+| --- | --- |
+| 0.00 | 0.0 |
+| 0.10 | +21.2 |
+| 0.20 | +30.0 |
+| 0.30 | +21.2 |
+| 0.40 | 0.0 |
+| 0.60 | −30.0 |
+| 0.80 | 0.0 |
+| 1.00 | +30.0 |
+| 1.20 | 0.0 |
+| 1.40 | −30.0 |
+| 1.60 | 0.0 |
 
 <img src="/assets/img/physics-shm-practice.svg" alt="A displacement trace in millimetres against time in seconds, starting at zero with positive slope; axis scales are supplied for independent reading." width="520" height="410" data-lazy-ignore="true">
 
@@ -346,9 +364,9 @@ Use a complete repeat of the trace for the period. The initial displacement and 
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
-The graph gives amplitude $30\,\mathrm{mm}=0.030\,\mathrm m$ and period $0.80\,\mathrm s$. At zero time the particle crosses equilibrium in the positive direction:
+The amplitude is $30\,\mathrm{mm}=0.030\,\mathrm m$. Since no turning points are missing, the positive peaks at 0.20 s and 1.00 s are consecutive. Hence $T=(1.00-0.20)\,\mathrm s=0.80\,\mathrm s$. The crossing at 0.40 s is in the opposite direction to the initial crossing. At zero time the particle crosses equilibrium in the positive direction, so use a sine function.
 
 $$\omega=\frac{2\pi}{0.80}=2.5\pi\,\mathrm{rad\,s^{-1}}.$$
 
@@ -368,7 +386,14 @@ $$v=0.030(2.5\pi)\cos(2.5\pi t)\,\mathrm{m\,s^{-1}},\qquad v_{\max}\approx0.24\,
 
 It is momentarily at rest at the displacement extreme, but still accelerates towards equilibrium.
 
-**Retry:** reflect the supplied trace in the time axis. The initial direction reverses; negate the displacement equation and its derivatives, while amplitude and period remain unchanged.
+</details>
+
+**Retry (self-written)** Reflect the displacement trace in the time axis. What changes in the initial direction and in the equations for displacement, velocity and acceleration? What happens to the amplitude and period?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+Negating displacement reverses the initial direction and negates both derivatives. The distances from equilibrium and the time between matching phases are unchanged, so amplitude and period are unchanged.
 
 </details>
 
@@ -480,7 +505,7 @@ Calculate mean total time, then period. Rearrange the small-angle period relatio
 </details>
 
 <details markdown="1">
-<summary>Analysis and retry</summary>
+<summary>Analysis</summary>
 
 Mean periods are $1.3025,1.5775,1.8175,2.0275,2.2175\,\mathrm s$. Plot their squares vertically against measured length horizontally, rather than choosing a graph only because it looks straight. A fit allowing an intercept gives:
 
@@ -496,7 +521,14 @@ $$\delta L\approx\frac{0.0777}{4.032}\,\mathrm m\approx0.019\,\mathrm m.$$
 
 This would mean that the effective pendulum length is about 1.9 cm greater than the displayed length. Check the pivot-to-bob-centre measurement and compare uncertainty ranges; an intercept alone does not uniquely identify the cause or disprove the small-angle model.
 
-**Retry:** length is instead measured from the pivot to the bottom of the bob. For a bob of fixed radius this overestimates the effective length. A single-reading estimate of $g$ is then too high, while a $T^2$–measured-length fit has a negative intercept. Its slope still gives the same ideal $g$.
+</details>
+
+**Retry (self-written)** Measure from the pivot to the bottom of the same bob instead. Predict the effects on a single estimate of $g$ and on the intercept and gradient of a $T^2$ against measured length graph.
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+Each length is too large by one bob radius. At fixed period a single length gives too large a value of $g$. Shifting every plotted point right gives a negative intercept. A free fit retains its gradient and hence the same ideal $g$.
 
 </details>
 
@@ -582,7 +614,7 @@ Use the mass–spring period to obtain natural frequency. Separate the driver fr
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 $$f_0=\frac{1}{2\pi}\sqrt{\frac{k}{m}}=\frac{1}{2\pi}\sqrt{\frac{100}{0.25}}\approx\boxed{3.2\,\mathrm{Hz}}.$$
 

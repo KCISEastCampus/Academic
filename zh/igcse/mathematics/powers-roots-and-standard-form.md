@@ -397,7 +397,9 @@ $$\frac2{\sqrt7}=\frac{2\sqrt7}{7},\qquad
 
 ## 知道何时精确、何时近似 {#next-step}
 
-接着学[准确度与上下界](/zh/igcse/mathematics/accuracy-and-bounds/#start)。隔一个主题再做[数的综合回顾](/zh/igcse/mathematics/mixed-review/#number-review)；也在[代数综合](/zh/igcse/mathematics/mixed-review/#algebra-review)中调用指数法则。
+接着学[{{ page.lesson_nav.next.title }}]({{ page.lesson_nav.next.url }}#start)。
+
+隔一个主题再做[数的综合回顾](/zh/igcse/mathematics/mixed-review/#number-review)。需要回补指数法则的应用时，做[代数综合](/zh/igcse/mathematics/mixed-review/#algebra-review)。
 
 ## 范围与来源 {#sources}
 

@@ -107,7 +107,7 @@ Use the handbook VI approximation for this exercise: estimate input and output p
 </details>
 
 <details markdown="1">
-<summary>分析与再尝试</summary>
+<summary>分析</summary>
 
 按表中顺序，估计效率约为 75.5%、77.8%、80.8%、80.1%、79.4%、76.2%、74.7%。在采样负载范围中段附近有较宽的峰。1.00 A 一行：
 
@@ -117,7 +117,16 @@ $$P_{\mathrm{in}}=25.252\,\mathrm W,\quad P_{\mathrm{out}}=20.4\,\mathrm W,\quad
 
 $$\frac{\Delta\eta}{\eta}\approx\frac{0.1}{20.4}+\frac{0.01}{1.00}+\frac{0.1}{11.8}+\frac{0.01}{2.14}\approx0.028.$$
 
-效率绝对不确定度约 ±0.023，即 **±2.3 个百分点**，不是效率的 ±2.3%。这个保守一阶估计不是统计置信区间。邻点差异及稀疏采样不足以确定精确最佳点。用适当交流功率计测真实输入，可检查 VI 近似。**再尝试：**若报告给出 110%，保留原始读数并检查接线、是否同一负载点、量程/校准及功率定义，不能把结果直接截成 100%。
+效率绝对不确定度约 ±0.023，即 **±2.3 个百分点**，不是效率的 ±2.3%。这个保守一阶估计不是统计置信区间。邻点差异及稀疏采样不足以确定精确最佳点。用适当交流功率计测真实输入，可检查 VI 近似。
+
+</details>
+
+**再尝试（自拟题）** An efficiency calculation gives 110%. How should the readings be handled and the measurement checked?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+稳定工作的无源变压器不可能输出比输入更大的平均功率。保留原始读数，核对接线、负载是否配对、量程、校准及两端是否都用实际平均功率。把结果截成 100% 会掩盖问题。
 
 </details>
 
@@ -157,11 +166,20 @@ An ideal transformer has turns ratio $N_s/N_p=5$. It supplies a resistive load w
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 $$I_p=5.0\,\mathrm A,\qquad V_s=50\,\mathrm V,\qquad I_s=1.0\,\mathrm A.$$
 
-电压电流若都加五倍，功率就变为 25 倍。**再尝试：**输出仍为 50 W、实际效率为 80%，输入须为 62.5 W。仅凭这些功率数据不能确定电流比；在 VI 功率模型下，不能同时强加精确的理想电压比和电流比。
+电压电流若都加五倍，功率就变为 25 倍。
+
+</details>
+
+**再尝试（自拟题）** At the same 50 W output, the actual efficiency is 80%. Find the input power. Can the power data alone fix the current ratio?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+输入功率为 50/0.80 = 62.5 W。仅凭功率无法确定实际电压比和功率因数。若两侧都按有效电压乘有效电流计算，再同时套用两个理想比值，就会错误地得到输入与输出功率相等。
 
 </details>
 
@@ -179,9 +197,18 @@ Explain how two distinct transformer loss mechanisms occur and how suitable desi
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
-一种有效组合是涡流发热与铜损。变化磁通在铁芯中驱动环流并耗散能量，绝缘叠片切断较大环路、增大其电阻；绕组电流产生电阻热，同电流下加粗低电阻导线可减小它。也可解释磁滞及软磁材料。**再尝试：**说明为什么叠片之间需要绝缘，而不只是电接触的多张金属片。
+一种有效组合是涡流发热与铜损。变化磁通在铁芯中驱动环流并耗散能量，绝缘叠片切断较大环路、增大其电阻；绕组电流产生电阻热，同电流下加粗低电阻导线可减小它。也可解释磁滞及软磁材料。
+
+</details>
+
+**再尝试（自拟题）** Suppose metal sheets touch electrically across their faces. How would that affect the purpose of laminating the core?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+相邻金属片导通后，电流可跨片形成大回路。片间绝缘能把涡流限制在较小的回路中，减少涡流发热。
 
 </details>
 
@@ -199,13 +226,20 @@ A resistive load must receive $40\,\mathrm{kW}$ at 2.0 kV through a line of tota
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 2.0 kV 时：$I=20\,\mathrm A$，损耗 $=1.6\,\mathrm{kW}$，$V_{\mathrm{send}}=2080\,\mathrm V$，$P_{\mathrm{send}}=41.6\,\mathrm{kW}$。
 
 4.0 kV 时：$I=10\,\mathrm A$，损耗 $=0.40\,\mathrm{kW}$，$V_{\mathrm{send}}=4040\,\mathrm V$，$P_{\mathrm{send}}=40.4\,\mathrm{kW}$。
 
-**再尝试：**接收功率和电压不变，线路电阻减半，电流不变，线路损耗减半。
+</details>
+
+**再尝试（自拟题）** Halve the line resistance while keeping the received power and voltage fixed in each case. Predict the line current and loss.
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+接收功率除以电压仍得 20 A 和 10 A。电流不变而电阻减半，线路损耗分别减半至 0.80 kW 和 0.20 kW。
 
 </details>
 
@@ -223,9 +257,18 @@ A real transformer has its secondary open. Its primary AC meter still records cu
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
-不能。次级负载电流为零时，负载功率为零；初级电流可用于建立交变磁化并供给损耗，仅有电流不能确定真实交流输入功率。应使用合适功率计，并按正确模式记录电压电流。**再尝试：**次级空载电压不为零，不表示负载功率不为零。
+不能。次级负载电流为零时，负载功率为零；初级电流可用于建立交变磁化并供给损耗，仅有电流不能确定真实交流输入功率。应使用合适功率计，并按正确模式记录电压电流。
+
+</details>
+
+**再尝试（自拟题）** An ideal voltmeter across the open secondary gives a nonzero reading. What power is delivered to an external load?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+变化的磁通能在开路绕组中产生电压。次级电流为零，负载得到的功率为零，实际初级仍可能消耗功率。
 
 </details>
 
@@ -243,9 +286,18 @@ Two otherwise comparable conducting cores experience the same changing flux. Exp
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
-环路几何和磁通变化相近时，感应电动势相近；增大环路电阻可减小环流及该电动势下的发热，但不能消除磁化反转损耗或绕组铜阻。**再尝试：**材料不变也可用绝缘叠片限制环流。
+环路几何和磁通变化相近时，感应电动势相近；增大环路电阻可减小环流及该电动势下的发热，但不能消除磁化反转损耗或绕组铜阻。
+
+</details>
+
+**再尝试（自拟题）** How could you reduce circulating currents without changing the core material?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+将铁芯分成彼此绝缘的薄片，切断大回路。金属本身的电阻率不变。
 
 </details>
 
@@ -263,13 +315,22 @@ An ideal transformer has $N_p=240$, $N_s=120$. Its primary sinusoidal peak volta
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 $$V_{s0}=12\,\mathrm V,\quad V_{s,\mathrm{rms}}=\frac{12}{\sqrt2}\approx8.5\,\mathrm V,\quad P_{\mathrm{out}}=12\,\mathrm W.$$
 
 $$I_{p,\mathrm{rms}}=\frac{12}{24/\sqrt2}\approx0.71\,\mathrm A,\qquad f_s=50\,\mathrm{Hz}.$$
 
-绕组压降、耦合不完全或负载电阻变化可使实测不同；同样输出下，能量损耗要求更多输入。**再尝试：**理想输入电压固定、负载电阻加倍，输出电压不变，负载电流和功率减半。
+绕组压降、耦合不完全或负载电阻变化可使实测不同；同样输出下，能量损耗要求更多输入。
+
+</details>
+
+**再尝试（自拟题）** Double the load resistance with the same ideal transformer and primary voltage. What changes in the secondary voltage, current and power?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+匝数比仍决定次级电压，故电压不变。电阻加倍使电流减半，负载所得功率也减半。
 
 </details>
 

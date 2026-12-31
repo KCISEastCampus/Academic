@@ -37,7 +37,7 @@ A coil has $A=7.5\times10^{-4}\,\mathrm{m^2}$ and $B=4.2\times10^{-2}\,\mathrm T
 
 $$N=\frac{2.4\times10^{-3}}{(4.2\times10^{-2})(7.5\times10^{-4})\cos51^\circ}\approx121.$$
 
-匝数须为整数；按两位有效数字写 120 也合适。转动使角度变化，因而磁通链变化；变化率通过法拉第定律决定电动势。只报定律名称或抄公式，没有解释什么在变，因果链仍不完整。
+匝数须为整数；按两位有效数字写 120 也合适。若转动使正法线与磁场的夹角发生变化，磁通链就随之改变。由法拉第定律，磁通链的变化率决定感应电动势。只报定律名称或抄公式，没有解释什么在变，因果链仍不完整。
 
 ## 法拉第定律：读取变化，而非图高 {#faraday-sign}
 
@@ -91,17 +91,28 @@ $$\varepsilon=0.30\,\mathrm V,\quad I=0.15\,\mathrm A,\quad F_{\mathrm{ext}}=0.0
 
 ## 转动线圈：从磁通连接交流电 {#rotating-coil}
 
-取正法线与磁场同向的时刻为 $t=0$，并令 $\theta=\omega t$。匀速转动时：
+线圈整体处在恒定的匀强磁场中，固定转轴位于线圈平面内且垂直于磁场。取正法线沿磁场时为 $t=0$。正法线扫过的平面包含磁场方向，匀速转动时可用转角 $\theta=\omega t$ 计算投影。由法拉第定律得
 
 $$\Psi=NBA\cos\omega t,\qquad \varepsilon=NBA\omega\sin\omega t,\qquad \omega=2\pi f.$$
 
 峰值为 $\varepsilon_0=NBA\omega$。磁通链最大时斜率、电动势为零；磁通链过零时，电动势大小最大。在这个约定下，两曲线相隔四分之一周期。加快转动会**同时**改变幅值与周期。发电机把机械输入转为电输出，带负载时须提供额外驱动力矩。
+
+若转轴与磁场平行，即使线圈在转，正法线与场的夹角也保持不变。因此磁通链恒定，感应电动势为零。判断时先检查穿过线圈的磁通是否变化。
 
 ## 图像探究：自己确定电动势 {#data-flux-graph}
 
 *自拟题；教学构造图像，不是实测记录。*
 
 The graph shows total linkage $\Psi$ in Wb turns (turns dimensionless). Positive normal is out of the page; positive loop direction is anticlockwise viewed on the page. Sketch signed emf on the same time scale, calculate its value on each straight segment, and find its signed time-area. Explain why the ideal corners do not define unique instantaneous emf values. Do not multiply by the coil turn count again.
+
+**Graph samples** (join successive points with straight lines)
+
+| t / s | Total linkage / Wb turns |
+| --- | --- |
+| 0.00 | 0.000 |
+| 0.20 | 0.060 |
+| 0.50 | 0.060 |
+| 0.60 | 0.000 |
 
 <img src="/assets/img/physics-induction-flux-task.svg" alt="待作答磁通链—时间图：顶点依次为 (0 s, 0 Wb)、(0.20 s, 0.060 Wb)、(0.50 s, 0.060 Wb)、(0.60 s, 0 Wb)。图中只给磁通链，感应电动势图留待学生绘制。" width="520" height="390" data-lazy-ignore="true">
 
@@ -113,13 +124,22 @@ The graph shows total linkage $\Psi$ in Wb turns (turns dimensionless). Positive
 </details>
 
 <details markdown="1">
-<summary>分析与再尝试</summary>
+<summary>分析</summary>
 
 三个开区间的电动势依次为 $-0.30\,\mathrm V$、$0$ 和 $+0.60\,\mathrm V$。有向时间面积为：
 
 $$(-0.30)(0.20)+0(0.30)+(0.60)(0.10)=0\,\mathrm{V\,s}=-\Delta\Psi.$$
 
-磁通链回到起点，因此净面积为零，尽管过程中电动势并非一直为零。折角处斜率突变，理想图不能定义唯一瞬时斜率，真实仪器会使过渡圆滑。**再尝试：**用一半时间完成相同变化。电动势大小加倍、持续时间减半，各段有向面积不变。面积关系是定律推论，并非新增一个大纲点名要求。
+磁通链回到起点，因此净面积为零，尽管过程中电动势并非一直为零。折角处斜率突变，理想图不能定义唯一瞬时斜率，真实仪器会使过渡圆滑。
+
+</details>
+
+**再尝试（自拟题）** Traverse the same linkage changes in half the time. Predict the effect on the emf values and the signed area of each segment.
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+各段斜率变为原来的两倍，非零电动势加倍且符号不变。持续时间减半，各段有向面积不变。面积检验由法拉第定律推出。
 
 </details>
 
@@ -129,7 +149,7 @@ $$(-0.30)(0.20)+0(0.30)+(0.60)(0.10)=0\,\mathrm{V\,s}=-\Delta\Psi.$$
 
 *自拟题。*
 
-A closed coil is wholly inside a uniform steady field. Compare the emf when it (a) translates without rotation, (b) rotates, and (c) leaves the field region. Explain why the presence of a field alone cannot answer the question.
+A closed coil is wholly inside a uniform steady field. Compare the emf when it (a) translates without rotation, (b) rotates about an axis in its plane, first perpendicular and then parallel to the field in separate trials, and (c) leaves the field region with its normal along the field. Explain why the presence of a field alone cannot answer the question.
 
 <details markdown="1">
 <summary>提示</summary>
@@ -139,9 +159,18 @@ A closed coil is wholly inside a uniform steady field. Compare the emf when it (
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
-(a) 面积与方向不变时为零。(b) 角度变化，一般有电动势，但某些瞬间仍为零。(c) 链过磁场的面积离开时一般有电动势。**再尝试：**改为开路，电动势仍可有，持续电流则没有。
+(a) 面积与方向不变时为零。(b) 垂直轴使正法线与场的夹角变化，磁通链变化时有感应电动势，在磁通链极值处瞬时为零。平行轴使夹角保持直角，磁通链恒为零，感应电动势也为零。(c) 线圈在场内的面积减小时，穿过的磁通减少，产生电动势。
+
+</details>
+
+**再尝试（自拟题）** Break the conducting loop while the linkage is changing. What happens to the induced emf and sustained current?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+磁通链仍在变化，故仍有感应电动势。断口使电荷没有完整导电路径，无法维持电流。
 
 </details>
 
@@ -159,11 +188,20 @@ Over a full cycle, an emf is $\varepsilon=\varepsilon_0\sin\omega t$. The linkag
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 $$\Psi=\frac{\varepsilon_0}{\omega}\cos\omega t.$$
 
-磁通链从正最大值开始，四分之一周期过零，半周期到负最小值；幅值为电动势幅值除以角频率。**再尝试：**反转电动势极性，在相同零均值条件下，磁通链曲线整体变号。
+磁通链从正最大值开始，四分之一周期过零，半周期到负最小值；幅值为电动势幅值除以角频率。
+
+</details>
+
+**再尝试（自拟题）** With the same sign convention, reverse the emf waveform at every instant. How must the zero-mean linkage curve change?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+磁通链的导数反号，零均值条件确定积分常量。因此磁通链曲线整体关于时间轴翻折。
 
 </details>
 
@@ -181,9 +219,18 @@ A magnet on a trolley passes beneath a stationary coil. The measured emf has two
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
-磁通链先沿一个方向变，之后反向变化，楞次定律给出反号电动势。零段表示该时段磁通链不变，不一定没有场。同样的空间变化用更短时间完成时，峰更高、更窄；若第二段通过得更快，后峰更高更窄，峰间时间缩短。**再尝试：**交换表笔，符号反转，宽度不变。
+磁通链先沿一个方向变，之后反向变化，楞次定律给出反号电动势。零段表示该时段磁通链不变，不一定没有场。同样的空间变化用更短时间完成时，峰更高、更窄；若第二段通过得更快，后峰更高更窄，峰间时间缩短。
+
+</details>
+
+**再尝试（自拟题）** Swap the measuring leads and repeat the same motion. Predict the signs and widths of the two lobes.
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+两个脉冲的测量符号都反转。运动过程决定持续时间，宽度不变。
 
 </details>
 
@@ -191,7 +238,7 @@ A magnet on a trolley passes beneath a stationary coil. The measured emf has two
 
 *改编自 OxfordAQA 9630 PH03 January 2020 Q32；已核对 QP p.40与MS p.9 (答案 C)。 开放计算与迁移任务替代原选择项。*
 
-A 40-turn coil of area $0.20\,\mathrm{m^2}$ rotates uniformly in $1.5\,\mathrm{mT}$. Its peak emf is $0.24\,\mathrm V$. Determine its rotation frequency and predict peak emf when frequency doubles.
+A 40-turn coil of area $0.20\,\mathrm{m^2}$ rotates uniformly in a steady uniform field of $1.5\,\mathrm{mT}$. The axis is in the coil plane and perpendicular to the field. At $t=0$ the positive normal points along the field. Its peak emf is $0.24\,\mathrm V$. Determine its rotation frequency and predict peak emf when frequency doubles.
 
 <details markdown="1">
 <summary>提示</summary>
@@ -201,11 +248,20 @@ A 40-turn coil of area $0.20\,\mathrm{m^2}$ rotates uniformly in $1.5\,\mathrm{m
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 $$f=\frac{0.24}{2\pi(40)(0.20)(1.5\times10^{-3})}\approx\boxed{3.2\,\mathrm{Hz}}.$$
 
-频率加倍，峰值为 $0.48\,\mathrm V$，周期减半。**再尝试：**改为匝数加倍，幅值加倍但周期不变。
+频率加倍，峰值为 $0.48\,\mathrm V$，周期减半。
+
+</details>
+
+**再尝试（自拟题）** Keep the original speed and double the turns. Predict the peak and period. In a separate trial, turn the rotation axis parallel to the field. What would the voltmeter detect?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+每匝所链磁通的变化相同，匝数加倍使峰值变为 0.48 V，周期不变。改用平行轴时，每匝磁通恒定，无论多少匝，电表读数都为零。
 
 </details>
 
@@ -223,11 +279,20 @@ Use Example 3 geometry and values. Replace the $2.0\,\Omega$ load with $4.0\,\Om
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 $$\varepsilon=0.30\,\mathrm V,\quad I=0.075\,\mathrm A,\quad F_{\mathrm{ext}}=0.0075\,\mathrm N,\quad P=0.0225\,\mathrm W.$$
 
-开路时端电动势仍可存在，但此模型的持续电流和磁制动力消失。**再尝试：**重新闭合却撤去驱动，导杆减速，不能再把匀速功率当作不随时间变化。
+开路时端电动势仍可存在，但此模型的持续电流和磁制动力消失。
+
+</details>
+
+**再尝试（自拟题）** Close the circuit again and remove the drive while the rod is moving. Does the calculated heating power persist?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+磁阻力使导杆减速，动生电动势、电流与发热功率都随之减小。此前的恒定功率需要外力维持速度。
 
 </details>
 
@@ -245,9 +310,18 @@ A magnet falls through a conducting nonmagnetic tube more slowly than through a 
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
-磁通变化在导体中驱动涡流，其磁效应阻碍相对运动；重力势能除转为动能外，还经电阻转为热。绝缘纵缝切断主要环流路径，可减弱制动。缓慢或匀速下降不代表能量一直储存在场中。**再尝试：**解释为什么管壁不必是铁磁性材料。
+磁通变化在导体中驱动涡流，其磁效应阻碍相对运动；重力势能除转为动能外，还经电阻转为热。绝缘纵缝切断主要环流路径，可减弱制动。缓慢或匀速下降不代表能量一直储存在场中。
+
+</details>
+
+**再尝试（自拟题）** Why can the tube brake the magnet even if the tube is not ferromagnetic?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+磁通变化时，导电管壁中可产生涡流，涡流的磁场阻碍相对运动。管壁无需具有铁磁性。
 
 </details>
 
@@ -259,7 +333,7 @@ A magnet falls through a conducting nonmagnetic tube more slowly than through a 
 | 已给总磁通链 | $\overline\varepsilon=-\Delta\Psi/\Delta t$ |
 | 导杆、速度与场互相垂直 | $\varepsilon=BLv$ |
 | 闭合电阻回路，匀速 | $F_{\mathrm{ext}}v=I^2R$ |
-| 线圈匀速转动 | $\varepsilon_0=NBA(2\pi f)$ |
+| 匀强场中匀速转动，转轴在线圈平面内且垂直于场 | $\varepsilon_0=NBA(2\pi f)$ |
 
 [上一课：磁场与运动电荷](/zh/alevel/a2-physics/magnetic-fields-and-moving-charges/) · [课程目录](/zh/alevel/a2-physics/) · [下一课：交流电](/zh/alevel/a2-physics/alternating-current/)
 

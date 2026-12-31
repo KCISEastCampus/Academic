@@ -36,6 +36,38 @@ layout: null
     return target.href;
   }
 
+  // Check IDs in the actual translated page without fetching an extra copy of it.
+  // Only the immediately following, matching navigation may use the parent list.
+  const positionKey = 'academic-language-position';
+  function readingHref(href) {
+    const ids = window.readingSectionIds?.();
+    if (!ids) return href;
+    const url = new URL(href, location.href);
+    url.hash = ids[0] || '';
+    if (!ids.length) return url.href;
+    try {
+      sessionStorage.setItem(positionKey, JSON.stringify({ path: url.pathname, hash: url.hash, ids }));
+    } catch { /* The direct section link still works without storage. */ }
+    return url.href;
+  }
+
+  function restoreReadingPosition() {
+    let saved;
+    try {
+      saved = JSON.parse(sessionStorage.getItem(positionKey));
+      sessionStorage.removeItem(positionKey);
+    } catch { return; }
+    const content = document.getElementById('content-container');
+    if (!content || !saved || saved.path !== location.pathname || saved.hash !== location.hash || !Array.isArray(saved.ids)) return;
+    const target = saved.ids.map(id => document.getElementById(id))
+      .find(el => el && content.contains(el) && !el.closest('[hidden]'));
+    const url = new URL(location.href);
+    url.hash = target?.id || '';
+    if (url.href === location.href) return;
+    history.replaceState(history.state, '', url.href);
+    target?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+
   function text(key) {
     return config.ui[language][key] || config.ui.en[key] || '';
   }
@@ -64,8 +96,9 @@ layout: null
     if (fallback) fallback.hidden = !!select;
   }
 
-  window.siteLanguage = { text, apply, questions: config.questions };
+  window.siteLanguage = { text, apply, readingHref, questions: config.questions };
   function init() {
+    restoreReadingPosition();
     apply();
     const select = document.getElementById('siteLanguage');
     if (!select) return;
@@ -74,8 +107,9 @@ layout: null
       if (!valid(select.value)) return;
       language = select.value;
       try { localStorage.setItem('site-language', language); } catch (e) { /* Session choice still works. */ }
+      const target = localizedHref(location.href, language);
+      const destination = target !== location.href ? readingHref(target) : target;
       apply();
-      const destination = localizedHref(location.href, language);
       if (destination !== location.href) location.assign(destination);
     });
   }

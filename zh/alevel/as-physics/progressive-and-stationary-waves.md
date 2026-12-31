@@ -162,13 +162,22 @@ Retry: a 1.20 m string displays three loops at 90 Hz. Find wavelength, wave spee
 
 <div class="lesson-check" markdown="1">
 <!-- task:phase-sound-check -->
-A travelling sinusoidal wave has wavelength 1.20 m. Points P and Q are 0.90 m apart along propagation. Find their phase difference in degrees and radians. A microphone then scans a stationary sound field and finds adjacent pressure-amplitude minima 0.17 m apart. Find sound wavelength and explain whether these pressure minima are particle-displacement nodes or antinodes. Retry with adjacent pressure minima 0.25 m apart and a wave-point separation λ/2.
+A travelling sinusoidal wave has wavelength 1.20 m. Points P and Q are 0.90 m apart along propagation. Find their phase difference in degrees and radians. A microphone then scans a stationary sound field and finds adjacent pressure-amplitude minima 0.17 m apart. Find sound wavelength and explain whether these pressure minima are particle-displacement nodes or antinodes.
 <!-- /task:phase-sound-check -->
 <details markdown="1"><summary>提示</summary>
 用空间周期比例；麦克风测的是压强。
 </details>
 <details markdown="1"><summary>解答与修复</summary>
-P、Q 相位差 270° = 3π/2 rad，模 360° 与 −90° 等价；交换有序相位差的先后则改变符号。相邻压强波节距 λ/2，因此声波 λ = 0.34 m；理想纵驻波中它们是位移波腹。重试 λ = 0.50 m，相位差 180° = π rad；不可把压强与位移波节画在同一位置。
+P、Q 相位差 270° = 3π/2 rad，模 360° 与 −90° 等价；交换有序相位差的先后则改变符号。相邻压强波节距 λ/2，因此声波 λ = 0.34 m；理想纵驻波中它们是位移波腹。
+</details>
+</div>
+
+<div class="lesson-check" markdown="1">
+<!-- task:phase-sound-retry -->
+Retry with adjacent pressure minima 0.25 m apart in stationary sound. Find the sound wavelength. For a travelling wave, find the phase difference of two points separated by λ/2.
+<!-- /task:phase-sound-retry -->
+<details markdown="1"><summary>再尝试反馈</summary>
+相邻压强极小值相距半个波长，故声波波长为 2 × 0.25 = 0.50 m。行波上相距半个波长的两点相位差为 180° = π rad。压强波节与位移波节的位置不同。
 </details>
 </div>
 

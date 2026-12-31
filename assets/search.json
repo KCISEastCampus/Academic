@@ -18,7 +18,7 @@ layout: null
         {% if page.lesson_nav.number %}"position": {{ page.lesson_nav.number | jsonify }},{% endif %}
         "section": {{ search_section | jsonify }},
         "description": {{ search_description | jsonify }},
-        "content": {{ page.content | strip_html | strip_newlines | jsonify }}
+        "content": {% if page.layout == 'student_council_events' %}{{ search_description | jsonify }}{% else %}{{ page.content | strip_html | strip_newlines | jsonify }}{% endif %}
       }
     {% endif %}
   {% endfor %}

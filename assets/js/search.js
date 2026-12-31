@@ -146,7 +146,7 @@
   function exactTopic(topics, query) {
     for (const [id, topic] of Object.entries(topics || {})) {
       const terms = topic.terms.find(pair => pair.some(term => term.toLowerCase() === query));
-      if (terms) return { id, title: topic.title, terms };
+      if (terms) return { id, title: topic.title, terms, summary: topic.summary };
     }
   }
 
@@ -251,10 +251,69 @@
     }
   }
 
+  // Pagefind may split a phrase across <mark>s, or return a formula that
+  // cleanExcerpt omits. Score only text that can actually be shown to a reader.
+  function matchingSection(entry, q, topic, titleMatch, showSources, indexedPhrase) {
+    if (!q) return { excerpt: entry.description || entry.excerpt };
+    // For a named English concept, incidental words in different contexts
+    // (e.g. "constant probability per unit time") are not an explanation.
+    const words = indexedPhrase ? [normalized(q)] : normalized(q).split(' ').filter(Boolean);
+    const matches = value => {
+      const text = normalized(String(value || ''));
+      return words.reduce((score, word) => score + Number(text.includes(word)), 0);
+    };
+    const bestSentence = raw => {
+      if (!raw) return '';
+      // Avoid showing an unrelated introduction from the JSON fallback index.
+      const text = String(raw).replace(/<\/?mark\b[^>]*>/gi, '');
+      const lines = text.split(/(?<=[。！？])|(?<=[.!?])\s+|\n+/u);
+      let winner = '', high = 0;
+      for (const line of lines) {
+        const prose = cleanExcerpt(line);
+        // Ignore navigation text that Pagefind sometimes includes at section boundaries.
+        if (/上一课|下一课|课程目录|previous lesson|next lesson|course index/i.test(prose)) continue;
+        const score = matches(prose);
+        if (score > high) { winner = prose; high = score; }
+        if (score === words.length) break;
+      }
+      return winner;
+    };
+    const parts = (entry.parts || []).filter(part => part.anchor?.id &&
+      (showSources || !/^sources?(?:-|$)/.test(part.anchor.id)));
+    if (topic) {
+      const same = parts.find(part => part.anchor.id === topic.id);
+      return { heading: topic, excerpt: topic.summary || (topic.terms.length > 1 ? topic.terms.join(' · ') :
+        bestSentence(same?.plain_excerpt || same?.excerpt)) };
+    }
+    let best, high = 0;
+    for (const part of parts) {
+      const excerpt = bestSentence(part.plain_excerpt || part.excerpt);
+      const title = part.title || '';
+      const exact = title.toLowerCase().includes(q);
+      const score = matches(title + ' ' + excerpt) * 2 + Number(exact);
+      if (score > high) {
+        high = score;
+        best = { heading: { title, id: part.anchor.id }, excerpt, exact };
+      }
+    }
+    if (best && high >= words.length * 2) return best;
+    const raw = entry.excerpt || entry.content;
+    const excerpt = bestSentence(raw) || bestSentence(entry.description);
+    // A lone token ("constant" in "constant speed") does not establish the
+    // requested concept. Never deep-link it as a match for "time constant".
+    if (!titleMatch && (indexedPhrase || words.length > 1) && (entry.excerpt || parts.length) &&
+        matches(excerpt) < words.length) return null;
+    // Page titles can match without a matching sentence. Only in this case
+    // use the page's own general description (never another section's intro).
+    return { excerpt: titleMatch ? (cleanExcerpt(raw) || excerpt || entry.description) : excerpt };
+  }
+
   // Prefer a definition or unit heading to an incidental mention in an exercise.
   function rankResults(entries, { text, unit }, questions) {
     const q = text.toLowerCase();
     const showSources = /来源|出处|大纲|参考资料|sources?|references?|specification/.test(q);
+    const indexedPhrase = /^[a-z]+(?:\s+[a-z]+)+$/.test(q) &&
+      entries.some(entry => exactTopic(entry.topics, q));
     const candidates = [...questions];
     if (unit && !q) {
       const landing = units[unit];
@@ -274,20 +333,17 @@
       const lang = entry.lang || 'en';
       const topic = q ? exactTopic(entry.topics, q) : null;
       const titleMatch = !q || entry.title.toLowerCase().includes(q);
-      const parts = entry.parts?.filter(part => part.anchor &&
-        (showSources || !/^sources?(?:-|$)/.test(part.anchor.id)));
-      const match = parts?.find(part => part.title.toLowerCase().includes(q));
-      const part = !titleMatch && (match || parts?.find(part =>
-        part.plain_excerpt?.toLowerCase().includes(q)));
-      const heading = topic || part;
-      if (heading) url.hash = topic ? topic.id : part.anchor.id;
+      const matched = matchingSection(entry, q, topic, titleMatch, showSources, indexedPhrase);
+      if (!matched) continue;
+      const { heading, excerpt, exact } = matched;
+      if (heading) url.hash = heading.id;
 
       const section = [entry.section, entry.unit, heading?.title]
         .filter(label => label && label !== entry.title).join(' · ');
-      const relevance = topic ? 4 : titleMatch ? 3 : match ? 2 : part ? 1 : 0;
+      const relevance = topic ? (topic.summary ? 3.5 : 4) : titleMatch ? 3 : exact ? 2 : heading ? 1 : 0;
       candidates.push({
         key, lang, title: entry.title, url: url.href, section,
-        excerpt: topic?.terms.length > 1 ? topic.terms.join(' · ') : entry.description || entry.excerpt || entry.content,
+        excerpt,
         course: !!entry.section, relevance, position: Number(entry.position) || Infinity,
         preferred: lang === pageLanguage
       });
@@ -406,10 +462,12 @@
       const title = document.createElement('div');
       title.classList.add('fw-bold');
       title.textContent = result.title;
-      if (result.lang !== pageLanguage) {
+      const chineseResource = /^\/(?:zh\/)?(?:study-methods|admissions\/tmua-esat|alevel\/fx-cg50)(?:\/|$)/.test(new URL(result.url, location.origin).pathname);
+      if ((chineseResource && pageLanguage === 'en') || result.lang !== pageLanguage) {
         const language = document.createElement('span');
         language.classList.add('search-result-language');
-        language.textContent = result.lang === 'zh-CN' ? '中文' : 'English';
+        language.textContent = chineseResource ? (pageLanguage === 'en' ? 'Chinese original' : '中文原文') :
+          result.lang === 'zh-CN' ? '中文' : 'English';
         title.appendChild(language);
       }
       item.appendChild(title);
@@ -422,7 +480,7 @@
       }
 
       const excerpt = cleanExcerpt(result.excerpt);
-      if (excerpt) {
+      if (excerpt && excerpt !== result.title && !result.section?.endsWith(excerpt)) {
         const snippet = document.createElement('small');
         snippet.classList.add('search-result-excerpt');
         snippet.textContent = excerpt;

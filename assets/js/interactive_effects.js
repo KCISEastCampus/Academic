@@ -87,10 +87,9 @@
   // 页面滚动进度条
   const scrollProgress = {
     init: function() {
-      if (utils.prefersReducedMotion()) return;
-
-      // 检查是否已经存在
-      if (document.querySelector('.scroll-progress')) return;
+      // A lesson already measures the article, excluding navigation and footer.
+      if (document.getElementById('readingProgress') || utils.prefersReducedMotion() ||
+          document.querySelector('.scroll-progress')) return;
 
       this.progressBar = document.createElement('div');
       this.progressBar.className = 'scroll-progress';
@@ -218,6 +217,9 @@
 
       if (targetElement) {
         e.preventDefault();
+        if (targetElement.closest?.('details:not([open])') && window.isOutlineTarget?.(targetElement)) {
+          window.openOutlineDetails(targetElement);
+        }
         utils.smoothScrollTo(targetElement);
         // Continue Tab navigation at the destination without a second scroll.
         if (targetElement.tabIndex < 0 && !targetElement.hasAttribute('tabindex')) {

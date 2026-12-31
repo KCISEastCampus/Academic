@@ -2,6 +2,11 @@
 layout: none
 ---
 {% assign t = site.data.timetable_ui[page.lang] | default: site.data.timetable_ui.en %}
+{% assign exams = site.data.exam_timetable.exams %}
+{% assign subjects = site.data.exam_timetable.subjects %}
+{% assign scheduled = exams | where_exp: 'exam', 'exam.school_sessions.size > 0' | size %}
+{% assign unlisted = exams.size | minus: scheduled %}
+{% assign official_pdf = site.data.exam_timetable.series_info.pdf_link | default: '/assets/pdf/exam-timetable-1X27.pdf' %}
 <!DOCTYPE html>
 <html lang="{{ page.lang | default: 'en' }}">
 <head>
@@ -37,7 +42,7 @@ layout: none
         </div>
 
         <div class="timetable-header-action">
-          <a href="{{ site.data.exam_timetable.series_info.pdf_link | default: '/assets/pdf/exam-timetable-1X27.pdf' }}" class="btn-pdf-download" target="_blank" rel="noopener noreferrer">
+          <a href="{{ official_pdf }}" class="btn-pdf-download" target="_blank" rel="noopener noreferrer">
             <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
             <span>{{ t.official_pdf }}</span>
           </a>
@@ -53,6 +58,7 @@ layout: none
             <span class="text-nowrap">{{ t.waiting }} {{ site.data.exam_timetable.series_info.waiting_time }}</span>
           </strong>
           <div>{{ t.notice }}</div>
+          <div data-timetable-scope>{{ t.scope | replace: '%subjects%', subjects.size | replace: '%papers%', exams.size | replace: '%scheduled%', scheduled | replace: '%unlisted%', unlisted }}</div>
         </div>
       </aside>
 
@@ -61,13 +67,13 @@ layout: none
         <!-- Cohort Switcher (Segmented Control) -->
         <div class="timetable-cohort-control" role="group" aria-label="{{ t.cohort_filter }}">
           <button type="button" class="cohort-seg-btn active" data-cohort-filter data-cohort="ALL" aria-pressed="true">
-            {{ t.all_papers }} <span class="seg-count">({{ site.data.exam_timetable.exams.size | default: 41 }})</span>
+            {{ t.all_papers }} <span class="seg-count">({{ exams.size }})</span>
           </button>
           <button type="button" class="cohort-seg-btn" data-cohort-filter data-cohort="AS" aria-pressed="false">
-            {{ t.as_grade }} <span class="seg-count">(18)</span>
+            {{ t.as_grade }} <span class="seg-count">({{ exams | where: 'cohort', 'AS' | size }})</span>
           </button>
           <button type="button" class="cohort-seg-btn" data-cohort-filter data-cohort="A2" aria-pressed="false">
-            {{ t.a2_grade }} <span class="seg-count">(23)</span>
+            {{ t.a2_grade }} <span class="seg-count">({{ exams | where: 'cohort', 'A2' | size }})</span>
           </button>
         </div>
 
@@ -76,8 +82,8 @@ layout: none
           <div class="timetable-select-wrap">
             <select class="timetable-select" data-subject-filter aria-label="{{ t.subject_filter }}">
               <option value="ALL">{{ t.all_subjects }}</option>
-              {% for subject in site.data.exam_timetable.subjects %}
-                <option value="{{ subject.name }}">{{ subject.name }}</option>
+              {% for subject in subjects %}
+                <option value="{{ subject.id | escape }}">{% if page.lang == 'zh-CN' %}{{ subject.name_zh | escape }}{% else %}{{ subject.name | escape }}{% endif %}</option>
               {% endfor %}
             </select>
           </div>
@@ -92,7 +98,7 @@ layout: none
       <!-- Active Filter Summary & View Switcher -->
       <div class="timetable-status-bar">
         <div class="timetable-status-meta">
-          <span role="status" aria-atomic="true">{{ t.showing }} <strong data-filter-count>{{ site.data.exam_timetable.exams.size | default: 41 }}</strong> {{ t.of }} {{ site.data.exam_timetable.exams.size | default: 41 }} {{ t.scheduled_papers }}</span>
+          <span role="status" aria-atomic="true">{{ t.showing }} <strong data-filter-count>{{ exams.size }}</strong> {{ t.of }} {{ exams.size }} {{ t.scheduled_papers }}</span>
           <span class="series-tag">{{ t.date_range }}</span>
         </div>
 
@@ -108,6 +114,16 @@ layout: none
           </button>
         </div>
       </div>
+
+      <section class="timetable-empty" data-timetable-empty hidden aria-labelledby="timetable-empty-title">
+        <i class="bi bi-calendar-x" aria-hidden="true"></i>
+        <h2 id="timetable-empty-title">{{ t.empty_title }}</h2>
+        <p>{{ t.empty_hint }}</p>
+        <div class="d-flex flex-wrap justify-content-center align-items-center gap-3 mt-3">
+          <button type="button" class="btn btn-primary" data-clear-filters>{{ t.clear_filters }}</button>
+          <a href="{{ official_pdf }}" target="_blank" rel="noopener noreferrer">{{ t.official_pdf }}</a>
+        </div>
+      </section>
 
       <!-- Calendar View (Default) -->
       <div class="timetable-calendar-container" data-timetable-calendar>
@@ -147,7 +163,7 @@ layout: none
           <span>{{ t.confirmed }}</span>
         </div>
         <div class="footer-links">
-          <a href="{{ site.data.exam_timetable.series_info.pdf_link | default: '/assets/pdf/exam-timetable-1X27.pdf' }}" target="_blank" rel="noopener noreferrer">
+          <a href="{{ official_pdf }}" target="_blank" rel="noopener noreferrer">
             <i class="bi bi-download me-1" aria-hidden="true"></i> {{ t.download_pdf }}
           </a>
         </div>
@@ -225,7 +241,7 @@ layout: none
         </div>
         <div class="exam-modal-footer">
           <a class="btn btn-sm btn-primary me-auto" id="modalStudyLink" data-language-explicit hidden></a>
-          <a href="{{ site.data.exam_timetable.series_info.pdf_link | default: '/assets/pdf/exam-timetable-1X27.pdf' }}" class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener noreferrer">
+          <a href="{{ official_pdf }}" class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener noreferrer">
             <i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i> {{ t.pdf }}
           </a>
           <button type="button" class="btn btn-sm btn-secondary" id="modalDismissBtn">{{ t.close }}</button>

@@ -19,7 +19,7 @@ study_page: true
 - **作业帮助：**从平衡位置量位移，规定正方向；选正弦或余弦方程前，先检查初始位置和速度。
 - **复习：**关闭提示与解答，先做[练习](#practice)。
 
-**开始前：**复习[圆周运动](/zh/alevel/a2-physics/circular-motion/)和 [AS 振动系统](/alevel/as-physics/#61-oscillating-systems)。除非另有说明，使用 $g=9.81\,\mathrm{m\,s^{-2}}$。长度换成米，方程中角度用弧度，最后才取整。
+**开始前：**复习[圆周运动](/zh/alevel/a2-physics/circular-motion/)和 [AS 振动系统](/alevel/as-physics/#61-oscillating-systems)。除非另有说明，使用 $g=9.81\,\mathrm{m\,s^{-2}}$。长度换成米，方程中角度用弧度。中间计算保留额外位数，最终按题目要求或合适的有效数字舍入。
 
 例题与练习 1–5 为自拟题；练习 6–7 和能量检查点改编自 OxfordAQA PH03 试卷，题干已经简化，未赋予官方分值。图示不按比例绘制。
 
@@ -127,7 +127,7 @@ $$\boxed{v\approx-0.44\,\mathrm{m\,s^{-1}}}.$$
 
 $$a=-(5\pi)^2x\approx\boxed{+7.0\,\mathrm{m\,s^{-2}}}.$$
 
-最后一步使用未取整的 $x$。质点处在负侧且远离平衡位置，虽然加速度指回平衡位置，但它此时在减速。
+最后一步使用未舍入的 $x$。质点处在负侧且远离平衡位置，虽然加速度指回平衡位置，但它此时在减速。
 
 **检查：**$T/4<0.15<T/2$，该时刻在第一次经过平衡位置与负端点之间。
 
@@ -332,11 +332,31 @@ A particle has acceleration $a=-100x$, with $x$ in metres. Explain why this is S
 
 </details>
 
-### 练习 2：从平衡位置开始 {#question-2-starting-at-equilibrium}
+### 练习 2：位移记录 {#question-2-starting-at-equilibrium}
 
 *自拟题；教学示意图，不是实验数据。*
 
-The trace shows a particle undergoing SHM. Read the amplitude and period from the graph, and write an equation for $x(t)$ in SI units. From the trace alone, state the signs of velocity and acceleration at $t=0.10\,\mathrm s$. Calculate $x$, $v$ and $a$ at $t=0.20\,\mathrm s$, then sketch a velocity–time graph with a numerical vertical scale.
+表中已列出这段时间内全部转折点和过零点。
+
+The trace shows a particle undergoing SHM. Read the amplitude and period from the graph or table, and write an equation for $x(t)$ in SI units. Using these data, state the signs of velocity and acceleration at $t=0.10\,\mathrm s$. Calculate $x$, $v$ and $a$ at $t=0.20\,\mathrm s$, then sketch a velocity–time graph with a numerical vertical scale.
+
+The table includes every turning point and zero crossing in the interval.
+
+**Graph samples** (smooth trace, rounded to 0.1 mm)
+
+| t / s | x / mm |
+| --- | --- |
+| 0.00 | 0.0 |
+| 0.10 | +21.2 |
+| 0.20 | +30.0 |
+| 0.30 | +21.2 |
+| 0.40 | 0.0 |
+| 0.60 | −30.0 |
+| 0.80 | 0.0 |
+| 1.00 | +30.0 |
+| 1.20 | 0.0 |
+| 1.40 | −30.0 |
+| 1.60 | 0.0 |
 
 <img src="/assets/img/physics-shm-practice.svg" alt="独立读图任务：横轴为时间，单位秒；纵轴为位移，单位毫米。波形从零位移出发，初始斜率为正；两轴刻度供学生自行读取。" width="520" height="410" data-lazy-ignore="true">
 
@@ -348,9 +368,9 @@ The trace shows a particle undergoing SHM. Read the amplitude and period from th
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
-图像给出振幅 $30\,\mathrm{mm}=0.030\,\mathrm m$、周期 $0.80\,\mathrm s$。零时刻质点沿正方向通过平衡位置：
+振幅为 $30\,\mathrm{mm}=0.030\,\mathrm m$。表中没有漏掉转折点，0.20 s 和 1.00 s 对应相邻的两个正峰，故周期为 $T=(1.00-0.20)\,\mathrm s=0.80\,\mathrm s$。0.40 s 时质点虽再次过零，运动方向却与初始方向相反。零时刻质点沿正方向通过平衡位置，因此可写成正弦式。
 
 $$\omega=\frac{2\pi}{0.80}=2.5\pi\,\mathrm{rad\,s^{-1}}.$$
 
@@ -370,7 +390,14 @@ $$v=0.030(2.5\pi)\cos(2.5\pi t)\,\mathrm{m\,s^{-1}},\qquad v_{\max}\approx0.24\,
 
 位移最远点瞬时静止，但仍有指向平衡位置的加速度。
 
-**再尝试：**将原曲线关于时间轴翻折。初始方向反转，位移式及其导数均取反，振幅与周期不变。
+</details>
+
+**再尝试（自拟题）** Reflect the displacement trace in the time axis. What changes in the initial direction and in the equations for displacement, velocity and acceleration? What happens to the amplitude and period?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+位移取反，初始运动方向反转，位移的两阶导数也分别取反。离开平衡位置的距离和相同相位之间的时间间隔不变，故振幅和周期不变。
 
 </details>
 
@@ -482,7 +509,7 @@ Choose a processing method and graph that use all the records to estimate $g$. S
 </details>
 
 <details markdown="1">
-<summary>分析与再尝试</summary>
+<summary>分析</summary>
 
 平均周期为 $1.3025,1.5775,1.8175,2.0275,2.2175\,\mathrm s$。以周期平方为纵轴、测量长度为横轴；选择依据应是模型关系，而非只因图像看起来直。允许截距的拟合给出：
 
@@ -498,7 +525,14 @@ $$\delta L\approx\frac{0.0777}{4.032}\,\mathrm m\approx0.019\,\mathrm m.$$
 
 这对应有效摆长比显示长度大约 1.9 cm。检查支点至摆球中心的测量，并比较不确定度范围；单凭截距不能唯一确定原因，也不能否定小角模型。
 
-**再尝试：**改成从支点量到摆球底部。若摆球半径恒定，这会高估有效长度。由单次读数计算的 $g$ 会偏高，而 $T^2$–测量长度拟合出现负截距；理想模型的斜率仍给出相同的 $g$。
+</details>
+
+**再尝试（自拟题）** Measure from the pivot to the bottom of the same bob instead. Predict the effects on a single estimate of $g$ and on the intercept and gradient of a $T^2$ against measured length graph.
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+各次测量的长度都多了一个球半径。同一周期下，单次算出的 $g$ 偏大。各点等量右移，纵截距变负。允许截距自由变化时，斜率不变，由此估计的理想 $g$ 不变。
 
 </details>
 
@@ -584,7 +618,7 @@ A $0.25\,\mathrm{kg}$ mass is attached to a spring of spring constant $100\,\mat
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 $$f_0=\frac{1}{2\pi}\sqrt{\frac{k}{m}}=\frac{1}{2\pi}\sqrt{\frac{100}{0.25}}\approx\boxed{3.2\,\mathrm{Hz}}.$$
 

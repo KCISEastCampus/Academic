@@ -250,6 +250,12 @@ html[data-bs-theme="dark"] .theme-icon-nav-moon {
     right: 0;
     flex-direction: column;
     align-items: stretch;
+    justify-content: flex-start;
+    max-height: calc(100vh - var(--nav-height, 4rem));
+    max-height: calc(100dvh - var(--nav-height, 4rem));
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scroll-padding-block: 0.5rem;
     gap: 0;
     background: var(--surface);
     border-bottom: 1px solid var(--border);
@@ -261,6 +267,9 @@ html[data-bs-theme="dark"] .theme-icon-nav-moon {
   .site-nav-links.show {
     display: flex;
   }
+
+  .site-nav-links > * { flex-shrink: 0; }
+  .site-nav-links .site-nav-preferences { flex-wrap: wrap; }
 
   .site-nav-link {
     padding: 0.65rem 0.75rem;
@@ -737,7 +746,7 @@ div.highlight {
 /* Scroll Progress Bar */
 .scroll-progress {
   position: fixed;
-  top: 0;
+  top: var(--nav-height, 0px);
   left: 0;
   width: 100%;
   height: 3px;
@@ -944,7 +953,8 @@ div.highlight {
 
 /* Print Styles */
 @media print {
-  header, footer, .back-to-top, .scroll-progress, #tocToggle, .theme-toggle, .back-button, .copy-btn, .pdf-loader {
+  .site-nav, .site-footer, .site-search-dialog, .skip-link, .back-to-top,
+  .scroll-progress, #tocToggle, .theme-toggle, .back-button, .copy-btn, .pdf-loader {
     display: none !important;
   }
 
@@ -997,17 +1007,21 @@ div.highlight {
     page-break-inside: avoid;
   }
 
-  #content-container table {
-    page-break-inside: avoid;
+  #content-container tr, #content-container figure, #content-container img,
+  #content-container mjx-container[display="true"] {
+    break-inside: avoid;
   }
 
   #content-container img {
-    max-width: 60%;
+    min-width: 0 !important;
+    max-width: 100%;
+    height: auto;
     box-shadow: none;
   }
 
   .MathJax_Display, mjx-container[display="true"] {
     background: none !important;
+    overflow: visible !important;
   }
 }
 

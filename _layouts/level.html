@@ -27,7 +27,7 @@ layout: none
       <a href="{{ locale_root }}revision/">{{ ui.revise }}</a>
       <a href="#as-courses">AS</a>
       <a href="#a2-courses">A2</a>
-      <a href="#tools-courses">Casio fx-CG50</a>
+      <a href="#tools-courses">Casio fx-CG50{% if page.lang != 'zh-CN' %} · Chinese only{% endif %}</a>
       {% endif %}
     </nav>
     {% include course_directory.html %}

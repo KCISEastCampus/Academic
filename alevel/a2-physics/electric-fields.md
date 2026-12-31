@@ -335,7 +335,7 @@ The field is zero, but the potential is positive.
 
 </details>
 
-### Question 3: zero potential between unlike charges
+### Question 3: the midpoint of two charges {#question-3-zero-potential-between-unlike-charges}
 
 Point charges $+Q$ and $-Q$ are separated by distance $2a$. Find the potential and field-strength magnitude at their midpoint. State the force direction on an electron there.
 
@@ -369,6 +369,22 @@ The upper graph shows the potential of a fixed negative point source, with zero 
 2. A $+3.0\,\mathrm{nC}$ test charge moves from $0.10\,\mathrm m$ to $0.30\,\mathrm m$. Use graph readings to find its potential-energy change and the work done by the field.
 3. The lower panel shows equipotential circles for the same source. Draw a field arrow through A, explain what the spacing says about field strength, and find the work done by the field when the same charge moves from A to B. Does this imply zero field at A?
 
+**Graph samples** (upper panel, smooth trace)
+
+| r / m | V / V | Point |
+| --- | --- | --- |
+| 0.10 | −359.6 | — |
+| 0.18 | −199.8 | — |
+| 0.19 | −189.3 | — |
+| 0.20 | −179.8 | P |
+| 0.21 | −171.2 | — |
+| 0.22 | −163.5 | — |
+| 0.30 | −119.9 | — |
+| 0.40 | −89.9 | — |
+| 0.50 | −71.9 | — |
+
+Lower panel, from the source outwards, the circles have radii about 0.12, 0.18 and 0.36 m and labels −300, −200 and −100 V respectively. A is directly to the right of the source and B directly above it, both on the middle circle.
+
 <img src="/assets/img/physics-electric-practice.svg" alt="Upper panel: potential against outward radial distance for a negative source, with P at 0.20 metres. Lower panel: circular contours labelled minus one hundred, minus two hundred and minus three hundred volts; A and B are on the minus two hundred volt circle. No field arrows are supplied." width="520" height="920" data-lazy-ignore="true">
 
 <details markdown="1">
@@ -379,7 +395,7 @@ Use $E_r=-\mathrm dV/\mathrm dr$ and $\Delta E_p=q\Delta V$. Field lines cross e
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 At P the potential tangent has positive gradient, approximately $+9.0\times10^2\,\mathrm{V\,m^{-1}}$. Thus:
 
@@ -399,7 +415,14 @@ The charge moves against its inward force: an external agent must supply energy 
 
 A and B both have potential $-200\,\mathrm V$, so $\Delta V=0$ and field work is zero between them. The field at A is nonzero: a tangential move is perpendicular to the force. Zero work is not proof of zero force.
 
-**Retry:** replace the test charge by a negative charge of the same magnitude. Potential and field stay the same; potential-energy change and field work reverse sign.
+</details>
+
+**Retry (self-written)** Use a negative test charge of the same magnitude on the same paths. What changes in the potential, field, potential-energy change and work done by the field?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+The source fixes the potential and field. Reversing the test charge reverses the signs of the energy change and the field work on the radial path. Both remain zero along the equipotential.
 
 </details>
 

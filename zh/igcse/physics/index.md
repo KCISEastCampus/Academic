@@ -272,9 +272,14 @@ Ep = 2×10×3 = 60 J。
 
 - 入射角等于反射角，两个角均从法线量起。
 - 平面镜成像为虚像、正立，左右呈镜像关系。
-- **折射**：斜入射到折射率较大的介质时，光向法线偏折；进入折射率较小的介质时，光远离法线。
-- **折射率（refractive index）**：$$n = \frac{\text{speed in vacuum}}{\text{speed in medium}}$$；斯涅尔定律：$$n = \frac{\sin i}{\sin r}$$。
-- 光从折射率较大的介质射向较小的介质，且入射角超过临界角时发生**全反射（total internal reflection）**。光纤利用这一现象传光，用于医疗和通信。
+- **折射**时，入射角 $i$ 与折射角 $r$ 都从界面法线量起。斜入射时，透入折射率较大介质的光向法线偏折，透入折射率较小介质的光远离法线。
+- **绝对折射率（refractive index）** $n=c/v$，其中 $c$ 为真空光速，$v$ 为介质中的光速。从真空斜入射时，可用下式求第二种介质的折射率。从空气入射时，因空气折射率接近 1，通常可作同样的近似。
+
+$$n = \frac{\sin i}{\sin r}$$
+
+垂直入射时两角都为零，无法用这个比值。光从折射率较大的介质射向较小的介质，且入射角超过临界角时发生**全反射（total internal reflection）**。光纤利用这一现象传光，用于医疗和通信。
+
+**必做实验**（9203 §3.3.5）研究不同物质对光的折射。用同一束单色光从空气分别射入玻璃和透明塑料块，先预测哪种材料使光偏折更多。沿轮廓描出光路，在入射点画法线。选几组相同的非零入射角，重复测量，逐行记录材料、$i$ 和块内的 $r$（°）。比较同一 $i$ 下的 $r$ 和正弦比，检查重复读数的差异是否影响判断。不要直视光束。
 
 <h3 id="️-36-lenses-and-the-eye">3.6 透镜与眼睛</h3>
 
@@ -307,12 +312,16 @@ Ep = 2×10×3 = 60 J。
 γ 射线。
 
 </details>
-**3.** What is total internal reflection used for?
+**3.** (a) What is total internal reflection used for?
+
+(b) A ray passes from glass into a liquid. The measured sine ratio is 0.875. Can you report 0.875 as the absolute index of the liquid? Explain.
 
 <details markdown="1">
 <summary>查看答案</summary>
 
-例如光纤传光。
+(a) 例如光纤传光。
+
+(b) 不能。此时比值比较液体与玻璃，绝对折射率参照真空。例如液体的折射率为 1.40、玻璃为 1.60 时，$1.40/1.60=0.875$。若误把比值当作液体的折射率，先标出入射侧，再检查光从空气射入同一液体时比值应接近哪个数。
 
 </details>
 **4.** State the wave equation.

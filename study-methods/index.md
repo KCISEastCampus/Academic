@@ -6,6 +6,7 @@ permalink: /study-methods/
 title: Study methods
 description: The original Chinese text of 学习方法 by 余道宽.
 reading_layout: true
+original_language: zh-CN
 toc_headings: h2, h3
 ---
 

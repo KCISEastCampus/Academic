@@ -345,7 +345,9 @@ The total two-year growth of 6.09% is not the annual rate; each year acts on the
 
 ## Apply the multiplier outside money {#next-step}
 
-Continue to [ratio and proportion](/igcse/mathematics/ratio-and-proportion/#start), where repeated factors describe populations and other quantities. After that, return through [mixed number review](/igcse/mathematics/mixed-review/#number-review), with no method named in advance.
+Continue to [{{ page.lesson_nav.next.title }}]({{ page.lesson_nav.next.url }}#start).
+
+Use repeated factors to describe changes in populations. Later, try [mixed number review](/igcse/mathematics/mixed-review/#number-review) with no method named in advance.
 
 ## Scope and sources {#sources}
 

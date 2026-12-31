@@ -153,11 +153,11 @@ alevel:
     stage: AS
     name: AS Economics
     name_zh: AS 经济学
-    description: PDF mindmap links · English index
-    description_zh: PDF 思维导图链接 · 英文入口
+    description: AS Units 1 and 2 · 8 PDF mind maps · No map for §3.2.1 (measuring macroeconomic performance)
+    description_zh: AS 两个考试单元 · 8 份英文 PDF 导图 · 暂缺 §3.2.1 宏观经济表现的衡量
     icon: "📗"
-    scope: 8 PDF mind maps · No Unit 6
-    scope_zh: 8 份英文 PDF · 缺 Unit 6
+    scope: 2 AS units · 8 PDF maps · §3.2.1 missing
+    scope_zh: 2 个考试单元 · 8 份英文导图 · 暂缺 §3.2.1
     path: /alevel/as-economics/
   - id: biology
     stage: AS

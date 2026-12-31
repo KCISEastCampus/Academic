@@ -1,0 +1,20 @@
+{% if include.people.size > 0 %}
+  <section class="executives-section">
+    <h2 class="sc-subtitle">{{ include.title }}</h2>
+    <div class="executives-grid">
+      {% for exec in include.people %}
+      <div class="executive-card">
+        <p class="executive-role">{{ ui.sc_roles[exec.role] | default: exec.role }}</p>
+        <h3 class="executive-name">{% include student-council/person-name.html name=exec.name lang=council_lang %}</h3>
+        <p class="executive-grade">{{ exec.grade }} · {{ exec.class }}</p>
+        {% if exec.bio and exec.bio != "TBD" %}
+          <p class="executive-bio">{% if zh %}{{ exec.bio_zh | default: exec.bio }}{% else %}{{ exec.bio }}{% endif %}</p>
+        {% endif %}
+        {% for group in exec.groups %}
+          <p>{{ ui.sc_groups[group.name] | default: group.name }} · {{ ui.sc_roles[group.role] | default: group.role }}</p>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}

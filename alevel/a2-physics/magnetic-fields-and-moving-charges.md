@@ -177,7 +177,7 @@ Convert grams to kilograms before relating a display change to force. The two ob
 </details>
 
 <details markdown="1">
-<summary>Analysis and retry</summary>
+<summary>Analysis</summary>
 
 With current left and field into the page, force on the wire is down. The magnet receives an upward reaction; the balance needs less upward supporting force. Thus its tared mass indication is negative. For signed mass change:
 
@@ -191,7 +191,14 @@ All residuals are below 0.004 g, compatible with the stated reading uncertainty.
 
 Using 0.050 m in the denominator gives an estimate 0.040/0.050 = 0.80 of the appropriate value: 20% too low. Check the actual field region and wire alignment; repeats do not fix a wrong effective length. Keep supply heating limited, switch off between readings and use teacher-checked low-voltage apparatus before any real practical.
 
-**Retry:** reverse the current convention to rightwards while retaining positive displayed mass upwards on the vertical graph axis. The force directions and mass-change slope reverse; the inferred magnitude of $B$ stays the same.
+</details>
+
+**Retry (self-written)** Repeat the experiment with the current physically reversed at each nonzero setting. Plot change of reading against current magnitude. Predict the directions of the two forces, the gradient sign and the inferred field magnitude.
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+Rightward current in a field into the page pushes the wire up. The magnet is pushed down, so the reading increases and the gradient is positive. Its magnitude gives the same $B$. Merely renaming the positive direction would not reverse the physical forces.
 
 </details>
 
@@ -203,7 +210,7 @@ Identify the field region, fixed quantities and force direction before calculati
 
 *Self-written.*
 
-Particles A, B and C enter the field shown with the same rightward velocity. A is positive, B negative and C neutral; A and B have equal masses and equal charge magnitudes. Copy the diagram, add the initial magnetic forces and sketch the subsequent paths. State what changes if the field is reversed.
+Particles A, B and C enter a uniform field pointing out of the page with the same rightward velocity. A is positive, B negative and C neutral; A and B have equal masses and equal charge magnitudes. Copy the diagram, add the initial magnetic forces and sketch the subsequent paths. State what changes if the field is reversed.
 
 <img src="/assets/img/physics-magnetic-track-task.svg" alt="Particles A positive, B negative and C neutral enter a uniform field out of the page with equal rightward velocity. Force arrows and later paths have not been drawn." width="520" height="410" data-lazy-ignore="true">
 
@@ -215,9 +222,18 @@ The dots mean out of the page. Apply the positive-charge direction first, then r
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
-A initially curves down, B up, with equal radii in this model. C continues straight. The forces are normal to the tracks and directed towards their respective centres. Reversing the field swaps A and B turning directions while leaving the radius magnitudes and C path unchanged. **Retry:** stop A before it enters the field; there is no magnetic force at rest.
+A initially curves down, B up, with equal radii in this model. C continues straight. The forces are normal to the tracks and directed towards their respective centres. Reversing the field swaps A and B turning directions while leaving the radius magnitudes and C path unchanged.
+
+</details>
+
+**Retry (self-written)** Place particle A at rest inside the magnetic field with no other force acting. How does it move?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+The magnetic force on a stationary charge is zero. Without another force it remains at rest.
 
 </details>
 
@@ -235,13 +251,22 @@ At lift-off the support reaction is zero. Express wire mass using density, area 
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 The conventional current must flow to the right. At lift-off the support reaction reaches zero:
 
 $$BIL=\rho ALg\quad\Rightarrow\quad I=\frac{\rho Ag}{B}\approx\boxed{0.44\,\mathrm A}.$$
 
-Both magnetic force and weight are proportional to the same full length. If only part of the wire is in the field, that cancellation no longer applies. **Retry:** doubling cross-sectional area at unchanged density and field doubles the necessary current.
+Both magnetic force and weight are proportional to the same full length. If only part of the wire is in the field, that cancellation no longer applies.
+
+</details>
+
+**Retry (self-written)** Double the wire's cross-sectional area at the same density, length and field. What current would now support the wire?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+The mass per unit length doubles. The magnetic force per ampere is unchanged, so twice the original current is needed.
 
 </details>
 
@@ -259,7 +284,7 @@ Use electric work to establish the speed relation, and magnetic force for the la
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 $$\frac{m}{\lvert q\rvert}=\frac{(0.20)^2(0.112)^2}{2(1000)}\approx\boxed{2.5\times10^{-7}\,\mathrm{kg\,C^{-1}}}.$$
 
@@ -267,7 +292,14 @@ Mass alone requires the charge. With $q=+2e$:
 
 $$m=(2.5088\times10^{-7})(3.20\times10^{-19})\approx\boxed{8.0\times10^{-26}\,\mathrm{kg}}.$$
 
-**Retry:** with the same accelerating voltage, double the analyser field. The entrance speed is unchanged and radius halves; substituting the new field and radius recovers the same ratio.
+</details>
+
+**Retry (self-written)** Double the analyser field at the same accelerating voltage. What changes in the entry speed, radius and inferred mass-to-charge ratio?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+The voltage fixes the kinetic energy, so speed stays fixed. The radius halves, leaving the product of field and radius unchanged. The same ion gives the same mass-to-charge ratio.
 
 </details>
 
@@ -285,13 +317,22 @@ At fixed speed and field compare mass divided by charge magnitude. Curvature mea
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 They turn in opposite directions because their charges have opposite signs.
 
 $$\frac{r_\alpha}{r_\beta}=\frac{m_\alpha/(2e)}{m_e/e}=\frac{6.64\times10^{-27}}{2(9.11\times10^{-31})}\approx\boxed{3.6\times10^3}.$$
 
-The alpha path is much less curved. Its larger mass dominates the charge comparison; charge alone does not settle it. This agrees with option B of the original MCQ. **Retry:** compare at equal momentum instead: the alpha radius is half the electron radius, because momentum is now the fixed quantity.
+The alpha path is much less curved. Its larger mass dominates the charge comparison; charge alone does not settle it. This agrees with option B of the original MCQ.
+
+</details>
+
+**Retry (self-written)** Now give the two particles equal momentum magnitudes perpendicular to the field. Compare the radii.
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+At fixed momentum and field the radius varies inversely with charge magnitude. The alpha particle carries twice the charge magnitude, so its radius is half the electron's.
 
 </details>
 
@@ -311,7 +352,7 @@ First balance the selector forces; then use the analyser radius and the same sel
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 $$v=\frac{E}{B_s}=\frac{2.0\times10^4}{0.14}\approx\boxed{1.4\times10^5\,\mathrm{m\,s^{-1}}}.$$
 
@@ -323,7 +364,16 @@ Using unrounded values and the common speed:
 
 $$r_{60}=\frac{60}{58}r_{58},\qquad \Delta s=2(r_{60}-r_{58})\approx\boxed{9.7\times10^{-3}\,\mathrm m}.$$
 
-These values agree with the paired MS ranges. Using 0.28 m as radius halves the inferred field. **Retry:** keep the selected speed but double the analyser field; both radii and their detector separation halve.
+These values agree with the paired MS ranges. Using 0.28 m as radius halves the inferred field.
+
+</details>
+
+**Retry (self-written)** Keep the selector unchanged but double the analyser field. Predict both radii and the separation of the detector hits relative to their previous values.
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+The selected speed is unchanged. Both radii halve, so the difference between the two diameters also halves.
 
 </details>
 
@@ -341,7 +391,7 @@ Distinguish force perpendicular to velocity from electric work in the gap. The d
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 Inside a dee the force changes velocity direction without doing work. The gap voltage must reverse after each half orbit so the next crossing again increases energy; this is consistent with option A in the original Q30.
 
@@ -351,7 +401,16 @@ $$E_k=40e(1000)=\boxed{6.4\times10^{-15}\,\mathrm J}=40\,\mathrm{keV}.$$
 
 $$v=\sqrt{\frac{2E_k}{m_p}}\approx2.8\times10^6\,\mathrm{m\,s^{-1}},\qquad r=\frac{m_pv}{Be}\approx\boxed{0.058\,\mathrm m}.$$
 
-This is below 0.20 m and speed is well below the speed of light. **Retry:** double gap voltage while keeping 40 crossings and field fixed. Energy doubles; speed and radius multiply by $\sqrt2$, but the ideal driving frequency stays the same.
+This is below 0.20 m and speed is well below the speed of light.
+
+</details>
+
+**Retry (self-written)** Double the gap voltage with the same field and 40 crossings. Compare the energy, speed, radius and required drive frequency. Does the orbit still fit?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+The energy gained per crossing doubles. Total kinetic energy doubles, so speed and radius each gain a factor of $\sqrt2$. The new radius is about 0.082 m, within 0.20 m. In this non-relativistic model the frequency depends on field and charge-to-mass ratio, which are unchanged.
 
 </details>
 
@@ -369,11 +428,20 @@ Same voltage fixes energy per charge. It does not fix speed or momentum.
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 $$\frac{v_B}{v_A}=\frac1{\sqrt2},\qquad \frac{r_B}{r_A}=\sqrt2,\qquad \frac{T_B}{T_A}=2.$$
 
-Equal charge and voltage give equal kinetic energies. The heavier ion moves more slowly but has greater momentum and radius. The ideal period depends on mass divided by charge, not speed. A selector tuned to A's speed deflects B because B's magnetic and electric forces do not cancel. **Retry:** at equal speed instead, the radius ratio would be 2 and both could pass the same selector; state which preparation has changed.
+Equal charge and voltage give equal kinetic energies. The heavier ion moves more slowly but has greater momentum and radius. The ideal period depends on mass divided by charge, not speed. A selector tuned to A's speed deflects B because B's magnetic and electric forces do not cancel.
+
+</details>
+
+**Retry (self-written)** Prepare both ions at A's original speed. How must the accelerating voltages compare? Find the new radius ratio and decide whether both ions pass the same selector.
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+B needs twice the kinetic energy for that speed, hence twice the voltage for the same charge. At equal speeds the radius ratio B to A is 2. Both now pass the selector.
 
 </details>
 

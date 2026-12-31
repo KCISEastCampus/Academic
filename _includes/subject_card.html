@@ -3,6 +3,7 @@
 {% assign subject_path = subject.path %}
 {% assign card_name = subject.card_title %}
 {% assign card_scope = subject.scope %}
+{% if subject.id == 'fx-cg50' and page.lang != 'zh-CN' %}{% assign card_scope = 'Calculator guide · Chinese only' %}{% endif %}
 {% if page.lang == 'zh-CN' %}
   {% assign subject_name = subject.name_zh | default: subject_name %}
   {% assign card_name = subject.card_title_zh %}

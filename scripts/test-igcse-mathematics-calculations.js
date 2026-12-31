@@ -31,10 +31,11 @@ near(100 * 1.2 * 0.8, 96);
 const planWidth = 12 / 2 - 4;
 assert.equal(planWidth, 2);
 near((4 * 500 / 100) * (planWidth * 500 / 100), 200);
-const curve = x => x ** 3 - 3 * x;
-const gradient = x => 3 * x * x - 3;
-assert.deepEqual([-2, 0, 2].map(x => Math.sign(gradient(x))), [1, -1, 1]);
-assert.deepEqual([curve(-1), curve(1), curve(0), gradient(0)], [2, -2, 0, -3]);
-// A stationary inflection must not be classified merely by its zero derivative.
-assert.deepEqual([-0.1, 0, 0.1].map(x => Math.sign(3 * x * x)), [1, 0, 1]);
+// #later-extension: a repeated root and a simple root of the derivative.
+const curve = x => 3 * x ** 4 - 8 * x ** 3 + 7;
+const gradient = x => 12 * x ** 2 * (x - 2);
+assert.deepEqual([-1, 0, 1, 2, 3].map(x => Math.sign(gradient(x)) || 0), [-1, 0, -1, 0, 1]);
+assert.deepEqual([curve(0), curve(2), curve(1), gradient(1)], [7, -9, 2, -12]);
+assert(curve(-0.1) > 7 && curve(0.1) < 7);
+near(curve(1) - gradient(1), 14);
 console.log('IGCSE mixed review: independent conversion, constraint, count, geometry, data and derivative checks passed.');

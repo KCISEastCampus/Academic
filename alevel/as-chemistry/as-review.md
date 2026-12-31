@@ -38,7 +38,7 @@ An unknown aqueous sample may contain carbonate, sulfate and chloride, separatel
 Decide which added reagent could itself supply the ion being investigated.
 </details>
 <details markdown="1"><summary>Solution and check</summary>
-Carbonate: fresh portion+dilute acid→effervescence; pass evolved gas through limewater, milky CO₂ confirmation (avoid prolonged excess gas): CO₃²⁻+2H⁺→CO₂+H₂O; CO₂+Ca(OH)₂→CaCO₃+H₂O. Sulfate: another portion, dilute HCl first/remove carbonate, then BaCl₂→white BaSO₄; Ba²⁺+SO₄²⁻→BaSO₄. Chloride: fresh portion, dilute HNO₃ first, then AgNO₃→white AgCl, soluble in dilute NH₃; Ag⁺+Cl⁻→AgCl. Use reagent blanks/known positive references with identical conditions. HCl adds chloride, so that result cannot establish original chloride; repeats reproduce the contamination. Eye protection and small supervised additions address splashes; segregate Ba/Ag waste. If you reused a portion, recover [test decisions](/alevel/as-chemistry/qualitative-analysis/), then use later task B.
+Carbonate: fresh portion+dilute acid→effervescence; pass evolved gas through limewater, milky CO₂ confirmation (avoid prolonged excess gas): CO₃²⁻+2H⁺→CO₂+H₂O; CO₂+Ca(OH)₂→CaCO₃+H₂O. Sulfate: another portion, dilute HCl first/remove carbonate, then BaCl₂→white BaSO₄; Ba²⁺+SO₄²⁻→BaSO₄. Chloride: fresh portion, dilute HNO₃ first, then AgNO₃→white AgCl, soluble in dilute NH₃; Ag⁺+Cl⁻→AgCl. Acidification removes carbonate before either precipitation test, preventing silver carbonate or barium carbonate from interfering. Use reagent blanks and known positive references under identical conditions. HCl introduces chloride, so the white solid cannot establish whether chloride was originally present. Repeating the test repeats the contamination. Eye protection and small supervised additions address splashes; segregate Ba/Ag waste. If you reused a portion, recover [test decisions](/alevel/as-chemistry/qualitative-analysis/), then use later task B.
 </details>
 </div>
 
@@ -101,13 +101,17 @@ After studying another subject/topic, attempt A and B before reopening the earli
 <div class="lesson-check" markdown="1">
 <h3 id="later-a">Later task A</h3>
 <!-- task:later-a -->
-A constructed elemental spectrum has mononuclear 1+ peaks at 63 and 65 with signals 3:1. Find Ar and explain why there need be no peak there. A 0.3980 g hydrated salt loses 0.1800 g water on complete heating without decomposition and leaves 0.2180 g anhydrous salt of molar mass 218.0g mol−1. Find waters per formula unit using 18.0g mol−1. Explain why residual water would affect this inference. Separately, the same final solution state is reached by dissolving anhydrous salt (ΔH1) or its hydrate (ΔH2=+12 kJ mol−1). Hydration anhydrous+nH2O(l)→hydrate has ΔH=−45 kJ mol−1. Construct the Hess relation and find ΔH1; do not infer an actual salt identity from these constructed numbers.
+A constructed sample has only two isotopes, with relative isotopic masses 69.0 and 71.0. Its relative atomic mass is 69.8. Determine both percentage abundances and their simplest whole-number ratio in order of increasing mass. Check your ratio against the given mean.
+
+A 0.3980 g hydrated salt loses 0.1800 g water on complete heating without decomposition and leaves 0.2180 g anhydrous salt of molar mass 218.0g mol−1. Find waters per formula unit using 18.0g mol−1. Explain why residual water would affect this inference. Separately, the same final solution state is reached by dissolving anhydrous salt (ΔH1) or its hydrate (ΔH2=+12 kJ mol−1). Hydration anhydrous+nH2O(l)→hydrate has ΔH=−45 kJ mol−1. Construct the Hess relation and find ΔH1; do not infer an actual salt identity from these constructed numbers.
 <!-- /task:later-a -->
 <details markdown="1"><summary>Hint</summary>
-Match a weighted mixture to isotope data and matching endpoints to an energy cycle.
+Let x be the fraction of the heavier isotope. The two fractions sum to 1. For the energy cycle, match the initial and final states.
 </details>
 <details markdown="1"><summary>Solution and check</summary>
-Ar=(63×3+65)/4=**63.5**,a mixture mean not a new isotope. n(water)=.1800/18=.0100 mol; n(salt)=.2180/218=.00100 mol; n=**10**. Residual water gives too little mass loss and too much apparent anhydrous mass, thus inferred hydration number too small. Direct dissolution equals hydration then hydrated dissolution: ΔH₁=−45+12=**−33 kJ mol−1**. Equal final solution state and solvent amount accounting are essential. If any fail, redo [weighting](/alevel/as-chemistry/atomic-structure/#isotope-evidence),[formula ratios](/alevel/as-chemistry/formulae-and-gases/) or [Hess](/alevel/as-chemistry/hess-and-bond-enthalpies/) then change the peak ratio or cycle direction and retry with the answer closed.
+Let $x$ be the fraction of the isotope of mass 71.0. The lighter fraction is $1-x$. Then $69.0(1-x)+71.0x=69.8$, giving $2x=0.8$ and $x=0.40$. In increasing mass order the abundances are **60% and 40%**, a ratio of **3∶2**. Substitution gives $(69.0\times3+71.0\times2)/5=69.8$. Reversing the ratio would put the mean closer to 71.0.
+
+n(water)=.1800/18=.0100 mol; n(salt)=.2180/218=.00100 mol; n=**10**. Residual water gives too little mass loss and too much apparent anhydrous mass, thus inferred hydration number too small. Direct dissolution equals hydration then hydrated dissolution: ΔH₁=−45+12=**−33 kJ mol−1**. Equal final solution state and solvent amount accounting are essential. If any fail, redo [weighting](/alevel/as-chemistry/atomic-structure/#isotope-evidence),[formula ratios](/alevel/as-chemistry/formulae-and-gases/) or [Hess](/alevel/as-chemistry/hess-and-bond-enthalpies/) then close the answer and retry with a mean of 70.2. Verify your new ratio by substitution. You can also retry the energy cycle in reverse.
 </details>
 </div>
 

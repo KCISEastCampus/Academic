@@ -1,22 +1,48 @@
-{% assign last_day = forum.dates | last %}
-{% assign recap_url = forum.recap[council_lang] | default: '' | strip %}
-<section class="sc-feature" data-forum data-end="{{ last_day.until }}" data-first="{{ forum.first_deadline }}" data-status-url="{{ forum.survey }}api/state" aria-labelledby="feature-heading">
+{% include student-council/forum-state.html %}
+{% assign forum_date = last_day.until | slice: 0, 10 %}
+{% assign deadline_time = last_day.until | slice: 11, 5 %}
+<section class="sc-feature{% if include.detail %} sc-detail{% endif %}" {{ forum_attrs }} aria-labelledby="feature-heading">
+  <div class="sc-calendar" aria-hidden="true">
+    <span>{% if zh %}{{ forum_date | date: '%-m' }} 月{% else %}{{ forum_date | date: '%b' }}{% endif %}</span>
+    <strong>{{ forum_date | date: '%d' }}</strong>
+  </div>
   <div class="sc-intro">
     <div class="sc-meta">
-      <span class="sc-state" role="status" data-available="{{ sc.available }}" data-unknown="{{ sc.checking }}" data-paused="{{ sc.paused }}" data-closed="{{ sc.closed }}" data-published="{{ sc.published }}">{{ sc.checking }}</span>
       <span lang="en">Academic Forum</span>
+      <span class="sc-state" role="status" data-available="{{ sc.available }}" data-unknown="{{ sc.checking }}" data-paused="{{ sc.paused }}" data-closed="{{ sc.closed }}" data-ended="{{ sc.ended }}" data-published="{{ sc.published }}">{% if forum_mode == 'unknown' %}{{ sc.checking }}{% else %}{{ sc[forum_mode] }}{% endif %}</span>
     </div>
-    <h1 id="feature-heading">{% if include.detail %}{% if zh %}一月大考午间答疑{% else %}January exam Q&amp;A{% endif %}{% elsif zh %}一月大考前，<br>你最想问<em>什么？</em>{% else %}What’s on your mind <br>before <em>January exams?</em>{% endif %}</h1>
-    <p data-pitch>{% if zh %}十、十一年级的同学，把你卡住的那一步告诉我们。我们会选出两个主题，邀请十二年级的学长学姐在午休时带大家一起练。{% else %}In Grade 10 or 11? Tell us where you get stuck. We’ll pick two topics for a lunchtime Q&amp;A with Grade 12 students.{% endif %}</p>
-    <p data-after hidden>{% if recap_url != '' %}{% if zh %}这次午间答疑的整理已经可以阅读，没能到场的同学也可以回顾。{% else %}Catch up on the lunchtime Q&amp;A or revisit the questions we discussed.{% endif %}{% elsif zh %}本次问题征集已结束。谢谢每一位分享备考困惑的同学，后续消息请留意班群。{% else %}Thanks for sharing your questions. Collection has ended. Check your class group for updates.{% endif %}</p>
-    <div class="sc-actions">
-      <a class="sc-button" data-ask href="{{ survey_url }}" hidden>{{ sc.ask }} <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-      {% if recap_url != '' %}<a class="sc-button" data-recap href="{{ recap_url | escape }}">{{ sc.recap }}</a>{% endif %}
-      <a class="sc-link" data-details href="{% if include.detail %}#schedule{% else %}{{ hub }}events/{% endif %}">{{ sc.more }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    {% if include.detail %}
+      <h1 id="feature-heading">{{ sc.forum_title }}</h1>
+    {% else %}
+      <h2 id="feature-heading">{{ sc.forum_title }}</h2>
+    {% endif %}
+    <div class="sc-facts">
+      <time datetime="{{ forum_date }}">{{ last_day[council_lang] }}</time>
+      <span><i class="bi bi-clock" aria-hidden="true"></i> {% for session in last_day.sessions %}{{ session[0] }}{% unless forloop.last %} / {% endunless %}{% endfor %}</span>
+      <span><i class="bi bi-people" aria-hidden="true"></i> {{ sc.audience }}</span>
     </div>
-    <div class="sc-fine" data-info hidden><i class="bi bi-clock" aria-hidden="true"></i> {{ sc.duration }}<span data-first-note>{% if zh %}　·　请尽量在 12 月 29 日前提交{% else %} · Please submit by 29 Dec if you can{% endif %}</span></div>
-    <p class="sc-fine" data-unavailable hidden>{% if zh %}暂时无法确认征题状态，{% else %}Status unavailable. {% endif %}<a href="{{ survey_url }}">{% if zh %}打开问卷查看{% else %}Check the survey{% endif %}</a></p>
-    <noscript><a href="{{ survey_url }}">{% if zh %}查看问卷状态{% else %}Check survey status{% endif %}</a></noscript>
+    {% if include.detail %}
+      <p data-pagefind-ignore data-forum-show="available paused closed unknown"{% if forum_mode == 'ended' or forum_mode == 'published' %} hidden{% endif %}>{% if zh %}十二年级的学长学姐从大家的问题里选出两个主题，每轮用十分钟带大家练习。可以带着自己做过的题来，也可以旁听。{% else %}Grade 12 students work through two topics chosen from your questions. Bring a problem you’ve tried or just listen in. Each round lasts ten minutes.{% endif %}</p>
+    {% endif %}
   </div>
-  <img class="sc-art" src="/assets/img/council/forum.webp" width="1120" height="747" fetchpriority="high" loading="eager" alt="">
+  <div class="sc-event-actions">
+    <div class="sc-actions" data-forum-show="ended published"{% unless forum_mode == 'ended' or forum_mode == 'published' %} hidden{% endunless %}>
+      <a class="sc-link" href="{{ council_prefix }}/questions/">{{ ui.question_library }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      {% unless include.detail %}<a class="sc-link" href="{{ hub }}events/">{{ sc.archive }}</a>{% endunless %}
+    </div>
+    <div class="sc-actions">
+      <a class="sc-button" data-pagefind-ignore data-ask href="{{ survey_url }}" hidden>{{ sc.ask }} <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+      {% if recap_url != '' %}<a class="sc-button" data-recap href="{{ recap_url | escape }}">{{ sc.recap }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>{% endif %}
+      <a class="sc-link" data-details data-forum-show="unknown available closed paused"{% if forum_mode == 'ended' or forum_mode == 'published' %} hidden{% endif %} href="{% if include.detail %}#schedule{% else %}{{ hub }}events/{% endif %}">{% if include.detail %}{% if zh %}查看场次{% else %}View sessions{% endif %}{% else %}{{ sc.more }}{% endif %} <i class="bi bi-arrow-{% if include.detail %}down{% else %}right{% endif %}" aria-hidden="true"></i></a>
+    </div>
+    <small data-pagefind-ignore data-info hidden>
+      {{ sc.duration }} · <time datetime="{{ last_day.until }}">{% if zh %}{{ forum_date | date: '%-m 月 %-d 日' }} {{ deadline_time }} 截止{% else %}Closes {{ forum_date | date: '%-d %b' }} at {{ deadline_time }}{% endif %}</time>
+      {% if include.detail and forum.first_deadline %}
+        {% assign preferred_date = forum.first_deadline | slice: 0, 10 %}
+        <span data-first-note="{{ forum.first_deadline }}" hidden> · {% if zh %}请尽量在 {{ preferred_date | date: '%-m 月 %-d 日' }} 前提交{% else %}Please submit before {{ preferred_date | date: '%-d %b' }} if you can{% endif %}</span>
+      {% endif %}
+    </small>
+    <small data-pagefind-ignore data-unavailable hidden><a href="{{ survey_url }}">{% if zh %}打开问卷确认状态{% else %}Check status on the survey{% endif %}</a></small>
+    <noscript>{% if zh %}活动时间以本页日期为准。{% else %}See the scheduled date on this page.{% endif %}</noscript>
+  </div>
 </section>

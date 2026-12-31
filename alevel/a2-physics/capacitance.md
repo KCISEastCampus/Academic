@@ -277,6 +277,17 @@ In both cases $C\propto1/d$. The connection decides whether $V$ or $Q$ is fixed.
 
 The graph has potential difference vertically and charge horizontally. Read the coordinates of states A and B. Determine the capacitance and the gradient in SI units. The capacitor discharges from A to B: shade the area representing the energy released and estimate that energy. Explain why the entire triangle below A is not the released energy.
 
+**Graph samples** (straight line)
+
+| Q / µC | V / V | State |
+| --- | --- | --- |
+| 0 | 0.0 | — |
+| 10 | 2.0 | — |
+| 15 | 3.0 | B |
+| 30 | 6.0 | — |
+| 40 | 8.0 | A |
+| 50 | 10.0 | — |
+
 <img src="/assets/img/physics-capacitance-practice.svg" alt="Potential difference against charge, with states A and B marked on a straight line and labelled axis scales." width="520" height="410" data-lazy-ignore="true">
 
 <details markdown="1">
@@ -287,7 +298,7 @@ Use two separated points for the gradient, checking the microcoulomb scale. For 
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 The graph gives A at $(40\,\mathrm{\mu C},8.0\,\mathrm V)$ and B at $(15\,\mathrm{\mu C},3.0\,\mathrm V)$.
 
@@ -299,9 +310,16 @@ Shade the trapezium below the line between the two charge coordinates:
 
 $$\Delta E_{\text{released}}\approx\frac{8.0+3.0}{2}(40-15)\times10^{-6}=137.5\,\mathrm{\mu J}\approx\boxed{1.4\times10^{-4}\,\mathrm J}.$$
 
-The full triangle at A is $160\,\mathrm{\mu J}$, but $22.5\,\mathrm{\mu J}$ remains at B. Subtracting them agrees with the trapezium. Readings within graph resolution are acceptable; using only the voltage difference in a triangular area would omit part of the work.
+The capacitor still stores $22.5\,\mathrm{\mu J}$ at B. Count only the area between the two charge coordinates. A triangle using the voltage difference alone misses the rectangle underneath. Allow for the resolution of the graph.
 
-**Retry:** without changing the capacitance, discharge from A to zero instead. Which area is now needed? The full triangle below A; the released energy is $160\,\mathrm{\mu J}$.
+</details>
+
+**Retry (self-written)** Keep the same capacitor but discharge from A to zero charge. Which region gives the energy released, and how much is it?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+The final stored energy is now zero. Use the entire triangle from the origin to A. Its area is $\tfrac12(40)(8.0)=160\,\mathrm{\mu J}$. If you shaded only the trapezium, check whether your final state still has charge. Check the previous result with $160-22.5=137.5$ in microjoules.
 
 </details>
 

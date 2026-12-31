@@ -354,7 +354,7 @@ Use the log-linear analysis above. At 0.40 V the fractional voltage uncertainty 
 </details>
 
 <details markdown="1">
-<summary>Analysis and retry</summary>
+<summary>Analysis</summary>
 
 A defensible example uses 0–30 s. Other justified intervals and graph readings are acceptable. A least-squares fit of the seven natural-log readings gives:
 
@@ -368,7 +368,14 @@ Late voltages carry large fractional uncertainty: taking logs makes their scatte
 
 A constant meter input resistance in parallel gives a smaller constant effective resistance. The plot can remain straight while $RC$ and the inferred capacitance are biased low if the meter is ignored. If resistance grows during discharge, the magnitude of the negative log gradient decreases: the curve becomes less steep. This is a possible explanation to test, not proof of a unique cause.
 
-**Retry:** readings start 3 s after closure. Compare retaining closure as time zero with resetting the logger to zero at the first reading. In the ideal model, merely omitting samples changes neither slope nor intercept; fewer readings can change their experimental estimates and uncertainty. With a reset, $t'=t-3\,\mathrm s$, so:
+</details>
+
+**Retry (self-written)** Readings start 3 s after closure. Compare keeping closure as time zero with resetting the logger at the first reading. How do the fitted intercept, gradient and inferred capacitance respond?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+In the ideal model, merely omitting samples changes neither slope nor intercept; fewer readings can change their experimental estimates and uncertainty. With a reset, $t'=t-3\,\mathrm s$, so:
 
 $$y=b-\frac{t}{\tau}=\left(b-\frac{3\,\mathrm s}{\tau}\right)-\frac{t'}{\tau}.$$
 
@@ -412,7 +419,7 @@ As capacitor voltage rises, voltage across the fixed resistor decreases, so curr
 
 {% include study_step.html after_check=true %}
 
-### Question 2: voltage halves twice
+### Question 2: discharge times {#question-2-voltage-halves-twice}
 
 A $68\,\mathrm{\mu F}$ capacitor discharges from $9.0\,\mathrm V$ through $20\,\mathrm{k\Omega}$. Find its time to halve, the time to reach $2.25\,\mathrm V$, and the fraction of initial energy remaining at that voltage.
 
@@ -448,6 +455,22 @@ An ideal capacitor of capacitance $20\,\mathrm{\mu F}$ discharges through a fixe
 2. Sketch voltage and signed current against time, with numerical intercepts and a common time scale.
 3. Estimate the area under your current graph from 0 to $20\,\mathrm s$, and use it to find the charge remaining. Check against the supplied charge curve.
 
+**Graph samples** (smooth trace, with closer spacing near the start and P)
+
+| t / s | Q / µC | Point |
+| --- | --- | --- |
+| 0.0 | 100.00 | — |
+| 0.2 | 98.02 | — |
+| 1.0 | 90.48 | — |
+| 5.0 | 60.65 | — |
+| 9.0 | 40.66 | — |
+| 10.0 | 36.79 | P |
+| 11.0 | 33.29 | — |
+| 15.0 | 22.31 | — |
+| 20.0 | 13.53 | — |
+| 30.0 | 4.98 | — |
+| 40.0 | 1.83 | — |
+
 <img src="/assets/img/physics-rc-practice.svg" alt="Remaining positive plate charge versus time with P at ten seconds, labelled scales and no supplied tangent." width="520" height="410" data-lazy-ignore="true">
 
 <details markdown="1">
@@ -458,11 +481,11 @@ Use $V_C=Q/C$ and $I=-\mathrm dQ/\mathrm dt$ for the stated direction. An area u
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 A tangent at P gives approximately $-3.7\,\mathrm{\mu C\,s^{-1}}$. Thus $I\approx+3.7\,\mathrm{\mu A}$. A decreasing stored charge does not mean negative current for the chosen outward direction.
 
-$$V_C(10)\approx\frac{37\,\mathrm{\mu C}}{20\,\mathrm{\mu F}}\approx\boxed{1.8\,\mathrm V}.$$
+$$V_C(10)\approx\frac{36.79\,\mathrm{\mu C}}{20\,\mathrm{\mu F}}=1.8395\,\mathrm V\approx\boxed{1.8\,\mathrm V}.$$
 
 Both sketches are positive decreasing exponentials with the same time constant, approaching zero smoothly. The voltage intercept is $5.0\,\mathrm V$; the initial charge tangent gives a current intercept of approximately $10\,\mathrm{\mu A}$.
 
@@ -472,11 +495,18 @@ $$V_C=5.0e^{-t/10}\,\mathrm V,\qquad I=10e^{-t/10}\,\mathrm{\mu A}.$$
 
 $$\int_0^{20} I\,\mathrm dt=100(1-e^{-2})\,\mathrm{\mu C}\approx\boxed{86\,\mathrm{\mu C}}.$$
 
-$$Q(20)=100-86.5\approx\boxed{14\,\mathrm{\mu C}}.$$
+$$Q(20)=100e^{-2}\,\mathrm{\mu C}\approx13.53\,\mathrm{\mu C}\approx\boxed{14\,\mathrm{\mu C}}.$$
 
 A graphical area of roughly 85–88 microcoulombs and a reasonable tangent near P are sufficient; the supplied curve gives about 14 microcoulombs remaining. Do not use one instantaneous current multiplied by the whole interval.
 
-**Retry:** reverse the positive current direction. The curve and its signed area become negative; the physical charge lost and remaining charge stay the same.
+</details>
+
+**Retry (self-written)** Reverse the positive current direction without changing the circuit. How do the signed area and the physical charges lost and remaining change?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+The current curve now lies below the time axis. Its signed area is negative. The physical charge lost and the charge remaining are unchanged because only the sign convention changed.
 
 </details>
 
@@ -504,7 +534,7 @@ No. $Q=It$ with one instantaneous current assumes that current stayed constant. 
 
 </details>
 
-### Question 5: the voltmeter changes the circuit
+### Question 5: a voltmeter reading {#question-5-the-voltmeter-changes-the-circuit}
 
 A capacitor discharges through $1.0\,\mathrm{M\Omega}$. A voltmeter of input resistance $10\,\mathrm{M\Omega}$ is across it. Find the effective discharge resistance. If the measured time constant is divided by $1.0\,\mathrm{M\Omega}$ to estimate capacitance, is that estimate too high or too low? Explain how to reduce the effect.
 
@@ -562,7 +592,7 @@ The original graph gives a range of acceptable readings; the official $R_2$ valu
 
 </details>
 
-### Question 7: current readings and charge lost
+### Question 7: a discharge current record {#question-7-current-readings-and-charge-lost}
 
 **Adapted from OxfordAQA PH03, June 2024, Question 5.1–5.3.** Explicit readings replace the original graph.
 

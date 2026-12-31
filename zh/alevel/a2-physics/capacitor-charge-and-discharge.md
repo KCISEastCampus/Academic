@@ -19,7 +19,7 @@ ph03_practice: true
 
 本节从[电路](#the-circuit)出发，比较[放电](#discharging)和[充电](#charging)，再用[实验数据](#required-practical-6)反求电容。计算前先确定初、末电压。
 
-**开始前：**复习[电容](/zh/alevel/a2-physics/capacitance/)，尤其 $Q=CV$ 与 $E_{\text{stored}}=CV^2/2$。电阻和电容换为 SI 单位，使用自然对数 $\ln$，最后才取整。
+**开始前：**复习[电容](/zh/alevel/a2-physics/capacitance/)，尤其 $Q=CV$ 与 $E_{\text{stored}}=CV^2/2$。电阻和电容换为 SI 单位，使用自然对数 $\ln$。中间计算保留额外位数，最终按题目要求或合适的有效数字舍入。
 
 例题与练习 1–5 为自拟题；练习 6–8 改编自 PH03 试卷，简化题干并提供读数，不需要原图。未赋予官方分值，图示为原创且不按比例绘制。
 
@@ -84,7 +84,7 @@ $$RC=10\,\mathrm s.$$
 
 $$V_C=8.0e^{-15/10}=\boxed{1.8\,\mathrm V}.$$
 
-使用未取整电压：
+使用未舍入的电压值：
 
 $$Q=CV_C=\boxed{180\,\mathrm{\mu C}}.$$
 
@@ -134,7 +134,7 @@ $$V_R=V_s-V_C=\boxed{2.2\,\mathrm V}.$$
 
 $$I=\frac{V_R}{R}=\boxed{47\,\mathrm{\mu A}}.$$
 
-**检查：**用未取整值确认 $V_C+V_R=6.0\,\mathrm V$。电容约达到最终电压的 63%，电流降到初值的约 37%。
+**检查：**用未舍入值确认 $V_C+V_R=6.0\,\mathrm V$。电容约达到最终电压的 63%，电流降到初值的约 37%。
 
 {% include ph03_practice.html series="2024.06 · 2026.06" topic="先画电流，再辨认双图" first="202406-5.5" label="Q5.5" second="202606-15.1" more="Q15" %}
 
@@ -226,7 +226,7 @@ $$Q(10)=800e^{-1}\approx\boxed{290\,\mathrm{\mu C}}.$$
 
 $$Q_0-Q(10)\approx\boxed{510\,\mathrm{\mu C}}.$$
 
-**检查：**用未取整值，流失量与剩余量之和为 $800\,\mathrm{\mu C}$。零到 $10\,\mathrm s$ 的阴影面积不直接给剩余电荷。
+**检查：**用未舍入值，流失量与剩余量之和为 $800\,\mathrm{\mu C}$。零到 $10\,\mathrm s$ 的阴影面积不直接给剩余电荷。
 
 {% include ph03_practice.html series="2020.01 · 2026.01" topic="用数据检验指数关系" first="202001-2.3" label="Q2.3" second="202601-4.4" more="Q4.4" %}
 
@@ -358,7 +358,7 @@ A capacitor discharges through a $100\,\mathrm{k\Omega}$ resistor (uncertainty 2
 </details>
 
 <details markdown="1">
-<summary>分析与再尝试</summary>
+<summary>分析</summary>
 
 一个有依据的选择是 0–30 s；其他说明充分的区间及图上读数也可接受。对这七个自然对数读数作最小二乘拟合：
 
@@ -372,7 +372,14 @@ $$RC\approx10.0\,\mathrm s,\qquad C\approx100\,\mathrm{\mu F}.$$
 
 恒定输入电阻并联会使有效电阻变小但保持恒定，因此图仍可为直线；忽略它会低估 $RC$ 及电容。若放电中电阻增大，负对数斜率的绝对值变小，曲线逐渐变缓。这是可检验的解释，不是唯一原因的证明。
 
-**再尝试：**闭合 3 s 后才开始记录。比较保留闭合为时间零点与首读数处重新归零。理想模型中，仅略去样本不改变斜率和截距；实验中样本减少可影响估计值及其不确定度。若归零，$t'=t-3\,\mathrm s$，则：
+</details>
+
+**再尝试（自拟题）** Readings start 3 s after closure. Compare keeping closure as time zero with resetting the logger at the first reading. How do the fitted intercept, gradient and inferred capacitance respond?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+理想模型中，仅略去样本不改变斜率和截距；实验中样本减少可影响估计值及其不确定度。若归零，$t'=t-3\,\mathrm s$，则：
 
 $$y=b-\frac{t}{\tau}=\left(b-\frac{3\,\mathrm s}{\tau}\right)-\frac{t'}{\tau}.$$
 
@@ -416,7 +423,7 @@ $$I=1.2e^{-1}=\boxed{0.44\,\mathrm{mA}}.$$
 
 {% include study_step.html after_check=true %}
 
-### 练习 2：电压两次减半 {#question-2-voltage-halves-twice}
+### 练习 2：放电时间 {#question-2-voltage-halves-twice}
 
 A $68\,\mathrm{\mu F}$ capacitor discharges from $9.0\,\mathrm V$ through $20\,\mathrm{k\Omega}$. Find its time to halve, the time to reach $2.25\,\mathrm V$, and the fraction of initial energy remaining at that voltage.
 
@@ -452,6 +459,22 @@ An ideal capacitor of capacitance $20\,\mathrm{\mu F}$ discharges through a fixe
 2. Sketch voltage and signed current against time, with numerical intercepts and a common time scale.
 3. Estimate the area under your current graph from 0 to $20\,\mathrm s$, and use it to find the charge remaining. Check against the supplied charge curve.
 
+**Graph samples** (smooth trace, with closer spacing near the start and P)
+
+| t / s | Q / µC | Point |
+| --- | --- | --- |
+| 0.0 | 100.00 | — |
+| 0.2 | 98.02 | — |
+| 1.0 | 90.48 | — |
+| 5.0 | 60.65 | — |
+| 9.0 | 40.66 | — |
+| 10.0 | 36.79 | P |
+| 11.0 | 33.29 | — |
+| 15.0 | 22.31 | — |
+| 20.0 | 13.53 | — |
+| 30.0 | 4.98 | — |
+| 40.0 | 1.83 | — |
+
 <img src="/assets/img/physics-rc-practice.svg" alt="独立读图任务：横轴为时间，纵轴为正极板剩余电荷量，两轴均标明刻度。P 点位于 10 s；图中未提供切线，需学生自行判断变化率。" width="520" height="410" data-lazy-ignore="true">
 
 <details markdown="1">
@@ -462,11 +485,11 @@ An ideal capacitor of capacitance $20\,\mathrm{\mu F}$ discharges through a fixe
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 P 点切线斜率约为 $-3.7\,\mathrm{\mu C\,s^{-1}}$，所以 $I\approx+3.7\,\mathrm{\mu A}$。按所选流出方向，储存电荷下降并不表示电流为负。
 
-$$V_C(10)\approx\frac{37\,\mathrm{\mu C}}{20\,\mathrm{\mu F}}\approx\boxed{1.8\,\mathrm V}.$$
+$$V_C(10)\approx\frac{36.79\,\mathrm{\mu C}}{20\,\mathrm{\mu F}}=1.8395\,\mathrm V\approx\boxed{1.8\,\mathrm V}.$$
 
 两条草图均为正值、递减且时间常数相同的指数曲线，平滑趋近零。电压截距为 $5.0\,\mathrm V$；初始电荷切线给出电流截距约 $10\,\mathrm{\mu A}$。
 
@@ -476,11 +499,18 @@ $$V_C=5.0e^{-t/10}\,\mathrm V,\qquad I=10e^{-t/10}\,\mathrm{\mu A}.$$
 
 $$\int_0^{20} I\,\mathrm dt=100(1-e^{-2})\,\mathrm{\mu C}\approx\boxed{86\,\mathrm{\mu C}}.$$
 
-$$Q(20)=100-86.5\approx\boxed{14\,\mathrm{\mu C}}.$$
+$$Q(20)=100e^{-2}\,\mathrm{\mu C}\approx13.53\,\mathrm{\mu C}\approx\boxed{14\,\mathrm{\mu C}}.$$
 
 图解面积约 85–88 微库仑、P 点附近合理的切线均可接受；原曲线给出剩余电荷约 14 微库仑。不能用某一瞬时电流乘整个时间区间。
 
-**再尝试：**反选电流正方向，电流曲线及带符号面积均变负；实际流失量与剩余电荷不变。
+</details>
+
+**再尝试（自拟题）** Reverse the positive current direction without changing the circuit. How do the signed area and the physical charges lost and remaining change?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+电流曲线改到时间轴下方，带符号面积为负。改变的只是正方向，实际流失量与剩余电荷都不变。
 
 </details>
 
@@ -508,7 +538,7 @@ $$I=\frac{5.0-4.5}{2200}=\boxed{0.23\,\mathrm{mA}}.$$
 
 </details>
 
-### 练习 5：电压表改变了电路 {#question-5-the-voltmeter-changes-the-circuit}
+### 练习 5：电压表读数 {#question-5-the-voltmeter-changes-the-circuit}
 
 A capacitor discharges through $1.0\,\mathrm{M\Omega}$. A voltmeter of input resistance $10\,\mathrm{M\Omega}$ is across it. Find the effective discharge resistance. If the measured time constant is divided by $1.0\,\mathrm{M\Omega}$ to estimate capacitance, is that estimate too high or too low? Explain how to reduce the effect.
 
@@ -554,7 +584,7 @@ $$C=\frac{Q_0}{5.0}\approx\boxed{120\,\mathrm{\mu F}}.$$
 
 $$RC=-\frac1{-0.0127}=\boxed{79\,\mathrm s}.$$
 
-用未取整数值求 $R_{\text{eff}}=RC/C\approx0.644\,\mathrm{M\Omega}$，再得：
+用未舍入的数值求 $R_{\text{eff}}=RC/C\approx0.644\,\mathrm{M\Omega}$，再得：
 
 $$\frac1{R_2}=\frac1{R_{\text{eff}}}-\frac1{R_1}.$$
 
@@ -566,7 +596,7 @@ $$\boxed{R_2\approx0.81\,\mathrm{M\Omega}}.$$
 
 </details>
 
-### 练习 7：电流读数与流失电荷 {#question-7-current-readings-and-charge-lost}
+### 练习 7：放电电流记录 {#question-7-current-readings-and-charge-lost}
 
 **改编自 OxfordAQA PH03, June 2024, Question 5.1–5.3.** Explicit readings replace the original graph.
 
@@ -590,7 +620,7 @@ $$RC=\frac{1.83}{\ln2}\approx2.64\,\mathrm s.$$
 
 $$C=\frac{RC}{220\times10^3}\approx\boxed{12\,\mathrm{\mu F}}.$$
 
-用未取整值可得 $Q_0=CV_0\approx75.2\,\mathrm{\mu C}$。零到 $6.0\,\mathrm s$ 的面积为转移电荷，要从 $Q_0$ 中减去。也可以：
+用未舍入值可得 $Q_0=CV_0\approx75.2\,\mathrm{\mu C}$。零到 $6.0\,\mathrm s$ 的面积为转移电荷，要从 $Q_0$ 中减去。也可以：
 
 $$Q(6.0)=Q_0e^{-6.0/RC}.$$
 

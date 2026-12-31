@@ -10,4 +10,16 @@
     <figcaption aria-hidden="true">{{ caption | escape }}</figcaption>
   </figure>
 {% endfor %}
+  <dialog class="sc-viewer" data-pagefind-ignore aria-describedby="sc-caption-{{ include.set }}" aria-label="{% if page.lang == 'zh-CN' %}活动相册{% else %}Event photos{% endif %}">
+    <div class="sc-viewer-bar">
+      <a class="sc-link" data-original>{% if page.lang == 'zh-CN' %}打开原图{% else %}Open original{% endif %} <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+      <button type="button" data-close autofocus aria-label="{% if page.lang == 'zh-CN' %}关闭相册{% else %}Close gallery{% endif %}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </div>
+    <img alt="" decoding="async">
+    <div class="sc-viewer-bar">
+      <button type="button" data-prev aria-label="{% if page.lang == 'zh-CN' %}上一张{% else %}Previous photo{% endif %}"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+      <p role="status" id="sc-caption-{{ include.set }}"></p>
+      <button type="button" data-next aria-label="{% if page.lang == 'zh-CN' %}下一张{% else %}Next photo{% endif %}"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+    </div>
+  </dialog>
 </div>

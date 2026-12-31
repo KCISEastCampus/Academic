@@ -23,7 +23,7 @@ toc_headings: "#density, #area, #cdf, #quantiles, #moments, #linear, #functions,
 
 连续随机变量可以在一段范围内取值。有概率密度的模型中，单个精确值对应的宽度为零，所以概率为零；这不等于它“不可能出现”。仪器显示“2.1秒”通常代表四舍五入后的一小段范围，这一段可以有正的概率。
 
-密度 $f(x)$ 描述 $x$ 附近的概率有多“挤”。一小条的概率约为 $f(x)\Delta x$，即高度乘宽度。把细条相加，就得到积分。若 $x$ 的单位是秒，密度单位就是每秒；概率本身没有单位。
+密度 $f(x)$ 描述 $x$ 附近的概率有多“挤”。在密度连续的点附近，一小条的概率约为 $f(x)\Delta x$，即高度乘宽度。把细条相加，就得到积分。若 $x$ 的单位是秒，密度单位就是每秒；概率本身没有单位。
 
 $$P(a<X<b)=\int_a^b f(x)\,dx.$$
 
@@ -83,12 +83,11 @@ P(1<X\le2)&=\int_1^2\frac{x}{2}\,dx\\
 
 ## 从左往右，把概率存起来 {#cdf}
 
-累计分布函数（CDF）$F(x)$ 是“不超过 $x$ 为止，左边已经累积了多少概率”。它从0开始，只能增加或保持不变，最终到1。有密度的模型中，CDF连续，即使密度本身有跳跃；在可导处，CDF的斜率就是密度。
+累计分布函数（CDF）$F(x)$ 是“不超过 $x$ 为止，左边已经累积了多少概率”。它从0开始，只能增加或保持不变，最终到1。有密度的模型中，CDF连续，即使密度本身有跳跃。在密度 $f$ 连续的点，斜率满足 $F^{\prime}(x)=f(x)$。只改一个点的密度值，不会改变任何区间的概率，也不会改变 CDF。
 
 $$\begin{aligned}
 F(x)&=P(X\le x)\\
- &=\int_{-\infty}^x f(t)\,dt,\\
-f(x)&=F'(x).
+ &=\int_{-\infty}^x f(t)\,dt.
 \end{aligned}$$
 
 $$P(a<X\le b)=F(b)-F(a).$$
@@ -128,7 +127,27 @@ $$F_T(t)=\begin{cases}
 1,&t>6.
 \end{cases}$$
 
-三个边界依次给0、$4/5$、1，接得上。各段内部求导可以回到密度；转折点没有导数，也不妨碍计算概率。
+三个边界依次给0、$4/5$、1，接得上。各段内部求导可以回到密度；在 $t=4$ 处，左斜率是 $64/75$，右斜率是 $1/10$。CDF 在此连续，但不可导。
+
+</section>
+
+<section class="lesson-check" markdown="1">
+
+### 改动一处（自拟题） {#density-point-check}
+
+**Question:** A uniform density is 1 on $[0,1]$ and zero elsewhere. Change only $f(1/2)$ to 2. Find $P(1/4<X<3/4)$, $P(X=1/2)$ and $F^{\prime}(1/2)$ for the new density. Explain your answers.
+
+<details markdown="1"><summary>提示</summary>
+
+比较改动前后从左端到任意一点的面积。
+
+</details>
+
+<details markdown="1"><summary>解答与反馈</summary>
+
+单点的宽度为零，区间概率为 $3/4-1/4=1/2$，且 $P(X=1/2)=0$。CDF 仍满足 $F(x)=x$（$0<x<1$），所以 $F^{\prime}(1/2)=1$，尽管 $f(1/2)=2$。若把改后的高度当成斜率，回看[面积与累计概率](#cdf)，再试[分段重试题](#retry-cdf)。
+
+</details>
 
 </section>
 
@@ -160,7 +179,7 @@ q&=\sqrt{3.6}\approx1.897.
 
 ### 自己试一试 {#check-cdf}
 
-**Question:** A CDF is 0 for $x<0$, $ax^2$ for $0\le x\le1$, $1-b(2-x)^2$ for $1<x\le2$, and 1 for $x>2$. Its density at $x=0.5$ is $0.6$. Find $a,b$, its density on the interior intervals, $P(0.5<X<1.5)$ and its median.
+**Question:** A CDF is 0 for $x<0$, $ax^2$ for $0\le x\le1$, $1-b(2-x)^2$ for $1<x\le2$, and 1 for $x>2$. Its density is continuous on each open interval between joins and has value $0.6$ at $x=0.5$. Find $a,b$, its density on the interior intervals, $P(0.5<X<1.5)$ and its median.
 
 <details markdown="1"><summary>提示</summary>
 
@@ -178,7 +197,7 @@ $$f(x)=\begin{cases}
 0,&x<0\text{ or }x>2.
 \end{cases}$$
 
-密度在几个孤立连接点取什么值不改变面积。$F(0.5)=0.15$，$F(1.5)=0.9$，相减得 $0.75$。因为 $F(1)=0.6$，中位数在1左边：
+在几个孤立连接点把密度改为任意非负值都不改变面积。$F(0.5)=0.15$，$F(1.5)=0.9$，相减得 $0.75$。因为 $F(1)=0.6$，中位数在1左边：
 
 $$m=\sqrt{5/6}\approx0.913.$$
 
@@ -330,14 +349,19 @@ $E(V)=1/2$，所以 $5[E(V)]^2=5/4$，不是 $5/3$。
 
 ## 加几次不同结果，还是同一个结果乘几倍？ {#combinations}
 
-求和时，各部分平均贡献相加。减掉一个结果，会反转它对均值的贡献，却不会消掉它自身的不确定性。若变量相互独立且方差有限，方差先乘系数平方再相加。这个方差规则需要独立性；均值的线性规则不需要独立性。
+设方差有限。做减法会反转这一项对均值的贡献。求方差时，要先将与均值的偏差平方。展开平方就会出现交叉项，其中协方差为 $\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)$。
 
 $$\begin{aligned}
 E(aX\pm bY)&=aE(X)\pm bE(Y),\\
 \operatorname{Var}(aX\pm bY)
  &=a^2\operatorname{Var}(X)\\
- &\quad+b^2\operatorname{Var}(Y).
+ &\quad+b^2\operatorname{Var}(Y)\\
+ &\quad\pm2ab\operatorname{Cov}(X,Y).
 \end{aligned}$$
+
+MA04 中给出的独立变量满足 $E(XY)=E(X)E(Y)$，所以交叉项为零。独立是充分条件。即使不独立，只要协方差为零，也可以省去交叉项。期望的线性在这里始终成立。
+
+合并多项时，每一对变量都会产生一个交叉项。若 $X_i$ 两两不相关，每个交叉项就都为零，于是
 
 $$\begin{aligned}
 S&=\sum_{i=1}^n a_iX_i+c,\\
@@ -346,7 +370,7 @@ E(S)&=\sum_{i=1}^n a_iE(X_i)+c,\\
  &=\sum_{i=1}^n a_i^2\operatorname{Var}(X_i).
 \end{aligned}$$
 
-最后一条要求这些 $X_i$ 相互独立。不独立时可能需要协方差项，仅靠各自的矩不能定出合计方差。只知道均值和方差，也不能推定分布形状。
+若协方差未知，仅凭各自的方差一般无法求出合计方差。只知道均值和方差，也不能推定分布形状。
 
 <section class="worked-example" markdown="1">
 
@@ -391,6 +415,32 @@ $E(D)=0$，$\operatorname{Var}(D)=4+4+4+4=16$。$E(M)=10$，$\operatorname{Var}(
 
 </section>
 
+<section class="lesson-check" markdown="1">
+
+### 检查条件（自拟拓展题） {#covariance-check}
+
+**Question:** Let $X$ take $-2,-1,1,2$ with equal probabilities. Let $Z$ be an independent copy of $X$. For each of $Y=Z$, $Y=X^2$ and $Y=2X$, decide whether $X$ and $Y$ are independent and whether their variances can be added to find $\operatorname{Var}(X+Y)$. Justify each decision and find the three variances of the sum.
+
+<details markdown="1"><summary>提示</summary>
+
+比较联合概率和边缘概率的乘积，再单独计算 $E(XY)-E(X)E(Y)$。
+
+</details>
+
+<details markdown="1"><summary>解答与反馈</summary>
+
+由对称性得 $E(X)=E(X^3)=0$，且 $E(X^2)=5/2$。
+
+1. $Y=Z$ 与 $X$ 独立，方差可以相加，得 $5/2+5/2=5$。
+2. 当 $Y=X^2$ 时，$P(X=2,Y=4)=1/4$，而 $P(X=2)P(Y=4)=1/8$，所以两者不独立。但 $E(XY)=E(X^3)=0$，协方差为零。由 $E(X^4)=17/2$ 得 $\operatorname{Var}(Y)=17/2-(5/2)^2=9/4$，总方差为 $5/2+9/4=19/4$。
+3. 当 $Y=2X$ 时，$\operatorname{Cov}(X,Y)=2\operatorname{Var}(X)=5$，可排除独立性。必须保留交叉项，方差为 $5/2+10+2(5)=45/2$，也可以用 $X+Y=3X$ 核对。
+
+若第二种情形判断错了，回看[两种判据](/zh/alevel/as-further-mathematics/linear-combinations/#practice-3)。收起答案，再用[新的取值和事件](/zh/alevel/as-further-mathematics/linear-combinations/#retry-3)分别检验相关性与独立性。
+
+</details>
+
+</section>
+
 ## 回补后，换一个任务再试 {#retry}
 
 先收起前面的解答，选择对应错误的新题，并记录是否用过帮助。
@@ -419,7 +469,7 @@ $E(D)=0$，$\operatorname{Var}(D)=4+4+4+4=16$。$E(M)=10$，$\operatorname{Var}(
 
 ### 自己试一试 {#retry-cdf}
 
-**Question:** The density is $1/3$ on $[0,1]$, $2/3$ on $(1,2]$, and zero elsewhere. Write the full CDF and find $q$ such that $P(X>q)=1/3$.
+**Question:** The density is $1/3$ on $[0,1]$, $2/3$ on $(1,2]$, and zero elsewhere. Write the full CDF and find $q$ such that $P(X>q)=1/3$. Is the CDF differentiable at $x=1$? Justify your answer.
 
 <details markdown="1"><summary>提示</summary>
 
@@ -440,7 +490,7 @@ x/3,&0\le x\le1,\\
 1,&x>2.
 \end{cases}$$
 
-$F(q)=2/3$，用第二段得 $q=1.5$。连接处依次为0、$1/3$、1；若重新从零开始，回看[CDF](#cdf)。
+$F(q)=2/3$，用第二段得 $q=1.5$。连接处依次为 0、$1/3$、1。在 $x=1$ 处，左斜率为 $1/3$，右斜率为 $2/3$，所以 CDF 在此连续但不可导。若把连续当成可导，回看[分段示范](#cdf)。
 
 </details>
 

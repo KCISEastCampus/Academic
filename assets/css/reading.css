@@ -178,6 +178,17 @@
   margin-bottom: 0 !important;
 }
 
+.reading-layout #content-container .lesson-check > details[open] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.reading-layout #content-container .lesson-check > details > summary {
+  min-height: 48px;
+  align-content: center;
+}
+
 .reading-layout #content-container .lesson-check > details:not([open]) {
   display: inline-block;
   max-width: calc(100% - var(--space-xs));
@@ -191,9 +202,8 @@
 
 .reading-layout #content-container .lesson-check > details:not([open]) > summary {
   box-sizing: border-box;
-  min-height: 48px;
-  align-content: center;
-  padding: var(--space-xs) 0.85rem var(--space-xs) 1.95rem;
+  font-size: .9rem;
+  padding: var(--space-xs) .7rem var(--space-xs) 1.75rem;
   border: 1px solid var(--toc-divider-color);
   border-radius: 0.4rem;
   background: var(--bg);

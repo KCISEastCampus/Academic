@@ -290,7 +290,7 @@ course_index:
 * **电阻串联**：$$R_T = R_1 + R_2 + R_3 + \dots$$。
 * **电阻并联**：$$\frac{1}{R_T} = \frac{1}{R_1} + \frac{1}{R_2} + \frac{1}{R_3} + \dots$$。
 * **能量与功率**：$$E = IVt, \qquad P = IV = I^2R = \frac{V^2}{R}$$。
-* **电池连接**：同向串联时电动势相加；相同电池并联时电压不变，可提供的电流容量增大。
+* 同向串联的电池电动势相加。两节相同电池同极性并联时，等效电动势仍为单节的 $\varepsilon$。总电流为 $I$ 时，每节分担一半，内阻压降为 $(I/2)r$，所以等效内阻为 $r/2$。
 * **直流电路中的守恒**：
     * **电荷守恒**：流入节点的总电流等于流出的总电流（基尔霍夫电流定律）。
     * **能量守恒**：沿闭合回路，电动势与各电势降的代数和为零。
@@ -307,7 +307,7 @@ course_index:
 * **电动势（emf，$\varepsilon$）**：电源向单位电荷提供的能量，$$\varepsilon = \frac{E}{Q}$$。
 * **内阻（internal resistance，$r$）**：$$ \varepsilon = I(R + r)$$。
 * **端电压（terminal pd）**：$= \varepsilon - Ir$。放电时，电流增大使内阻上的电势降增大，端电压下降。
-* 除非题目说明可以忽略，否则计算时应考虑内阻。
+* 依据题设选择模型。理想电源的 $r=0$，开路时 $I=0$，这两种情况下端电压均等于电动势。实际电源带载放电时要从电动势中扣除内阻压降。
 
 > **示范例题（自拟题）**
 >
@@ -317,6 +317,19 @@ course_index:
 > 1. 电路总电阻为 $R_{\text{total}} = 2.5 + 0.5 = 3.0 \, \Omega$。
 > 2. $I = \frac{\varepsilon}{R + r} = \frac{6.0}{3.0} = 2.0 \text{ A}$.
 > 3. 端电压为 $V = \varepsilon - Ir = 6.0 - (2.0 \times 0.5) = 5.0 \text{ V}$。
+
+**自拟题** Two identical batteries of the type above are modelled in parallel with matching polarity across the same 2.5 Ω load. Calculate the new terminal pd. Explain why the open-circuit readings agree even though the loaded readings differ.
+
+<details markdown="1">
+<summary>核对电压与电流</summary>
+
+负载不变，电池组的等效内阻为 $0.50/2=0.25\,\Omega$。总电流为 $6.0/(2.5+0.25)\approx2.18\,\mathrm A$，所以
+
+$$V=IR=\frac{6.0\times2.5}{2.5+0.25}\,\mathrm V\approx5.45\,\mathrm V.$$
+
+单节为 5.00 V，并联约为 5.45 V（多保留一位便于比较）。每节电池的电流减小，内阻压降也减小。若得到 12 V，检查电荷是否依次穿过两节电池。断开负载后内阻压降为零，理想电压表两次都读 6.0 V。
+
+</details>
 
 **必做实验 3（RP3）**：测量端电压随电流的变化，研究电池的电动势和内阻。
 

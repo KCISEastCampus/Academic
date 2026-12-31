@@ -17,6 +17,8 @@ for (const [lang, root] of [['zh', '/zh/'], ['en', '/']]) {
   const box = read(root + 'student-council/feedback/');
   assert(library.includes('id="question-filter"'));
   assert(box.includes('value="academic"'));
+  assert.equal((box.match(/data-read="/g) || []).length, entries.length);
+  assert(read(root + 'student-council/').includes('href="' + root + 'questions/"'));
   const rows = [...library.matchAll(/<article class="question-row" id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
   assert.equal(rows.length, entries.length);
   assert.equal(new Set(rows.map(row => row[1])).size, entries.length);
@@ -38,7 +40,9 @@ for (const [lang, root] of [['zh', '/zh/'], ['en', '/']]) {
     assert(start > 0 && start < steps[0].index && steps[0].index < test && test < steps[1].index, url);
     assert(steps[0][1].includes('href="#' + q.check + '"'));
     assert(steps[1][1].includes('href="#' + q.learn + '"'));
-    assert(steps[1][1].includes('href="' + root + 'student-council/feedback/?topic=academic"'), url);
+    assert(steps[1][1].includes('href="' + root + 'student-council/feedback/?topic=academic&amp;study=' + q.id + '"'), url);
+    assert(box.includes('value="' + q.id + '" data-read="' + url + '#' + q.learn +
+      '" data-check="' + url + '#' + q.check + '"'), url);
     const before = html.slice(0, steps[1].index);
     assert.equal(before.split('<details').length, before.split('</details>').length, url);
     const feedback = html.slice(test, steps[1].index);

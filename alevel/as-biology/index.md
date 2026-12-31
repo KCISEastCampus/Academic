@@ -6,6 +6,7 @@ mathjax: true
 grade: as
 subject: as-biology
 permalink: /alevel/as-biology/
+toc_headings: h2, h3, h4
 course_index:
   label: "OxfordAQA · 9610 · Unit 2 notes only"
   start: "Start Chapter 11"
@@ -26,90 +27,91 @@ course_index:
 7. [Chapter 17: Cell division](#-chapter-17-cell-division)
 {: .course-topics role="list"}
 
-# 🧬 Unit 2: Biological systems and disease
+## Unit 2: Biological systems and disease
+{: id="-unit-2-biological-systems-and-disease"}
 
 > **Qualification**: OxfordAQA International AS Biology (9610) · Modular<br>
 > **Assessment**: Unit 1 (The diversity of living organisms) + Unit 2 (Biological systems and disease) · 1h 30m each · 75 marks each · 50% of AS each
 
-> 📌 This page covers **Unit 2** of the International AS Biology qualification. Unit 1 (The diversity of living organisms) is not yet included.
+> This page covers **Unit 2** of the International AS Biology qualification. Unit 1 (The diversity of living organisms) is not yet included.
 
 ---
 
-## 🦠 Chapter 11: Causes of disease
-{: data-toc-title="11 · Causes of disease"}
+### Chapter 11: Causes of disease
+{: id="-chapter-11-causes-of-disease" data-toc-title="11 · Causes of disease"}
 
-### 11.1 Pathogens
+#### 11.1 Pathogens
 
 > **Key definitions**
 > - **Pathogen**: any microorganism that causes disease
 > - **Infection**: pathogen gets into / colonises tissue
 > - **Transmission**: transfer of a pathogen from one individual to another
 
-#### Microorganisms that are pathogens
+##### Microorganisms that are pathogens
 - Bacteria
 - Viruses
 - Fungi
 - Protoctists
 
-#### Entry routes
+##### Entry routes
 - Gas-exchange system
 - Digestive system
 - Reproductive system
 
-#### Natural defences
+##### Natural defences
 - Mucus layer
 - Enzymes
 - Stomach acid
 
-#### How pathogens cause disease
+##### How pathogens cause disease
 - Damaging host tissue
 - Producing toxins
 
 > **Key point**: How quickly a pathogen causes damage depends on how rapidly it divides.
 
-### 11.2 Data and disease
+#### 11.2 Data and disease
 
-#### Steps of epidemiological study
+##### Steps of epidemiological study
 1. Local observation
 2. Hypothesis
 3. Compare local data with national data
 4. Compare data globally
 
-#### Can we say “A causes B”?
+##### Can we say “A causes B”?
 
-> ⚠️ **Correlation ≠ Causation**
+> **Correlation ≠ Causation**
 > Just because two things are correlated does not mean one causes the other. There must be evidence to prove a causal link.
 
-#### Looking critically at data
+##### Looking critically at data
 - Right factor measured? Correct questions asked?
 - Reliable data-gathering methods? Appropriate apparatus?
 - Do data collectors have a vested interest?
 - Has the study been repeated with consistent results/conclusions?
 - Are there unanswered questions remaining?
 
-### 11.3 Lifestyle and health
+#### 11.3 Lifestyle and health
 
 > **Key definition**: **Risk** = the measure of the probability that damage to health will occur as a result of a given hazard.
 
-#### The risk concept has two elements
+##### The risk concept has two elements
 - Probability of the hazardous event occurring
 - Consequences of that hazardous event
 
-#### Analysing the claim “smokers are 15× more likely to develop lung cancer”
+##### Analysing the claim “smokers are 15× more likely to develop lung cancer”
 When evaluating such statistics, consider:
 1. What time period does this cover?
 2. Does the number of daily cigarettes affect the figure?
 3. Do stress, alcohol, occupation, gender, or pollution influence the result?
 4. Does it vary by location (country / city / countryside)?
 
-#### Factors affecting cancer
+##### Factors affecting cancer
 1. Smoking
 2. Diet
 3. Obesity
 4. Physical activity
 5. Sunlight
 
-#### Factors affecting CHD
+##### Factors affecting CHD
 1. Smoking
 2. High blood pressure
 3. Blood cholesterol
@@ -117,7 +119,7 @@ When evaluating such statistics, consider:
 5. Diet
 6. Physical activity
 
-#### Reducing the risk of cancer and CHD
+##### Reducing the risk of cancer and CHD
 - Not taking up smoking
 - Avoiding overweight
 - Reducing salt intake
@@ -128,12 +130,12 @@ When evaluating such statistics, consider:
 
 ---
 
-## 🍽️ Chapter 12: Digestion and absorption
-{: data-toc-title="12 · Digestion and absorption"}
+### Chapter 12: Digestion and absorption
+{: id="️-chapter-12-digestion-and-absorption" data-toc-title="12 · Digestion and absorption"}
 
-### 12.1 Enzymes and digestion
+#### 12.1 Enzymes and digestion
 
-#### Human digestive system
+##### Human digestive system
 - Oesophagus
 - Stomach
 - Duodenum
@@ -143,11 +145,11 @@ When evaluating such statistics, consider:
 
 > **Key definition**: **Digestion** is the process in which large molecules are hydrolysed by enzymes to produce smaller molecules.
 
-#### Two stages of digestion
+##### Two stages of digestion
 1. **Physical breakdown** — the breakdown of food into smaller pieces
 2. **Chemical digestion** — hydrolysis of large insoluble molecules into small soluble molecules
 
-#### Major structures and their functions
+##### Major structures and their functions
 
 | Structure | Function |
 | --- | --- |
@@ -158,9 +160,9 @@ When evaluating such statistics, consider:
 | Small intestine: duodenum | Acidic stomach contents neutralised by bile; complete chemical digestion occurs here |
 | Small intestine: ileum | Food further digested and absorbed into the blood via **villi** |
 
-### 12.2 Digestion
+#### 12.2 Digestion
 
-#### Carbohydrate digestion
+##### Carbohydrate digestion
 1. Saliva from salivary glands mixes with food
 2. **Amylase** hydrolyses starch to maltose; mineral salts maintain neutral pH
 3. Food enters stomach — acid denatures amylase, stopping starch hydrolysis
@@ -168,29 +170,29 @@ When evaluating such statistics, consider:
 5. **Amylase** continues starch hydrolysis to maltose; alkaline salts maintain neutral pH
 6. Intestinal muscles move food; ileum produces **maltase**, which hydrolyses maltose to **α-glucose**
 
-#### Lipid digestion
+##### Lipid digestion
 1. Lipids hydrolysed by **lipases**
 2. Pancreatic lipases break ester bonds in triglycerides
 3. Monoglyceride = glycerol + one fatty acid
 4. **Bile salts** split lipids into **micelles**
 5. Emulsification increases lipid surface area
 
-#### Protein digestion
+##### Protein digestion
 1. Proteins hydrolysed by **peptidases**
 2. **Endopeptidases**: hydrolyse internal peptide bonds
 3. **Exopeptidases**: hydrolyse terminal peptide bonds
 4. **Dipeptidases**: membrane-bound, hydrolyse dipeptides
 
-### 12.3 Absorption of the products of digestion
+#### 12.3 Absorption of the products of digestion
 
-#### Structure of the ileum (adaptations for absorption)
+##### Structure of the ileum (adaptations for absorption)
 1. Large surface area (villi and microvilli)
 2. Thin walled → short diffusion distance
 3. Muscular movement maintains diffusion gradient
 4. Rich blood supply → maintains diffusion gradient
 5. Epithelial cells lining the villi possess **microvilli**, further increasing surface area
 
-#### Absorption of amino acids and monosaccharides
+##### Absorption of amino acids and monosaccharides
 
 Protein digestion yields **amino acids**; carbohydrate digestion yields **glucose, fructose, and galactose**. These are absorbed via **facilitated diffusion** and **co-transport**.
 
@@ -202,7 +204,7 @@ Protein digestion yields **amino acids**; carbohydrate digestion yields **glucos
 
 > **Key concept — co-transport**: Na⁺ moves down its concentration gradient; glucose / amino acids move against theirs. The Na⁺ gradient powers glucose / amino acid uptake **without direct ATP use**. This is also called **indirect active transport**.
 
-#### Absorption of triglycerides
+##### Absorption of triglycerides
 1. Monoglycerides & fatty acids associate with bile salts → form **micelles**
 2. Micelles contact villus epithelial cells → break down, release lipids
 3. Non-polar lipids diffuse easily into epithelial cells
@@ -216,12 +218,12 @@ Protein digestion yields **amino acids**; carbohydrate digestion yields **glucos
 
 ---
 
-## 🏥 Chapter 13: Human diseases
-{: data-toc-title="13 · Human diseases"}
+### Chapter 13: Human diseases
+{: id="-chapter-13-human-diseases" data-toc-title="13 · Human diseases"}
 
-### 13.1 Cholera
+#### 13.1 Cholera
 
-#### How the cholera bacterium causes disease
+##### How the cholera bacterium causes disease
 1. Surviving bacteria use flagella in a corkscrew motion to move through intestinal mucus to the gut wall.
 2. Bacteria secrete a **two-part toxic protein**.
 3. One part binds specific carbohydrate receptors only on small intestine epithelial cells.
@@ -233,18 +235,18 @@ Protein digestion yields **amino acids**; carbohydrate digestion yields **glucos
 
 > **Result**: Severe diarrhoea and dehydration — the main symptoms of cholera.
 
-### 13.2 Oral rehydration therapy
+#### 13.2 Oral rehydration therapy
 
-#### What causes diarrhoea?
+##### What causes diarrhoea?
 - Damage to the epithelial cells lining the intestine
 - Loss of microvilli due to toxins
 - Excessive secretion of water due to toxins (e.g. cholera toxin)
 
-#### Why plain water is ineffective
+##### Why plain water is ineffective
 - Water is not absorbed in the intestine; water leaves cells into the gut lumen.
 - Drinking water cannot replace lost electrolytes.
 
-#### Rehydration solution components
+##### Rehydration solution components
 
 | Component | Role |
 | --- | --- |
@@ -254,13 +256,13 @@ Protein digestion yields **amino acids**; carbohydrate digestion yields **glucos
 | Potassium | Replaces losses + stimulates appetite |
 | Other electrolytes (Cl⁻, citrate) | Corrects ion balance |
 
-### 13.3 The human immunodeficiency virus (HIV)
+#### 13.3 The human immunodeficiency virus (HIV)
 
 ![Structure of the HIV virus, showing the lipid envelope with attachment proteins, capsid, matrix, genetic material (RNA), and reverse transcriptase enzyme](../../assets/img/as-biology/as-biology-C13-img1.png)
 
 > **Key definition**: HIV is a **retrovirus**. It contains **reverse transcriptase**, which synthesises single-stranded DNA (cDNA) from an RNA template.
 
-#### Replication of HIV
+##### Replication of HIV
 1. HIV enters the bloodstream after infection and circulates around the body.
 2. Viral proteins bind to the **CD4 protein** and a co-receptor, mainly on helper T cells.
 3. The viral **lipid envelope** fuses with the cell membrane. The capsid enters, then uncoating releases viral RNA and enzymes.
@@ -274,7 +276,7 @@ Protein digestion yields **amino acids**; carbohydrate digestion yields **glucos
 
 *Teaching diagram adapted from the process described by [NIH HIVinfo](https://hivinfo.nih.gov/understanding-hiv/fact-sheets/hiv-life-cycle); not an examination question.*
 
-#### HIV replication in T helper cells — summary
+##### HIV replication in T helper cells — summary
 1. HIV attaches to CD4 surface receptors on a TH lymphocyte. Envelope fusion and uncoating release viral RNA and enzymes into the cell.
 2. Reverse transcriptase uses the viral RNA as a template to make a DNA copy which gets inserted into the host chromosome.
 3. The viral DNA is transcribed to make viral mRNA and translated to make viral proteins.
@@ -283,7 +285,7 @@ Protein digestion yields **amino acids**; carbohydrate digestion yields **glucos
 
 > A person infected with HIV is said to be **HIV positive**.
 
-#### How HIV causes the symptoms of AIDS
+##### How HIV causes the symptoms of AIDS
 - HIV targets and destroys **helper T cells**, disrupting their normal function.
 - Healthy blood: **800–1200 helper T cells / mm³**; AIDS patients may fall below **200 cells / mm³**.
 - Helper T cells are vital in cell-mediated immunity; low numbers stop activation of B cells (antibody production) and cytotoxic T cells.
@@ -292,7 +294,7 @@ Protein digestion yields **amino acids**; carbohydrate digestion yields **glucos
 - Symptoms include lung / intestinal / brain / eye infections, weight loss, and diarrhoea.
 - HIV does not kill directly; failure of immunity allows **opportunistic diseases** to cause severe illness and death.
 
-#### Treating HIV
+##### Treating HIV
 
 > There is **no cure** for HIV. Infection is controlled using **antiretroviral therapy (ART)**. Different drugs target separate stages of HIV replication and spread inside the human body.
 
@@ -303,7 +305,7 @@ Protein digestion yields **amino acids**; carbohydrate digestion yields **glucos
 | Integrase inhibitors | Act on the enzyme responsible for inserting the viral DNA copy into the host genome (integration). |
 | Protease inhibitors | Inhibit the enzymes responsible for completing the modification of proteins incorporated into new virus particles. |
 
-#### Why antibiotics are ineffective against viral diseases
+##### Why antibiotics are ineffective against viral diseases
 - Antibiotics (e.g. penicillin) kill bacteria by stopping synthesis of their **murein cell walls**.
 - Weakened bacterial walls cannot resist osmotic water intake; cells burst and die.
 - Viruses have **no cell walls, no murein, and no independent metabolic pathways**.
@@ -312,10 +314,10 @@ Protein digestion yields **amino acids**; carbohydrate digestion yields **glucos
 
 ---
 
-## 🛡️ Chapter 14: Mammalian blood — defensive mechanisms
-{: data-toc-title="14 · Blood defences"}
+### Chapter 14: Mammalian blood — defensive mechanisms
+{: id="️-chapter-14-mammalian-blood--defensive-mechanisms" data-toc-title="14 · Blood defences"}
 
-### 14.1 Cell recognition and the cells of the immune system
+#### 14.1 Cell recognition and the cells of the immune system
 
 ![Defence mechanisms diagram showing the division into non-specific responses (physical barriers such as skin, and phagocytosis) and specific responses (cell-mediated response via T lymphocytes, and humoral response via B lymphocytes)](../../assets/img/as-biology/as-biology-C14-img1.png)
 
@@ -326,26 +328,26 @@ Mammalian immune defence mechanisms are divided into two main categories:
   - Cell-mediated response (involves T lymphocytes)
   - Humoral response (involves B lymphocytes)
 
-#### Key recognition molecules
+##### Key recognition molecules
 Protein molecules enable the immune system to identify:
 - Pathogens
 - Non-self material
 - Toxins produced by pathogens
 - Abnormal body cells (e.g., cancer cells)
 
-### 14.2 Phagocytosis
+#### 14.2 Phagocytosis
 
 > **Key definition**: **Phagocytosis** is a core non-specific immune response that destroys pathogens via phagocytic white blood cells.
 
 ![Diagram of the phagocytosis process showing a phagocyte engulfing a pathogen, forming a phagosome, and digesting it with lysosomes](../../assets/img/as-biology/as-biology-C14-img2.png)
 
-#### Phagocytosis process
+##### Phagocytosis process
 1. Chemicals released by pathogens / damaged / abnormal cells **attract phagocytes** (movement along a concentration gradient).
 2. Phagocytes bind to pathogen surface antigens via cell-surface receptors, then **engulf the pathogen** to form a **phagosome**.
 3. Lysosomes within the phagocyte fuse with the phagosome, releasing **lysozymes** that hydrolyse the pathogen’s cell wall and destroy it.
 4. Hydrolysis products of the pathogen are absorbed by the phagocyte; waste debris is eliminated.
 
-#### Core definitions
+##### Core definitions
 
 > **Antigen**: Specific cell-surface molecules (usually **proteins** on cell membranes / walls) that act as cell identifiers. The immune system distinguishes **self** and **non-self** cells by recognising unique antigen patterns.
 
@@ -353,18 +355,18 @@ Protein molecules enable the immune system to identify:
 > - **B lymphocytes (B cells)** — mature in the **bone marrow**; mediate **humoral immunity** (antibody-based).
 > - **T lymphocytes (T cells)** — mature in the **thymus gland**; mediate **cell-mediated immunity** (cell-to-cell interaction).
 
-### 14.3 Cell-mediated immune response
+#### 14.3 Cell-mediated immune response
 
 This response targets **pathogen-infected body cells**, abnormal cells (e.g., cancer), and transplanted cells — all classified as **antigen-presenting cells** (display foreign antigens on their surface).
 
-#### Antigen-presenting cells (APCs)
+##### Antigen-presenting cells (APCs)
 Cells that display foreign antigens on their surface include:
 - Phagocytes (after engulfing / hydrolysing pathogens)
 - Infected body cells
 - Transplanted cells (from the same species with different antigens)
 - Cancer cells (abnormal surface antigens)
 
-#### Cell-mediated response steps
+##### Cell-mediated response steps
 
 ![Diagram of the cell-mediated immune response pathway](../../assets/img/as-biology/as-biology-C14-img3.png)
 
@@ -373,23 +375,23 @@ Cells that display foreign antigens on their surface include:
 3. Receptors on a **specific helper T cell (TH cell)** bind to these foreign antigens, activating the helper T cell.
 4. The activated helper T cell divides rapidly by **mitosis** to form a clone of T cells.
 
-#### Functions of cloned T cells
+##### Functions of cloned T cells
 1. Develop into **memory T cells** — circulate in blood / tissue fluid, ready to respond rapidly to future infection by the same pathogen.
 2. Stimulate B cell division and activation (links cell-mediated and humoral immunity).
 3. Enhance phagocytosis (stimulate phagocytic activity).
 4. Activate **cytotoxic T cells (Tc cells)** to kill infected / abnormal cells.
 
-#### Cytotoxic T cell action
+##### Cytotoxic T cell action
 
 > **Key concept**: Cytotoxic T cells kill abnormal / pathogen-infected cells by producing **perforin** — a protein that forms holes in the target cell’s membrane, making it fully permeable and causing the cell to lyse and die.
 
 - **Key target**: Virally infected cells (destroying them stops viral replication and further spread of infection).
 
-### 14.4 B lymphocytes, humoral immunity, and antibodies
+#### 14.4 B lymphocytes, humoral immunity, and antibodies
 
 > **Key definition**: **Humoral immunity** is antibody-mediated immunity that acts in the **blood plasma and tissue fluid** (the "humors"), targeting free pathogens (not infected cells). B cells are the primary mediators, with each B cell producing antibodies specific to one antigen.
 
-#### B cell differentiation
+##### B cell differentiation
 
 After activation, each B cell clone develops into two specialised cell types:
 1. **Plasma cells** — secrete large quantities of antigen-specific **antibodies**. Many early plasma cells are short-lived, but some are long-lived. Antibodies help remove pathogens through mechanisms such as neutralisation, agglutination and opsonisation.
@@ -397,7 +399,7 @@ After activation, each B cell clone develops into two specialised cell types:
 
 ![Memory cells diagram](../../assets/img/as-biology/as-biology-C14-img4.png)
 
-#### Humoral immune response steps
+##### Humoral immune response steps
 
 ![Steps of the humoral immune response](../../assets/img/as-biology/as-biology-C14-img5.png)
 
@@ -409,7 +411,7 @@ After activation, each B cell clone develops into two specialised cell types:
 6. Antibodies bind to pathogen antigens (**antigen-antibody complexes**), helping neutralise pathogens or toxins and assisting their clearance by other immune mechanisms.
 7. Memory B cells persist in the body; on re-encountering the same antigen, they rapidly divide into plasma cells for the **secondary immune response**.
 
-#### Antibody structure
+##### Antibody structure
 
 ![Antibody structure diagram showing two heavy chains and two light chains linked by disulfide bridges, with variable regions forming the antigen-binding site and constant regions for immune cell interaction](../../assets/img/as-biology/as-biology-C14-img6.png)
 
@@ -418,18 +420,18 @@ Antibodies are **globular proteins** synthesised by B cells, with a highly speci
 - **Variable region**: Unique to each antibody; forms the **antigen-binding site** (matches the shape of a specific antigen).
 - **Constant region**: Identical for all antibodies of the same type; includes a receptor-binding site for interaction with immune cells (e.g., phagocytes).
 
-#### Antibody action (pathogen destruction)
+##### Antibody action (pathogen destruction)
 
 Antibodies do not directly kill pathogens — they **mark them for destruction** by two key mechanisms:
 
 1. **Agglutination**: Antibodies bind to multiple bacterial cells, causing them to clump together. Clumped bacteria are easier for phagocytes to locate and engulf.
 2. **Opsonisation**: Antibodies act as **markers** on pathogen surfaces, stimulating phagocytes to recognise and engulf the attached pathogens.
 
-### 14.5 Vaccination
+#### 14.5 Vaccination
 
 > **Key definition**: **Immunity** is the ability of an organism to resist infection by disease-causing microorganisms (pathogens). Vaccination is the basis of **artificial active immunity**, inducing a specific immune response without causing the full disease.
 
-#### Types of immunity
+##### Types of immunity
 
 Immunity is classified by **how it is acquired** and **whether the body produces its own antibodies**:
 
@@ -450,7 +452,7 @@ Immunity is classified by **how it is acquired** and **whether the body produces
 >   - **Natural active** — from natural infection (e.g., recovering from a cold).
 >   - **Artificial active** — from vaccination (core of immunisation programmes).
 
-#### Features of a successful vaccination programme
+##### Features of a successful vaccination programme
 To be effective, a vaccination programme must meet the following criteria:
 1. Affordable and sufficient vaccine for the **most vulnerable populations** (e.g., infants, the elderly).
 2. Few or no side effects (to encourage uptake).
@@ -458,7 +460,7 @@ To be effective, a vaccination programme must meet the following criteria:
 4. Proper and timely vaccine administration (correct dosage / schedule).
 5. Vaccinate a high enough proportion of the population to achieve **herd immunity**.
 
-#### Herd immunity
+##### Herd immunity
 
 > **Key definition**: **Herd immunity** occurs when a large proportion of the population is vaccinated, creating an indirect barrier to pathogen spread.
 
@@ -466,7 +468,7 @@ To be effective, a vaccination programme must meet the following criteria:
 - **Essential for**: Individuals who cannot be vaccinated safely (e.g., babies with immature immune systems, immunocompromised people, those with medical contraindications).
 - **Optimisation**: Achieved best by mass vaccination at the same time, temporarily reducing disease cases and interrupting pathogen transmission (the required percentage varies by disease).
 
-#### Why vaccination may not eliminate a disease
+##### Why vaccination may not eliminate a disease
 Despite effective vaccines, some diseases cannot be fully eliminated due to these key factors:
 1. Vaccination fails to induce immunity in some individuals (primary vaccine failure).
 2. Some people develop the disease **immediately after vaccination** (before immunity is fully established) and can transmit the pathogen to others.
@@ -476,14 +478,14 @@ Despite effective vaccines, some diseases cannot be fully eliminated due to thes
 6. Pathogens can **hide from the immune system** (e.g., inside body cells or in immune-privileged sites).
 7. Individuals object to vaccination for **religious, ethical, or medical reasons** (low uptake reduces herd immunity).
 
-#### Antigen variability
+##### Antigen variability
 
 > **Key definition**: **Antigen variability** is the change in the structure / shape of pathogen surface antigens due to **random genetic mutations**.
 
 - Vaccines and immunity are far easier to develop for pathogens with **low / no antigen variability** (e.g., smallpox, polio) than those with high variability (e.g., flu, COVID-19).
 - Mutated antigens are unrecognisable by existing memory cells, meaning the immune system mounts a slow **primary response** instead of a rapid secondary response.
 
-#### Secondary immune response
+##### Secondary immune response
 
 > The **secondary immune response** is the rapid, amplified immune reaction that occurs when the body re-encounters an antigen it has previously been exposed to (via infection or vaccination).
 
@@ -492,7 +494,7 @@ Despite effective vaccines, some diseases cannot be fully eliminated due to thes
 3. The secondary response produces antibodies **faster and in larger quantities** than the primary response, often controlling the pathogen before symptoms develop.
 4. New memory cells are produced to maintain **long-term immunity** against future reinfections.
 
-#### The ethics of using vaccines
+##### The ethics of using vaccines
 
 Vaccine development, testing, and implementation raise important ethical questions that balance individual risk, public health, and moral values:
 
@@ -506,17 +508,17 @@ Vaccine development, testing, and implementation raise important ethical questio
 
 ---
 
-## ❤️ Chapter 15: Mammalian blood — the circulatory system
-{: data-toc-title="15 · Circulation"}
+### Chapter 15: Mammalian blood — the circulatory system
+{: id="️-chapter-15-mammalian-blood--the-circulatory-system" data-toc-title="15 · Circulation"}
 
-### 15.1 Circulatory system of a mammal
+#### 15.1 Circulatory system of a mammal
 
-#### Mass transport
+##### Mass transport
 Two key factors determine the need for mass transport:
 1. **SA:V ratio** — smaller organisms have a larger surface area to volume ratio
 2. **Activity level** — more active organisms need faster transport
 
-#### Features of transport systems
+##### Features of transport systems
 1. Efficient internal transport
 2. A transport medium
 3. Mass transport capability
@@ -527,7 +529,7 @@ Two key factors determine the need for mass transport:
 6. Maintain unidirectional flow
 7. Control flow to match needs of different body parts
 
-#### Double circulatory system
+##### Double circulatory system
 
 > **Key concept**: In a **double circulatory system**, blood passes **twice through the heart** per full body circuit.
 
@@ -539,7 +541,7 @@ Two key factors determine the need for mass transport:
 
 ![Diagram of the mammalian double circulatory system, showing deoxygenated blood (blue) and oxygenated blood (red) pathways through the heart, lungs, and body tissues](../../assets/img/as-biology/as-biology-C15-img0.png)
 
-#### Closed & double characteristics
+##### Closed & double characteristics
 - **Closed**: Blood is contained in blood vessels — always in the heart, arteries, veins, or capillaries
 - **Double**: Blood passes through the heart twice in one complete circuit
 
@@ -547,22 +549,22 @@ One circuit = two circulations:
 1. **Pulmonary circulation** — through the lungs and heart
 2. **Systemic circulation** — through the rest of the body and heart (excluding the lungs)
 
-### 15.2 Blood vessels and their functions
+#### 15.2 Blood vessels and their functions
 
-#### Structure of blood vessels
+##### Structure of blood vessels
 - Arteries
 - Arterioles (small arteries)
 - Capillaries (tiny vessels)
 - Veins
 
-#### Common basic layers (arteries, arterioles, veins)
+##### Common basic layers (arteries, arterioles, veins)
 1. Tough outer layer — resists pressure changes
 2. Muscle layer — controls blood flow
 3. Elastic layer — maintains blood pressure
 4. Endothelium — reduces friction; thin for diffusion
 5. Lumen — central cavity
 
-#### Artery structure — function adaptations
+##### Artery structure — function adaptations
 
 > **Function**: Transport blood **rapidly and at high pressure** from the heart to tissues.
 
@@ -571,7 +573,7 @@ One circuit = two circulations:
 - Thick wall: resists bursting
 - No valves: pressure prevents back-flow
 
-#### Arteriole structure — function adaptations
+##### Arteriole structure — function adaptations
 
 > **Function**: **Control blood flow** into capillary networks.
 
@@ -579,7 +581,7 @@ One circuit = two circulations:
 - Thinner elastic layer: lower blood pressure
 - Thinner wall + larger lumen: adapted to lower pressure
 
-#### Vein structure — function adaptations
+##### Vein structure — function adaptations
 
 > **Function**: Transport blood **slowly and under low pressure** back to the heart.
 
@@ -589,7 +591,7 @@ One circuit = two circulations:
 - **Valves present**: prevent back-flow
 - Muscle contraction compresses veins → pushes blood toward heart
 
-#### Capillary structure — function adaptations
+##### Capillary structure — function adaptations
 
 > **Function**: **Exchange materials** between blood and tissues.
 
@@ -600,7 +602,7 @@ One circuit = two circulations:
 - Very narrow lumen: reduces diffusion distance for O₂
 - Gaps between endothelial cells: allow WBCs to escape for immune response
 
-#### Formation of tissue fluid
+##### Formation of tissue fluid
 - Blood flow creates **hydrostatic pressure** at the arterial end of capillaries
 - Pressure forces fluid out of blood plasma
 - Opposed by:
@@ -609,7 +611,7 @@ One circuit = two circulations:
 - Net outward pressure → **ultrafiltration**
 - Only small molecules forced out
 
-#### Return of tissue fluid to the circulatory system
+##### Return of tissue fluid to the circulatory system
 - Most fluid returns **directly to blood plasma**
 - Fluid loss → capillary hydrostatic pressure **lower at venous end**
 - Higher external tissue fluid pressure forces fluid back in
@@ -618,21 +620,21 @@ One circuit = two circulations:
 
 > Not all tissue fluid returns to capillaries; the rest enters the **lymphatic system**.
 
-#### Lymph movement (no heart pump)
+##### Lymph movement (no heart pump)
 - Hydrostatic pressure of tissue fluid
 - Muscle contraction squeezing lymph vessels; valves ensuring one-way flow
 
-### 15.3 The structure of the heart
+#### 15.3 The structure of the heart
 
 The human heart is **two separate side-by-side pumps**:
 - **Left pump**: oxygenated blood (from lungs)
 - **Right pump**: deoxygenated blood (from body)
 
-#### Heart chambers (2 per pump)
+##### Heart chambers (2 per pump)
 1. **Atrium**: Thin-walled, elastic; stretches to collect blood, pumps blood a short distance to ventricle → thin muscular wall.
 2. **Ventricle**: Much thicker muscular wall; pumps blood to lungs / rest of the body (longer distance).
 
-#### Why two separate pumps?
+##### Why two separate pumps?
 - Blood passes through tiny lung capillaries → large pressure drop → slow body blood flow if sent straight to body.
 - Mammal adaptation: blood returns to the heart to **increase pressure** before body distribution.
 - **Right ventricle**: Thinner muscular wall; pumps blood to lungs
@@ -640,7 +642,7 @@ The human heart is **two separate side-by-side pumps**:
 - Two separate pumps, no blood mixing after birth
 - Cardiac contraction & volume: same blood volume pumped per unit time from each ventricle; both atria contract together, then both ventricles contract together
 
-#### Vessels connected to the four chambers
+##### Vessels connected to the four chambers
 
 | Vessel | Connection | Blood type |
 |---|---|---|
@@ -649,14 +651,14 @@ The human heart is **two separate side-by-side pumps**:
 | **Pulmonary artery** | Right ventricle → lungs | Deoxygenated *(unusual for an artery)* |
 | **Pulmonary vein** | Lungs → left atrium | Oxygenated *(unusual for a vein)* |
 
-#### Heart muscle oxygen supply
+##### Heart muscle oxygen supply
 - Oxygenated blood in the left heart does **not** supply the heart muscle itself.
 - Heart muscle is supplied by **coronary arteries** (branch from the aorta).
 - Coronary artery blockage → **myocardial infarction**: heart muscle area deprived of oxygen and dies.
 
-### 15.4 The cardiac cycle
+#### 15.4 The cardiac cycle
 
-#### Three types of valves
+##### Three types of valves
 1. **Atrioventricular (AV) valve**
 2. **Semi-lunar (SL) valve**
 3. **Pocket valve** (in veins)
@@ -665,7 +667,7 @@ The human heart is **two separate side-by-side pumps**:
 
 > Pressure is usually measured on the **left side** of the heart (left atrium, left ventricle, aorta) due to higher pressure and larger pressure differences compared to the right side.
 
-#### Three stages of the cardiac cycle
+##### Three stages of the cardiac cycle
 
 **1. Atrial systole** — ventricles relax, atria contract
 
@@ -679,7 +681,7 @@ The atria relax. The ventricles contract (decreasing their volume), increasing t
 
 The ventricles and atria both relax. The higher pressure in the pulmonary artery and aorta closes the **SL valves** to prevent back-flow into the ventricles. Blood returns to the heart and the atria fill again due to the higher pressure in the vena cava and pulmonary vein. As the ventricles continue to relax, their pressure falls below the pressure of the atria and so the **AV valves open**. This allows blood to flow passively (without being pushed by atrial contraction) into the ventricles from the atria. The atria contract, and the whole process begins again.
 
-#### Key definitions
+##### Key definitions
 
 > **Systole** = contraction · **Diastole** = relaxation
 >
@@ -687,7 +689,7 @@ The ventricles and atria both relax. The higher pressure in the pulmonary artery
 > - AV valves open: P_atrium > P_ventricle; closed: P_atrium < P_ventricle
 > - SL valves open: P_ventricle > P_artery; closed: P_ventricle < P_artery
 
-#### Cardiac output
+##### Cardiac output
 
 > **Key definition**: **Cardiac output** = the volume of blood pumped by **one ventricle** in **one minute** (unit: dm³·min⁻¹)
 
@@ -696,7 +698,7 @@ The ventricles and atria both relax. The higher pressure in the pulmonary artery
   2. **Stroke volume**: volume of blood pumped out per beat
 - **Formula**: **Cardiac output = heart rate × stroke volume**
 
-#### Control of the cardiac cycle
+##### Control of the cardiac cycle
 - Cardiac muscle is **myogenic**
 - Key structure: **Sinoatrial node (SAN)** (in right atrium) → acts as the **pacemaker**
 
@@ -708,7 +710,7 @@ The ventricles and atria both relax. The higher pressure in the pulmonary artery
 5. Bundle of His conducts the wave through the septum to the **base of ventricles**, then branches into smaller fibres.
 6. Electrical wave is released from fibres → ventricles contract **simultaneously, from apex upwards**.
 
-#### Pressure and volume changes of the heart
+##### Pressure and volume changes of the heart
 
 ![Pressure and volume changes during the cardiac cycle — reference diagram 1](../../assets/img/as-biology/as-biology-C15-img1.png)
 
@@ -721,14 +723,14 @@ The ventricles and atria both relax. The higher pressure in the pulmonary artery
 
 The ventricles do **not** empty completely. When AV valves open, blood flows into the **ventricles** from the atria.
 
-#### Pressure reference
+##### Pressure reference
 - **Systolic pressure** = the maximum blood pressure in the arteries
 - **Diastolic pressure** = the minimum blood pressure in the arteries
 - Normal human blood pressure is usually between **80–120 mmHg**
 
-### 15.5 Heart disease
+#### 15.5 Heart disease
 
-#### Atheroma
+##### Atheroma
 - **Definition**: A fatty deposit forming within the **artery wall**
 - **Development**: Starts as **fatty streaks** (accumulated white blood cells that take up LDLs) → enlarge into irregular **atheromatous plaques**
 - **Plaque composition**: Mainly cholesterol, fibres, dead muscle cells
@@ -736,7 +738,7 @@ The ventricles do **not** empty completely. When AV valves open, blood flows int
 - **Effect**: Bulges into artery lumen → lumen narrows → **reduced blood flow**
 - **Risks**: Increases chance of two dangerous conditions: **thrombosis** and **aneurysm**
 
-#### Thrombosis
+##### Thrombosis
 - **Cause**: Atheroma breaks through blood vessel **endothelium** → creates rough surface that disrupts smooth blood flow
 - **Formation**: Rough surface leads to blood clot (**thrombus**) formation → condition is thrombosis
 
@@ -747,13 +749,13 @@ The ventricles do **not** empty completely. When AV valves open, blood flows int
 
 - **Example**: Thrombus can form in a **coronary artery**
 
-#### Aneurysm
+##### Aneurysm
 - **Cause**: Atheromas **weaken artery walls**
 - **Formation**: Weakened artery wall areas swell into a **balloon-like, blood-filled structure (aneurysm)**
 - **Effect**: Aneurysms often burst → **haemorrhage** → loss of blood to the body region the artery supplies
 - **Key example**: Brain aneurysm = **cerebrovascular accident (CVA) / stroke**
 
-#### Myocardial infarction
+##### Myocardial infarction
 
 > **Key definition**: **Myocardial infarction** (heart attack) = reduced oxygen supply to the heart muscle (**myocardium**), caused by **blockage in the coronary arteries** (almost always linked to atheroma; many cases involve coronary thrombosis).
 
@@ -761,9 +763,9 @@ The ventricles do **not** empty completely. When AV valves open, blood flows int
   - Near coronary artery–aorta junction: complete blood supply cut-off → heart stops beating
   - Further along coronary artery: milder symptoms
 
-#### Risk factors associated with CHD
+##### Risk factors associated with CHD
 
-##### Smoking
+###### Smoking
 
 > **Carbon monoxide (CO) effects**:
 > - Reacts **easily and irreversibly** with red blood cell haemoglobin → forms **carboxyhaemoglobin**
@@ -776,18 +778,18 @@ The ventricles do **not** empty completely. When AV valves open, blood flows int
 > - Stimulates adrenaline production → **increased heart rate + raised blood pressure** → higher risk of **CHD** and **strokes**
 > - Makes blood platelets more sticky → elevated risk of **thrombosis** → further increases chances of **strokes** or **myocardial infarction**
 
-##### High blood pressure
+###### High blood pressure
 - Higher arterial pressure → heart must work harder to pump blood into arteries → **increased risk of heart failure**
 - Higher arterial pressure → arteries more likely to form **aneurysms and burst** → cause haemorrhage
 - Arteries respond to high pressure: walls **thicken and may harden** → restrict blood flow
 
-##### Blood cholesterol
+###### Blood cholesterol
 
 > **HDLs (High-density lipoproteins)**: Remove cholesterol from tissues, transport to liver for excretion → **protect arteries** against heart disease.
 
 > **LDLs (Low-density lipoproteins)**: Transport cholesterol from liver to tissues (including artery walls) → infiltrate artery walls → lead to **atheroma development** → increase heart disease risk.
 
-##### Diet
+###### Diet
 - High salt levels → raise blood pressure
 - High saturated fat levels → increase LDL levels → raise blood cholesterol concentration
 - Antioxidant-rich foods (e.g., vitamin C) → reduce heart disease risk
@@ -795,14 +797,14 @@ The ventricles do **not** empty completely. When AV valves open, blood flows int
 
 ---
 
-## 🌱 Chapter 16: Mass transport systems in plants
-{: data-toc-title="16 · Transport in plants"}
+### Chapter 16: Mass transport systems in plants
+{: id="-chapter-16-mass-transport-systems-in-plants" data-toc-title="16 · Transport in plants"}
 
-### 16.1 Movement of water through roots
+#### 16.1 Movement of water through roots
 
 ![Root structure of a dicotyledonous plant showing root hairs, cortex, endodermis, and xylem](../../assets/img/as-biology/as-biology-C16-img1.png)
 
-#### Root structure and water absorption basis
+##### Root structure and water absorption basis
 
 Most plants are terrestrial, evolving water-conserving adaptations (e.g., waterproof outer layer), so they cannot absorb water via the general body surface. Instead, they have a specialised exchange surface in the soil: **root hairs**.
 
@@ -810,7 +812,7 @@ Most plants are terrestrial, evolving water-conserving adaptations (e.g., waterp
 
 > Water enters root-hair cells by osmosis down a water potential gradient, then moves across the cortex towards the xylem.
 
-#### Uptake of water by root hairs
+##### Uptake of water by root hairs
 
 Root hairs are plants’ exchange surfaces for absorbing water and mineral ions. Plants lose large amounts of water via transpiration (up to **700 dm³ / day** in large trees), which must be replaced by root hair absorption.
 
@@ -823,11 +825,11 @@ Root hairs are plants’ exchange surfaces for absorbing water and mineral ions.
 - Root hair / root cells have dissolved sugars, amino acids, and mineral ions (**low water potential**).
 - Water moves by **osmosis** from soil solution into root-hair cells down the water potential gradient.
 
-#### Apoplastic pathway
+##### Apoplastic pathway
 
 As water enters endodermal cells by osmosis, cohesive water molecules pull more water behind them, creating tension. This tension draws water along the **cell walls** of root cortex cells. The mesh-like cellulose cell walls have abundant water-filled spaces, resulting in little to no resistance to water movement.
 
-#### Symplastic pathway
+##### Symplastic pathway
 
 ![Apoplastic movement through cell walls and symplastic movement through cytoplasm and plasmodesmata](../../assets/img/as-biology/as-biology-C16-img3.png)
 
@@ -843,7 +845,7 @@ Occurs via the **cytoplasm** of cortex cells (osmosis-driven), with water passin
 7. Water loss from the first cortex cell lowers its potential, drawing more water from root-hair cell.
 8. A water potential gradient forms across cortex cells, transporting water along cytoplasm from root-hair to endodermis.
 
-#### Passage of water into the xylem
+##### Passage of water into the xylem
 
 In the apoplastic pathway, the waterproof **Casparian strip** in endodermal cells blocks water movement along cell walls. Water then enters the cell’s living protoplast and joins water from the symplastic pathway.
 
@@ -854,13 +856,13 @@ Endodermal cells **actively transport salts** into the xylem (requires energy, c
 > 2. Metabolic inhibitors (e.g. cyanide) stop respiration and abolish root pressure.
 > 3. Less oxygen or respiratory substrates reduces root pressure.
 
-### 16.2 Movement of water up stems
+#### 16.2 Movement of water up stems
 
-#### Movement of water out through stomata
+##### Movement of water out through stomata
 
 Atmospheric humidity (and water potential) is usually lower than that of the air spaces adjacent to stomata. When stomata are open, water vapour diffuses out of the air spaces into the atmosphere down the water potential gradient. Water lost from the air spaces is replenished by evaporation from the cell walls of surrounding mesophyll cells. Plants control transpiration rate by adjusting the size of stomatal pores.
 
-#### Movement of water across leaf cells
+##### Movement of water across leaf cells
 
 Mesophyll cells lose water via evaporation from cell walls to leaf air spaces. Lost water is replaced by water from the xylem, moving through apoplastic or symplastic pathways.
 
@@ -872,7 +874,7 @@ Mesophyll cells lose water via evaporation from cell walls to leaf air spaces. L
 
 A water potential gradient is established, pulling water from the xylem across leaf mesophyll and out to the atmosphere.
 
-#### Structure and function of xylem
+##### Structure and function of xylem
 - **Function**: Transports water (via transpiration stream) and dissolved minerals to plant tissues.
 - **Structure**: Composed of **dead cells** forming continuous tubes.
 
@@ -880,7 +882,7 @@ A water potential gradient is established, pulling water from the xylem across l
 1. Water enters root hair cells by osmosis (down water potential gradient) and moves through root tissue to xylem.
 2. Leaf water evaporation creates tension, pulling water upward via cohesion (**cohesion-tension theory**), forming a continuous transpiration stream.
 
-#### Movement of water up the stem in the xylem
+##### Movement of water up the stem in the xylem
 
 Two key factors drive water upward from roots to leaves: **cohesion-tension** (main factor) and **root pressure**.
 
@@ -897,21 +899,21 @@ Two key factors drive water upward from roots to leaves: **cohesion-tension** (m
 > - Broken xylem vessels allow air entry, breaking the water column — trees can no longer draw up water (cohesion fails).
 > - Broken xylem does not leak water (contrary to positive pressure); instead, air is drawn in, confirming tension.
 
-#### Transpiration pull
+##### Transpiration pull
 
 > Transpiration pull is **passive** and requires no metabolic energy. Xylem vessels are dead, so their end walls break down, forming continuous, unbroken tubes from roots to leaves — essential for the cohesion-tension theory. Energy for transpiration comes from heat, ultimately supplied by the Sun.
 
-### 16.3 Transpiration and factors affecting it
+#### 16.3 Transpiration and factors affecting it
 
-#### Role of transpiration
+##### Role of transpiration
 
 Transpiration is called a **"necessary evil"**: unavoidable in flowering plants due to leaf adaptations for photosynthesis (large surface area for light absorption, stomata for CO₂ intake), causing huge water loss (up to 700 dm³ daily in large trees). It is not essential for water delivery to leaves (osmosis could do this), and < 1% of transported water is used by the plant.
 
 > **Benefit**: Transpiration pull carries water containing dissolved mineral ions, sugars, and hormones throughout the plant, enabling rapid movement of materials.
 
-Transpiration in xylem can be measured using a **potometer**.
+A **potometer** measures the rate of water uptake by a shoot. This estimates the rate of transpiration only when changes in tissue water stores and water use by the shoot are negligible over the measurement period. For example, a shoot replenishing its water stores can take up water faster than it loses water by transpiration.
 
-#### Factors affecting transpiration
+##### Factors affecting transpiration
 
 | Factor | How it affects transpiration | Increase in transpiration | Decrease in transpiration |
 |--------|------------------------------|---------------------------|---------------------------|
@@ -922,9 +924,9 @@ Transpiration in xylem can be measured using a **potometer**.
 
 All factors depend on solar energy, so the **Sun ultimately drives transpiration**.
 
-### 16.4 Transport of organic substances in the phloem
+#### 16.4 Transport of organic substances in the phloem
 
-#### Mechanism of translocation: mass flow theory
+##### Mechanism of translocation: mass flow theory
 
 **1. Transfer of sucrose into sieve elements from photosynthesising tissue**
 - Sucrose is made from photosynthesis products in chloroplast-containing cells.
@@ -944,7 +946,7 @@ All factors depend on solar energy, so the **Sun ultimately drives transpiration
 
 ![Diagram showing the transport of organic substances in the phloem, including source-to-sink mass flow](../../assets/img/as-biology/as-biology-C16-img5.png)
 
-#### Evidence that translocation occurs in phloem
+##### Evidence that translocation occurs in phloem
 - When phloem is cut, a solution of organic molecules flows out.
 - Plants given radioactive CO₂ soon show labelled carbon in phloem.
 - Aphids use needle-like mouthparts to feed on phloem; sieve tube contents show sucrose changes matching leaf levels, with a short time lag.
@@ -959,15 +961,15 @@ All factors depend on solar energy, so the **Sun ultimately drives transpiration
 
 Translocation can continue **at night**, using carbohydrates released from stores. Shading or darkness can reduce photosynthesis and export, but does not imply that phloem flow always stops. The direction depends on the positions of sources and sinks.
 
-### 16.5 Investigating transport in plants
+#### 16.5 Investigating transport in plants
 
-#### Ringing experiments
+##### Ringing experiments
 
 Woody stems have a layer of phloem cut from their circumference. The tissue below the cut dies and the tissue above swells. These observations suggest:
 - Phloem sugars accumulating above the ring, causing swelling as cells take up more water by osmosis (lowered water potential from sugar buildup).
 - Interrupted sugar flow below the ring, leading to tissue death in this region.
 
-#### Tracer experiments
+##### Tracer experiments
 
 Using the isotope ¹⁴C in carbon dioxide, the flow of sugars can be traced within the plant. These experiments show that sugars move around the plant **only in phloem tissue**.
 
@@ -977,9 +979,9 @@ Using the isotope ¹⁴C in carbon dioxide, the flow of sugars can be traced wit
 - Film blackens where radiation from the ¹⁴C-labelled sugars is present, corresponding exactly to phloem tissue.
 - Other tissues do not blacken the film, proving only phloem translocates sugars.
 
-### 16.6 Aphids and plant viruses
+#### 16.6 Aphids and plant viruses
 
-#### Aphid life cycle
+##### Aphid life cycle
 - Aphids overwinter as cold-resistant eggs laid in autumn.
 - Eggs hatch into wingless females, which feed and mature quickly.
 - Females reproduce by **parthenogenesis** (asexual, no fertilisation), producing live female offspring — allowing rapid population growth.
@@ -987,7 +989,7 @@ Using the isotope ¹⁴C in carbon dioxide, the flow of sugars can be traced wit
 - In autumn, winged males and sexual females are produced.
 - They mate, and females lay eggs that survive winter.
 
-#### Aphid feeding mechanism
+##### Aphid feeding mechanism
 
 Aphids feed by inserting their needle-like stylets into the phloem to withdraw sap. Sieve tube sap is under hydrostatic pressure, causing sap to exude from the aphid’s rear. This exudate is sticky, sugar-rich, and supports mould growth. In heavy infestations, black moulds reduce leaf photosynthesis and lower crop yields.
 
@@ -996,7 +998,7 @@ Aphids feed by inserting their needle-like stylets into the phloem to withdraw s
 > - Promote mould growth on leaves, reducing photosynthesis and damaging appearance.
 > - Transmit plant viruses.
 
-#### Plant virus diseases
+##### Plant virus diseases
 
 Like animal viruses, plant viruses consist of **nucleic acid and a protein coat**; some also have an outer membrane. Shapes vary: tobacco mosaic virus (TMV) is rigid rods; others are spherical. They only reproduce inside host cells but cannot penetrate cuticles or cell walls. Entry occurs via damaged tissue or vectors (aphids, fungi, nematodes). Viruses spread systemically throughout the plant and can be passed to the next generation via seeds and vegetative structures (e.g. tubers).
 
@@ -1005,7 +1007,7 @@ Like animal viruses, plant viruses consist of **nucleic acid and a protein coat*
 - **Plant part distortion**: Includes leaf roll, malformed flowers / fruits (reduces crop market value and yield).
 - **Reduced photosynthetic efficiency** (from leaf yellowing / distortion): In cereals, leads to fewer and smaller grains, lowering yield.
 
-#### Global importance of plant viral diseases
+##### Global importance of plant viral diseases
 - Plant viral infections reduce crop quality (lowering market value) and yield.
 - Rice tungro virus alone causes annual losses exceeding **1.5 billion USD** in Southeast Asia.
 - Many viruses (e.g. BYDV) have a broad host range, infecting staple cereals.
@@ -1014,12 +1016,12 @@ Like animal viruses, plant viruses consist of **nucleic acid and a protein coat*
 
 ---
 
-## 🔬 Chapter 17: Cell division
-{: data-toc-title="17 · Cell division"}
+### Chapter 17: Cell division
+{: id="-chapter-17-cell-division" data-toc-title="17 · Cell division"}
 
-### 17.1 The cell cycle and mitosis
+#### 17.1 The cell cycle and mitosis
 
-1. **Interphase** occupies most of the cell cycle (resting phase, no division). It has three stages:
+1. **Interphase** occupies most of the cell cycle. It has three stages:
     - **G₁**: proteins synthesised, new organelles formed
     - **S**: DNA replicated
     - **G₂**: organelles grow and divide, energy stores increased
@@ -1028,7 +1030,9 @@ Like animal viruses, plant viruses consist of **nucleic acid and a protein coat*
 
 ![Graph showing variations in cell mass and DNA mass during the cell cycle, with DNA doubling during S phase and cell mass increasing then halving at division](../../assets/img/as-biology/as-biology-C17-img1.png)
 
-The majority of the cell cycle is spent in **interphase** — this is when the cell is growing and DNA is replicated. The DNA is uncondensed and replicated so the amount of DNA doubles, ensuring each cell will have the same amount. Organelles are also replicated so there will be enough for both new cells. The amount of ATP being produced is increased as energy is required for cell division.
+Follow the **nuclear DNA per cell** on the graph for a normal diploid cell cycle. Let C represent the DNA content of one unreplicated haploid set. The cell has 2C in G₁, copies its DNA during S and has 4C in G₂. Each chromosome now has two sister chromatids joined at the centromere. Counting by centromeres, the cell still has 2n chromosomes in G₂, just as in G₁.
+
+During interphase the cell also grows and makes proteins and organelles in preparation for division.
 
 ![Cell cycle diagram showing the phases of interphase and cell division](../../assets/img/as-biology/as-biology-C17-img2.png)
 
@@ -1041,7 +1045,7 @@ There are three stages to interphase:
 - **S (synthesis)** phase: the cell replicates its DNA — this is essential before the cell can divide
 - **G₂ (gap 2)** phase: the cell keeps elongating and proteins needed for cell division are made
 
-#### Mitosis
+##### Mitosis
 
 **1. Prophase**
 
@@ -1063,13 +1067,15 @@ The spindle fibres contract. The centromere of each chromosome splits in half so
 
 **4. Telophase**
 
-Nuclear envelopes begin to reform around each new group of chromosomes. The spindle fibres disappear. The chromosomes begin to uncoil / unravel and become less distinct. The cytoplasm begins to divide to form two new **genetically identical** daughter cells. Each new cell will have half the amount of DNA compared to the cell in interphase, until interphase begins again and DNA is replicated.
+Nuclear envelopes begin to reform around each new group of chromosomes. The spindle fibres disappear. The chromosomes begin to uncoil / unravel and become less distinct. After normal mitosis and cytokinesis, each of the two **genetically identical** daughter cells has 2n chromosomes and 2C of nuclear DNA. This is half the DNA of the parent cell in G₂, after replication, and the same amount as in G₁, before replication.
+
+Read the sequence **2C → 4C → 2C** as DNA per cell in G₁, in G₂ and in each daughter cell. The last step reflects the distribution of the copied DNA between the two cells.
 
 ![Telophase — nuclear envelopes reform, cytoplasm divides](../../assets/img/as-biology/as-biology-C17-img6.png)
 
 ![Summary diagram showing the stages of mitosis in an animal cell](../../assets/img/as-biology/as-biology-C17-img7.png)
 
-#### The importance of mitosis
+##### The importance of mitosis
 
 > **1. Growth**: When two haploid cells (sperm and ovum) fuse to form a diploid cell with full genetic information. Mitosis produces genetically identical cells for the new organism to grow and resemble parents.
 
@@ -1077,11 +1083,11 @@ Nuclear envelopes begin to reform around each new group of chromosomes. The spin
 
 > **3. Repair**: Damaged or dead cells are replaced by new identical cells produced by mitosis. This maintains effective tissue function.
 
-### 17.2 Binary fission
+#### 17.2 Binary fission
 
 ![Diagram of binary fission in bacteria](../../assets/img/as-biology/as-biology-C17-img8.png)
 
-#### Binary fission vs mitosis
+##### Binary fission vs mitosis
 
 Bacteria reproduce through **binary fission** — a form of asexual reproduction. It is very similar to mitosis. The DNA of a prokaryotic cell is not linear and it does not condense into chromosomes because it does not associate with histone proteins; it is a **single loop of circular DNA**.
 
@@ -1092,7 +1098,7 @@ Bacteria reproduce through **binary fission** — a form of asexual reproduction
 3. The cytoplasm divides, similar to cytokinesis in plant cells as the cell wall has to be reformed along the centre.
 4. The product is two new cells each with a single, identical copy of the circular DNA loop.
 
-#### Conjugation
+##### Conjugation
 
 DNA is transferred between bacterial cells.
 
@@ -1108,9 +1114,9 @@ DNA is transferred between bacterial cells.
 
 > In conjugation, DNA in the form of genes can pass between different species. This is **horizontal gene transmission**. When genes pass from parents to offspring of the same species, this is **vertical gene transmission**.
 
-### 17.3 Gene mutation
+#### 17.3 Gene mutation
 
-#### Mutation
+##### Mutation
 
 > **Key definition**: A change to the quantity or structure of DNA is called a **mutation**.
 
@@ -1123,7 +1129,7 @@ Two types of gene mutation are **base substitution** and **base deletion**.
 
 The DNA triplets in the substitution examples below are on the **template strand**, read 3′→5′; the complementary mRNA codons are read 5′→3′. For example, template GTC produces mRNA CAG (glutamine).
 
-##### Substitution of bases
+###### Substitution of bases
 
 The type of gene mutation in which a nucleotide in a DNA molecule is replaced by another nucleotide that has a different base.
 
@@ -1131,7 +1137,7 @@ The type of gene mutation in which a nucleotide in a DNA molecule is replaced by
 - **A missense mutation**: Occurs when a base change codes for a **different amino acid** in the polypeptide. If the amino acid is important for the protein’s tertiary structure, the protein changes shape and may not function. For enzymes, the active site may no longer fit the substrate, so catalysis fails. Example: GTC → GTG; GTG codes for histidine instead of glutamine.
 - **A silent mutation**: Happens when a base substitution still codes for the **same amino acid**. This is due to the degenerate genetic code — most amino acids have more than one codon. There is no change to the polypeptide, so the mutation has no effect. Example: GTC → GTT; both code for glutamine.
 
-##### Deletion of bases
+###### Deletion of bases
 
 A deletion mutation occurs when a nucleotide is lost from the DNA sequence. Even one lost nucleotide can drastically change the amino acid sequence.
 
@@ -1141,23 +1147,23 @@ A deletion near the start affects all triplets; a deletion near the end has a sm
 
 ![Deletion of one G nucleotide shifts the reading frame, changing subsequent triplets and the amino acids they encode](../../assets/img/as-biology/as-biology-C17-img11.png)
 
-#### Causes of mutations
+##### Causes of mutations
 
 Gene mutations arise **spontaneously** during DNA replication, with no outside influence. They are random but have a predictable rate: about **1–2 mutations per 100,000 genes per generation**. This rate is increased by **mutagenic agents (mutagens)**, including:
 - High-energy radiation, which damages DNA
 - Chemicals, which alter DNA structure or interfere with transcription
 
-#### Mutations have advantages and disadvantages
+##### Mutations have advantages and disadvantages
 - **Benefits**: Produce genetic diversity needed for natural selection and speciation.
 - **Costs**: Often produce organisms less adapted to their environment.
 
 Mutations in body cells can disrupt normal cell activities such as cell division.
 
-#### Genetic control of cell division
+##### Genetic control of cell division
 
 > Cell division is controlled by genes. Normal cell division is tightly regulated by two types of genes.
 
-##### 1) Proto-oncogenes: stimulate cell division
+###### 1) Proto-oncogenes: stimulate cell division
 
 ![Diagram of normal cell division control: a growth factor binds to a receptor protein at the cell-surface membrane, activating relay proteins in the cytoplasm and then a nuclear protein in the nucleus, which switches on genes needed for DNA replication](../../assets/img/as-biology/as-biology-C17-img12.png)
 
@@ -1172,7 +1178,7 @@ A mutation turns proto-oncogenes into **oncogenes**, which cause excessive cell 
 - **Benign tumours**: Do not spread to other body parts. Can be easily removed and rarely reoccur.
 - **Malignant tumours**: Invade nearby tissues and spread to other parts of the body. Cells grow and form secondary tumours called **metastases**.
 
-##### 2) Tumour suppressor genes: slow cell division
+###### 2) Tumour suppressor genes: slow cell division
 
 Research into inherited cancers led to the discovery of **tumour suppressor genes**. These genes **inhibit** cell division, the opposite of proto-oncogenes.
 

@@ -42,11 +42,12 @@ for (const file of htmlFiles) {
   const lang = html.match(/<html\b[^>]*\blang=["']([^"']+)["']/i)?.[1] || '';
   const desc = html.match(/<meta\b[^>]*name=["']description["'][^>]*content=["']([^"']*)/i)?.[1]
     || html.match(/<meta\b[^>]*content=["']([^"']*)["'][^>]*name=["']description["']/i)?.[1] || '';
-  const imgs = [...html.matchAll(/<img\b[^>]*>/gi)].map(m => m[0]);
-  const missingAlt = imgs.filter(tag => !/\balt\s*=/.test(tag));
-  const emptyAlt = imgs.filter(tag => /\balt\s*=\s*["']\s*["']/.test(tag));
-  index.set(rel, fragments.indexHtml(html));
-  pages.push({ rel, title: title.length, h1: h1s.length, lang, desc: desc.length, imgs: imgs.length, missingAlt: missingAlt.length, emptyAlt: emptyAlt.length, missingAltSamples: missingAlt.slice(0, 3) });
+  const parsed = fragments.indexHtml(html);
+  const imgs = parsed.images;
+  const missingAlt = imgs.filter(image => image.alt === undefined);
+  const emptyAlt = imgs.filter(image => image.alt?.trim() === '');
+  index.set(rel, parsed);
+  pages.push({ rel, title: title.length, h1: h1s.length, lang, desc: desc.length, imgs: imgs.length, missingAlt: missingAlt.length, emptyAlt: emptyAlt.length, missingAltSamples: missingAlt.slice(0, 3).map(image => image.tag) });
 }
 
 let checkedFragments = 0, brokenFragmentInstances = 0;

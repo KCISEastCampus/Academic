@@ -19,6 +19,7 @@ function decode(value) {
 function indexHtml(html) {
   const anchors = new Set();
   const links = [];
+  const images = [];
   const generated = [];
   let contentTag, depth = 0, headingIndex = 0, headings;
   let hasToc = false, hasGenerator = false;
@@ -35,10 +36,11 @@ function indexHtml(html) {
     const attrs = Object.create(null);
     for (const m of tag[3].matchAll(/([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g)) {
       const key = m[1].toLowerCase();
-      if (/^(?:id|name|class|src|href|data-toc-headings)$/.test(key)) {
+      if (/^(?:id|name|class|src|href|alt|data-toc-headings)$/.test(key)) {
         attrs[key] ??= unescapeHtml(m[2] ?? m[3] ?? m[4] ?? '');
       }
     }
+    if (name === 'img') images.push({ alt: attrs.alt, tag: tag[0] });
     if (attrs.id) anchors.add(attrs.id);
     if (name === 'a' && attrs.name) anchors.add(attrs.name);
     for (const href of [attrs.href, attrs.src]) if (href?.trim()) links.push(href.trim());
@@ -62,7 +64,7 @@ function indexHtml(html) {
     }
   }
   if (hasToc && hasGenerator) for (const id of generated) anchors.add(id);
-  return { anchors, links };
+  return { anchors, links, images };
 }
 
 // Paths are site-relative with a leading slash. Callers cache by resolved file

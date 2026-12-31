@@ -35,15 +35,74 @@ async function checkDirectory(page, questions, lang) {
 }
 
 async function checkSuggestion(page, home, q, lang, fits) {
-  await page.goto(new URL(q.lessons[lang], home).href + '#' + q.check);
-  const box = home + 'student-council/feedback/?topic=academic';
-  const link = page.locator('.study-request');
-  assert.equal(await link.evaluate(a => a.href), box);
-  await link.click();
-  await page.waitForURL(box);
-  assert.equal(await page.locator('#sc-kind').inputValue(), 'academic');
-  assert.equal(await page.locator('#sc-message').inputValue(), '');
+  const origin = new URL(home).origin;
+  assert.equal(new URL(home).hostname, '127.0.0.1');
+  const { default: worker } = await import('./council-feedback/worker.mjs');
+  // Exercise the actual validation and payload in process. Bind only an in-memory test sink.
+  const records = [];
+  const DB = { prepare: () => ({ bind: (receipt, topic, message) => ({ run: () => records.push({topic, message}) }) }) };
+  let attempts = 0;
+  await page.route(origin + '/student-council/api/feedback', async route => {
+    const req = route.request();
+    if (req.method() === 'POST') attempts++;
+    const result = await worker.fetch(new Request(req.url(), {
+      method: req.method(), headers: req.headers(), body: req.postData()
+    }), { LOCAL: 'yes', DB });
+    await route.fulfill({ status: result.status, json: await result.json() });
+  });
+  const lesson = origin + q.lessons[lang];
+  const box = home + 'student-council/feedback/?topic=academic&study=';
+  await page.goto(lesson + '#' + q.check);
+  await page.locator('.study-request').click();
+  await page.waitForURL(box + q.id);
+  await page.locator('[data-preview]').waitFor();
   await fits();
+  const study = page.locator('#sc-study');
+  const kind = page.locator('#sc-kind');
+  const input = page.locator('#sc-message');
+  const submit = page.locator('[data-box] button[type=submit]');
+  const context = page.locator('[data-context]');
+  assert.equal(await study.inputValue(), q.id);
+  assert.equal(await kind.inputValue(), 'academic');
+  assert.equal(await page.locator('[data-lesson-title]').innerText(), q[lang === 'zh' ? 'zh-CN' : 'en'].question);
+  for (const [key, id] of [['read',q.learn],['check',q.check]]) {
+    assert.equal(await page.locator('[data-lesson-' + key + ']').evaluate(a => a.href), lesson + '#' + id);
+  }
+  const prefix = '[' + await study.locator('option:checked').innerText() + ']\n';
+  assert.equal(await page.locator('[data-label-preview]').innerText(), prefix.trim());
+  await input.fill('   ');
+  await submit.click();
+  await input.fill('x'.repeat(801 - prefix.length));
+  assert.equal(await page.locator('[data-count]').innerText(), '801 / 800');
+  await submit.click();
+  assert.equal(attempts, 0);
+  assert((await page.locator('[data-message]').innerText()).includes('800'));
+  await input.fill('x'.repeat(800 - prefix.length));
+  await submit.click();
+  await page.locator('[data-sent]').waitFor();
+  assert.deepEqual(records, [{ topic: 'academic', message: prefix + 'x'.repeat(800 - prefix.length) }]);
+  assert(await context.isVisible());
+  await page.locator('[data-again]').click();
+  await study.selectOption('');
+  assert(await context.isHidden());
+  assert(!new URL(page.url()).searchParams.has('study'));
+  assert.equal(await page.locator('[data-count]').innerText(), '0 / 800');
+  await kind.selectOption('correction');
+  await study.selectOption('MA02');
+  assert(await context.isVisible());
+  assert.equal(new URL(page.url()).searchParams.get('study'), 'MA02');
+  await kind.selectOption('events');
+  assert(await context.isHidden());
+  assert(await study.isHidden());
+  await input.fill('Example only');
+  await submit.click();
+  await page.locator('[data-sent]').waitFor();
+  assert.deepEqual(records[1], { topic: 'events', message: 'Example only' });
+  await page.goto(box + 'nonexistent-lesson');
+  await page.locator('[data-preview]').waitFor();
+  assert.equal(await study.inputValue(), '');
+  assert(await context.isHidden());
+  assert(!(await page.locator('body').innerText()).includes('nonexistent-lesson'));
 }
 
 module.exports = async function checkStudyRoutes(browser, origin) {
@@ -125,6 +184,26 @@ module.exports = async function checkStudyRoutes(browser, origin) {
       assert.equal(await page.locator('.question-row').count(), questions.length);
       await checkDirectory(page, questions, lang);
       await page.locator('.site-nav [data-open-search]').click();
+      if (lang === 'zh') {
+        await search.fill('电容 37%');
+        await topResult.waitFor();
+        assert((await topResult.evaluate(a => a.hash)).startsWith('#time-constant'));
+        const match = page.locator('#search-results a[href*="/quick-reference/#42-time-constant-capacitor"]');
+        await match.waitFor();
+        assert.match(await match.innerText(), /36\.8%/);
+        assert.doesNotMatch(await match.innerText(), /圆周运动/);
+        for (const row of await page.locator('#search-results a').all()) {
+          const parts = (await row.innerText()).split('\n').filter(Boolean);
+          assert.equal(parts.length, new Set(parts).size, 'repeated question or heading in a search result');
+        }
+        await search.fill('time constant');
+        await topResult.waitFor();
+        assert((await topResult.evaluate(a => a.hash)).startsWith('#time-constant'));
+        assert.doesNotMatch(await page.locator('#search-results').innerText(), /constant probability per unit time/i);
+        await search.fill('PH03');
+        await topResult.waitFor();
+        assert.equal(await topResult.evaluate(a => a.pathname), '/zh/alevel/a2-physics/');
+      }
       for (const q of questions) {
         await search.fill(q[lang === 'zh' ? 'zh-CN' : 'en'].question);
         await topResult.waitFor();

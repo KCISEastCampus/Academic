@@ -41,7 +41,7 @@ module Academic
       chapters = extract_chapters(main_html)
       return if chapters.length < 2
 
-      page.content = landing_content(chapters, page, site)
+      page.content = landing_content(chapters, site)
 
       chapters.each do |chapter|
         next if chapter[:slug] == "intro"
@@ -94,22 +94,37 @@ module Academic
       end
     end
 
-    def landing_content(chapters, page, site)
+    def landing_content(chapters, site)
+      # The imported text refers to a control on the former single-page notes.
       intro = chapters.find { |chapter| chapter[:slug] == "intro" }
+      intro_html = intro ? intro[:body].sub("点击页面上方的切换按钮", "进入章节后，点击页首的切换按钮") : ""
       groups = [
-        ["m", "TMUA / ESAT · Mathematics 2"],
-        ["mm", "ESAT · Mathematics 1"],
-        ["p", "ESAT · Physics"]
+        ["m", "ESAT Mathematics 1 · 基础", "M1–M7 是所有 ESAT 模块的数学基础。"],
+        ["mm", "TMUA Paper 1 / ESAT Mathematics 2 · 扩展", "备考 ESAT Mathematics 2 时，除了 MM1–MM8，还要掌握上面的 M1–M7。"],
+        ["p", "ESAT Physics · 物理", "物理模块考查 P1–P7，也会用到 M1–M7 的数学知识。"]
       ]
-      cards = groups.map do |prefix, label|
+      cards = groups.map do |prefix, label, note|
         group_chapters = chapters.select { |chapter| chapter[:prefix] == prefix && chapter[:slug] != "intro" }
         next if group_chapters.empty?
 
         links = group_chapters.map do |chapter|
           href = "#{site.config['baseurl']}#{chapter[:url]}"
-          %(<a class="tmua-chapter-card" href="#{href}"><span class="tmua-chapter-card-label">#{CGI.escapeHTML(chapter[:slug].split("_").first.upcase)}</span><span class="tmua-chapter-card-title">#{CGI.escapeHTML(chapter[:title])}</span></a>)
+          code = chapter[:problem_prefix].upcase
+          title = chapter[:title].delete_prefix("#{code}.").strip
+          <<~HTML
+            <a class="tmua-chapter-card" href="#{href}">
+              <span class="tmua-chapter-card-label">#{CGI.escapeHTML(code)}</span>
+              <span class="tmua-chapter-card-title">#{CGI.escapeHTML(title)}</span>
+            </a>
+          HTML
         end.join
-        %(<section class="tmua-chapter-group" aria-labelledby="tmua-chapter-group-#{prefix}"><h3 id="tmua-chapter-group-#{prefix}">#{CGI.escapeHTML(label)}</h3><div class="tmua-chapter-grid">#{links}</div></section>)
+        <<~HTML
+          <section class="tmua-chapter-group" aria-labelledby="tmua-chapter-group-#{prefix}">
+            <h3 id="tmua-chapter-group-#{prefix}">#{CGI.escapeHTML(label)}</h3>
+            <p class="tmua-chapter-intro">#{CGI.escapeHTML(note)}</p>
+            <div class="tmua-chapter-grid">#{links}</div>
+          </section>
+        HTML
       end.compact.join
 
       redirect_map = chapters.reject { |chapter| chapter[:slug] == "intro" }.to_h { |chapter| [chapter[:slug], chapter[:url]] }
@@ -117,10 +132,10 @@ module Academic
 
       <<~HTML
         <main>
-          #{intro ? intro[:body] : ""}
+          #{intro_html}
           <section class="tmua-chapter-index" aria-labelledby="tmua-chapter-index-title">
             <h2 id="tmua-chapter-index-title">章节目录</h2>
-            <p class="tmua-chapter-intro">页面已按章节拆分，选择一个章节开始阅读；旧的 <code>#章节id</code> 链接会自动跳转到对应章节。</p>
+            <p class="tmua-chapter-intro">按报考模块选择章节。编号对应 UAT-UK 的<a href="https://uat-wp.s3.eu-west-2.amazonaws.com/wp-content/uploads/2024/05/03165424/ESAT_Content_Specification.pdf#page=3">ESAT 考纲</a>和<a href="https://uat-wp.s3.eu-west-2.amazonaws.com/wp-content/uploads/2026/06/30103537/Notes_on_Mathematics_-for_TMUA_and_ESAT_M2.pdf#page=2">数学备考指南</a>。</p>
             #{cards}
           </section>
         </main>

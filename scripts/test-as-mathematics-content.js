@@ -67,7 +67,12 @@ function checkRoles(source, name) {
 }
 for (const source of [enIndex, zhIndex]) {
   assert(source.includes('reading_layout: true'));
-  assert.equal(checkRoles(source.split('{#legacy-reference}')[0], 'course review').tasks.length, 8);
+  assert.equal(checkRoles(source.split('{#legacy-reference}')[0], 'course review').tasks.length, 10);
+  for (const anchor of ['mixed-readings', 'later-scores']) {
+    const task = source.split('{#' + anchor + '}')[1]?.split('</div>')[0];
+    assert(task?.includes('exponentials-logarithms/#l17-'), anchor + ': feedback returns to the relevant skill');
+    assert(task.includes('exponentials-logarithms/#l17-retry'), anchor + ': actionable retry');
+  }
   for (const route of ['foundations', 'further', 'statistics', 'mechanics']) {
     for (const phase of ['mixed', 'later']) assert(ids(source).includes(`${phase}-${route}`));
   }

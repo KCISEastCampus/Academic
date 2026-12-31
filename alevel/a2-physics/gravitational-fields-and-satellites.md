@@ -347,6 +347,23 @@ The graph shows the gravitational potential energy $U$ of a $37\,\mathrm{kg}$ te
 
 Draw a tangent at P, at $x=0.60\times10^8\,\mathrm m$. Estimate the signed force and field-strength components there. Locate the zero-field position from the curve. Is the potential zero there? Predict the initial motion after a small displacement to either side of that position along the line.
 
+**Graph samples** (smooth trace, with closer spacing near P)
+
+| x / (10⁸ m) | U / (10⁷ J) | Point |
+| --- | --- | --- |
+| 0.30 | −11.882 | — |
+| 0.50 | −8.884 | — |
+| 0.58 | −8.334 | — |
+| 0.60 | −8.226 | P |
+| 0.62 | −8.128 | — |
+| 0.70 | −7.818 | — |
+| 0.90 | −7.443 | — |
+| 1.00 | −7.404 | — |
+| 1.10 | −7.439 | — |
+| 1.30 | −7.705 | — |
+| 1.80 | −9.597 | — |
+| 2.30 | −15.175 | — |
+
 <img src="/assets/img/physics-gravity-practice.svg" alt="Potential energy of a thirty-seven kilogram test rock versus position between fixed sources; P is marked at 0.60 times ten to the eight metres. Both axes show scale factors; no tangent is supplied." width="520" height="410" data-lazy-ignore="true">
 
 <details markdown="1">
@@ -357,7 +374,7 @@ Read the powers of ten on both axes. Use $F_x=-\mathrm dU/\mathrm dx$, then divi
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 The tangent at P slopes upwards. Its gradient is approximately:
 
@@ -369,7 +386,14 @@ $$F_x\approx\boxed{-0.51\,\mathrm N},\qquad g_x=\frac{F_x}{37}\approx\boxed{-0.0
 
 Both point left. The horizontal tangent occurs near $x=1.0\times10^8\,\mathrm m$. Here the field is zero, but $U\approx-7.4\times10^7\,\mathrm J$ and potential $U/m\approx-2.0\times10^6\,\mathrm{J\,kg^{-1}}$ are nonzero. To the left the slope is positive and force points left; to the right it is negative and force points right. This is unstable equilibrium along the line.
 
-**Retry:** use a test rock of twice the mass without moving the sources. The energy curve and force double; the field and zero-field position do not change. Dividing the curve height by mass gives potential, not field strength.
+</details>
+
+**Retry (self-written)** Double the mass of the test rock, keeping its influence negligible. How do the energy curve, force, field strength and zero-field position change?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+Potential energy and its gradient double, so the force doubles. Dividing force by the doubled mass leaves the field and its zero unchanged. Dividing the energy itself by mass gives potential.
 
 </details>
 
@@ -413,7 +437,7 @@ It is geosynchronous because its period matches Earth's rotation. It is not geos
 
 </details>
 
-### Question 7: when Earth's field is not enough
+### Question 7: testing an orbital model {#question-7-when-earths-field-is-not-enough}
 
 **Adapted from OxfordAQA PH03, January 2020, Question 4.**
 

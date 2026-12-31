@@ -136,7 +136,13 @@ Keep the worked results out of view. Explain both valid and invalid operations; 
 
 #### Question 1 {#practice-1}
 
-**Independent task (self-written):** Using A, B and C from the demonstration, decide which of $A+B^T$, $A+B$, $A^TB^T$ are defined, and evaluate those that are. For D below, find $(CD)^{-1}$ and verify its order by multiplication. For which k is K singular?
+**Independent task (self-written):** Using the matrices below, decide which of $A+B^T$, $A+B$, $A^TB^T$ are defined, and evaluate those that are. For D below, find $(CD)^{-1}$ and verify its order by multiplication. For which k is K singular?
+
+$$\begin{aligned}
+A&=\begin{pmatrix}1&2&0\\-1&0&3\end{pmatrix},\\
+B&=\begin{pmatrix}1&0\\0&1\\2&-1\end{pmatrix},\\
+C&=\begin{pmatrix}2&1\\1&1\end{pmatrix}.
+\end{aligned}$$
 
 $$D=\begin{pmatrix}1&1\\0&2\end{pmatrix},\qquad K=\begin{pmatrix}k&2\\3&1\end{pmatrix}.$$
 
@@ -175,7 +181,9 @@ A shape error calls for [retry 1](#retry-shapes); wrong inverse order calls for 
 
 #### Question 2 {#practice-2}
 
-**Independent task (self-written):** Using M from the scaffold, calculate $M^2$ and $M^2-2M+I_3$. Explain whether squaring every individual entry would give $M^2$. Check one diagonal and one off-diagonal entry independently.
+**Independent task (self-written):** Using the matrix M below, calculate $M^2$ and $M^2-2M+I_3$. Explain whether squaring every individual entry would give $M^2$. Check one diagonal and one off-diagonal entry independently.
+
+$$M=\begin{pmatrix}1&2&0\\0&-1&3\\4&0&2\end{pmatrix}.$$
 
 <details markdown="1"><summary>Hint</summary>
 

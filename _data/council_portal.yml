@@ -4,8 +4,12 @@ forum:
   dates:
     - mask: 12
       until: "2026-12-29T11:20:00+08:00"
-      zh-CN: "12 月 29 日（周二）"
-      en: "Tue 29 Dec"
+      ends_at: "2026-12-29T11:52:00+08:00"
+      zh-CN: "2026 年 12 月 29 日（周二）"
+      en: "Tue 29 Dec 2026"
+      sessions:
+        - ["11:30", "11:40"]
+        - ["11:42", "11:52"]
   # Set these to published, public notes only once the recap is available.
   recap:
     zh-CN: ""
@@ -13,18 +17,21 @@ forum:
 
 zh-CN:
   brand: A-level 学生会
-  home: 首页
+  tabs: {home: 首页, events: 活动, news: 动态, members: 成员, feedback: 意见箱}
   events: 活动中心
   news: 校园动态
-  members: 关于我们
+  members: 学生会成员
   feedback: 意见箱
   contact: 联系我们
   all: 全部
   archived: 活动回顾
-  browse: 查看全部
   available: 正在征题
-  checking: 午间答疑
+  forum_title: 一月大考午间答疑
+  audience: 十、十一年级
+  checking: 征题状态待确认
   paused: 暂停征题
+  ended: 活动已结束
+  archive: 答疑存档
   closed: 征题已结束
   published: 答疑整理已发布
   ask: 匿名提问
@@ -38,31 +45,34 @@ zh-CN:
   services: 常用服务
   links:
     - [journal-bookmark, 学习资料, 按学科找笔记, /zh/alevel/]
+    - [chat-square-text, 常见疑问, 查易错点和例题, /zh/questions/]
+    - [check2-square, 考前复习, 按单元做自测, /zh/revision/]
     - [calendar3, 考试时间表, 查日期和科目, /zh/timetable/]
-    - [chat-square-heart, 意见箱, 提建议或报错, /zh/student-council/feedback/]
-    - [envelope, 联系我们, 邮箱与加入方式, "#contact"]
   departments:
     academic: 整理各科学习资料，收集备考问题，筹办午间答疑。
     events: 把同学的活动点子变成现场的游戏、交流和体验。
     publicity: 为活动做海报、写通知，记录现场和大家的反馈。
   actions:
-    academic: 找学习资料
+    academic: 查看常见疑问与易错点
     events: 提个活动点子
     publicity: 阅读校园动态
 en:
   brand: A-level Student Council
-  home: Home
+  tabs: {home: Home, events: Events, news: News, members: Team, feedback: Feedback}
   events: Events
   news: News
-  members: About us
+  members: Council members
   feedback: Suggestion box
   contact: Contact us
   all: All
   archived: Past events
-  browse: View all
   available: Questions open
-  checking: Lunchtime Q&A
+  forum_title: January exam Q&A
+  audience: Grades 10 and 11
+  checking: Status unconfirmed
   paused: Questions paused
+  ended: Event ended
+  archive: Q&A archive
   closed: Questions closed
   published: Recap available
   ask: Ask anonymously
@@ -75,15 +85,15 @@ en:
   compose: Write an email
   services: Quick links
   links:
-    - [journal-bookmark, Study resources, Browse by subject, /alevel/]
-    - [calendar3, Exam timetable, Dates and papers, /timetable/]
-    - [chat-square-heart, Suggestion box, Ideas and corrections, /student-council/feedback/]
-    - [envelope, Contact us, Email or get involved, "#contact"]
+    - [journal-bookmark, Study guides, Browse by subject, /alevel/]
+    - [chat-square-text, Topic Q&A, Common mistakes, /questions/]
+    - [check2-square, Exam revision, Unit self-checks, /revision/]
+    - [calendar3, Timetable, Dates and papers, /timetable/]
   departments:
     academic: We write study guides, collect revision questions and organise lunchtime Q&As.
     events: We turn ideas from students into games, activities and meetups.
     publicity: We make posters, write announcements and share stories from our events.
   actions:
-    academic: Find study resources
+    academic: Explore common questions
     events: Suggest an event
     publicity: Read the news

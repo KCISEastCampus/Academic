@@ -424,9 +424,9 @@ Plot velocities 1,1.125,1.5,2.125,3,4.125,5.5,7.125,9. Reference: the accurate t
 
 ## Next step and later review {#next-step}
 
-After another topic, redo [the two-curve task](#practice-stationary) with solutions closed. Compare your sketches with [graph families](/igcse/mathematics/functions-and-graphs/#families).
+After another topic, try [the new curve](/igcse/mathematics/mixed-review/#later-extension) with the worked examples and help closed. Record your reasoning before checking the solution.
 
-[Try the mixed algebra review after another topic.](/igcse/mathematics/mixed-review/#algebra-review) Close solutions and record what you can do without help.
+For a refresher, revisit [the two-curve task](#practice-stationary) and [graph families](/igcse/mathematics/functions-and-graphs/#families). For a separate topic, try [mixed algebra review](/igcse/mathematics/mixed-review/#algebra-review).
 
 ## Scope and sources {#sources}
 

@@ -114,9 +114,18 @@ Choose graph axes that can test $R\propto A^{1/3}$ and estimate the length scale
 </details>
 
 <details markdown="1">
-<summary>分析与再尝试</summary>
+<summary>分析</summary>
 
-画 $R/\mathrm{fm}$ 对 $A^{1/3}$ 图。最小二乘直线斜率为 1.20、截距为 0.006，拟合尺度约 1.20 fm；半径残差均在 0.05 fm 内。按这个教学精度，小截距与零相容。模型给出的平均密度约为 $2.3\times10^{17}\,\mathrm{kg\,m^{-3}}$。它支持近似平均密度模型，不能证明核内逐点均匀。**再尝试：**每个半径都加上固定 +0.20 fm 零点误差：自由截距拟合的斜率不变，截距平移；强制过原点则会高估长度尺度，低估密度。
+画 $R/\mathrm{fm}$ 对 $A^{1/3}$ 图。最小二乘直线斜率为 1.20、截距为 0.006，拟合尺度约 1.20 fm；半径残差均在 0.05 fm 内。按这个教学精度，小截距与零相容。模型给出的平均密度约为 $2.3\times10^{17}\,\mathrm{kg\,m^{-3}}$。它支持近似平均密度模型，不能证明核内逐点均匀。
+
+</details>
+
+**再尝试（自拟题）** Add a fixed +0.20 fm zero error to every radius. Compare the changes for a free-intercept fit and a fit forced through the origin. What happens to the inferred density?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+自由截距拟合整体上移 0.20 fm，斜率和推算密度不变。强制过原点会使斜率偏大，推得长度尺度和体积偏大，密度偏低。
 
 </details>
 
@@ -136,15 +145,24 @@ Assume $R=R_0A^{1/3}$, a spherical nucleus and mass $A m_u$. Show that average d
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 $$\rho=\frac{A m_u}{(4/3)\pi(R_0A^{1/3})^3}=\frac{3m_u}{4\pi R_0^3}.$$
 
-结果不含核子数。核子数增至八倍，半径增至两倍，体积增至八倍。**再尝试：**模型中半径变为三倍，核子数应为 27 倍。
+结果不含核子数。核子数增至八倍，半径增至两倍，体积增至八倍。
 
 </details>
 
-### 练习 2：偏心最近处仍有动能 {#question-2}
+**再尝试（自拟题）** If the radius triples, by what factor must the nucleon number change?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+核子数与半径的三次方成正比，因此变为 27 倍。
+
+</details>
+
+### 练习 2：偏心入射 {#question-2}
 
 *改编自 OxfordAQA 9630 PH04 January 2024 Q10；已核对 QP p.20 已查看原路径图与MS p.19 答案 C。 开放计算重新明确几何条件；正碰比较为自拟扩展。*
 
@@ -158,11 +176,20 @@ An alpha particle starts far from a fixed nucleus of charge $+82e$ with kinetic 
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 $$K_{\min}=2.1\times10^{-12}-\frac{(8.99\times10^9)(2)(82)(1.60\times10^{-19})^2}{4.5\times10^{-14}}\approx1.3\times10^{-12}\,\mathrm J.$$
 
-最近处仍有切向运动，径向速度为零不代表总速率为零。**再尝试：**同样初动能改为正碰，最近距离约 18 fm，小于偏心路径的值。
+最近处仍有切向运动，径向速度为零不代表总速率为零。
+
+</details>
+
+**再尝试（自拟题）** Repeat the calculation for a head-on approach with the same initial energy. Compare the closest separations.
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+正碰折返点的动能为零。把库仑势能表达式中距离倒数的系数除以初动能，得到约 18 fm，小于偏心路径的 45 fm。
 
 </details>
 
@@ -180,11 +207,20 @@ A nucleus with $A=64$ and a second nucleus follow the same radius law. The secon
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 $$A_2=64(1.50)^3=216.$$
 
-模型内两者平均密度相等。**再尝试：**半径加倍要求质量变成八倍，不是两倍。
+模型内两者平均密度相等。
+
+</details>
+
+**再尝试（自拟题）** If the radius doubles instead, what happens to the mass in this model?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+模型中密度不变，质量与体积成正比。半径加倍，质量变为八倍。
 
 </details>
 
@@ -202,9 +238,18 @@ Sketch how the angular intensity pattern changes when the electron momentum rang
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
-波长分散会使极小值与侧峰变模糊。动量加倍使波长减半，在题给模型中 $\sin\theta_{\min}$ 减半。初始为 $20^\circ$ 时，新角度约 $9.8^\circ$；除非采用小角近似，否则角度不必恰好减半。**再尝试：**波长固定而核尺寸变大，对应极小角向前向移动。
+波长分散会使极小值与侧峰变模糊。动量加倍使波长减半，在题给模型中 $\sin\theta_{\min}$ 减半。初始为 $20^\circ$ 时，新角度约 $9.8^\circ$；除非采用小角近似，否则角度不必恰好减半。
+
+</details>
+
+**再尝试（自拟题）** Keep the wavelength fixed and use a larger target nucleus. Where does the corresponding first minimum move?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+根据尺寸关系，极小角的正弦减小。在前向散射范围内，极小位置更靠近入射束方向。
 
 </details>
 
@@ -222,9 +267,18 @@ A radius instrument adds the same positive offset to all records. A student forc
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
-固定偏移使全部纵坐标升高，强制过原点会把偏移并入更大的斜率。由于 $\rho\propto R_0^{-3}$，推算密度偏低。应比较自由截距、强制截距的拟合及残差；正截距提示偏移，但不能唯一证明原因。**再尝试：**若误差是纯比例校准误差，即使允许自由截距，斜率也会改变。
+固定偏移使全部纵坐标升高，强制过原点会把偏移并入更大的斜率。由于 $\rho\propto R_0^{-3}$，推算密度偏低。应比较自由截距、强制截距的拟合及残差；正截距提示偏移，但不能唯一证明原因。
+
+</details>
+
+**再尝试（自拟题）** Instead of a fixed offset, every radius reads 5% high. Can allowing an intercept recover the true gradient?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+不能。各纵坐标同时乘 1.05，斜率也乘 1.05。自由截距能吸收固定偏移，无法纠正这种比例误差。
 
 </details>
 
@@ -242,11 +296,20 @@ For a model nucleus with $A=216$, use $R_0=1.20\,\mathrm{fm}$ and $m_u=1.66\time
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 $$R=1.20(216)^{1/3}=7.20\,\mathrm{fm},\qquad \rho=\frac{216(1.66\times10^{-27})}{(4/3)\pi(7.20\times10^{-15})^3}\approx2.3\times10^{17}\,\mathrm{kg\,m^{-3}}.$$
 
-7.20 fm 来自题给经验半径模型；30 fm 是核外转折距离，不是另一个实测核半径。**再尝试：**为什么把 30 fm 当半径会低估密度？
+7.20 fm 来自题给经验半径模型；30 fm 是核外转折距离，不是另一个实测核半径。
+
+</details>
+
+**再尝试（自拟题）** Use 30 fm as the radius at the same mass. By what factor would the calculated density change relative to the radius model?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+折返距离大于模型半径，代入会高估体积。所得密度仅为模型值的 $(7.20/30)^3\approx0.014$。
 
 </details>
 

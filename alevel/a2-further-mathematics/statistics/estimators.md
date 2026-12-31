@@ -121,20 +121,29 @@ For X̄, the bias is zero and σ²/n→0, so X̄ is consistent for μ. In contra
 
 ## Combining estimators {#combinations}
 
-Suppose U and V are independent unbiased estimators of the same mean, with variances vᵤ and vᵥ. A weighted combination stays unbiased when its coefficients add to 1. Independence is needed for the simple variance formula, not for the expectation formula.
+Let U and V estimate the same mean μ without bias and have finite variances vᵤ and vᵥ. For any real a the weights add to 1, so $E(W)=a\mu+(1-a)\mu=\mu$ regardless of dependence. Expanding the squared deviation gives
 
 $$
 \begin{aligned}
-W&=aU+(1-a)V,\qquad E(W)=\mu,\\
+W&=aU+(1-a)V,\\
+\operatorname{Var}(W)&=a^2v_u+(1-a)^2v_v\\
+&\quad+2a(1-a)\operatorname{Cov}(U,V).
+\end{aligned}
+$$
+
+Independence implies zero covariance. Zero covariance alone suffices to drop the cross term, even for dependent estimators. With several estimators, pairwise zero covariances suffice. Under this condition, for positive variances, complete the square to choose the weights.
+
+$$
+\begin{aligned}
 \operatorname{Var}(W)&=a^2v_u+(1-a)^2v_v\\
 &=(v_u+v_v)\left(a-\frac{v_v}{v_u+v_v}\right)^2
 +\frac{v_uv_v}{v_u+v_v}.
 \end{aligned}
 $$
 
-For positive variances, this family has minimum variance when a=vᵥ/(vᵤ+vᵥ). The more precise rule receives more weight. If U and V are sample means of independent samples from the same population, their variances are σ²/nᵤ and σ²/nᵥ, so their weights become nᵤ/(nᵤ+nᵥ) and nᵥ/(nᵤ+nᵥ). This pooling result concerns means; it is not a licence to average sample variances with the same weights.
+With zero covariance, this family has minimum variance when a=vᵥ/(vᵤ+vᵥ). The more precise rule receives more weight. If U and V are sample means of independent samples from the same population, their variances are σ²/nᵤ and σ²/nᵥ, so their weights become nᵤ/(nᵤ+nᵥ) and nᵥ/(nᵤ+nᵥ). This pooling result concerns means; it is not a licence to average sample variances with the same weights.
 
-If two statistics share observations, inspect the overlap. In general the variance above also contains 2a(1−a)Cov(U,V). Rewriting the combination in terms of the original independent observations often makes the calculation clearer.
+If the statistics share observations, check the covariance before using these weights. Rewrite them in terms of the original observations and compare [Task B](#task-b) with [Task D](#task-d). If dependence alone guided your decision, try [three cases](/alevel/a2-mathematics/statistics/continuous-random-variables/#covariance-check) first.
 
 ## Try before opening help {#practice}
 

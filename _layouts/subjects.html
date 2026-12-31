@@ -43,7 +43,9 @@ layout: none
         {% if page.tmua_notes %}
         <div class="notes-controls">
           <p class="sub">{{ page.subtitle | escape }}</p>
+          {% unless page.tmua_landing %}
           <button id="mode-toggle" type="button">切换到简洁版</button>
+          {% endunless %}
         </div>
         {% endif %}
       </div>

@@ -692,24 +692,18 @@ Alkenes burn in air to produce carbon dioxide and water (complete combustion) or
 
 #### 14.2.2 Electrophilic Addition Mechanism
 
-The general mechanism for all electrophilic addition reactions:
-1. The electrophile is attracted to the electron-rich C=C double bond
-2. The electrophile accepts a pair of electrons from the π bond
-3. A **carbocation** (positively charged carbon ion) is formed
-4. A negatively charged ion attacks the carbocation, forming a covalent bond
+The C=C π bond donates an electron pair to an electrophile. The intermediate depends on the reagent. The **carbocation** model below describes ionic addition of a hydrogen halide. For Br₂, an open carbocation sketch is a simplification that omits the bromine bridge. Compare the [HBr mechanism](/alevel/as-chemistry/alkenes/#electrophilic-addition) with the [Br₂ mechanism](/alevel/as-chemistry/alkenes/#bromine). Check the mark scheme for the particular exam question when deciding which representations it accepts.
 
 #### 14.2.3 Reaction with Hydrogen Halides
 
 Hydrogen halides ($\mathrm{HCl}$, $\mathrm{HBr}$, $\mathrm{HI}$) add across the double bond to form halogenoalkanes.
 
-**Mechanism for HBr addition to ethene**:
-1. HBr is polar: $\mathrm{H^{\delta+}–Br^{\delta-}}$ (Br is more electronegative than H)
-2. $\mathrm{H^{\delta+}}$ acts as the electrophile, attracted to the C=C double bond
-3. The π bond electrons form a bond with $\mathrm{H^{\delta+}}$, causing heterolytic fission of the H-Br bond
-4. A carbocation and a bromide ion ($\mathrm{Br^-}$) are formed
-5. $\mathrm{Br^-}$ attacks the carbocation, forming bromoethane
+**Ionic addition of HBr to ethene**
 
-![IMG](<../../assets/img/as-chem/C14-img (3).png>)
+1. Draw an arrow from the C=C π bond to Hδ+ of H–Br and another from the H–Br bond to Brδ−. This forms the ethyl carbocation CH₃CH₂⁺ and Br⁻.
+2. Draw an arrow from a lone pair on Br⁻ to the positively charged carbon. The product is bromoethane, CH₃CH₂Br.
+
+![The π pair moves to H and the H–Br bond pair moves to Br. Bromide donates a lone pair to the ethyl carbocation to form bromoethane.](<../../assets/img/as-chem/C14-img (3).png>)
 
 #### Asymmetrical Alkenes and Markovnikov's Rule
 
@@ -728,16 +722,20 @@ When adding a hydrogen halide to an asymmetrical alkene, two possible products c
 
 #### 14.2.4 Reaction with Halogens
 
-Halogens ($\mathrm{Br_2}$, $\mathrm{Cl_2}$) add across the double bond to form dihalogenoalkanes.
+In a dry, inert, nonaqueous solvent, Br₂ and Cl₂ add across a C=C bond to give dihalogenoalkanes.
 
-**Mechanism for bromine addition to ethene**:
-1. A bromine molecule develops an instantaneous dipole: $\mathrm{Br^{\delta+}–Br^{\delta-}}$
-2. $\mathrm{Br^{\delta+}}$ is attracted to the electron-rich C=C double bond
-3. The π bond electrons form a bond with $\mathrm{Br^{\delta+}}$, causing heterolytic fission of the Br-Br bond
-4. A carbocation and a bromide ion ($\mathrm{Br^-}$) are formed
-5. $\mathrm{Br^-}$ attacks the carbocation, forming 1,2-dibromoethane
+**Br₂ and ethene under these conditions**
 
-![IMG](<../../assets/img/as-chem/C14-img (8).png>)
+1. The π bond induces a dipole in Br₂. Draw arrows from the π bond to the nearer Brδ+, from the Br–Br bond to the farther Br and from a lone pair on the nearer Br to the other carbon. This gives a three-membered **bromonium ion** with the positive charge on the bridging Br, together with Br⁻.
+2. A lone pair on Br⁻ attacks one carbon. The bond from that carbon to the bridging Br returns its electron pair to Br, opening the ring. The product is 1,2-dibromoethane, BrCH₂CH₂Br.
+
+<div class="table-responsive" role="region" aria-label="Bromine addition diagram, scroll horizontally" tabindex="0" style="overflow-x:auto" markdown="1">
+
+![Three electron-pair arrows form the bromonium bridge and release bromide. Two arrows show bromide attack and ring opening to give 1,2-dibromoethane.](/assets/img/chemistry-as-alkenes-bromine.svg){: width="680" height="560" style="min-width:680px" }
+
+</div>
+
+**Bromine water** is a qualitative test. At room temperature without UV light, ethene decolourises the orange-brown solution. Water can also attack the bromonium ion, so the colour change alone cannot establish that 1,2-dibromoethane is the only product.
 
 #### 14.2.5 Reaction with Concentrated Sulfuric Acid
 

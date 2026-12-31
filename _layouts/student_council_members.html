@@ -3,65 +3,18 @@ layout: student_council_base
 ---
 {% include student-council/context.html %}
 <header class="sc-title"><h1>{{ sc.members }}</h1><a class="sc-link" href="{{ hub }}alumni/">{{ ui.sc_view_alumni }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a></header>
-<p class="sc-lead">{% if zh %}我们是昆山康桥 A-level 学生会。我们一起整理学习资料、策划活动，也收集同学们希望改善的地方。{% else %}We’re the A-level Student Council at KCISEC. We write study guides, organise events and listen to your ideas for improving school life.{% endif %}</p>
-<div class="sc-executives">{% for person in council.executives %}<div><small>{{ ui.sc_roles[person.role] }}</small><strong>{% include student-council/person-name.html name=person.name lang=council_lang %}</strong>{% for g in person.groups %}<span>{{ ui.sc_groups[g.name] }} · {{ ui.sc_roles[g.role] }}</span>{% endfor %}</div>{% endfor %}</div>
-<h2 class="sc-subtitle">{{ ui.sc_directory }}</h2>
-    <section class="members-page-summary">
-      {% assign leaders_count = 0 %}
-      {% for group in site.data.student_council.groups %}
-        {% if group.leader_name_cn %}
-          {% assign leaders_count = leaders_count | plus: 1 %}
-        {% endif %}
-      {% endfor %}
-      {% assign total_members = site.data.student_council.members | size | plus: leaders_count %}
-      <div class="members-page-summary-card">
-        <div class="members-page-summary-item">
-          <span class="label">{{ ui.sc_total }}</span>
-          <span class="value">{{ total_members }}</span>
-        </div>
-        <div class="members-page-summary-item">
-          <span class="label">{{ ui.sc_department_count }}</span>
-          <span class="value">{{ site.data.student_council.groups | size }}</span>
-        </div>
+<p class="sc-lead">{% if zh %}学术组、活动组和宣传组一起整理学习资料、策划活动，也收集同学们希望改善的地方。{% else %}Our academic, events and publicity teams write study guides, organise activities and listen to your ideas for improving school life.{% endif %}</p>
+<section aria-labelledby="executives">
+  <h2 class="sc-subtitle" id="executives">{{ ui.sc_executives }}</h2>
+  <div class="sc-executives">
+    {% for person in council.executives %}
+      <div>
+        <small>{{ ui.sc_roles[person.role] }}</small>
+        <strong>{% include student-council/person-name.html name=person.name lang=council_lang %}</strong>
+        {% for g in person.groups %}<span>{{ ui.sc_groups[g.name] }} · {{ ui.sc_roles[g.role] }}</span>{% endfor %}
       </div>
-    </section>
-
-    <section class="members-page-grid" id="directory">
-      {% for group in site.data.student_council.groups %}
-        {% assign group_members = site.data.student_council.members | where_exp: "member", "member.groups contains group.name" %}
-        {% assign group_leader_display = group.leader_name_cn %}
-        {% assign group_member_count = group_members.size %}
-        {% if group_leader_display %}
-          {% assign group_member_count = group_member_count | plus: 1 %}
-        {% endif %}
-        {% if group_members.size > 0 %}
-        <article class="members-page-card" style="--group-color: {{ group.color }};">
-          <div class="members-page-card-header">
-            <div class="members-page-card-icon">
-              <i class="bi {{ group.icon }}"></i>
-            </div>
-            <div class="members-page-card-title-wrap">
-              <h2 class="members-page-card-title">{{ ui.sc_groups[group.name] | default: group.name }}</h2>
-              <p class="members-page-card-subtitle">{{ group_member_count }} {{ ui.sc_members_unit | downcase }}</p>
-            </div>
-          </div>
-
-          {% if group_leader_display %}
-          <p class="members-page-leader"><span>{{ ui.sc_leader }}</span> {% include student-council/person-name.html name=group_leader_display lang=council_lang %}</p>
-          {% endif %}
-
-          <p class="sc-remit">{{ sc.departments[group.id] }}</p>
-          <ul class="members-page-list">
-            {% for member in group_members %}
-            <li class="members-page-list-item">
-              {% include student-council/person-name.html name=member.name lang=council_lang class="name" %}
-              <span class="group-pill">{{ ui.sc_groups[group.name] | default: group.name }}</span>
-            </li>
-            {% endfor %}
-          </ul>
-        </article>
-        {% endif %}
-      {% endfor %}
-    </section>
-
+    {% endfor %}
+  </div>
+</section>
+{% include student-council/directory.html roster=council %}
 {% include student-council/contact.html %}

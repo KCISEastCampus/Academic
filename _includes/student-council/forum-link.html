@@ -1,0 +1,9 @@
+{% include student-council/forum-state.html %}
+{% assign forum_copy = site.data.council_portal[page.lang] %}
+<a data-pagefind-ignore {{ forum_attrs }} {% if recap_url != '' %}data-recap href="{{ recap_url | escape }}"{% else %}href="{{ locale_root }}student-council/events/"{% endif %}>
+  <span data-forum-show="unknown available"{% unless forum_mode == 'unknown' %} hidden{% endunless %}>{{ ui.forum_link }}</span>
+  <span data-forum-show="paused" hidden>{{ ui.forum_link }} · {{ forum_copy.paused }}</span>
+  <span data-forum-show="closed"{% unless forum_mode == 'closed' %} hidden{% endunless %}>{{ ui.forum_link }} · {{ forum_copy.closed }}</span>
+  <span data-forum-show="ended"{% unless forum_mode == 'ended' %} hidden{% endunless %}>{{ forum_copy.archive }}</span>
+  <span data-forum-show="published"{% unless forum_mode == 'published' %} hidden{% endunless %}>{{ forum_copy.published }}</span>
+</a>

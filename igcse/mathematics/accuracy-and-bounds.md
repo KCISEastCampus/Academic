@@ -291,7 +291,9 @@ The lower area 18.75 is attained when both sides are at their included lower end
 
 ## Use accuracy inside another topic {#next-step}
 
-Continue to [percentage change](/igcse/mathematics/percentage-change/#start). After that topic, return to [mixed number review](/igcse/mathematics/mixed-review/#number-review) and explain when an approximate answer is enough and when a guarantee needs bounds.
+Continue to [{{ page.lesson_nav.next.title }}]({{ page.lesson_nav.next.url }}#start).
+
+After another topic, return to [mixed number review](/igcse/mathematics/mixed-review/#number-review) and explain when an approximation is enough and when a guarantee needs bounds.
 
 ## Scope and sources {#sources}
 

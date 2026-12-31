@@ -7,7 +7,7 @@ const ph04 = ['thermal-physics', 'nuclear-radius', 'mass-and-binding-energy'];
 const slugs = ['index', ...ph03, 'quick-reference', ...ph04];
 const math = /\$\$[\s\S]*?\$\$|\$[^$\n]+\$/g;
 const read = file => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
-const ids = html => [...html.matchAll(/<h[1-4]\b[^>]*id="([^"]+)"/g)].map(m => m[1]);
+const ids = html => [...html.matchAll(/<h[1-6]\b[^>]*id="([^"]+)"/g)].map(m => m[1]);
 // Source labels can be translated; the English task and supplied data must stay identical.
 const promptText = text => text.trim().replace(/^\*{1,2}(?:Adapted|Self-written|Further application|改编|自拟题|拓展应用)[^\n]*?\*{1,2}\s*/, '').replace(/<img\b[^>]*>\s*/g, '').trim();
 for (const slug of slugs) {
@@ -40,6 +40,18 @@ for (const slug of slugs) {
   }
   assert.deepEqual(zh.match(math), en.match(math), slug + ': formulas');
   assert.deepEqual(ids(zhHtml), ids(enHtml), slug + ': heading anchors');
+  // A retry stays readable when both its parent solution and its own feedback are closed.
+  const retryCount = (en.match(/^\*\*Retry \((?:self-written|adapted)\)\*\* /gm) || []).length;
+  for (const html of [enHtml, zhHtml]) {
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+    const pairs = main.match(/<\/details>\s*<p><strong>(?:Retry \((?:self-written|adapted)\)|再尝试（(?:自拟题|改编题)）)<\/strong> [^<]+<\/p>\s*<details>\s*<summary>(?:Retry feedback|再尝试反馈)<\/summary>/g);
+    assert.equal((pairs || []).length, retryCount, slug + ': each visible retry has its own closed feedback');
+    const visible = main.replace(/<details\b[^>]*>[\s\S]*?<\/details>|<img\b[^>]*>/g, '');
+    assert.equal((visible.match(/<strong>(?:Retry \((?:self-written|adapted)\)|再尝试（(?:自拟题|改编题)）)<\/strong>/g) || []).length, retryCount, slug + ': retries outside solutions');
+    if (en.includes('**Graph samples**')) {
+      assert.match(visible, /<strong>Graph samples<\/strong>[^<]*<\/p>\s*<table\b[^]*?<thead>[^]*?<tbody>/, slug + ': graph data without images or help');
+    }
+  }
   assert.equal((zh.match(/<details/g) || []).length, (en.match(/<details/g) || []).length, slug + ': disclosures');
   assert.deepEqual([...zh.matchAll(/<img[^>]+src="([^"]+)"/g)].map(m => m[1]), [...en.matchAll(/<img[^>]+src="([^"]+)"/g)].map(m => m[1]), slug + ': figures');
   for (const m of en.matchAll(/^#{2,4} (?:Example \d+:|Checkpoint:).*\n\n([\s\S]*?)(?=^#{2,4} |(?![\s\S]))/gm)) {
@@ -72,8 +84,12 @@ for (const slug of slugs) {
   }
   if (slug === 'quick-reference') {
     for (const html of [enHtml, zhHtml]) {
+      assert.equal((html.match(/<h1\b/g) || []).length, 1, 'Single layout title');
+      assert(html.includes('<h2 id="-unit-3-fields-and-their-consequences"'), 'Unit 3 heading');
+      assert(html.includes('<h3 id="5--magnetic-fields-310"'), 'Magnetic fields topic');
+      assert(html.includes('<h5 id="example-induced-emf"'), 'Worked example under induction');
       for (const id of ['similarities', 'differences', 'how-electric-and-magnetic-fields-are-connected', 'charged-particles-in-electric-and-magnetic-fields', 'velocity-selector-electric--magnetic-fields-combined']) {
-        assert(html.includes(`<h3 id="${id}"`), id + ': child heading level');
+        assert(html.includes(`<h4 id="${id}"`), id + ': child heading level');
         assert(html.includes(`href="#${id}"`), id + ': reachable comparison subsection');
       }
     }

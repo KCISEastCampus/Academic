@@ -403,7 +403,9 @@ The models describe 20% growth and 10% decay per interval. Their differences cha
 
 ## Choose without a chapter heading {#next-step}
 
-Next use [mixed number review](/igcse/mathematics/mixed-review/#number-review). After work on another branch, return through [algebra review](/igcse/mathematics/mixed-review/#algebra-review) or [data review](/igcse/mathematics/mixed-review/#data-review) and ask what the evidence actually supports. A line through data is not automatically a law of direct proportion.
+Continue to [mixed number review](/igcse/mathematics/mixed-review/#number-review).
+
+For a refresher, use [algebra review](/igcse/mathematics/mixed-review/#algebra-review) or [data review](/igcse/mathematics/mixed-review/#data-review). A line through data need not show direct proportion.
 
 ## Scope and sources {#sources}
 

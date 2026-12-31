@@ -374,11 +374,11 @@ $$\begin{aligned}
 
 下列为英文原笔记的定位目录，保留原有锚点以支持语言切换。**旧笔记正文尚未全文汉化**；链接均明确指向英文对应段落。完整中文教学、练习与反馈请使用上面的双语学习路线。
 
-- <span id="️-as-level-course-structure"></span><a href="/alevel/as-further-mathematics/#️-as-level-course-structure" hreflang="en">英文参考：🏗️ AS Level Course Structure</a>
-- <span id="two-compulsory-units"></span><a href="/alevel/as-further-mathematics/#two-compulsory-units" hreflang="en">英文参考：Two Compulsory Units:</a>
+- <span id="️-as-level-course-structure"></span><a href="/alevel/as-further-mathematics/#️-as-level-course-structure" hreflang="en">英文参考：AS Level Course Structure</a>
+- <span id="two-compulsory-units"></span><a href="/alevel/as-further-mathematics/#two-compulsory-units" hreflang="en">英文参考：Two Compulsory Units</a>
 - <span id="unit-fp1-pure-mathematics"></span><a href="/alevel/as-further-mathematics/#unit-fp1-pure-mathematics" hreflang="en">英文参考：Unit FP1: Pure Mathematics</a>
 - <span id="unit-fpsm1-pure-mathematics-statistics-and-mechanics"></span><a href="/alevel/as-further-mathematics/#unit-fpsm1-pure-mathematics-statistics-and-mechanics" hreflang="en">英文参考：Unit FPSM1: Pure Mathematics, Statistics and Mechanics</a>
-- <span id="-unit-fp1-pure-mathematics"></span><a href="/alevel/as-further-mathematics/#-unit-fp1-pure-mathematics" hreflang="en">英文参考：📘 Unit FP1: Pure Mathematics</a>
+- <span id="-unit-fp1-pure-mathematics"></span><a href="/alevel/as-further-mathematics/#-unit-fp1-pure-mathematics" hreflang="en">英文参考：Unit FP1: Pure Mathematics</a>
 - <span id="1-algebra-and-graphs-fp11"></span><a href="/alevel/as-further-mathematics/#1-algebra-and-graphs-fp11" hreflang="en">英文参考：1. Algebra and Graphs (FP1.1)</a>
 - <span id="11-rational-functions---complete-foundation"></span><a href="/alevel/as-further-mathematics/#11-rational-functions---complete-foundation" hreflang="en">英文参考：1.1 Rational Functions - Complete Foundation</a>
 - <span id="12-conic-sections---deep-understanding"></span><a href="/alevel/as-further-mathematics/#12-conic-sections---deep-understanding" hreflang="en">英文参考：1.2 Conic Sections - Deep Understanding</a>
@@ -407,7 +407,7 @@ $$\begin{aligned}
 - <span id="72-connected-rates-of-change"></span><a href="/alevel/as-further-mathematics/#72-connected-rates-of-change" hreflang="en">英文参考：7.2 Connected Rates of Change</a>
 - <span id="73-small-changes"></span><a href="/alevel/as-further-mathematics/#73-small-changes" hreflang="en">英文参考：7.3 Small Changes</a>
 - <span id="74-improper-integrals"></span><a href="/alevel/as-further-mathematics/#74-improper-integrals" hreflang="en">英文参考：7.4 Improper Integrals</a>
-- <span id="-unit-fpsm1-pure-mathematics-statistics-and-mechanics"></span><a href="/alevel/as-further-mathematics/#-unit-fpsm1-pure-mathematics-statistics-and-mechanics" hreflang="en">英文参考：📗 Unit FPSM1: Pure Mathematics, Statistics and Mechanics</a>
+- <span id="-unit-fpsm1-pure-mathematics-statistics-and-mechanics"></span><a href="/alevel/as-further-mathematics/#-unit-fpsm1-pure-mathematics-statistics-and-mechanics" hreflang="en">英文参考：Unit FPSM1: Pure Mathematics, Statistics and Mechanics</a>
 - <span id="fpp11-matrices-and-transformations"></span><a href="/alevel/as-further-mathematics/#fpp11-matrices-and-transformations" hreflang="en">英文参考：FPP1.1: Matrices and Transformations</a>
 - <span id="11-matrix-algebra"></span><a href="/alevel/as-further-mathematics/#11-matrix-algebra" hreflang="en">英文参考：1.1 Matrix Algebra</a>
 - <span id="definitions"></span><a href="/alevel/as-further-mathematics/#definitions" hreflang="en">英文参考：Definitions</a>

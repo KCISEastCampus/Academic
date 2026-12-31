@@ -10,6 +10,8 @@ const versionedAssets = ['/assets/css/student_council.css', '/assets/js/council-
   return file + '?v=' + hash;
 });
 const readPage = url => fs.readFileSync(path.join(site, url, 'index.html'), 'utf8');
+const schedule = fs.readFileSync(path.join(root, '_data/council_portal.yml'), 'utf8');
+const finalSession = [...schedule.matchAll(/^\s+ends_at:\s*"([^"]+)"/gm)].at(-1)[1];
 const searchIndex = JSON.parse(fs.readFileSync(path.join(site, 'assets/search.json'), 'utf8'));
 const matches = (html, regex) => [...html.matchAll(regex)].map(match => match[1].trim());
 const routes = ['', 'events/', 'feedback/', 'members/', 'alumni/', 'news/', 'news/recruitment/', 'news/logo-announcement/', 'news/events-260417/'];
@@ -55,6 +57,13 @@ for (const prefix of ['', '/zh']) {
   const entry = searchIndex.find(item => item.url === prefix + '/student-council/events/');
   assert(entry && entry.lang === lang && entry.title.includes('Academic Forum') && entry.section, lang + ': fallback search');
   if (prefix) assert(entry.title.includes('午间答疑'));
+  assert.equal(entry.content, entry.description, 'fallback must not index outdated participation instructions');
+  for (const route of ['/', '/questions/', '/revision/', '/student-council/', '/student-council/events/']) {
+    const html = readPage(prefix + route);
+    assert.equal((html.match(/src="\/assets\/js\/forum\.js\?v=/g) || []).length, 1, prefix + route);
+    assert(html.includes('data-finish="' + finalSession + '"'), prefix + route);
+    assert(html.includes('data-forum-show="ended'), prefix + route);
+  }
   for (const html of [home, events]) {
     const survey = 'https://academic.kcisec.site/academic-forum/' + (prefix ? '' : '?lang=en');
     assert(html.includes('data-ask href="' + survey + '" hidden'), lang + ': correct public survey');
@@ -64,6 +73,13 @@ for (const prefix of ['', '/zh']) {
     assert(!html.includes('academic-forum/admin'));
   }
   assert(home.includes('href="' + prefix + '/student-council/feedback/"'));
+  for (const shortcut of ['alevel', 'questions', 'revision', 'timetable']) {
+    assert(home.includes('href="' + prefix + '/' + shortcut + '/"'), 'localized council shortcut ' + shortcut);
+  }
+  assert(home.includes('class="sc-welcome"') && !events.includes('class="sc-welcome"'));
+  assert.equal(home.match(/<h1>(.*?)<\/h1>/)[1].replace(/<[^>]*>/g, ''), prefix ? 'A-level 学生会' : 'A-level Student Council');
+  assert.equal(home.match(/class="sc-facts">([\s\S]+?)<\/div>/)[1], events.match(/class="sc-facts">([\s\S]+?)<\/div>/)[1]);
+  assert(events.includes('id="past-events"'));
   assert(events.includes('id="schedule"') && events.includes('11:30') && events.includes('11:42'));
   assert(readPage(prefix + '/student-council/feedback/').includes('data-box hidden'));
   const members = readPage(`${prefix}/student-council/members/`);
@@ -107,9 +123,22 @@ for (const prefix of ['', '/zh']) {
     const images = matches(content, /<img src="(\/assets\/img\/council\/gallery\/[^"]+)"/g);
     assert.equal(images.length, route.includes('260417') ? 6 : route.includes('recruitment') ? 2 : 0);
     assert.equal(images.length, (content.match(/<figcaption/g) || []).length, route + ': visible photo captions');
+    assert.equal(content.includes('<dialog class="sc-viewer"'), images.length > 0);
+    if (images.length) {
+      assert.equal(matches(content, /<a href="(\/assets\/img\/student-council-news\/[^"]+)"/g).length, images.length);
+      for (const control of ['data-original', 'data-close', 'data-next', 'data-prev']) assert(content.includes(control));
+    }
     for (const img of images) assert(fs.existsSync(path.join(site, img)), 'missing preview ' + img);
     const inline = matches(html, /<script>([\s\S]*?)<\/script>/g).find(script => script.includes('post-back-button'));
-    for (const [query, referrer, archive] of [['', '', false], ['?from=news_archive', '', true], ['', `https://academic.kcisec.site${prefix}/student-council/news/`, true]]) {
+    const tag = html.match(/news\/#(tag-[\w-]+)/)[1];
+    for (const [query, referrer, target] of [
+      ['', '', null],
+      ['?from=news_archive', '', 'news/'],
+      ['', `https://academic.kcisec.site${prefix}/student-council/news/`, 'news/'],
+      ['?from=news_archive&filter=' + tag, '', 'news/#' + tag],
+      ['?from=news_archive&filter=unrelated', '', 'news/'],
+      ['?from=events', '', 'events/#past-events']
+    ]) {
       const attrs = {};
       const label = {};
       vm.runInNewContext(inline, {
@@ -117,9 +146,10 @@ for (const prefix of ['', '/zh']) {
         window: { location: { search: query } },
         document: { referrer, getElementById: id => id === 'post-back-button' ? { setAttribute: (key, value) => { attrs[key] = value; } } : label }
       });
-      if (archive) {
-        assert.equal(attrs.href, `${prefix}/student-council/news/`);
-        assert.equal(label.textContent, prefix ? '返回全部动态' : 'Back to All News');
+      if (target) {
+        assert.equal(attrs.href, `${prefix}/student-council/${target}`);
+        if (target === 'news/') assert.equal(label.textContent, prefix ? '返回全部动态' : 'Back to All News');
+        assert(label.textContent);
         assert.equal(attrs['aria-label'], label.textContent);
       } else assert.deepEqual(attrs, {});
     }

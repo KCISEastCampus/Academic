@@ -245,7 +245,7 @@ $$
 
 **Independent task 3 (self-written):** X is equally likely to be −2,−1,1,2 and Y=X². Compute the covariance and correlation, checking that correlation exists. Decide whether X,Y are independent by comparing a joint probability with the product of its marginals. Explain what this says about zero correlation.
 
-独立算矩与联合事件，不能把协方差零当作独立证明。
+计算各矩，并用联合事件判断独立性。
 
 <details markdown="1"><summary>提示</summary>
 
@@ -279,7 +279,7 @@ $$
 
 ## 针对遗漏的条件再试 {#retry}
 
-漏符号时先写交叉项再做重试 2；相关分母出错时做重试 1；可行性判断出错时先回看边界论证，再独立完成[可行性重试](#retry-feasibility)，包括构造合法边界例；仅凭协方差判独立时，用明确联合事件做重试 3。
+相关系数的分母算错时，做[重试 1](#retry-1)。判断可行性有困难时，回看[取值范围](#bounds)，再独立完成[可行性重试](#retry-feasibility)。漏掉符号时，先写出交叉项再做[重试 2](#retry-2)。要练习用联合事件判断独立性，做[重试 3](#retry-3)。
 
 <section class="lesson-check" id="retry-1" markdown="1">
 
@@ -312,7 +312,7 @@ X 恒定时方差为零，即使协方差为零，相关系数仍无定义。
 
 **Feasibility retry (self-written):** X,Y have variances 4 and 9. Could their covariance be 6? Could it be 7? Justify each conclusion. For any admissible value among these two, construct a discrete joint distribution with two equally likely outcomes that realises it.
 
-分别检验边界值与越界值，并为合法值构造实际联合分布。
+分别判断两个候选值是否可行并给出依据。对可行的值，构造符合题意的联合分布。
 
 <details markdown="1"><summary>提示</summary>
 
@@ -345,7 +345,7 @@ $$
 
 **Retry 2 (self-written):** X,Y have means 2,−1, variances 4,9 and covariance −2. T=2X+bY−2 has negative b and variance 33. Recover b, the mean and second raw moment of T. Explain the sign of its covariance contribution.
 
-更换协方差符号后反求负系数，检查交叉项为何变正。
+反求负系数，求出均值和二阶原点矩，并解释交叉项的符号。
 
 <details markdown="1"><summary>提示</summary>
 

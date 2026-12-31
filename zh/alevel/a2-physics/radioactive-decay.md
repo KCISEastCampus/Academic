@@ -196,7 +196,7 @@ $$\lambda=\frac{\ln2}{8.00\times3600}=2.4068\times10^{-5}\,\mathrm{s^{-1}}.$$
 
 $$A_0=\lambda N_0=\boxed{2.90\times10^7\,\mathrm{Bq}}.$$
 
-最后相乘时使用未取整的核数。活度大不一定意味着质量大，因为活度还取决于半衰期。不能直接把质量当作 $N$。
+最后相乘时使用未舍入的核数。活度大不一定意味着质量大，因为活度还取决于半衰期。不能直接把质量当作 $N$。
 
 ## 计数与本底 {#counting-and-background}
 
@@ -294,6 +294,18 @@ $$T_{1/2}=-\frac{\ln2}{m}\approx\boxed{40\,\mathrm s}.$$
 *自拟题；构造教学曲线。*
 
 The upper graph shows total detector count rate, including constant background of 4.0 counts per second. The lower graph shows the natural logarithm of the background-corrected source rate divided by a reference rate of 1 count per second. Detection conditions are fixed.
+
+**Graph samples** (upper curve and lower line, rounded)
+
+| t / s | Total / counts per second | ln(r / r_ref) |
+| --- | --- | --- |
+| 0 | 28.00 | 3.18 |
+| 25 | 20.97 | 2.83 |
+| 50 | 16.00 | 2.48 |
+| 75 | 12.49 | 2.14 |
+| 100 | 10.00 | 1.79 |
+| 125 | 8.24 | 1.45 |
+| 150 | 7.00 | 1.10 |
 
 <img src="/assets/img/physics-decay-graph-practice.svg" alt="独立读图任务的两幅图。上图是总探测计数率随时间的曲线，水平本底线为每秒 4 次；下图是修正后计数率与参考计数率之比的自然对数随时间的图。两幅图均有坐标轴标签和网格，没有标出半衰期或斜率。" width="460" height="720" data-lazy-ignore="true">
 
@@ -466,11 +478,11 @@ A single-isotope source initially has activity $4.8\,\mathrm{kBq}$ and half-life
 
 $$t=\frac{6.0}{\ln2}\ln\left(\frac{4.8}{0.70}\right)\approx\boxed{17\,\mathrm h}.$$
 
-未取整的时间约为 16.7 h。检查：12 h 后活度为 1.2 kBq，18 h 后为 0.60 kBq。给定阈值介于两者之间，所以两个或三个完整半衰期都不能给出指定活度。
+保留一位小数时，所需时间约为 16.7 h。检查：12 h 后活度为 1.2 kBq，18 h 后为 0.60 kBq。给定阈值介于两者之间，所以两个或三个完整半衰期都不能给出指定活度。
 
 </details>
 
-### 练习 3：活度是一个速率 {#question-3}
+### 练习 3：镓-67 样品 {#question-3}
 
 *改编题：OxfordAQA 9630 PH03，January 2020，Q26；已配对阅读 QP 第 36 页与 MS 第 9 页。取消原选择题形式，并增加后续任务。*
 
@@ -575,7 +587,7 @@ $$T_{1/2}=\frac{\ln2}{0.0040\ln10}\approx\boxed{75\,\mathrm s}.$$
 
 [OxfordAQA 9630 物理大纲（v5.2）]({{ site.data.oxfordaqa.physics_9630 }})。上文页码对应原查阅版本。
 
-练习 3 是根据 PH03 January 2020 Q26 制作的改编题（QP 第 36 页，MS 第 9 页）；练习 4 根据 PH03 June 2024 Q7 改编（QP 第 23 页，MS 第 19 页）。本项目取得的试卷与评分标准副本已配对阅读，选定答案已独立复算。若把所有给定中心值都视为精确值，原 Q7 的寿命与取整后的活度端点不能按指数模型精确闭合；本改编题省略寿命，明确使用给定端点。它不是未经修改的官方原题。
+练习 3 是根据 PH03 January 2020 Q26 制作的改编题（QP 第 36 页，MS 第 9 页）；练习 4 根据 PH03 June 2024 Q7 改编（QP 第 23 页，MS 第 19 页）。本项目取得的试卷与评分标准副本已配对阅读，选定答案已独立复算。若把所有给定中心值都视为精确值，原 Q7 的寿命与舍入后的活度端点不能按指数模型精确闭合；本改编题省略寿命，明确使用给定端点。它不是未经修改的官方原题。
 
 补充教材：Jim Breithaupt，*International A Level Physics*，Oxford University Press，2016 年首次出版，ISBN 978-0-19-837603-3，19.5 节，所提供副本的印刷页第 350–352 页、PDF 第 366–368 页。已核读这三页正文与原图，用于补充解释，不代替大纲或评分标准。本课概率模型表与两组图像均为自编教学材料。
 

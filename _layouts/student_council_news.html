@@ -9,7 +9,7 @@ layout: student_council_base
 <div class="sc-filters" aria-label="{{ ui.sc_news_tags }}" role="group" hidden>
   <button type="button" id="all" aria-pressed="true">{{ sc.all }}</button>
   {% for tag in tags %}<button type="button" id="tag-{{ tag | slugify }}" aria-pressed="false">{{ ui.sc_tags[tag] | default: tag }}</button>{% endfor %}
-  <span class="visually-hidden" role="status" data-results></span>
+  <span role="status" data-results></span>
 </div>
 <div class="sc-archive">
   {% for post in news_pages %}

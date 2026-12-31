@@ -17,16 +17,17 @@ en:
   time_conflict: The marked time range is shorter than the standard duration. Confirm this sitting with the school.
   filters: Timetable filters
   cohort_filter: Filter by cohort
-  all_papers: All Papers
+  all_papers: All listed papers
+  scope: "This list covers %subjects% subjects. Of %papers% papers, %scheduled% include school sittings and %unlisted% show only the date and standard duration. See the OxfordAQA PDF for all subjects."
   as_grade: AS · Grade 11
   a2_grade: A2 · Grade 12
   subject_filter: Filter by subject
   all_subjects: All Subjects
-  search_placeholder: Filter by code, subject, paper...
+  search_placeholder: Code, subject or paper…
   search_label: Search examinations
   showing: Showing
   of: of
-  scheduled_papers: scheduled papers
+  scheduled_papers: listed papers
   date_range: 05 Jan 2027 – 19 Jan 2027
   view_label: Select timetable view
   calendar: Calendar
@@ -53,8 +54,9 @@ en:
   external: Opens in a new tab
   row_title: Click to view full paper details
   view_details: View details for
-  empty_title: No examinations match your filter
-  empty_hint: Try selecting another cohort, subject, or clearing the search keyword.
+  empty_title: No matching papers in this list
+  empty_hint: The paper may be outside the subjects listed here. Clear the filters or check the full OxfordAQA timetable.
+  clear_filters: Clear filters
   paper: paper
   papers: papers
   examinations: examinations
@@ -82,12 +84,13 @@ zh-CN:
   time_conflict: 标注待核实的场次比标准考试时长短，请向学校确认该场次的起止时间。
   filters: 考试时间表筛选
   cohort_filter: 按年级筛选
-  all_papers: 全部试卷
+  all_papers: 全部已收录试卷
+  scope: "本站收录 %subjects% 个科目、%papers% 份试卷，其中 %scheduled% 份列有校内场次，另 %unlisted% 份仅列考试日期和标准时长。其他科目请查阅 OxfordAQA 官方时间表（PDF）。"
   as_grade: AS · 11 年级
   a2_grade: A2 · 12 年级
   subject_filter: 按科目筛选
   all_subjects: 全部科目
-  search_placeholder: 按代码、科目或试卷筛选…
+  search_placeholder: 代码、中英文科目或卷名…
   search_label: 搜索考试
   showing: 显示
   of: / 共
@@ -118,8 +121,9 @@ zh-CN:
   study: 复习
   row_title: 点击查看完整试卷详情
   view_details: 查看考试详情：
-  empty_title: 没有符合筛选条件的考试
-  empty_hint: 请尝试选择其他年级或科目，或清除搜索关键词。
+  empty_title: 已收录的试卷中没有匹配项
+  empty_hint: 这份试卷可能未收录。请清除筛选条件，或查阅完整的 OxfordAQA 官方时间表。
+  clear_filters: 清除筛选
   paper: 份试卷
   papers: 份试卷
   examinations: 考试安排

@@ -85,7 +85,7 @@ U = ½kx²，K = E_total − U；横轴换了。
 
 <div class="lesson-check" markdown="1">
 <!-- task:practical-data -->
-For a spring, the constructed raw times for **20 complete oscillations** are:
+For a light spring, the constructed raw times for **20 complete oscillations** are shown below. The mass column includes the hanger.
 
 | Mass / kg | Time 1 / s | Time 2 / s | Time 3 / s |
 | --- | --- | --- | --- |
@@ -94,17 +94,32 @@ For a spring, the constructed raw times for **20 complete oscillations** are:
 | 0.30 | 15.3 | 15.4 | 15.5 |
 | 0.40 | 17.7 | 17.8 | 17.9 |
 
-Choose a graph to estimate spring stiffness. Process the first and last rows, use their line as an estimate, and explain what an intercept might reveal. Use half the repeat range as the timing uncertainty estimate. Find the first row's uncertainty in T².
+Choose a graph to estimate spring stiffness. First estimate it from the two end rows. Then use all four rows to fit a straight line allowing a free intercept (you may use linear regression). Compare the estimates and explain what an intercept might reveal. Use half the repeat range as the timing uncertainty estimate. Find the first row's uncertainty in T².
 
-For a pendulum, constructed lengths 0.25, 0.49, 0.81 m give mean times for 20 cycles of 20.0, 28.0, 36.0 s. Choose and use a different graph to estimate g. Design **both** methods: define length/mass, timing landmarks, controls and risk reduction. Explain why one repeated bob is not 20 independent apparatus setups.
+For a pendulum, constructed lengths 0.25, 0.49, 0.81 m give mean times for 20 cycles of 20.0, 28.0, 36.0 s. Choose axes for the pendulum and estimate g from the gradient. Design **both** methods: define length/mass, timing landmarks, controls and risk reduction. Explain why one repeated bob is not 20 independent apparatus setups.
 <!-- /task:practical-data -->
 <details markdown="1"><summary>提示</summary>
 平方的是周期，不是 20 周总时间。平方量的相对不确定度近似加倍。
 </details>
 <details markdown="1"><summary>解答与修复</summary>
-弹簧平均时间为 8.9、12.6、15.4、17.8 s，T = 0.445、0.630、0.770、0.890 s。首末 T² 为 0.1980、0.7921 s²，端点估斜率 1.9803 s²/kg，k ≈ 19.9 N/m，截距接近零。首行时间估计 ±0.1 s，ΔT = 0.005 s，Δ(T²) ≈ 2(0.445)(0.005) = 0.00445 s²。这是一个纵坐标的不确定度，不是拟合 k 的不确定度。
+**弹簧数据。** 以总悬挂质量为横轴、周期平方为纵轴。三次计时的均值依次为 8.9、12.6、15.4、17.8 s。除以 20 得到周期，再平方。下表保留中间计算位数。
 
-单摆 T = 1.0、1.4、1.8 s，T² = 1.00、1.96、3.24 s²。纵轴 T²、横轴 L，斜率 4.0 s²/m，g ≈ 9.87 m/s²。截距可能来自零点偏差或遗漏的有效质量／长度，不能只据截距就认定原因，需比较模型并重测。计 20 周改善计时分辨能力，但仍共享同一装置的系统误差。
+| m / kg | T / s | T² / s² |
+| --- | --- | --- |
+| 0.10 | 0.445 | 0.198025 |
+| 0.20 | 0.630 | 0.396900 |
+| 0.30 | 0.770 | 0.592900 |
+| 0.40 | 0.890 | 0.792100 |
+
+- 首末两点给出斜率 (0.792100 − 0.198025) / 0.30 = 1.98025 s²/kg，截距为零。用 4π² 除以斜率得 k ≈ 19.9 N/m。
+- 四点等权最小二乘拟合不强制过原点。以 m、T² 为两列做直线回归，得斜率 1.978225 s²/kg，截距 0.000425 s²，k ≈ 20.0 N/m。中间两点略偏离端点连线，拟合会兼顾这两次偏差。用舍入前的两个 k 值（约 19.93608 和 19.95649 N/m）求差的绝对值，除以两者的平均值，再乘以 100%，得百分差约 0.102%。若先舍入成 19.9 和 20.0 N/m，就会把百分差放大到约 0.5%。
+- 首行总计时半极差为 0.10 s，ΔT = 0.005 s，Δ(T²) ≈ 2(0.445)(0.005) = 0.00445 s²。这是一个纵坐标的不确定度。仅凭很小的正截距不能断定存在偏差，也不能由此给出 k 的不确定度。
+
+**弹簧装置。** 改变砝码质量，称量时计入挂钩。若漏计固定挂钩，横坐标会系统性偏小，纵截距偏正。用同一根弹簧，在弹性限度内从相同的小位移竖直释放，避免侧摆。固定支架，在砝码下放接盘。
+
+**单摆。** T = 1.0、1.4、1.8 s，T² = 1.00、1.96、3.24 s²。作 T² 对 L 图，斜率 (3.24 − 1.00) / (0.81 − 0.25) = 4.0 s²/m，故 g = 4π²/4.0 ≈ 9.87 m/s²。改变支点到摆球球心的距离，平视读数。若每次只量到球顶，记录的 L 偏小，纵截距偏正。保持同一摆球和较小的释放角，不推摆球。固定悬点，清空摆动区域。
+
+**两套装置的计时。** 在平衡位置设标记，选定通过方向，第一次沿该方向经过记 0，第 20 次再次同向经过停止。每个设置重新释放并重复计时。若在反向经过时也加一，会把半周期误作整周期。连计 20 周可减小起停反应时间的相对影响，但共用一套装置，测长偏差仍在。收起反馈后，在下方重试题中判断截距的来源。
 </details>
 </div>
 

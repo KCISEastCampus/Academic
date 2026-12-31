@@ -18,18 +18,19 @@ layout: none
   </template>
   {% include nav.html %}
   <header class="sc-mast sc-width" data-pagefind-ignore>
-    <a href="{{ hub }}" class="sc-identity">
-      <span class="sc-mark"><img src="/assets/img/logo.png" width="38" height="40" alt=""></span>
-      <span>{{ sc.brand }}</span>
-    </a>
     <nav class="sc-tabs" aria-label="{{ sc.brand }}">
-      {% assign paths = ',events/,news/,members/,feedback/' | split: ',' %}
-      {% assign keys = 'home,events,news,members,feedback' | split: ',' %}
-      {% for key in keys %}
-        {% assign target = hub | append: paths[forloop.index0] %}
-        <a href="{{ target }}"{% if target == page.url %} aria-current="page"{% elsif page.layout == 'student_council_post' and key == 'news' %} aria-current="location"{% elsif page.layout == 'student_council_alumni' and key == 'members' %} aria-current="location"{% endif %}>{{ sc[key] }}</a>
+      {% for tab in sc.tabs %}
+        {% assign key = tab[0] %}
+        {% assign target = hub %}
+        {% unless key == 'home' %}{% assign target = hub | append: key | append: '/' %}{% endunless %}
+        <a href="{{ target }}"{% if target == page.url %} aria-current="page"{% elsif page.layout == 'student_council_post' and key == 'news' %} aria-current="location"{% elsif page.layout == 'student_council_alumni' and key == 'members' %} aria-current="location"{% endif %}>
+          {% if key == 'home' %}<span class="sc-mark"><img src="/assets/img/logo.png" width="38" height="40" alt=""></span><span class="sc-brand">{{ ui.student_council }}{% unless zh %} {% endunless %}</span>{% endif %}{{ tab[1] }}
+        </a>
       {% endfor %}
     </nav>
+    <a class="sc-link sc-contact-link" aria-label="{{ sc.contact }}" href="{% if page.layout == 'student_council_events' or page.layout == 'student_council_news' or page.layout == 'student_council_post' %}{{ hub }}{% endif %}#contact">
+      <i class="bi bi-envelope" aria-hidden="true"></i> <span>{{ sc.contact }}</span>
+    </a>
   </header>
   <main id="main-content" class="sc-width sc-main" tabindex="-1"{% unless page.layout == 'student_council_members' or page.layout == 'student_council_alumni' %} data-pagefind-body{% endunless %}>
     {{ content }}

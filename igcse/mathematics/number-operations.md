@@ -406,7 +406,9 @@ $$\operatorname{LCM}=2\times3^2\times5=90,\qquad\operatorname{HCF}=2\times3=6.$$
 
 ## Carry these habits forward {#next-step}
 
-Continue to [powers, roots and standard form](/igcse/mathematics/powers-roots-and-standard-form/#start). After another topic, do [mixed number review](/igcse/mathematics/mixed-review/#number-review) with this page closed; return to the particular concept if choosing the operation is difficult.
+Continue to [{{ page.lesson_nav.next.title }}]({{ page.lesson_nav.next.url }}#start).
+
+After another topic, close this page and try [mixed number review](/igcse/mathematics/mixed-review/#number-review).
 
 ## Scope and sources {#sources}
 

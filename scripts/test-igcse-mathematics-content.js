@@ -93,6 +93,29 @@ for (const slug of pages) {
     }
   }
 }
+// Follow the actual in-lesson continuation, excluding the separate course navigation.
+for (const prefix of ['', 'zh/']) {
+  const home = '/' + prefix + 'igcse/mathematics/';
+  const rendered = url => body(read('_site' + url + 'index.html'));
+  const section = rendered(home).split('id="number-route"')[1].split('</ol>')[0];
+  const expected = [...section.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(new Set(expected).size, 7);
+  let target = expected[0] + '#start';
+  const visited = [];
+  for (const url of expected) {
+    assert.equal(target, url + '#start', 'follow the numbered course list');
+    visited.push(url);
+    const lesson = rendered(url);
+    assert(ids(lesson).includes('start'), url + ': working start anchor');
+    const nextStep = lesson.split('id="next-step"')[1].split('id="sources"')[0];
+    const next = nextStep.match(/<a href="([^"]+#(?:start|number-review))">([^<]+)<\/a>/);
+    assert(next, url + ': named continuation in lesson text');
+    target = next[1];
+  }
+  assert.equal(visited.length, 7);
+  assert.equal(target, home + 'mixed-review/#number-review');
+  assert(ids(rendered(home + 'mixed-review/')).includes('number-review'));
+}
 for (const item of coverage.items) for (const location of item.evidence) {
   assert(topics.includes(location.page), item.item + ': mapped course topic');
   const html = body(read('_site/igcse/mathematics/' + location.page + '/index.html'));

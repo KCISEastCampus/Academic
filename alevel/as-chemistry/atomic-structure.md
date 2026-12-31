@@ -54,7 +54,9 @@ A simple elemental mass spectrum plots detector response against **mass-to-charg
 <div class="lesson-check" markdown="1">
 <h3 id="spectrum-check">Interpret a new record</h3>
 <!-- task:spectrum-check -->
-Read the peak positions and responses from the constructed spectrum below; all ions are mononuclear 1+. Reference isotope patterns, rounded for this task, are Mg: masses 24/25/26 with responses 79/10/11; Ne: 20/22 with 90/10; Cl: 35/37 with 75/25. Identify which candidate matches, justify the comparison, and calculate Ar. Explain why a missing peak at that mean does not refute the result. State one necessary assumption about detector response. How would the position of the 24.0 isotope change if it formed a 2+ ion?
+Read the peak positions and relative responses from the constructed spectrum below. All the ions are mononuclear and have charge 1+. The candidates have these mass numbers for their stable isotopes: Mg (24, 25, 26), Ne (20, 21, 22) and Cl (35, 37). Identify the element and justify your choice using the spectrum.
+
+Use the peak readings to calculate Ar. State the assumption about detector response and explain why there need be no peak at the mean. Which isotope gives the strongest peak? Calculate where a 2+ ion of that isotope would appear on the m/z axis.
 <!-- /task:spectrum-check -->
 <div role="region" aria-label="New mass spectrum, scroll horizontally" tabindex="0" style="overflow-x:auto" markdown="1">
 
@@ -66,7 +68,7 @@ Read the peak positions and responses from the constructed spectrum below; all i
 Weight the masses. Keep isotope mass separate from m/z.
 </details>
 <details markdown="1"><summary>Solution and check</summary>
-The peaks match Mg, not the Ne or Cl positions/pattern. $A_r=(24.0\times79+25.0\times10+26.0\times11)/100=24.32$. The mean describes the mixture, not an additional isotope. Relative response must represent relative numbers (or be corrected for unequal detector response). The 2+ isotope would appear at $m/z=12.0$; it has not become a mass-12 atom. If your mean was 25.0, you ignored abundance: revisit [weighting](#isotope-evidence), then retry with the new record below.
+Only Mg matches all three positions at $m/z$ 24, 25 and 26. Reading the corresponding peak heights gives 79, 10 and 11. $A_r=(24.0\times79+25.0\times10+26.0\times11)/100=24.32$. The mean describes the mixture, not an additional isotope. Relative response must represent relative numbers (or be corrected for unequal detector response). The tallest peak has response 79 at $m/z=24$, so it represents ²⁴Mg. Doubling the charge at the same mass puts ²⁴Mg²⁺ at $m/z=24.0/2=12.0$. If your mean was 25.0, you ignored abundance: revisit [weighting](#isotope-evidence), then retry with the new record below.
 </details>
 </div>
 
@@ -104,7 +106,8 @@ When an intact molecular ion M+ has charge +1 and negligible electron mass, its 
 Sample A has an explicitly identified intact M+ ion at m/z 58.0. Sample B has an explicitly identified [M+H]+ ion at m/z 61.0; use relative proton mass 1.0. Determine the neutral Mr of each. Could an unidentified fragment peak at m/z 31 establish either molecular mass? Explain.
 <!-- /task:molecular-check -->
 <details markdown="1"><summary>Hint</summary>
-Separate intact molecular ions, protonated ions and fragments.</details>
+Separate intact molecular ions, protonated ions and fragments.
+</details>
 <details markdown="1"><summary>Solution and check</summary>
 A has Mr ≈ 58.0; B has Mr ≈ 60.0 after subtracting the proton. An unidentified fragment at 31 cannot by itself establish the parent molecular mass. If you reported 61 for B, identify what was added before treating m/z as neutral mass.
 </details>
@@ -144,13 +147,15 @@ Across Period 3, increasing nuclear charge generally strengthens attraction as s
 <div class="lesson-check" markdown="1">
 <h3 id="energy-check">Choose an explanation from evidence</h3>
 <!-- task:energy-check -->
-Correct the definition “first ionisation energy is the energy to remove an electron from any atom” and write the first ionisation equation for Al. Constructed approximate first-ionisation records in kJ mol−1 are Na–Ar: 500, 740, 580, 790, 1010, 1000, 1250, 1520; Be, Mg, Ca, Sr, Ba: 900, 740, 590, 550, 500. Infer the overall directions and identify the Period-3 exceptions. A constructed successive-ionisation record for a Period-3 element X is 580, 1820, 2740, 11600 kJ mol−1. Infer the number of outer electrons, identify the decisive comparison and write its outer-shell configuration. Mg has successive values 740, 1450, 7700, 10500: explain their evidence for 3s2. Write the equation for the third ionisation of X. Explain why the first ionisation energies fall from Mg to Al and from P to S, and generally fall down Group 2, using different appropriate electron arguments.
+Correct the definition “first ionisation energy is the energy to remove an electron from any atom” and write the first ionisation equation for Al. Constructed approximate first-ionisation records in kJ mol−1 are Na–Ar: 500, 740, 580, 790, 1010, 1000, 1250, 1520; Be, Mg, Ca, Sr, Ba: 900, 740, 590, 550, 500. Infer the overall trend in each series. Identify the exceptions in Period 3 by quoting adjacent values. Use electron configurations to explain each exception and the trend down Group 2.
+
+A constructed successive-ionisation record for a Period-3 element X is 580, 1820, 2740, 11600 kJ mol−1. Infer the number of outer electrons, identify the decisive comparison and write its outer-shell configuration. Mg has successive values 740, 1450, 7700, 10500: explain their evidence for 3s2. Write the equation for the third ionisation of X.
 <!-- /task:energy-check -->
 <details markdown="1"><summary>Hint</summary>
-A jump reveals crossing a shell boundary; a small Period-3 dip needs a subshell or pairing argument.
+Compare Mg → Al and P → S. Check the subshell being emptied and whether the electron is paired. In successive ionisations of one atom, a large jump indicates a change of shell.
 </details>
 <details markdown="1"><summary>Solution and check</summary>
-The definition needs one mole of gaseous atoms, each losing one electron to give one mole of gaseous 1+ ions; Al(g) → Al+(g) + e−. The Period-3 record generally rises, with Mg→Al and P→S dips; the Group-2 record falls. Mg has a large jump after its second removal, consistent with removing its two outer 3s electrons before an inner-shell electron. The jump after the third electron supports three outer electrons; in Period 3 the outer configuration is 3s2 3p1. Third ionisation: X2+(g) → X3+(g) + e−. Mg→Al: removal changes from 3s to higher-energy 3p. P→S: pairing repulsion in one 3p orbital makes the paired electron easier to remove. Down Group 2: greater distance and inner-electron shielding outweigh rising nuclear charge. The sequence alone does not identify a unique element or occupied-shell count; combined with the stated Period-3 condition, X is Al. If one general phrase replaced all three explanations, return to [the distinct comparisons](#ionisation-evidence).
+The definition needs one mole of gaseous atoms, each losing one electron to give one mole of gaseous 1+ ions; Al(g) → Al+(g) + e−. Across Period 3 the overall increase is interrupted by Mg → Al (740 → 580 kJ mol⁻¹) and P → S (1010 → 1000 kJ mol⁻¹). The values decrease down Group 2. Mg has a large jump after its second removal, consistent with removing its two outer 3s electrons before an inner-shell electron. The jump after the third electron supports three outer electrons; in Period 3 the outer configuration is 3s2 3p1. Third ionisation: X2+(g) → X3+(g) + e−. Mg→Al: removal changes from 3s to higher-energy 3p. P→S: pairing repulsion in one 3p orbital makes the paired electron easier to remove. Down Group 2: greater distance and inner-electron shielding outweigh rising nuclear charge. The sequence alone does not identify a unique element or occupied-shell count; combined with the stated Period-3 condition, X is Al. If one general phrase replaced all three explanations, return to [the distinct comparisons](#ionisation-evidence).
 </details>
 </div>
 
@@ -172,10 +177,11 @@ $A_r=(63.0\times3+65.0)/4=63.5$, assuming equal response per detected singly cha
 <div class="lesson-check" markdown="1">
 <h3 id="retry-energy">Test the explanation on new comparisons</h3>
 <!-- task:retry-energy -->
-A new Period-3 record has a large successive-ionisation jump after the first electron. Infer the outer configuration and write its first-ionisation equation using symbol Y. Predict and explain which has the greater first ionisation energy: Na or Mg, and Mg or Ca. Explain separately why S is below P. Your explanation must distinguish nuclear charge, shell shielding and paired-electron repulsion.
+A new Period-3 record has a large successive-ionisation jump after the first electron. Infer the outer configuration and write its first-ionisation equation using symbol Y. For each pair (Na and Mg, Mg and Ca, P and S), predict which element has the greater first ionisation energy. Justify each prediction using the relevant electron configurations.
 <!-- /task:retry-energy -->
 <details markdown="1"><summary>Hint</summary>
-Name which electron is being removed in each comparison.</details>
+Name which electron is being removed in each comparison.
+</details>
 <details markdown="1"><summary>Solution and check</summary>
 The Period-3 outer configuration is 3s1; Y(g) → Y+(g) + e−. Mg exceeds Na because nuclear charge rises within the same main shell with similar shielding. Mg exceeds Ca because the Ca outer electron is in a higher, more shielded shell. S is below P because a paired 3p electron has additional electron repulsion. A jump after one electron does not indicate one occupied shell. Close this answer before retrying; if the distinctions remain unclear, return to ionisation-evidence.
 </details>

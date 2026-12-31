@@ -745,9 +745,9 @@ This one successful value does not prove that the entire old range still works. 
 
 <div class="lesson-check" markdown="1">
 
-### A zero-friction check {#zero-friction-check}
+### A contact at rest (self-written) {#zero-friction-check}
 
-**Question:** A particle rests on a rough surface with zero friction acting. Does this prove the surface is smooth? Explain using the distinction between an actual force and an upper bound.
+**Question:** A particle is at rest on a horizontal surface. The frictional force on it is zero. Can you conclude that the surface is smooth? Explain your answer.
 
 <details markdown="1">
 <summary>Hint</summary>
@@ -759,7 +759,9 @@ Could the other forces already balance without any force along the surface?
 <details markdown="1">
 <summary>Solution and check</summary>
 
-No. A rough surface can have zero actual friction when no tangential force is needed for equilibrium. Smooth means that the contact model cannot supply friction even when a nonzero tangential force would be needed.
+No. The magnitude of static friction satisfies $0\le F\le\mu R$. For example, place the particle on a rough horizontal surface with $\mu>0$ and no applied force. The normal reaction balances the weight, $R=mg$. Horizontal equilibrium gives $F=0$ even though $\mu R>0$.
+
+If you set $F=\mu R$ automatically, check which condition makes the upper bound an equality in the [friction retry](#friction-retry).
 
 </details>
 

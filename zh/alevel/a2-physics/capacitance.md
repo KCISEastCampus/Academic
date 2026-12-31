@@ -119,7 +119,7 @@ $$C=\frac{(8.85\times10^{-12})(3.0)(0.012)}{5.0\times10^{-4}}.$$
 
 $$\boxed{C=6.4\times10^{-10}\,\mathrm F=640\,\mathrm{pF}}.$$
 
-使用未取整电容：
+使用未舍入的电容值：
 
 $$Q=CV\approx\boxed{7.6\,\mathrm{nC}}.$$
 
@@ -159,7 +159,7 @@ $$E_1=\frac12(470\times10^{-6})(12)^2\approx0.034\,\mathrm J.$$
 
 $$E_2=\frac12(470\times10^{-6})(5.0)^2\approx0.0059\,\mathrm J.$$
 
-用未取整值相减：
+用未舍入值相减：
 
 $$\boxed{\Delta E_{\text{released}}=0.028\,\mathrm J}.$$
 
@@ -279,6 +279,17 @@ An air-gap capacitor remains connected to an ideal constant-voltage supply. Its 
 
 The graph has potential difference vertically and charge horizontally. Read the coordinates of states A and B. Determine the capacitance and the gradient in SI units. The capacitor discharges from A to B: shade the area representing the energy released and estimate that energy. Explain why the entire triangle below A is not the released energy.
 
+**Graph samples** (straight line)
+
+| Q / µC | V / V | State |
+| --- | --- | --- |
+| 0 | 0.0 | — |
+| 10 | 2.0 | — |
+| 15 | 3.0 | B |
+| 30 | 6.0 | — |
+| 40 | 8.0 | A |
+| 50 | 10.0 | — |
+
 <img src="/assets/img/physics-capacitance-practice.svg" alt="独立读图任务：横轴为电荷量，纵轴为电势差，两轴均标明刻度。状态 A、B 标在同一直线上；学生据图判断电容和能量变化。" width="520" height="410" data-lazy-ignore="true">
 
 <details markdown="1">
@@ -289,7 +300,7 @@ The graph has potential difference vertically and charge horizontally. Read the 
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 图中 A 为 $(40\,\mathrm{\mu C},8.0\,\mathrm V)$，B 为 $(15\,\mathrm{\mu C},3.0\,\mathrm V)$。
 
@@ -301,9 +312,16 @@ $$\frac{\Delta V}{\Delta Q}=\frac{8.0-3.0}{(40-15)\times10^{-6}}=\boxed{2.0\time
 
 $$\Delta E_{\text{released}}\approx\frac{8.0+3.0}{2}(40-15)\times10^{-6}=137.5\,\mathrm{\mu J}\approx\boxed{1.4\times10^{-4}\,\mathrm J}.$$
 
-A 下方整个三角形表示 $160\,\mathrm{\mu J}$，但 B 处仍有 $22.5\,\mathrm{\mu J}$。两者相减与梯形面积一致。允许图像分辨率内的读数误差；只用电压差构成三角形会漏算部分功。
+在 B 处电容器仍储存 $22.5\,\mathrm{\mu J}$，因此只计算两条电荷坐标之间的面积。若用电压差构成三角形，会漏掉下方的矩形。图像读数允许有分辨率范围内的误差。
 
-**再尝试：**电容不变，改为从 A 放电至零，现在应取哪个面积？取 A 下方整个三角形，释放能量为 $160\,\mathrm{\mu J}$。
+</details>
+
+**再尝试（自拟题）** Keep the same capacitor but discharge from A to zero charge. Which region gives the energy released, and how much is it?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+终态的储能为零，应取原点至 A 下方的整个三角形，面积为 $\tfrac12(40)(8.0)=160\,\mathrm{\mu J}$。若只涂了梯形，检查你选的终态是否还带电。核对上题，$160-22.5=137.5$，单位为微焦耳。
 
 </details>
 

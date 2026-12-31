@@ -148,7 +148,9 @@ Close the solutions and check that you can complete each group’s retry indepen
 
 [Previous lesson: Trigonometry](/alevel/as-mathematics/trigonometry/) · [Course route](/alevel/as-mathematics/#learning-route) · [Next lesson: Probability](/alevel/as-mathematics/probability/)
 
-After completing this route, try [the mixed task](/alevel/as-mathematics/#mixed-further). In a later study session, return to [the recall task](/alevel/as-mathematics/#later-further) with solutions closed.
+Use [two readings](/alevel/as-mathematics/#mixed-readings) to test your model. After another topic, try [two scores](/alevel/as-mathematics/#later-scores) with both panels closed.
+
+For a wider review, try [the circle problem](/alevel/as-mathematics/#mixed-further) and [the trigonometric equation](/alevel/as-mathematics/#later-further).
 
 ## Sources and scope {#sources}
 

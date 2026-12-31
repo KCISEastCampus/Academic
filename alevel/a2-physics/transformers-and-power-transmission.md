@@ -105,7 +105,7 @@ For each row calculate the two powers separately before dividing output by input
 </details>
 
 <details markdown="1">
-<summary>Analysis and retry</summary>
+<summary>Analysis</summary>
 
 The estimated efficiencies, in row order, are about 75.5%, 77.8%, 80.8%, 80.1%, 79.4%, 76.2% and 74.7%. The broad maximum is around the middle of this sampled load range. For the 1.00 A row:
 
@@ -115,7 +115,16 @@ Primary voltage falls overall from about 12 V to 10.8 V and secondary voltage al
 
 $$\frac{\Delta\eta}{\eta}\approx\frac{0.1}{20.4}+\frac{0.01}{1.00}+\frac{0.1}{11.8}+\frac{0.01}{2.14}\approx0.028.$$
 
-This gives about ±0.023 in efficiency, or **±2.3 percentage points**, not ±2.3% of efficiency. This conservative first-order estimate is not a statistical confidence interval. Nearby differences and sparse sampling do not fix an exact optimum. Measure true input power with an appropriate AC power meter to test the VI approximation. **Retry:** a report gives 110% efficiency. Retain the raw readings and inspect wiring, paired load settings, ranges/calibration and power definitions; do not clip the value to 100%.
+This gives about ±0.023 in efficiency, or **±2.3 percentage points**, not ±2.3% of efficiency. This conservative first-order estimate is not a statistical confidence interval. Nearby differences and sparse sampling do not fix an exact optimum. Measure true input power with an appropriate AC power meter to test the VI approximation.
+
+</details>
+
+**Retry (self-written)** An efficiency calculation gives 110%. How should the readings be handled and the measurement checked?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+A passive transformer in steady operation cannot supply more average power than it receives. Keep the raw readings. Check wiring, paired load settings, ranges, calibration and whether both powers are real average powers. Capping the result at 100% hides the problem.
 
 </details>
 
@@ -155,11 +164,20 @@ Conserve power before using a current ratio.
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 $$I_p=5.0\,\mathrm A,\qquad V_s=50\,\mathrm V,\qquad I_s=1.0\,\mathrm A.$$
 
-Increasing both voltage and current fivefold would multiply power by 25. **Retry:** if actual efficiency were 80% at the same 50 W output, input power would be 62.5 W. Those power data alone do not determine the current ratio; the exact ideal voltage and current ratios cannot both be imposed under the VI power model.
+Increasing both voltage and current fivefold would multiply power by 25.
+
+</details>
+
+**Retry (self-written)** At the same 50 W output, the actual efficiency is 80%. Find the input power. Can the power data alone fix the current ratio?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+Input power is 50/0.80 = 62.5 W. Power alone does not supply the actual voltage ratio or power factors. Imposing both ideal ratios in a model using rms voltage times rms current on each side would wrongly give equal powers.
 
 </details>
 
@@ -177,9 +195,18 @@ For each choice connect cause, energy transfer and the physical effect of the im
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
-One valid pair is eddy-current heating and copper loss. Changing core flux induces circulating currents that dissipate energy; insulated laminations interrupt large loops and raise their resistance. Winding current causes resistive heating; thicker low-resistance conductors reduce this at the same current. Hysteresis with a suitable soft core is another valid mechanism. **Retry:** explain why laminations are insulated, rather than merely being separate metal sheets touching electrically.
+One valid pair is eddy-current heating and copper loss. Changing core flux induces circulating currents that dissipate energy; insulated laminations interrupt large loops and raise their resistance. Winding current causes resistive heating; thicker low-resistance conductors reduce this at the same current. Hysteresis with a suitable soft core is another valid mechanism.
+
+</details>
+
+**Retry (self-written)** Suppose metal sheets touch electrically across their faces. How would that affect the purpose of laminating the core?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+Electrical contact lets currents cross between sheets and form larger loops. Insulation confines the currents to much smaller paths and reduces eddy-current heating.
 
 </details>
 
@@ -197,13 +224,20 @@ The given voltage is at the receiving end; do not subtract the line drop from it
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 At 2.0 kV: $I=20\,\mathrm A$, loss $=1.6\,\mathrm{kW}$, $V_{\mathrm{send}}=2080\,\mathrm V$ and $P_{\mathrm{send}}=41.6\,\mathrm{kW}$.
 
 At 4.0 kV: $I=10\,\mathrm A$, loss $=0.40\,\mathrm{kW}$, $V_{\mathrm{send}}=4040\,\mathrm V$ and $P_{\mathrm{send}}=40.4\,\mathrm{kW}$.
 
-**Retry:** halve line resistance at fixed received power/voltage: current is unchanged and line loss halves.
+</details>
+
+**Retry (self-written)** Halve the line resistance while keeping the received power and voltage fixed in each case. Predict the line current and loss.
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+Received power divided by voltage still gives 20 A and 10 A. With the same currents and half the resistance, losses halve to 0.80 kW and 0.20 kW respectively.
 
 </details>
 
@@ -221,9 +255,18 @@ An open secondary carries no sustained load current, while magnetisation and los
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
-No. Secondary load power is zero when load current is zero. Primary current can establish changing magnetisation and supply losses; current alone does not measure true AC power. Measure true input power with a suitable power meter and record voltages and currents with correct modes. **Retry:** a nonzero open-circuit secondary voltage does not imply a nonzero load power.
+No. Secondary load power is zero when load current is zero. Primary current can establish changing magnetisation and supply losses; current alone does not measure true AC power. Measure true input power with a suitable power meter and record voltages and currents with correct modes.
+
+</details>
+
+**Retry (self-written)** An ideal voltmeter across the open secondary gives a nonzero reading. What power is delivered to an external load?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+Changing flux can induce a voltage across an open winding. With zero secondary current, no power goes to a load even if the real primary draws power.
 
 </details>
 
@@ -241,9 +284,18 @@ Separate the induced emf around a loop from the resistance of that loop.
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
-For comparable loop geometry and flux change, induced emf is comparable. Higher loop resistance reduces circulating current and heating at that emf. It does not remove magnetisation-reversal loss or copper resistance in windings. **Retry:** insulated laminations can reduce loop currents even if the base material stays the same.
+For comparable loop geometry and flux change, induced emf is comparable. Higher loop resistance reduces circulating current and heating at that emf. It does not remove magnetisation-reversal loss or copper resistance in windings.
+
+</details>
+
+**Retry (self-written)** How could you reduce circulating currents without changing the core material?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+Split the core into thin, mutually insulated laminations. These interrupt large loops without changing the resistivity of the metal.
 
 </details>
 
@@ -261,13 +313,22 @@ Convert the secondary peak to rms before using resistive power.
 </details>
 
 <details markdown="1">
-<summary>Solution and retry</summary>
+<summary>Solution</summary>
 
 $$V_{s0}=12\,\mathrm V,\quad V_{s,\mathrm{rms}}=\frac{12}{\sqrt2}\approx8.5\,\mathrm V,\quad P_{\mathrm{out}}=12\,\mathrm W.$$
 
 $$I_{p,\mathrm{rms}}=\frac{12}{24/\sqrt2}\approx0.71\,\mathrm A,\qquad f_s=50\,\mathrm{Hz}.$$
 
-Winding voltage drop, incomplete coupling or changed load resistance can alter a real result; energy losses require greater input power for the same output. **Retry:** double load resistance while keeping ideal input voltage fixed: output voltage stays the same, but load current and power halve.
+Winding voltage drop, incomplete coupling or changed load resistance can alter a real result; energy losses require greater input power for the same output.
+
+</details>
+
+**Retry (self-written)** Double the load resistance with the same ideal transformer and primary voltage. What changes in the secondary voltage, current and power?
+
+<details markdown="1">
+<summary>Retry feedback</summary>
+
+The turns ratio still fixes the secondary voltage. Dividing that voltage by twice the resistance halves the current. The delivered power also halves.
 
 </details>
 

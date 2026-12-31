@@ -133,7 +133,7 @@ Fe³⁺ has the lower first-hydrolysis pKa and larger Ka under these conditions.
 
 <span id="ohnh-与两性氢氧化物"></span>
 
-## Hydroxide, ammonia and amphoteric hydroxides {#hydroxide-ammonia}
+## Metal ions with hydroxide ions and ammonia {#hydroxide-ammonia}
 
 A small amount of OH⁻ removes protons from aqua ions, forming insoluble, neutral hydroxo complexes. Divalent and trivalent ions require 2 and 3 mol of OH⁻ respectively:
 
@@ -164,7 +164,7 @@ $$\begin{aligned}
 
 **Amphoteric** means reacting with both acids and bases. The aluminium precipitate reforms an aqua ion in acid and forms a soluble hydroxo complex in excess OH⁻. “The white precipitate dissolves” does not mean that aluminium is absent.
 
-### Example 2 (self-written): where does an amphoteric precipitate go? {#example-2}
+### Example 2 (self-written): where does the aluminium go when the solid dissolves? {#example-2}
 
 **Question:** is aluminium removed when its white hydroxo precipitate reacts with acid or excess alkali?
 
@@ -186,7 +186,7 @@ $$\begin{aligned}
 
 <span id="真题两性及其两个方程式"></span>
 
-### Q3 — Authentic exam: amphoterism and two equations {#q3}
+### Q3 — Authentic exam · Reactions of aluminium hydroxide {#q3}
 
 **OxfordAQA CH03 · June 2024 · 08.3 · 3 marks**
 
@@ -321,7 +321,7 @@ $$\begin{aligned}
 
 <span id="真题沉淀与气泡必须都写"></span>
 
-### Q5 — Authentic exam: report the precipitate and the bubbles {#q5}
+### Q5 — Authentic exam · Mixing two solutions {#q5}
 
 **OxfordAQA CH03 · June 2024 · 08.6 · 3 marks**
 
@@ -367,7 +367,7 @@ Use four columns: **reagent and amount → observation → equation → supporte
 
 1. The white precipitate fits Al³⁺ in this lesson, unlike blue Cu²⁺, green Fe²⁺ or brown Fe³⁺ precipitates.
 2. Dissolving in excess NaOH supports an amphoteric hydroxo precipitate. Insolubility in excess NH₃ gives a second observation consistent with Al³⁺.
-3. Use the balanced [amphoteric reaction](#q3) to explain excess NaOH: the product is a soluble negatively charged complex, not aluminium metal.
+3. Use the balanced [reaction in Q3](#q3) to explain excess NaOH: the product is a soluble negatively charged complex, not aluminium metal.
 
 **Answer:** Al³⁺ among these four candidates.
 
@@ -428,9 +428,9 @@ Keep solutions closed and write an independent answer. Open the hint, then the m
 | Local question | Action to complete |
 | --- | --- |
 | [Q1](#q1), [Q2](#q2) | Explain acidity; distinguish comparisons of charge and radius |
-| [Q3](#q3) | Define amphoterism and give acid and alkali equations |
+| [Q3](#q3) | Name the property and write two equations |
 | [Q4](#q4) | Describe and explain both stages with ammonia |
-| [Q5](#q5) | Report precipitate and bubbles; balance the equation |
+| [Q5](#q5) | Describe what you observe on mixing and write a balanced equation |
 | [Q6](#q6) | Choose a reagent, negative result and positive control |
 
 ### Q7 (self-written): use observations to correct the reaction classification {#q7}
@@ -458,7 +458,7 @@ The ion is Cu²⁺ among the candidates. A little NH₃ acts as a base, forming 
 | Acidity comes from water ligands | Charge density → O–H polarisation → H⁺ release; the metal ion itself contains no H |
 | A little NH₃ | Acts as a base and produces NH₄⁺; do not copy OH⁻ products |
 | Excess NaOH/NH₃ | The same precipitate may behave differently; see the [observation table](#hydroxide-ammonia) |
-| Amphoteric aluminium precipitate | Reacts with acid and alkali; Al remains after dissolution; see [Q3](#q3) |
+| Reactions of aluminium hydroxide | Reacts with acid and alkali; Al remains after dissolution; see [Q3](#q3) |
 | Trivalent aqua ions with carbonate | Hydroxo precipitate and CO₂; balance atoms and charge |
 | RP9 conclusion | Fresh samples, initial colour, reagent amount, candidate range; use a control for negative results |
 
@@ -467,7 +467,7 @@ The ion is Cu²⁺ among the candidates. A little NH₃ acts as a base, forming 
 | Charge density treated as a complete acidity ranking | [Model check](#acidity-model-check): distinguish data from the Q2 premise | [Q2](#q2), then explain the pKa evidence |
 | “Substitution occurs” given as an observation | [Identification](#identification): write the visible change first | [Q4](#q4), [Q7](#q7) |
 | Dissolution said to remove aluminium | [Example 5](#example-5): soluble complex formation | [Q3](#q3) |
-| A trivalent carbonate predicted; bubbles omitted | [Carbonate](#carbonate): consider acidity | [Q5](#q5) |
+| Incomplete product prediction or observations | [Carbonate](#carbonate): consider acidity | [Q5](#q5) |
 | No precipitate said to prove removal of the element | [Q6](#q6): distinguish free ions from the total element | Add a fresh-sample positive control, then answer Q6 |
 
 **Completion check:** without the table, predict small/excess reagent observations for the four candidate ions, balance both Cu–NH₃ stages and give a bounded identification conclusion from two fresh samples.

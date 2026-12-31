@@ -16,47 +16,6 @@
     } finally { clearTimeout(limit); }
   }
 
-  const feature = $('[data-forum]');
-  if (feature) {
-    const state = $('.sc-state');
-    let sequence = 0;
-    function render(mode, mask) {
-      // The survey reports a bit for each session. Dates provide an offline fallback.
-      for (const day of document.querySelectorAll('[data-until]')) {
-        const active = mask === undefined ? Date.now() < Date.parse(day.dataset.until) : Boolean(mask & Number(day.dataset.mask));
-        day.querySelector('small').hidden = active;
-      }
-      const open = mode === 'available';
-      const finished = mode === 'closed' || mode === 'published';
-      feature.dataset.mode = mode;
-      state.textContent = state.dataset[mode];
-      $('[data-ask]').hidden = !open;
-      $('[data-info]').hidden = !open;
-      $('[data-first-note]').hidden = Date.now() >= Date.parse(feature.dataset.first);
-      $('[data-pitch]').hidden = finished;
-      $('[data-after]').hidden = !finished;
-      $('[data-unavailable]').hidden = mode !== 'unknown';
-      $('[data-details]').className = open || mode === 'published' ? 'sc-link' : 'sc-button';
-    }
-    async function refresh() {
-      const current = ++sequence;
-      if ($('[data-recap]')?.getAttribute('href')?.trim()) return render('published', 0);
-      if (Date.now() >= Date.parse(feature.dataset.end)) return render('closed', 0);
-      try {
-        const status = await getJSON(feature.dataset.statusUrl);
-        if (current !== sequence) return;
-        const {open, paused, mask} = status;
-        if (typeof open !== 'boolean' || typeof paused !== 'boolean' ||
-            !Number.isInteger(mask) || mask < 0 || mask > 15) throw Error('invalid');
-        render(!mask ? 'closed' : paused ? 'paused' : open ? 'available' : 'unknown', mask);
-      } catch { if (current === sequence) render('unknown'); }
-    }
-    refresh();
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
-    window.addEventListener('pageshow', e => { if (e.persisted) refresh(); });
-    setInterval(() => { if (!document.hidden) refresh(); }, 60000);
-  }
-
   const filters = $('.sc-filters');
   if (filters) {
     const tabs = [...filters.querySelectorAll('button')];
@@ -66,6 +25,11 @@
       for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab === selected));
       for (const article of articles) {
         article.hidden = selected.id !== 'all' && !article.dataset.tags.split(' ').includes(selected.id);
+        const link = article.querySelector('.news-title a');
+        const target = new URL(link.href);
+        if (selected.id === 'all') target.searchParams.delete('filter');
+        else target.searchParams.set('filter', selected.id);
+        link.href = target.href;
       }
       const count = articles.filter(article => !article.hidden).length;
       $('[data-results]').textContent = t(count + ' 篇动态', count + (count === 1 ? ' story' : ' stories'));
@@ -81,6 +45,39 @@
     apply();
     window.addEventListener('hashchange', apply);
     window.addEventListener('popstate', apply);
+  }
+
+  // Keep the original file links usable without dialog support. Only load
+  // the lightweight previews here, even when paging through the full set.
+  for (const gallery of document.querySelectorAll('.sc-gallery')) {
+    const viewer = gallery.querySelector('dialog');
+    if (!viewer?.showModal) continue;
+    const photos = [...gallery.querySelectorAll('figure a')];
+    let current = 0;
+    function show(index) {
+      current = (index + photos.length) % photos.length;
+      const link = photos[current];
+      const image = link.querySelector('img');
+      viewer.querySelector('img').src = image.src;
+      viewer.querySelector('[data-original]').href = link.href;
+      viewer.querySelector('[role="status"]').textContent = (current + 1) + ' / ' + photos.length + ' · ' + image.alt;
+    }
+    photos.forEach((link, index) => {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+        event.preventDefault();
+        show(index);
+        viewer.showModal();
+      });
+    });
+    viewer.querySelector('[data-close]').addEventListener('click', () => viewer.close());
+    viewer.querySelector('[data-prev]').addEventListener('click', () => show(current - 1));
+    viewer.querySelector('[data-next]').addEventListener('click', () => show(current + 1));
+    viewer.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    });
   }
 
   const copy = $('[data-copy]');
@@ -115,10 +112,68 @@
   const button = form.querySelector('button');
   const fresh = () => Array.from(crypto.getRandomValues(new Uint8Array(32)), n => n.toString(16).padStart(2,'0')).join('');
   let receipt = fresh();
-  const topic = new URLSearchParams(location.search).get('topic');
+  const params = new URLSearchParams(location.search);
+  const topic = params.get('topic');
   if ([...kind.options].some(o => o.value === topic)) kind.value = topic;
+  const study = $('#sc-study');
+  const context = $('[data-context]');
+  const counter = $('[data-count]');
+  const defaultPrompt = input.placeholder;
+  // Accept only a key from the rendered lesson list. No free text or return URL in the query.
+  if ([...study.options].some(option => option.value === params.get('study'))) study.value = params.get('study');
 
-  async function connect() {
+  function selectedLesson() {
+    return (kind.value === 'academic' || kind.value === 'correction') && study.value
+      ? study.selectedOptions[0] : null;
+  }
+
+  function lessonLabel() {
+    const lesson = selectedLesson();
+    return lesson ? '[' + lesson.textContent.trim() + ']\n' : '';
+  }
+
+  function updateCount() {
+    const total = lessonLabel().length + input.value.length;
+    counter.textContent = total + ' / 800';
+    counter.classList.toggle('over-limit', total > 800);
+    input.setAttribute('aria-invalid', String(total > 800));
+  }
+
+  function updateContext() {
+    $('[data-study-choice]').hidden = !['academic','correction'].includes(kind.value);
+    const lesson = selectedLesson();
+    context.hidden = !lesson;
+    $('#sc-study-note').hidden = !lesson;
+    $('[data-label-preview]').textContent = lessonLabel().trim();
+    if (lesson) {
+      $('[data-lesson-title]').textContent = lesson.dataset.title;
+      $('[data-lesson-read]').href = lesson.dataset.read;
+      $('[data-lesson-check]').href = lesson.dataset.check;
+    }
+    input.placeholder = kind.value === 'academic'
+      ? t('我试过……，但从这一步开始不明白……', 'I tried … and got stuck at …')
+      : kind.value === 'correction'
+        ? t('哪一段需要修正？你认为应该怎样改？', 'Which part needs correcting? What should it say?')
+        : kind.value === 'other'
+          ? t('你遇到了什么？希望学生会怎样改进？', 'What happened, and what would you like us to change?')
+          : defaultPrompt;
+    note.textContent = '';
+    updateCount();
+  }
+  updateContext();
+  function changeLesson() {
+    updateContext();
+    // Keep a language switch on the selected lesson, even after removing a label.
+    const url = new URL(location.href);
+    url.searchParams.set('topic', kind.value);
+    if (selectedLesson()) url.searchParams.set('study', study.value);
+    else url.searchParams.delete('study');
+    history.replaceState(history.state, '', url);
+  }
+  kind.addEventListener('change', changeLesson);
+  study.addEventListener('change', changeLesson);
+
+  async function connect(retrying = false) {
     $('[data-offline]').hidden = true;
     note.textContent = t('正在连接意见箱…','Connecting…');
     try {
@@ -126,26 +181,36 @@
       if (state.open !== true) throw Error('unavailable');
       form.hidden = false;
       $('[data-preview]').hidden = !state.preview;
-    } catch { $('[data-offline]').hidden = false; }
+      if (retrying) kind.focus();
+    } catch {
+      $('[data-offline]').hidden = false;
+      if (retrying) $('[data-retry]').focus();
+    }
     note.textContent = '';
   }
-  $('[data-retry]').addEventListener('click', connect);
+  $('[data-retry]').addEventListener('click', () => connect(true));
   connect();
   form.addEventListener('input', () => {
     receipt = fresh();
     note.textContent = '';
-    $('[data-count]').textContent = input.value.length + ' / 800';
+    updateCount();
   });
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (button.disabled) return;
-    const message = input.value.trim();
-    if (!message) {
+    if (!input.value.trim()) {
       note.textContent = t('请写下你的建议。','Please write a suggestion.');
+      input.setAttribute('aria-invalid', 'true');
       input.focus();
       return;
     }
-    button.disabled = kind.disabled = input.disabled = true;
+    if (lessonLabel().length + input.value.length > 800) {
+      note.textContent = t('请缩短建议或取消附带讲义，合计最多 800 字。','Shorten your message or remove the lesson label. The combined limit is 800 characters.');
+      input.focus();
+      return;
+    }
+    const message = lessonLabel() + input.value.trim();
+    button.disabled = kind.disabled = study.disabled = input.disabled = true;
     note.textContent = t('正在提交…','Sending…');
     try {
       const result = await getJSON(url, {
@@ -155,7 +220,7 @@
       if (result.ok !== true) throw Error('unavailable');
       form.hidden = true;
       input.value = '';
-      $('[data-count]').textContent = '0 / 800';
+      updateCount();
       receipt = fresh();
       note.textContent = '';
       $('[data-sent]').hidden = false;
@@ -167,7 +232,10 @@
         rate:t('提交较多，请一分钟后重试。','Please try again in one minute.')
       };
       note.textContent = errors[err.message] || t('未能确认提交。请保留本页并重试。','Could not confirm delivery. Keep this page open and try again.');
-    } finally { button.disabled = kind.disabled = input.disabled = false; }
+    } finally {
+      button.disabled = kind.disabled = study.disabled = input.disabled = false;
+      if (!form.hidden) input.focus();
+    }
   });
   $('[data-again]').addEventListener('click', () => {
     $('[data-sent]').hidden = true;

@@ -68,7 +68,7 @@ const html = fs.readFileSync('_site/alevel/a2-physics/gravitational-fields-and-s
 assert(!/[\u3400-\u9fff]/u.test(source));
 assert.equal((source.match(/### Example /g) || []).length, 6);
 assert.equal((source.match(/### Question /g) || []).length, 8);
-assert.equal((html.match(/<details\b/g) || []).length, 19);
+assert.equal((html.match(/<details\b/g) || []).length, 19 + 1);
 assert.equal((html.match(/<img[^>]*data-lazy-ignore="true"/g) || []).length, 3);
 for (const id of ['force-and-field-strength', 'potential-and-potential-energy', 'graphs-equipotentials-and-combined-fields', 'circular-orbits', 'orbital-energy', 'geosynchronous-and-geostationary-orbits', 'practice', 'quick-reference']) {
   assert(html.includes(`id="${id}"`), `Missing section: ${id}`);

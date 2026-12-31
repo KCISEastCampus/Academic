@@ -122,7 +122,7 @@ E(Y)&=4-2(2)=0,\\
 \operatorname{Var}(Y)&=(-2)^2\left(\frac12\right)=2.
 \end{aligned}$$
 
-The independent sum has mean 4 and variance 1. Independence is needed for that variance addition, not for adding expectations.
+The mean of the sum is $2+2=4$. Adding expectations does not require independence. Here $X_1$ and $X_2$ are independent, so $\operatorname{Cov}(X_1,X_2)=0$ and the variances add to give $\frac12+\frac12=1$. Zero covariance alone suffices to drop the cross term.
 
 Repair the specific error, then close this solution and attempt the linked new retry:
 
@@ -226,37 +226,37 @@ The seven lessons address S2.1–S2.6 of OxfordAQA 9660 v5.2, Unit S2 (MA04). Ca
 <details markdown="1" id="legacy-reference">
 <summary>Older English reference notes — retained for lookup</summary>
 
-# S2 (Statistics)
+### S2 (Statistics)
 
 > **Qualification**: OxfordAQA International A-level Mathematics (9660), Unit S2 (MA04). See the [official specification](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf) for the assessed scope.
 
-## S2.1: Poisson Distribution
+#### S2.1: Poisson Distribution
 
-### Conditions for a Poisson Distribution
+##### Conditions for a Poisson Distribution
 A Poisson distribution models the number of events occurring in a fixed interval of time or space, given that:
 - Events occur **independently**.
 - Events occur at a **constant average rate** $r$ per unit time or space.
 - Two events cannot occur at exactly the same instant.
 
-### Notation
+##### Notation
 $$X \sim \text{Po}(\lambda)$$
 where $\lambda$ is the mean number of events in the chosen interval. For an interval of length $t$ and rate $r$, $\lambda=rt$.
 
-### Probability Mass Function
+##### Probability Mass Function
 $$P(X = x) = \frac{e^{-\lambda} \lambda^x}{x!}, \quad x = 0, 1, 2, \dots$$
 
-### Mean and Variance
+##### Mean and Variance
 $$E(X) = \lambda, \quad \text{Var}(X) = \lambda$$
 
-### Poisson as Limiting Form of Binomial
+##### Poisson as Limiting Form of Binomial
 When $n$ is large and $p$ is small, with $\lambda = np$:
 $$\text{Bin}(n, p) \approx \text{Po}(\lambda)$$
 
-### Sum of Independent Poisson Variables
+##### Sum of Independent Poisson Variables
 If $X \sim \text{Po}(\lambda_1)$ and $Y \sim \text{Po}(\lambda_2)$ are independent:
 $$X + Y \sim \text{Po}(\lambda_1 + \lambda_2)$$
 
-### Example
+##### Example
 The number of cars passing a point on a road follows a Poisson distribution with mean 3 per minute. Find the probability that exactly 5 cars pass in 2 minutes.
 
 **Solution:**
@@ -266,9 +266,9 @@ $$P(X = 5) = \frac{e^{-6} \times 6^5}{5!} = \frac{e^{-6} \times 7776}{120} \appr
 
 ---
 
-## S2.2: Continuous Random Variables
+#### S2.2: Continuous Random Variables
 
-### Probability Density Function (PDF)
+##### Probability Density Function (PDF)
 For a continuous random variable $X$:
 - $f(x) \geq 0$ for all $x$
 - $\int_{-\infty}^{\infty} f(x) \, dx = 1$
@@ -276,14 +276,12 @@ For a continuous random variable $X$:
 **Probability in an interval:**
 $$P(a < X < b) = \int_a^b f(x) \, dx$$
 
-### Cumulative Distribution Function (CDF)
+##### Cumulative Distribution Function (CDF)
 $$F(x) = P(X \leq x) = \int_{-\infty}^x f(t) \, dt$$
 
-**Relationship:**
-$$f(x) = \frac{d}{dx}F(x)$$
-at points where $F$ is differentiable.
+At each point where the density $f$ is continuous, $F^{\prime}(x)=f(x)$. Changing a density at a single point leaves all interval probabilities unchanged. [Check a single-point change](/alevel/a2-mathematics/statistics/continuous-random-variables/#density-point-check).
 
-### Mean and Variance
+##### Mean and Variance
 
 | Quantity | Formula |
 |----------|---------|
@@ -291,16 +289,16 @@ at points where $F$ is differentiable.
 | Expected value of $g(X)$ | $E[g(X)] = \int_{-\infty}^{\infty} g(x) f(x) \, dx$ |
 | Variance | $\text{Var}(X) = E(X^2) - [E(X)]^2 = \int_{-\infty}^{\infty} x^2 f(x) \, dx - \mu^2$ |
 
-### Linear Transformations
+##### Linear Transformations
 - $E(aX + b) = aE(X) + b$
 - $\text{Var}(aX + b) = a^2 \text{Var}(X)$
 
-### Sum of Independent Continuous Random Variables
+##### Sum of Independent Continuous Random Variables
 If $X$ and $Y$ are independent:
 - $E(aX \pm bY) = aE(X) \pm bE(Y)$
 - $\text{Var}(aX \pm bY) = a^2 \text{Var}(X) + b^2 \text{Var}(Y)$
 
-### Example
+##### Example
 A continuous random variable has PDF $f(x) = kx^2$ for $0 \leq x \leq 3$ and $f(x)=0$ otherwise. Find $k$, $E(X)$, and $\text{Var}(X)$.
 
 **Solution:**
@@ -314,28 +312,28 @@ $$\text{Var}(X) = E(X^2) - [E(X)]^2 = 5.4 - (2.25)^2 = 5.4 - 5.0625 = 0.3375$$
 
 ---
 
-## S2.3: Exponential Distribution
+#### S2.3: Exponential Distribution
 
-### Conditions for an Exponential Distribution
+##### Conditions for an Exponential Distribution
 The exponential distribution models the **time between events** in a Poisson process.
 
 If events occur at a constant rate $\lambda>0$ per unit time, the waiting time $T$ between consecutive events follows:
 $$T \sim \text{Exp}(\lambda)$$
 
-### Probability Density Function
+##### Probability Density Function
 $$f(t) = \lambda e^{-\lambda t}, \quad t \geq 0$$
 
-### Cumulative Distribution Function
+##### Cumulative Distribution Function
 $$F(t) = P(T \leq t) = 1 - e^{-\lambda t}, \quad t \geq 0$$
 
-### Mean and Variance
+##### Mean and Variance
 $$E(T) = \frac{1}{\lambda}, \quad \text{Var}(T) = \frac{1}{\lambda^2}$$
 
-### Memoryless Property
+##### Memoryless Property
 $$P(T > t + s \mid T > s) = P(T > t)$$
 For $s,t\geq0$, the exponential distribution is memoryless: the remaining waiting time does not depend on how long you've already waited.
 
-### Example
+##### Example
 The time between arrivals at a service centre follows an exponential distribution with mean 5 minutes. Find the probability that the next customer arrives in less than 3 minutes.
 
 **Solution:**
@@ -345,30 +343,30 @@ $$P(T < 3) = 1 - e^{-0.2 \times 3} = 1 - e^{-0.6} \approx 1 - 0.5488 = 0.4512$$
 
 ---
 
-## S2.4: Normal Distribution
+#### S2.4: Normal Distribution
 
-### Properties
+##### Properties
 - $X\sim N(\mu,\sigma^2)$ with $\sigma>0$.
 - Symmetric about the mean $\mu$
 - Bell-shaped curve
 - Approximately 68% of data within $\mu \pm \sigma$, 95% within $\mu \pm 2\sigma$, 99.7% within $\mu \pm 3\sigma$
 
-### Standardisation
+##### Standardisation
 $$Z = \frac{X - \mu}{\sigma} \sim N(0, 1)$$
 
-### Using Tables
+##### Using Tables
 - $P(Z \leq z)$ given in tables (cumulative probabilities)
 - For $P(Z > z) = 1 - P(Z \leq z)$
 - For $P(z_1 < Z < z_2) = P(Z \leq z_2) - P(Z \leq z_1)$
 
-### Finding Unknown $\mu$ and/or $\sigma$
+##### Finding Unknown $\mu$ and/or $\sigma$
 Use inverse normal (percentage points) tables.
 
-### Sum of Independent Normal Variables
+##### Sum of Independent Normal Variables
 If $X \sim N(\mu_X, \sigma_X^2)$ and $Y \sim N(\mu_Y, \sigma_Y^2)$ are independent:
 $$X + Y \sim N(\mu_X + \mu_Y, \sigma_X^2 + \sigma_Y^2)$$
 
-### Example
+##### Example
 The heights of students are normally distributed with mean 165 cm and standard deviation 8 cm. Find the probability that a randomly selected student is taller than 175 cm.
 
 **Solution:**
@@ -378,9 +376,9 @@ $$P(X > 175) = P(Z > 1.25) = 1 - P(Z \leq 1.25) = 1 - 0.8944 = 0.1056$$
 
 ---
 
-## S2.5: Estimation
+#### S2.5: Estimation
 
-### Key Terms
+##### Key Terms
 
 | Term | Definition |
 |------|------------|
@@ -390,33 +388,33 @@ $$P(X > 175) = P(Z > 1.25) = 1 - P(Z \leq 1.25) = 1 - 0.8944 = 0.1056$$
 | **Statistic** | Numerical characteristic of a sample (e.g., $\bar{x}$, $s^2$) |
 | **Unbiased estimator** | $E(\text{estimator}) = \text{parameter}$ |
 
-### Unbiased Estimators
+##### Unbiased Estimators
 
 | Parameter | Unbiased Estimator |
 |-----------|-------------------|
 | Population mean $\mu$ | Sample mean $\bar{X} = \frac{1}{n}\sum X_i$ |
 | Population variance $\sigma^2$ | $S^2 = \frac{1}{n-1}\sum (X_i - \bar{X})^2$ |
 
-### Sampling Distribution of the Sample Mean
+##### Sampling Distribution of the Sample Mean
 If $X_1, X_2, \dots, X_n$ are i.i.d. with $E(X_i) = \mu$ and $\text{Var}(X_i) = \sigma^2$:
 - $E(\bar{X}) = \mu$
 - $\text{Var}(\bar{X}) = \frac{\sigma^2}{n}$
 - Standard error: $\text{SE} = \frac{\sigma}{\sqrt{n}}$ (estimated by $\frac{s}{\sqrt{n}}$)
 
-### Central Limit Theorem (CLT)
+##### Central Limit Theorem (CLT)
 For independent, identically distributed observations with finite mean $\mu$ and finite variance $\sigma^2>0$, the sampling distribution of $\bar X$ is approximately normal for sufficiently large $n$:
 $$\bar{X} \approx N\left(\mu, \frac{\sigma^2}{n}\right)$$
 The required sample size depends on the population distribution. The rule $n\geq30$ is a guide, not a guarantee, especially for strongly skewed distributions.
 
-### Sampling from a Normal Population
+##### Sampling from a Normal Population
 For an independent random sample from a population $N(\mu, \sigma^2)$, for any sample size $n$:
 $$\bar{X} \sim N\left(\mu, \frac{\sigma^2}{n}\right)$$
 
 ---
 
-## S2.6: Hypothesis Testing
+#### S2.6: Hypothesis Testing
 
-### Key Concepts
+##### Key Concepts
 
 | Term | Definition |
 |------|------------|
@@ -432,27 +430,27 @@ $$\bar{X} \sim N\left(\mu, \frac{\sigma^2}{n}\right)$$
 
 Accepting (or not rejecting) $H_0$ means that the test provides insufficient evidence against it; it does not prove $H_0$ true. The mean tests below assume an independent random sample.
 
-### Tests for a Population Proportion
+##### Tests for a Population Proportion
 - Use **exact binomial probabilities**.
 - $H_0: p = p_0$
 
-### Tests for the Mean of a Poisson Distribution
+##### Tests for the Mean of a Poisson Distribution
 - Use **exact Poisson probabilities**.
 - $H_0: \lambda = \lambda_0$
 
-### Tests for the Mean of a Normal Distribution (known variance)
+##### Tests for the Mean of a Normal Distribution (known variance)
 - $H_0: \mu = \mu_0$
 - Test statistic: $Z = \frac{\bar{X} - \mu_0}{\sigma / \sqrt{n}} \sim N(0, 1)$ under $H_0$
 
-### Tests for the Mean of a Normal Distribution (unknown variance)
+##### Tests for the Mean of a Normal Distribution (unknown variance)
 - $H_0: \mu = \mu_0$
 - Use the unbiased sample variance $s^2=\frac{1}{n-1}\sum(x_i-\bar x)^2$; the exact $t$ distribution requires a normal population.
 - Test statistic: $t = \frac{\bar{X} - \mu_0}{s / \sqrt{n}} \sim t_{n-1}$ under $H_0$
 
-### Large-Sample Tests for a Population Mean
+##### Large-Sample Tests for a Population Mean
 For a sufficiently large independent random sample, use $z=(\bar x-\mu_0)/(\sigma/\sqrt n)$ when the population variance is known. If it is unknown, use $s/\sqrt n$ as the estimated standard error. Justify the normal approximation using the central limit theorem. For the proportion and Poisson-mean tests required by this course, use exact binomial and exact Poisson probabilities.
 
-### Example: One-Tailed $z$-Test
+##### Example: One-Tailed $z$-Test
 A manufacturer claims that light bulbs last 1000 hours on average. An independent random sample of 50 bulbs has mean 980 hours. Assume a normal population with known standard deviation $\sigma = 80$ hours. Test at $\alpha = 0.05$ whether the true mean is less than 1000.
 
 **Solution:**
@@ -466,7 +464,7 @@ Since $-1.77 < -1.645$, reject $H_0$. There is evidence that the mean is less th
 
 ---
 
-## Key Formulae Summary
+#### Key Formulae Summary
 
 | Topic | Formula |
 |-------|---------|

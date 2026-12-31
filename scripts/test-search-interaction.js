@@ -286,6 +286,49 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/', uni
     assert.equal(b.fetches(), 0);
   }
 
+  const scoped = setup({ lang: 'zh-CN' });
+  scoped.window.pagefind = { async search() {
+    return {results:[{data:async () => ({
+      url:'/zh/alevel/a2-physics/quick-reference/', meta:{
+        title:'速查', language:'zh-CN', section:'A2 物理', unit:'PH03', description:'先阅读圆周运动。'
+      },
+      sub_results:[
+        {anchor:{id:'orbit'},title:'圆周运动',plain_excerpt:'线速度。'},
+        {anchor:{id:'charge'},title:'电容器放电',plain_excerpt:'经过一个时间常数，电容器电压降到初值的 37%。'}
+      ]
+    })}]};
+  }};
+  await (await scoped.start('电容 37%')).done;
+  const hit = scoped.results.children[0];
+  assert(hit.href.endsWith('/quick-reference/#charge'));
+  assert.match(hit.children[2].textContent,/37%/);
+  assert(!hit.children.some(node => node.textContent?.includes('圆周运动')));
+  const phrase = setup({lang:'en'});
+  phrase.window.pagefind = {async search() {
+    return {results: [
+      {url:'/speed/',meta:{title:'Motion'},sub_results:[
+        {anchor:{id:'speed'},title:'Travel',plain_excerpt:'A train moves at a constant speed.'}
+      ]},
+      {url:'/radioactivity/',meta:{title:'Decay'},sub_results:[
+          {anchor:{id:'radioactive'},title:'Random decay',plain_excerpt:'A constant probability per unit time.'}
+        ]},
+        {url:'/capacitor/',meta:{title:'RC', topics:JSON.stringify({
+          tau:{title:'Time constant',terms:[['time constant']]}
+        })},sub_results:[
+        {anchor:{id:'tau'},title:'Time constant',plain_excerpt:'Use the time constant to compare curves.'}
+      ]}
+    ].map(hit => ({data:async () => hit}))};
+  }};
+  await (await phrase.start('time constant')).done;
+  assert.equal(phrase.results.children.length,1);
+  assert(phrase.results.children[0].href.endsWith('/capacitor/#tau'));
+  const original = setup({lang:'en'});
+  original.window.pagefind = {async search() {
+    return {results:[{data:async () => ({url:'/study-methods/',meta:{title:'Study methods', language:'en'}})}]};
+  }};
+  await (await original.start('Study methods')).done;
+  assert.equal(original.results.children[0].children[0].children[0].textContent,'Chinese original');
+
   const units = { PH02: { title: 'AS 物理', url: '/zh/physics/#unit-2', lang: 'zh-CN' } };
   const unitSearch = setup({ lang: 'zh-CN', units });
   const calls = [];

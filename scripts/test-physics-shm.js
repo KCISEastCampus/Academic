@@ -93,7 +93,7 @@ assert(source.includes('oscillation in the 2.0 Hz run is at **2.0 Hz**'));
 assert(!/[\u3400-\u9fff]/u.test(source), 'English content');
 assert.equal((source.match(/^#{3,4} Example /gm) || []).length, 5);
 assert.equal((source.match(/### Question /g) || []).length, 8);
-assert.equal((html.match(/<details\b/g) || []).length, 22);
+assert.equal((html.match(/<details\b/g) || []).length, 22 + 2);
 assert.equal((html.match(/<img[^>]*data-lazy-ignore="true"/g) || []).length, 4);
 assert(!html.includes('<p>$$'), 'MathJax display blocks');
 for (const id of ['the-condition-for-shm', 'motion-graphs-and-equations', 'speed-at-a-given-displacement', 'energy-in-shm', 'massspring-systems-and-pendulums', 'measurements-and-graphs', 'practice', 'resonance-and-damping', 'question-8-driven-system', 'quick-reference'])

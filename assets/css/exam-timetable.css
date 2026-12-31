@@ -533,7 +533,7 @@ html[data-bs-theme="dark"] .view-seg-btn.active {
   display: block;
 }
 
-.timetable-empty h4 {
+.timetable-empty h2 {
   font-size: 1.05rem;
   font-weight: 600;
   color: var(--tt-ink);
@@ -823,6 +823,10 @@ html[data-bs-theme="dark"] .view-seg-btn.active {
     padding: 0.35rem 0.3rem;
     font-size: 0.78rem;
     white-space: normal;
+  }
+
+  .cohort-seg-btn:first-child {
+    text-wrap: balance;
   }
 
   .cohort-seg-btn .seg-count {

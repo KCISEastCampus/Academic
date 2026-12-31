@@ -4,7 +4,7 @@
 <div class="study-step" data-pagefind-ignore>
   {% if include.after_check %}
     <a href="#{{ step.learn }}">← {{ step_ui.review_step }}</a>
-    <a class="study-request" href="{% if step_lang == 'zh-CN' %}/zh{% endif %}/student-council/feedback/?topic=academic">{{ step_ui.ask_step }}</a>
+    <a class="study-request" href="{% if step_lang == 'zh-CN' %}/zh{% endif %}/student-council/feedback/?topic=academic&amp;study={{ step.id | url_encode }}">{{ step_ui.ask_step }}</a>
     {% if step.topic %}
       {% include exam_topic_practice.html topic=step.topic compact=true %}
     {% else %}

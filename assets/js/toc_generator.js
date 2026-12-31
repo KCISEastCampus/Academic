@@ -1,4 +1,58 @@
 const tocControllers = new WeakMap();
+const progressVisibility = new WeakMap();
+const readingOffset = 140;
+
+// A resource can be indexed while closed. Help is only opened by the reader.
+function isOutlineTarget(target) {
+  if (target.closest?.('[hidden], .lesson-check details, details.hint, details.answer, details.solution')) return false;
+  for (let panel = target.closest?.("details"); panel; panel = panel.parentElement?.closest("details")) {
+    const label = panel.querySelector(":scope > summary")?.textContent || "";
+    if (/\b(?:hints?|answers?|solutions?|feedback|mark scheme)\b|提示|答案|解答|解析|解题思路|评分标准/i.test(label)) return false;
+  }
+  return true;
+}
+
+function openOutlineDetails(target) {
+  const panels = [];
+  for (let panel = target.closest?.("details:not([open])"); panel; panel = panel.parentElement?.closest("details:not([open])")) {
+    panels.push(panel);
+  }
+  for (const panel of panels.reverse()) panel.open = true;
+}
+
+function fragmentTarget() {
+  let id = window.location.hash.slice(1);
+  try { id = decodeURIComponent(id); } catch { /* Keep literal percent signs. */ }
+  return id ? document.getElementById(id) : null;
+}
+
+// Only sample the reading position when the reader switches language.
+// A question link takes priority over the coarser outline section.
+function readingSectionIds() {
+  const content = document.getElementById("content-container");
+  if (!content) return null;
+  const explicit = fragmentTarget();
+  if (window.location.hash && (!explicit || !content.contains(explicit))) return null;
+  const headings = Array.from(content.querySelectorAll("h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]"))
+    .filter(h => !h.id.startsWith("toc-heading-") && !h.closest("details:not([open])") &&
+      isOutlineTarget(h) && h.getClientRects().length);
+  const question = explicit && (explicit.closest(".lesson-check") ||
+    /^(?:q(?:uestion)?-?\d|question-|task-|check-)/i.test(explicit.id));
+  if (explicit && !explicit.matches("h1,h2,h3,h4,h5,h6")) return null;
+  const current = question ? explicit : findActiveHeading(headings);
+  if (!current || (!question && current.getBoundingClientRect().top > readingOffset)) return [];
+
+  const ids = [current.id];
+  let level = Number(current.tagName[1]);
+  for (let i = headings.indexOf(current) - 1; i >= 0 && level > 1; i--) {
+    const parentLevel = Number(headings[i].tagName[1]);
+    if (parentLevel < level) {
+      ids.push(headings[i].id);
+      level = parentLevel;
+    }
+  }
+  return ids;
+}
 
 function generateTOC() {
   const contentContainer = document.getElementById("content-container");
@@ -14,8 +68,10 @@ function generateTOC() {
   const focusedHref = focusedControl?.closest("li.toc-item")?.querySelector("a[data-toc-link]")?.getAttribute("href");
 
   initTOCToggle(signal);
+  initReadingProgress(signal);
 
-  const headings = Array.from(contentContainer.querySelectorAll(contentContainer.dataset.tocHeadings || "h1, h2, h3, h4"));
+  const headings = Array.from(contentContainer.querySelectorAll(contentContainer.dataset.tocHeadings || "h1, h2, h3, h4"))
+    .filter(isOutlineTarget);
   if (headings.length === 0) {
     tocContent.innerHTML = "";
     return;
@@ -41,9 +97,13 @@ function generateTOC() {
     }
   });
 
-  let isProgrammaticScroll = false;
+  let scrollTimer;
   let currentActiveId = null;
   let syncPending = false;
+  // Closed descendants may still report rectangles. Keep them out of the
+  // ordered list used by the scroll spy, without rescanning on every scroll.
+  const visibleHeadings = () => headings.filter(h => !h.closest?.("details:not([open])"));
+  let readable = visibleHeadings();
 
   renderLessonJumps(contentContainer, headings);
   tocContent.addEventListener("click", navigateOutline, { signal });
@@ -69,40 +129,54 @@ function generateTOC() {
     event.preventDefault();
 
     if (jump && document.getElementById("tocSearch")?.value) document.getElementById("tocSearchClear")?.click();
-    if (window.innerWidth <= 1024) toggleTOC(false);
-
-    isProgrammaticScroll = true;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    targetElement.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
-    history.replaceState(null, "", `#${targetId}`);
+    focusDestination(targetElement, reducedMotion ? "instant" : "smooth");
+    history.replaceState(history.state, "", `#${targetId}`);
     const activeLink = jump ? tocLinkMap.get(jump) : link;
     if (activeLink) setActiveLink(activeLink, false);
+  }
 
-    if (!targetElement.hasAttribute("tabindex")) targetElement.setAttribute("tabindex", "-1");
-    targetElement.focus({ preventScroll: true });
+  function focusDestination(target, behavior) {
+    if (window.innerWidth <= 1024) toggleTOC(false);
+    openOutlineDetails(target);
+    if (scrollTimer) clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => { scrollTimer = null; }, 700);
+    target.scrollIntoView({ behavior, block: "start" });
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+  }
 
-    setTimeout(() => {
-      isProgrammaticScroll = false;
-    }, 700);
+  function restoreFragment() {
+    const target = fragmentTarget();
+    if (target && contentContainer.contains(target) && target.closest("details") && isOutlineTarget(target)) {
+      focusDestination(target, "instant");
+      readable = visibleHeadings();
+    }
+    const active = tocLinkMap.get(target?.id) || tocLinkMap.get(findActiveHeading(readable)?.id);
+    if (active) setActiveLink(active, false);
   }
 
   // Keep the final scroll after fonts and equations settle at a deep link.
-  window.addEventListener("scroll", () => {
-    if (isProgrammaticScroll || syncPending) return;
+  function syncPosition() {
+    if (scrollTimer || syncPending) return;
     syncPending = true;
     window.requestAnimationFrame(() => {
       syncPending = false;
-      if (signal.aborted || isProgrammaticScroll) return;
-      const activeHeading = findActiveHeading(headings);
-      const activeLink = tocLinkMap.get(activeHeading.id);
+      if (signal.aborted || scrollTimer) return;
+      const activeHeading = findActiveHeading(readable);
+      const activeLink = tocLinkMap.get(activeHeading?.id);
       if (activeLink) setActiveLink(activeLink, true);
     });
-  }, { passive: true, signal });
-
-  currentActiveId = setActiveFromHashOrTop(headings, tocLinkMap);
+  }
+  window.addEventListener("scroll", syncPosition, { passive: true, signal });
+  contentContainer.addEventListener?.("toggle", () => {
+    readable = visibleHeadings();
+    syncPosition();
+  }, { capture: true, signal });
+  window.addEventListener("hashchange", restoreFragment, { signal });
+  restoreFragment();
 
   initTOCSearch(tocLinks, signal);
-  initReadingProgress(signal);
 
   function setActiveLink(link, autoScrollInToc) {
     const nextActiveId = link.getAttribute("href").slice(1);
@@ -251,10 +325,9 @@ function renderTOCTree(nodes, compact = false) {
 }
 
 function findActiveHeading(headings) {
-  const offset = 140;
   if (headings.length === 0) return null;
   // Headings can sit inside positioned reading and example containers.
-  if (headings[0].getBoundingClientRect().top > offset) return headings[0];
+  if (headings[0].getBoundingClientRect().top > readingOffset) return headings[0];
 
   let low = 0;
   let high = headings.length - 1;
@@ -262,7 +335,7 @@ function findActiveHeading(headings) {
 
   while (low <= high) {
     const mid = Math.floor((low + high) / 2);
-    if (headings[mid].getBoundingClientRect().top <= offset) {
+    if (headings[mid].getBoundingClientRect().top <= readingOffset) {
       activeIndex = mid;
       low = mid + 1;
     } else {
@@ -271,19 +344,6 @@ function findActiveHeading(headings) {
   }
 
   return headings[activeIndex];
-}
-
-function setActiveFromHashOrTop(headings, tocLinkMap) {
-  const hash = window.location.hash ? window.location.hash.slice(1) : "";
-  const activeHeading = findActiveHeading(headings);
-  const targetId = hash && document.getElementById(hash) ? hash : (activeHeading ? activeHeading.id : "");
-  const activeLink = tocLinkMap.get(targetId);
-
-  if (!activeLink) return null;
-  activeLink.classList.add("active");
-  activeLink.setAttribute("aria-current", "location");
-  expandAncestors(activeLink.closest("li.toc-item"));
-  return targetId;
 }
 
 function expandAncestors(item) {
@@ -348,7 +408,8 @@ function initTOCToggle(signal) {
   }, { signal });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && toc.classList.contains("show")) {
+    if (event.key === "Escape" && !event.defaultPrevented && !event.isComposing &&
+        event.keyCode !== 229 && toc.classList.contains("show")) {
       event.preventDefault();
       toggleTOC(false);
       tocToggle.focus({ preventScroll: true });
@@ -377,8 +438,10 @@ function toggleTOC(show, focusOnOpen = true) {
   const visible = !mobile || show;
   const toggleIcon = tocToggle.querySelector("i");
   if (toggleIcon) toggleIcon.className = show ? "bi bi-x" : "bi bi-journal-text";
+  const wasVisible = !toc.inert;
   toc.inert = !visible;
   toc.setAttribute("aria-hidden", String(!visible));
+  if (visible !== wasVisible) progressVisibility.get(toc)?.();
   tocToggle.setAttribute("aria-expanded", String(visible));
   document.querySelectorAll(".subject-header, #content-container, footer, .back-to-top").forEach(element => {
     element.inert = mobile && show;
@@ -515,7 +578,9 @@ function initTOCSearch(tocLinks, signal) {
   }, { signal });
 
   searchInput.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
+    if (event.key === "Escape" && !event.isComposing && event.keyCode !== 229 && searchInput.value) {
+      event.preventDefault();
+      event.stopPropagation();
       searchInput.value = "";
       searchInput.dispatchEvent(new Event("input"));
     }
@@ -530,11 +595,21 @@ function initReadingProgress(signal) {
 
   if (!progressBar || !progressText || !contentContainer) return;
 
+  const toc = document.getElementById("toc");
+  const track = progressBar.parentElement;
+  if (track) {
+    track.setAttribute("role", "progressbar");
+    const label = () => track.setAttribute("aria-label", toc?.lang === "zh-CN" ? "阅读进度" : "Reading progress");
+    label();
+    document.getElementById("siteLanguage")?.addEventListener("change", label, { signal });
+  }
+
   let cachedWindowHeight = 0;
   let cachedContentTop = 0;
   let cachedContentHeight = 0;
 
   function updateDimensions() {
+    if (toc?.inert) return;
     cachedWindowHeight = window.innerHeight;
     cachedContentTop = contentContainer.getBoundingClientRect().top + window.pageYOffset;
     cachedContentHeight = contentContainer.offsetHeight;
@@ -570,27 +645,37 @@ function initReadingProgress(signal) {
 
     progress = Math.max(0, Math.min(100, progress));
     progressBar.style.width = `${progress}%`;
-    progressText.textContent = `${Math.round(progress)}%`;
+    const percent = Math.round(progress);
+    if (progressText.textContent !== `${percent}%` || !track?.hasAttribute("aria-valuenow")) {
+      progressText.textContent = `${percent}%`;
+      track?.setAttribute("aria-valuenow", String(percent));
+    }
   }
 
   let ticking = false;
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (ticking) return;
-      window.requestAnimationFrame(() => {
-        if (window.ResizeObserver) {
-          updateProgress();
-        } else {
-          updateDimensions();
-        }
-        ticking = false;
-      });
-      ticking = true;
-    },
-    { passive: true, signal }
-  );
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => {
+      ticking = false;
+      if (signal?.aborted || toc?.inert) return;
+      if (window.ResizeObserver) updateProgress();
+      else updateDimensions();
+    });
+  }
 
-  updateDimensions();
+  function syncVisibility() {
+    if (toc?.inert) {
+      window.removeEventListener("scroll", onScroll);
+      return;
+    }
+    window.addEventListener("scroll", onScroll, { passive: true, signal });
+    updateDimensions();
+  }
+  if (toc) {
+    progressVisibility.set(toc, syncVisibility);
+    signal?.addEventListener("abort", () => progressVisibility.delete(toc), { once: true });
+  }
+  syncVisibility();
 }
 

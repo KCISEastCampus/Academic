@@ -7,6 +7,13 @@ subject: a2-physics
 permalink: /alevel/a2-physics/quick-reference/
 toc_headings: h2, h3, h4
 study_page: true
+description: PH03 equations and examples for circular motion, fields, capacitors, induction and nuclear physics.
+search_unit: PH03
+search_topics:
+  42-time-constant-capacitor:
+    title: Time constant (capacitor)
+    terms: [['time constant', '时间常数'], ['电容 37%', 'capacitor 37%', '电容 36.8%', 'capacitor 36.8%']]
+    summary: After one time constant, a discharging capacitor retains about 36.8% of its initial charge, or roughly 37%.
 ---
 
 
@@ -17,16 +24,18 @@ The original sources of these seven worked reference examples have not yet been 
 > **Qualification**: OxfordAQA International A-level Physics (9630) · Modular<br>
 > **Assessment**: AS = Unit 1 + Unit 2 · A2 = Unit 3 + Unit 4 + Unit 5
 
-# 📕 Unit 3: Fields and Their Consequences
+## Unit 3: Fields and Their Consequences
+{: id="-unit-3-fields-and-their-consequences"}
 
 `(Specification Sections: 3.6 – 3.10)`
 
 ---
 
-## 1. 🔄 Circular and Periodic Motion (3.6)
+### 1. Circular and Periodic Motion (3.6)
+{: id="1--circular-and-periodic-motion-36"}
 
 
-### 1.1 Angular Quantities
+#### 1.1 Angular Quantities
 
 * **Angular Displacement ($\theta$)**: Angle turned through, measured in **radians**.
     * $1 \text{ revolution} = 2\pi \text{ rad} = 360°$
@@ -36,12 +45,12 @@ The original sources of these seven worked reference examples have not yet been 
 * **Relationship between linear and angular velocity**:
     $$v = r\omega$$
 
-### 1.2 Centripetal Acceleration
+#### 1.2 Centripetal Acceleration
 
 An object moving in a circle at constant speed has a **centripetal acceleration** directed towards the centre of the circle.
 $$a = \frac{v^2}{r} = r\omega^2$$
 
-### 1.3 Centripetal Force
+#### 1.3 Centripetal Force
 
 By Newton's second law, a centripetal force is required to produce centripetal acceleration:
 $$F = \frac{mv^2}{r} = mr\omega^2$$
@@ -53,7 +62,7 @@ $$F = \frac{mv^2}{r} = mr\omega^2$$
     * **Normal reaction** (car on a banked track)
     * **Magnetic force** (a charged particle moving perpendicular to a uniform magnetic field)
 
-### 1.4 Vertical Circular Motion
+#### 1.4 Vertical Circular Motion
 
 At the top and bottom of a vertical circle, resolve the actual forces towards the centre. Use $F_T$ for tension here, reserving $T$ for period.
 
@@ -67,7 +76,7 @@ At the top and bottom of a vertical circle, resolve the actual forces towards th
 
 For a particle on a string moving in a vertical circle under gravity, speed changes with height. Do not assume uniform speed. For a road, $r$ is the local radius of curvature. See the [force diagrams and contact conditions](/alevel/a2-physics/circular-motion/#at-the-top-and-bottom-of-a-curve).
 
-### 1.5 Simple Harmonic Motion (SHM)
+#### 1.5 Simple Harmonic Motion (SHM)
 
 [Open the full Simple Harmonic Motion lesson](/alevel/a2-physics/simple-harmonic-motion/) for motion and energy graphs, period derivations, worked examples and practice.
 
@@ -88,21 +97,21 @@ For a particle on a string moving in a vertical circle under gravity, speed chan
     * Period: $T = \frac{2\pi}{\omega}$
     * Frequency: $f = \frac{1}{T} = \frac{\omega}{2\pi}$
 
-### 1.6 Examples of SHM
+#### 1.6 Examples of SHM
 
 
-#### Mass-spring system
+##### Mass-spring system
 
 A mass $m$ attached to a spring of spring constant $k$:
 $$\omega = \sqrt{\frac{k}{m}}, \quad T = 2\pi\sqrt{\frac{m}{k}}$$
 
-#### Simple pendulum
+##### Simple pendulum
 
 A mass $m$ on a string of length $L$ swinging through small angles:
 $$\omega = \sqrt{\frac{g}{L}}, \quad T = 2\pi\sqrt{\frac{L}{g}}$$
 * The period is **independent of mass** and **amplitude** (for small angles).
 
-### 1.7 Graphs of SHM
+#### 1.7 Graphs of SHM
 
 
 | Quantity | Graph Shape | Key Feature |
@@ -115,7 +124,7 @@ $$\omega = \sqrt{\frac{g}{L}}, \quad T = 2\pi\sqrt{\frac{L}{g}}$$
     * KE: $E_k = \frac{1}{2}mv^2$ — maximum at equilibrium ($x = 0$)
     * PE: $E_p = \frac{1}{2}kx^2$ — maximum at extreme positions ($x = \pm A$)
 
-> **📝 Worked reference example — original source not yet traced**
+> **Worked reference example — original source not yet traced**
 >
 > A mass of 0.20 kg is attached to a spring of spring constant 50 N m$^{-1}$. It is displaced 4.0 cm from equilibrium and released. Calculate:
 > (a) The angular frequency
@@ -129,18 +138,19 @@ $$\omega = \sqrt{\frac{g}{L}}, \quad T = 2\pi\sqrt{\frac{L}{g}}$$
 
 ---
 
-## 2. 🌍 Gravitational Fields and Satellites (3.7)
+### 2. Gravitational Fields and Satellites (3.7)
+{: id="2--gravitational-fields-and-satellites-37"}
 
 [Open the full lesson: Gravitational Fields and Satellites](/alevel/a2-physics/gravitational-fields-and-satellites/) for explanations, graphs, worked examples and practice.
 
 
-### 2.1 Gravitational Field Strength
+#### 2.1 Gravitational Field Strength
 
 * **Definition**: The gravitational force per unit mass placed at a point in the field.
     $$g = \frac{F}{m}$$
     * $g$ has units of N kg$^{-1}$ (numerically equal to m s$^{-2}$).
 
-### 2.2 Newton's Law of Gravitation
+#### 2.2 Newton's Law of Gravitation
 
 Every particle attracts every other particle with a force proportional to the product of their masses and inversely proportional to the square of the distance between them:
 $$F = \frac{GMm}{r^2}$$
@@ -149,19 +159,19 @@ $$F = \frac{GMm}{r^2}$$
 * $r$ = distance between their centres
 * This is the force magnitude. The force is directed towards the other mass. A signed radial component is negative when outwards is positive.
 
-### 2.3 Gravitational Field of a Point Mass
+#### 2.3 Gravitational Field of a Point Mass
 
 The gravitational field strength at distance $r$ from a point mass $M$:
 $$g = \frac{GM}{r^2}$$
 
-### 2.4 Gravitational Potential
+#### 2.4 Gravitational Potential
 
 * **Definition**: The work done per unit mass in bringing a small test mass from infinity to a point in the field.
     $$V = -\frac{GM}{r}$$
     * $V$ is always **negative** (by convention, $V = 0$ at infinity).
     * Units: J kg$^{-1}$
 
-### 2.5 Gravitational Potential Energy
+#### 2.5 Gravitational Potential Energy
 
 The gravitational potential energy of a mass $m$ at a point where the gravitational potential is $V$:
 $$E_p = mV = -\frac{GMm}{r}$$
@@ -170,12 +180,12 @@ $$E_p = mV = -\frac{GMm}{r}$$
 * External work equals $\Delta E_p$ if kinetic energy is unchanged. Work done by gravity is $-\Delta E_p$.
 * With outwards positive, the radial field component is the negative potential gradient: $g_r=-\dfrac{\mathrm dV}{\mathrm dr}$. Use a tangent to read the gradient at a point.
 
-### 2.6 Gravitational Field Lines
+#### 2.6 Gravitational Field Lines
 
 * **Radial fields**: Lines point towards a point mass (converging towards the mass).
 * **Uniform fields**: Parallel, equally spaced lines (e.g., near Earth's surface).
 
-### 2.7 Orbital Motion
+#### 2.7 Orbital Motion
 
 For a satellite in circular orbit around a planet of mass $M$:
 * Gravitational force provides centripetal force:
@@ -203,7 +213,7 @@ For a satellite in circular orbit around a planet of mass $M$:
     * Altitude is about $3.6 \times 10^7$ m.
     * Used for telecommunications and weather monitoring.
 
-> **📝 Worked reference example — original source not yet traced**
+> **Worked reference example — original source not yet traced**
 >
 > A satellite orbits Earth at a height of 400 km above the surface. Given $R_E = 6.37 \times 10^6$ m and $M_E = 5.97 \times 10^{24}$ kg, calculate the orbital speed and period.
 >
@@ -214,18 +224,19 @@ For a satellite in circular orbit around a planet of mass $M$:
 
 ---
 
-## 3. ⚡ Electric Fields and Capacitance (3.8)
+### 3. Electric Fields and Capacitance (3.8)
+{: id="3--electric-fields-and-capacitance-38"}
 
 [Open the full Electric Fields lesson](/alevel/a2-physics/electric-fields/) for field and force directions, potential graphs, combined fields, particle deflection and practice. [Open the full Capacitance lesson](/alevel/a2-physics/capacitance/) for charge, energy, dielectrics and practice.
 
-### 3.1 Electric Field Strength
+#### 3.1 Electric Field Strength
 
 * **Definition**: The force per unit positive charge placed at a point in the field.
     $$E = \frac{F}{Q}$$
     * $E$ has units of N C$^{-1}$ or V m$^{-1}$.
     * Field strength is a vector. For any small test charge $q$, $\mathbf F=q\mathbf E$. A negative charge has force opposite to the field direction.
 
-### 3.2 Coulomb's Law
+#### 3.2 Coulomb's Law
 
 The force magnitude between two point charges in a vacuum:
 $$F = \frac{\lvert Q_1 Q_2\rvert }{4\pi\varepsilon_0 r^2}$$
@@ -233,9 +244,9 @@ $$F = \frac{\lvert Q_1 Q_2\rvert }{4\pi\varepsilon_0 r^2}$$
 * $k = \frac{1}{4\pi\varepsilon_0} = 8.99 \times 10^9$ N m$^2$ C$^{-2}$
 * Like charges repel; unlike charges attract. Each experiences an equal and opposite force. Air can usually be treated as a vacuum.
 
-#### Example: force between two point charges {#example-coulomb-force}
+##### Example: force between two point charges {#example-coulomb-force}
 
-> **📝 Worked reference example — original source not yet traced**
+> **Worked reference example — original source not yet traced**
 >
 > Two point charges, $+4.0 \times 10^{-6}$ C and $-3.0 \times 10^{-6}$ C, are separated by 0.20 m. Calculate the force between them and state its nature.
 >
@@ -244,20 +255,20 @@ $$F = \frac{\lvert Q_1 Q_2\rvert }{4\pi\varepsilon_0 r^2}$$
 > 2. $F = 8.99 \times 10^9 \times \frac{1.2 \times 10^{-11}}{0.040}$<br>$= 8.99 \times 10^9 \times 3.0 \times 10^{-10}$<br>$= 2.7$ N
 > 3. The force is **attractive** (opposite charges).
 
-### 3.3 Electric Field of a Point Charge
+#### 3.3 Electric Field of a Point Charge
 
 $$E_r = \frac{Q}{4\pi\varepsilon_0 r^2}$$
 
 This is the signed radial component with outwards positive. The magnitude is $\lvert Q\rvert /(4\pi\varepsilon_0r^2)$; the field is outwards for a positive source and inwards for a negative source. Measure $r$ from the source charge, or from the centre of a spherically symmetric charged sphere for its outside field.
 
-### 3.4 Electric Potential
+#### 3.4 Electric Potential
 
 * **Definition**: The work done per unit positive charge in bringing a small test charge from infinity to a point in the field.
     $$V = \frac{Q}{4\pi\varepsilon_0 r}$$
     * $V$ is **positive** for a positive source charge and **negative** for a negative source charge.
     * Units: V (volts) or J C$^{-1}$
 
-### 3.5 Electric Potential Energy
+#### 3.5 Electric Potential Energy
 
 $$E_p = QV = \frac{Q_1 Q_2}{4\pi\varepsilon_0 r}$$
 
@@ -267,7 +278,7 @@ $$E_p = QV = \frac{Q_1 Q_2}{4\pi\varepsilon_0 r}$$
 * With a chosen coordinate $x$, $E_x=-\mathrm dV/\mathrm dx$. A tangent gives the field at a point; the signed area under an $E_x$–$x$ graph is $-\Delta V$.
 * Field lines cross equipotentials at right angles; no work is done by the field when a charge moves along an equipotential.
 
-### 3.6 Uniform Electric Field
+#### 3.6 Uniform Electric Field
 
 Between two parallel plates separated by distance $d$ with potential difference $V$:
 $$E = \frac{V}{d}$$
@@ -276,7 +287,7 @@ $$E = \frac{V}{d}$$
 * Here $V$ denotes the potential difference magnitude, not a signed change along a particle's path. The approximation applies away from plate edges.
 * For horizontal entry at speed $u$ into a vertical field of length $L$, $t=L/u$ and $y=qE_yL^2/(2mu^2)$, with initial vertical velocity zero and no other forces. The path is parabolic inside the field and a straight tangent outside it. Only horizontal velocity stays constant in the field.
 
-### 3.7 Comparison of Gravitational and Electric Fields
+#### 3.7 Comparison of Gravitational and Electric Fields
 
 
 | Property | Gravitational Field | Electric Field |
@@ -289,7 +300,7 @@ $$E = \frac{V}{d}$$
 | Nature | Always attractive | Attractive or repulsive |
 {: .wide-table}
 
-### 3.8 Capacitance
+#### 3.8 Capacitance
 
 * **Definition**: The ability of a component to store charge. The charge stored per unit potential difference.
     $$C = \frac{Q}{V}$$
@@ -298,7 +309,7 @@ $$E = \frac{V}{d}$$
     * $V$ = potential difference magnitude (V)
     * $1 \text{ F} = 1 \text{ C V}^{-1}$
 
-### 3.9 Parallel Plate Capacitor
+#### 3.9 Parallel Plate Capacitor
 
 For broad parallel plates with overlapping area $A$ on one plate and separation $d$, neglecting edge effects, with a dielectric fully filling the gap:
 $$C = \frac{\varepsilon_0 \varepsilon_r A}{d}$$
@@ -308,7 +319,7 @@ $$C = \frac{\varepsilon_0 \varepsilon_r A}{d}$$
 * A connected constant-voltage supply fixes $V$: full dielectric insertion increases $C$, $Q$ and stored energy by $\varepsilon_r$, while $E=V/d$ stays unchanged.
 * Isolation fixes free plate charge $Q$: full insertion increases $C$ by $\varepsilon_r$ and reduces $V$, field strength and stored energy by that factor. These comparisons assume unchanged geometry.
 
-### 3.10 Energy Stored in a Capacitor
+#### 3.10 Energy Stored in a Capacitor
 
 $$E = \frac{1}{2}QV = \frac{1}{2}CV^2 = \frac{Q^2}{2C}$$
 * Plot $V$ vertically against $Q$ horizontally. The energy stored is the **area under the graph**, $\int V\,\mathrm dQ$. For constant capacitance, the straight line through the origin gives a triangle of area $QV/2$.
@@ -317,10 +328,11 @@ $$E = \frac{1}{2}QV = \frac{1}{2}CV^2 = \frac{Q^2}{2C}$$
 
 ---
 
-## 4. 📉 Exponential Change (3.9)
+### 4. Exponential Change (3.9)
+{: id="4--exponential-change-39"}
 
 
-### 4.1 Capacitor Charging and Discharging
+#### 4.1 Capacitor Charging and Discharging
 
 [Open the full Capacitor Charge and Discharge lesson](/alevel/a2-physics/capacitor-charge-and-discharge/) for circuits, examples, practice and required practical 6.
 
@@ -335,9 +347,9 @@ For constant $R$ and $C$, with negligible other resistance and leakage:
 
 During charging, $V_s=IR+V_C$. As capacitor voltage rises, resistor voltage and current fall. During discharge, $I=V_C/R$; current falls as voltage falls. Conventional current reverses through the resistor. These equations give magnitudes; a common signed-current convention gives opposite signs.
 
-#### Example: RC discharge {#example-rc-discharge}
+##### Example: RC discharge {#example-rc-discharge}
 
-> **📝 Worked reference example — original source not yet traced**
+> **Worked reference example — original source not yet traced**
 >
 > A 4700 μF capacitor is charged to 12 V and then discharged through a 10 kΩ resistor. Calculate:
 > (a) The initial charge stored
@@ -351,16 +363,16 @@ During charging, $V_s=IR+V_C$. As capacitor voltage rises, resistor voltage and 
 > 4. $\frac{4.0}{12} = e^{-t/47} \implies \ln\left(\frac{1}{3}\right) = -\frac{t}{47}$
 > 5. $t = 47 \times \ln 3 = 47 \times 1.099 = 51.6$ s $\approx 52$ s
 
-### 4.2 Time Constant (Capacitor)
+#### 4.2 Time Constant (Capacitor)
 
 $$\tau=RC,\qquad T_{1/2}=RC\ln2.$$
 
-* At $t=RC$, discharge charge, voltage and current fall to about 36.8% of their initial values.
+* At $t=RC$, discharge charge, voltage and current fall to about 36.8% of their initial values (roughly 37%).
 * Charging from zero reaches about 63.2% of the final charge and voltage, while current falls to about 36.8% of its initial value.
 * $5RC$ gives about 99.3% completion, not an exact end point.
 * Discharge energy follows $E_{\text{stored}}=E_0e^{-2t/RC}$, so its time to halve is $RC\ln2/2$.
 
-### 4.3 Charging and Discharging Graphs
+#### 4.3 Charging and Discharging Graphs
 
 * Charging $Q$ and $V_C$ rise towards fixed limits. Discharge $Q$, $V_C$ and current magnitude approach zero with negative gradients that become less negative.
 * Current is the gradient of charging $Q$ against $t$. During discharge, outgoing current magnitude is the negative of the charge gradient.
@@ -368,7 +380,7 @@ $$\tau=RC,\qquad T_{1/2}=RC\ln2.$$
 * Required practical 6: plot $\ln(V_C/1\,\mathrm V)$ against time for discharge, or $\ln[(V_s-V_C)/1\,\mathrm V]$ for charging. Gradient $m=-1/(RC)$, so $RC=-1/m$ and $C=-1/(Rm)$.
 * A voltmeter across the capacitor adds a parallel discharge path. Its input resistance should be much greater than $R$, or included when calculating the effective resistance.
 
-### 4.4 Exponential Decay in Radioactivity
+#### 4.4 Exponential Decay in Radioactivity
 
 [Study the full lesson: Radioactive Decay](/alevel/a2-physics/radioactive-decay/) for random decay, mass–activity conversions and raw counting-data analysis.
 
@@ -387,7 +399,7 @@ $$N = N_0 e^{-\lambda t}$$
 * **Optional extension — mean lifetime ($\tau$)**: The average time a nucleus survives before decaying; not a separately listed requirement in specification 3.9.2.
     $$\tau = \frac{1}{\lambda}$$
 
-### 4.5 Determining Decay Constants Graphically
+#### 4.5 Determining Decay Constants Graphically
 
 * For a positive, background-corrected count rate and fixed detection conditions, plot a dimensionless natural-log ratio against time:
 
@@ -398,10 +410,11 @@ $$y=\ln\left(\frac{r}{r_{\mathrm{ref}}}\right)=y_0-\lambda t.$$
 
 ---
 
-## 5. 🧲 Magnetic Fields (3.10)
+### 5. Magnetic Fields (3.10)
+{: id="5--magnetic-fields-310"}
 
 
-### 5.1 Magnetic Flux Density
+#### 5.1 Magnetic Flux Density
 
 [Open the guided lesson](/alevel/a2-physics/magnetic-fields-and-moving-charges/).
 
@@ -412,7 +425,7 @@ $$y=\ln\left(\frac{r}{r_{\mathrm{ref}}}\right)=y_0-\lambda t.$$
     * $I$ = current (A)
     * $L$ = length of wire in the field (m)
 
-### 5.2 Force on a Current-Carrying Conductor
+#### 5.2 Force on a Current-Carrying Conductor
 
 For a straight wire of length $L$ carrying current $I$ in a uniform magnetic field $B$:
 $$F = BIL\sin\theta$$
@@ -420,13 +433,13 @@ $$F = BIL\sin\theta$$
 * The force is **maximum** when $\theta = 90°$ (wire perpendicular to field) and **zero** when $\theta = 0°$ (wire parallel to field).
 * **Direction**: Determined by **Fleming's Left-Hand Rule**.
 
-### 5.3 Fleming's Left-Hand Rule
+#### 5.3 Fleming's Left-Hand Rule
 
 * **Thumb**: Direction of motion (force)
 * **First finger**: Direction of magnetic field (N → S)
 * **Second finger**: Direction of conventional current
 
-### 5.4 Force on a Moving Charge
+#### 5.4 Force on a Moving Charge
 
 For a particle of charge magnitude $Q=\lvert q\rvert $ moving at speed $v$ perpendicular to a uniform magnetic field of magnitude $B$, the force magnitude is:
 $$F = BQv$$
@@ -435,7 +448,7 @@ $$F = BQv$$
     $$BQv = \frac{mv^2}{r} \implies r = \frac{mv}{BQ}$$
 * Use the sign of $q$ separately to determine the force direction.
 
-### 5.5 Magnetic Flux
+#### 5.5 Magnetic Flux
 
 [Open the guided lesson](/alevel/a2-physics/electromagnetic-induction/).
 
@@ -446,21 +459,21 @@ $$F = BQv$$
     * $\theta$ = angle between $B$ and the **normal** to the area
     * Units: Wb (webers)
 
-### 5.6 Magnetic Flux Linkage
+#### 5.6 Magnetic Flux Linkage
 
 * **Flux Linkage** $= N\Phi = NBA\cos\theta$
     * $N$ = number of turns in a coil
 
-### 5.7 Faraday's Law of Electromagnetic Induction
+#### 5.7 Faraday's Law of Electromagnetic Induction
 
 The induced electromotive force (emf) is equal to the rate of change of magnetic flux linkage:
 $$\varepsilon = -N\frac{\Delta \Phi}{\Delta t} = -\frac{\Delta (N\Phi)}{\Delta t}$$
 
 * The negative sign indicates the direction of the induced emf (Lenz's Law).
 
-#### Example: flux-linkage change and average emf {#example-induced-emf}
+##### Example: flux-linkage change and average emf {#example-induced-emf}
 
-> **📝 Worked reference example — original source not yet traced**
+> **Worked reference example — original source not yet traced**
 >
 > A rectangular coil of 200 turns and area $5.0 \times 10^{-3}$ m$^2$ is placed perpendicular to a uniform magnetic field of strength 0.15 T. The field is removed in 0.10 s. Calculate the average induced emf.
 >
@@ -470,30 +483,31 @@ $$\varepsilon = -N\frac{\Delta \Phi}{\Delta t} = -\frac{\Delta (N\Phi)}{\Delta t
 > 3. $\varepsilon = -N\frac{\Delta \Phi}{\Delta t} = -\frac{0 - 0.15}{0.10} = +1.5$ V
 > 4. The induced emf is **1.5 V**.
 
-### 5.8 Lenz's Law
+#### 5.8 Lenz's Law
 
 The direction of the induced current is such that it **opposes the change** that produced it.
 * This is a consequence of the **conservation of energy**.
 
-### 5.9 Motional emf
+#### 5.9 Motional emf
 
 For a straight conductor of length $L$ moving in a uniform magnetic field, with the conductor, velocity and field directions mutually perpendicular, the induced emf magnitude is:
 $$\lvert \varepsilon\rvert =BLv$$
 
-### 5.10 Alternating Currents
+#### 5.10 Alternating Currents
 
 [Open the guided lesson](/alevel/a2-physics/alternating-current/).
 
-* A coil rotating in a uniform magnetic field at constant angular velocity $\omega$ produces a sinusoidal emf:
+* In a steady uniform magnetic field, the rotation axis lies in the coil plane and is perpendicular to the field. The coil rotates at constant angular speed $\omega$. With the positive normal along the field at $t=0$, the emf is
     $$\varepsilon = NBA\omega \sin(\omega t)$$
 * **Peak emf**: $\varepsilon_0 = NBA\omega$
+* With the axis parallel to the field instead, the normal makes a constant angle with the field. Flux linkage is constant and the induced emf is zero.
 * **RMS (root mean square) values for sinusoidal signals**:
     $$V_{\text{rms}} = \frac{V_0}{\sqrt{2}} \approx 0.707 V_0$$
     $$I_{\text{rms}} = \frac{I_0}{\sqrt{2}} \approx 0.707 I_0$$
 * **Peak factor**: $\frac{V_0}{V_{\text{rms}}} = \sqrt{2}$
 * **Optional extension — not separately listed in 3.10.5:** mean value over a half-cycle: $V_{\text{mean}} = \frac{2V_0}{\pi} \approx 0.637 V_0$
 
-### 5.11 The Transformer
+#### 5.11 The Transformer
 
 [Open the guided lesson](/alevel/a2-physics/transformers-and-power-transmission/).
 
@@ -521,7 +535,7 @@ A transformer changes the magnitude of an alternating voltage. It consists of a 
     * Long-distance transmission uses **high voltage, low current** to minimise energy losses ($P_{\text{loss}} = I^2 R$).
     * Step-up transformers increase voltage at power stations; step-down transformers reduce voltage for domestic use.
 
-> **📝 Worked reference example — original source not yet traced**
+> **Worked reference example — original source not yet traced**
 >
 > A step-up transformer has 400 turns on the primary coil and 8000 turns on the secondary coil. The primary voltage is 230 V. Calculate:
 > (a) The secondary voltage
@@ -533,7 +547,8 @@ A transformer changes the magnitude of an alternating voltage. It consists of a 
 
 ---
 
-## 🧪 Key Required Practicals (Unit 3)
+### Key Required Practicals (Unit 3)
+{: id="-key-required-practicals-unit-3"}
 
 1. **Required practical 6 — charge and discharge of capacitors:** record potential difference against time. Analyse discharge using a plot of $\ln(V/V_0)$ against $t$. The gradient is $-1/(RC)$, so the time constant is the negative reciprocal of the gradient.
 2. **Required practical 7 — transformer efficiency:** measure input/output rms voltages and currents as load changes. Use $V_sI_s/(V_pI_p)$ for the stated VI approximation; true AC input power may require a power meter. [Open the method, records and limitations](/alevel/a2-physics/transformers-and-power-transmission/#data-transformer-efficiency).
@@ -542,7 +557,8 @@ The simple harmonic systems investigation is **AS required practical 4**. Moving
 
 ---
 
-## 🔗 Summary: Comparing Gravitational Fields and Electric Fields
+### Summary: Comparing Gravitational Fields and Electric Fields
+{: id="-summary-comparing-gravitational-fields-and-electric-fields"}
 
 
 > Gravitational and electric fields follow almost identical mathematical structures. Mastering the parallels between them is a powerful way to learn and revise both topics.
@@ -558,7 +574,7 @@ In this comparison: [similarities](#similarities) · [differences](#differences)
 | **Relation between field strength and potential** | $g_r = -\dfrac{dV}{dr}$ | $E_r = -\dfrac{dV}{dr}$ | Signed radial components; outwards positive |
 {: .wide-table}
 
-### Similarities
+#### Similarities
 
 
 * For point sources, both force magnitudes follow an **inverse-square** law: $F \propto \dfrac{1}{r^2}$.
@@ -569,7 +585,7 @@ In this comparison: [similarities](#similarities) · [differences](#differences)
 * Field strength is a **vector**; potential is a **scalar**. In radial-field formulae, distinguish a magnitude from a signed radial component.
 * Both fields can be represented by **field lines** and **equipotential surfaces**.
 
-### Differences
+#### Differences
 
 
 * Gravitational force is **always attractive**; electric force can be **attractive or repulsive** (depending on the signs of the charges).
@@ -579,7 +595,8 @@ In this comparison: [similarities](#similarities) · [differences](#differences)
 
 ---
 
-## 🔗 Summary: Electric Fields and Magnetic Fields
+### Summary: Electric Fields and Magnetic Fields
+{: id="-summary-electric-fields-and-magnetic-fields"}
 
 
 > Electric and magnetic fields are different in many ways, but together they form the basis of **electromagnetic induction** and the operation of **transformers** and **generators**.
@@ -596,11 +613,11 @@ In this comparison: [connections](#how-electric-and-magnetic-fields-are-connecte
 | **Effect on speed** | Can change speed | Cannot change speed |
 | **Field lines** | Open (from $+$ to $-$) | Closed loops (no start or end) |
 
-### How Electric and Magnetic Fields Are Connected
+#### How Electric and Magnetic Fields Are Connected
 
 Electric currents produce magnetic fields. A change in magnetic flux linkage induces an emf (Faraday's law); the induced current opposes the change that causes it (Lenz's law). These ideas explain generators and transformers.
 
-### Charged Particles in Electric and Magnetic Fields
+#### Charged Particles in Electric and Magnetic Fields
 
 
 | | In an Electric Field | In a Magnetic Field |
@@ -613,7 +630,7 @@ Electric currents produce magnetic fields. A change in magnetic flux linkage ind
 | **Key equation** | $\mathbf a=\dfrac{q\mathbf E}{m}$ | $r=\dfrac{mv}{B\lvert q\rvert}$, $T=\dfrac{2\pi m}{B\lvert q\rvert}$ |
 {: .wide-table}
 
-### Velocity Selector (Electric + Magnetic Fields Combined)
+#### Velocity Selector (Electric + Magnetic Fields Combined)
 
 
 For perpendicular electric and magnetic fields, choose the particle velocity perpendicular to both fields so the electric and magnetic forces oppose each other. In the magnitude equations below, $Q=\lvert q\rvert $:
@@ -625,7 +642,7 @@ $$QE = BQv \implies v = \frac{E}{B}$$
 
 Only particles with speed $v = \dfrac{E}{B}$ are selected. This is the principle behind the **velocity selector** used in mass spectrometers.
 
-> **📝 Worked reference example — original source not yet traced**
+> **Worked reference example — original source not yet traced**
 >
 > A velocity selector has $E = 3.0 \times 10^4$ V m$^{-1}$ and $B = 0.20$ T. A proton ($q = 1.6 \times 10^{-19}$ C, $m = 1.67 \times 10^{-27}$ kg) enters the selector.
 >

@@ -73,7 +73,25 @@ $$V_{\mathrm{pp}}=12\,\mathrm V,\quad V_0=6.0\,\mathrm V,\quad V_{\mathrm{rms}}\
 
 *自拟题；教学构造的示波器波形，不是仪器实拍。*
 
+表中已列出图示区间的全部波峰、波谷和过零点。
+
 The bold horizontal centre line is zero volts. Each major square is one division. Effective vertical sensitivity is $2.0\,\mathrm{V/div}$ and time base is $0.50\,\mathrm{ms/div}$; no extra probe factor is needed. Read peak voltage, peak-to-peak voltage, period and frequency, then calculate rms voltage. Estimate the effect on frequency if the two-cycle span has reading uncertainty ±0.2 division. Explain why the trace alone does not give source resistance.
+
+The table includes every peak, trough and zero crossing in the displayed interval.
+
+**Graph samples** (sine trace in grid divisions)
+
+| Horizontal / div | Vertical / div |
+| --- | --- |
+| 0 | 0 |
+| 1 | +2.5 |
+| 2 | 0 |
+| 3 | −2.5 |
+| 4 | 0 |
+| 5 | +2.5 |
+| 6 | 0 |
+| 7 | −2.5 |
+| 8 | 0 |
 
 <img src="/assets/img/physics-ac-scope-task.svg" alt="待作答示波器网格图：正弦波以零线为中心，振幅为 2.5 格，水平方向 8 格包含两个完整周期。加粗中线为零参考；图中仅给波形，供学生独立读取。" width="520" height="430" data-lazy-ignore="true">
 
@@ -85,11 +103,20 @@ The bold horizontal centre line is zero volts. Each major square is one division
 </details>
 
 <details markdown="1">
-<summary>分析与再尝试</summary>
+<summary>分析</summary>
 
 $$V_0=5.0\,\mathrm V,\quad V_{\mathrm{pp}}=10\,\mathrm V,\quad T=2.0\,\mathrm{ms},\quad f=500\,\mathrm{Hz},\quad V_{\mathrm{rms}}\approx3.5\,\mathrm V.$$
 
-给定总跨度范围得到 $T=1.95$ 至 $2.05\,\mathrm{ms}$，频率约 488 至 513 Hz，大约 ±2.5%；取倒数后上下界略不对称。源电阻需要受控负载测量等额外信息，不能只从幅值推出。**再尝试：**只把时间基准改为 1.0 ms/div，单周期变为 2.0 格，但实际频率仍为 500 Hz。只把有效纵向灵敏度改为 1.0 V/div，峰高变为 5.0 格，小屏幕可能截顶。
+给定总跨度范围得到 $T=1.95$ 至 $2.05\,\mathrm{ms}$，频率约 488 至 513 Hz，大约 ±2.5%；取倒数后上下界略不对称。源电阻需要受控负载测量等额外信息，不能只从幅值推出。
+
+</details>
+
+**再尝试（自拟题）** Keep the input fixed. First change only the time base to 1.0 ms/div. Then restore it and change only the vertical setting to 1.0 V/div. Predict the period in divisions, the peak height in divisions and any change in source frequency.
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+时间基准为 1.0 ms/div 时，2.0 ms 占 2.0 格，峰高仍为 2.5 格。恢复原时间基准、改用 1.0 V/div 后，一个周期又占 4.0 格，峰高 5.0 格，超出图中刻度。信号源始终为 500 Hz。
 
 </details>
 
@@ -99,7 +126,7 @@ $$V_0=5.0\,\mathrm V,\quad V_{\mathrm{pp}}=10\,\mathrm V,\quad T=2.0\,\mathrm{ms
 
 *改编自 OxfordAQA 9630 PH03 June 2024 Q6.4–6.5；已核对 QP pp.20–22与MS pp.17–18。 明确给出图像尺寸，示意图并非原图复制。*
 
-A zero-centred sine trace from a rotating coil has one period spanning 5.0 cm and zero-to-peak height 3.6 cm on the calibrated grid. The frequency is $50\,\mathrm{Hz}$ and rms emf is $1.27\,\mathrm V$. Determine the time base in ms/cm and vertical sensitivity in V/cm, quoting the controls to one significant figure. At 25 Hz the same coil rotates in the same field with unchanged scope controls: sketch the change in period and amplitude.
+A coil turns uniformly in a steady uniform magnetic field about an axis in the coil plane perpendicular to the field. Its positive normal points along the field at $t=0$. The zero-centred sine trace has one period spanning 5.0 cm and zero-to-peak height 3.6 cm on the calibrated grid. The frequency is $50\,\mathrm{Hz}$ and rms emf is $1.27\,\mathrm V$. Determine the time base in ms/cm and vertical sensitivity in V/cm, quoting the controls to one significant figure. At 25 Hz the same coil rotates in the same field with unchanged scope controls: sketch the change in period and amplitude.
 
 <details markdown="1">
 <summary>提示</summary>
@@ -109,11 +136,20 @@ A zero-centred sine trace from a rotating coil has one period spanning 5.0 cm an
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 $$T=20\,\mathrm{ms},\quad\varepsilon_0=1.27\sqrt2\approx1.80\,\mathrm V.$$
 
-时间基准为 $4\,\mathrm{ms/cm}$，纵向灵敏度为 $0.5\,\mathrm{V/cm}$。25 Hz 时峰高减半为 1.8 cm，周期宽度加倍为 10 cm，屏幕未必容得下完整一周期。未指定时可选任意初相。**再尝试：**频率仍为 50 Hz、匝数加倍，幅值加倍但周期不变。
+时间基准为 $4\,\mathrm{ms/cm}$，纵向灵敏度为 $0.5\,\mathrm{V/cm}$。25 Hz 时峰高减半为 1.8 cm，周期宽度加倍为 10 cm，屏幕未必容得下完整一周期。未指定时可选任意初相。
+
+</details>
+
+**再尝试（自拟题）** At 50 Hz double the number of turns, keeping the coil area, field and controls unchanged. Predict the new trace dimensions.
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+匝数加倍使峰值电动势加倍，峰高变为 7.2 cm。转一周所用时间不变，横向仍占 5.0 cm。
 
 </details>
 
@@ -121,7 +157,7 @@ $$T=20\,\mathrm{ms},\quad\varepsilon_0=1.27\sqrt2\approx1.80\,\mathrm V.$$
 
 *改编自 OxfordAQA 9630 PH03 June 2024 Q6.3；已核对 QP pp.19–20与MS p.17。 重新明确初始取向，以消除相位歧义。*
 
-A generator starts with its positive normal along the field at $t=0$ and has $\varepsilon=\varepsilon_0\sin\omega t$. At what fraction of a period does its normal first make $51^\circ$ with the field? Where is that point horizontally on a trace with 5.0 divisions per period? Is the emf then at its maximum?
+A generator coil turns uniformly in a steady uniform magnetic field about an axis in the coil plane perpendicular to the field. It starts with its positive normal along the field at $t=0$ and has $\varepsilon=\varepsilon_0\sin\omega t$. At what fraction of a period does its normal first make $51^\circ$ with the field? Where is that point horizontally on a trace with 5.0 divisions per period? Is the emf then at its maximum?
 
 <details markdown="1">
 <summary>提示</summary>
@@ -131,11 +167,20 @@ A generator starts with its positive normal along the field at $t=0$ and has $\v
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 $$\frac{t}{T}=\frac{51}{360}\approx0.142,\qquad x=5.0\frac{51}{360}\approx0.71\ \mathrm{div}.$$
 
-电动势为正，约为 $0.777\varepsilon_0$，尚未最大。**再尝试：**第一个电动势峰出现在 90 度，此时磁通链为零。
+电动势为正，约为 $0.777\varepsilon_0$，尚未最大。
+
+</details>
+
+**再尝试（自拟题）** At what angle does the first positive emf maximum occur? What is the flux linkage then?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+转至 90° 时正法线与磁场垂直，磁通链为零，此时磁通链减小得最快，故电动势达到正峰值。
 
 </details>
 
@@ -153,9 +198,18 @@ With DC coupling, a steady trace is 1.5 divisions above the established zero lin
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
-直流电平为 $+6.0\,\mathrm V$。AC 耦合去掉了直流分量，中心线不能证明原信号的直流电平为零。**再尝试：**在 DC 模式交换探头极性，有符号位移反转。
+直流电平为 $+6.0\,\mathrm V$。AC 耦合去掉了直流分量，中心线不能证明原信号的直流电平为零。
+
+</details>
+
+**再尝试（自拟题）** In DC mode, exchange the two measurement terminals in the voltage measurement. Where would the trace now lie relative to zero?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+测量的电势差反号，图线位于零线下方 1.5 格，表示 −6.0 V。
 
 </details>
 
@@ -173,11 +227,20 @@ A sinusoidal current has peak $0.80\,\mathrm A$ through a constant $50\,\Omega$ 
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
 $$I_{\mathrm{rms}}=\frac{0.80}{\sqrt2}\approx0.57\,\mathrm A,\qquad\overline P=\frac{(0.80)^2(50)}{2}=16\,\mathrm W.$$
 
-0.80 A 直流给出 32 W。交流的正负半周都会发热，电流反向不使电阻把热能送回电源。**再尝试：**反转全部端点标签，有符号电流变号，发热不变。
+0.80 A 直流给出 32 W。交流的正负半周都会发热，电流反向不使电阻把热能送回电源。
+
+</details>
+
+**再尝试（自拟题）** Reverse the reference direction for current. What changes in the signed current and the average heating power?
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+各时刻电流的符号反转，但电流平方不变，平均发热功率仍为 16 W。
 
 </details>
 
@@ -195,9 +258,18 @@ A sine wave appears twice as wide between matching peaks after a control is chan
 </details>
 
 <details markdown="1">
-<summary>解答与再尝试</summary>
+<summary>解答</summary>
 
-固定时间基准时，源频率减半使实际周期加倍；也可能是每格时间减半，使同一周期占双倍格数。须查时间基准或独立测频。源频率变化不一定改变幅值，但其他条件不变的转动线圈在频率减半时幅值也减半；只改时间基准则峰高不变。**再尝试：**说明为何屏幕宽度变化本身不能证明每秒能量变化。
+固定时间基准时，源频率减半使实际周期加倍；也可能是每格时间减半，使同一周期占双倍格数。须查时间基准或独立测频。源频率变化不一定改变幅值，但其他条件不变的转动线圈在频率减半时幅值也减半；只改时间基准则峰高不变。
+
+</details>
+
+**再尝试（自拟题）** Can a change in the horizontal span alone prove a change in the energy transferred per second to a fixed resistive load? Give a counterexample.
+
+<details markdown="1">
+<summary>再尝试反馈</summary>
+
+不能。只调时间基准就能把波形横向拉宽，信号源电压和负载都没有改变，有效电压与电阻的平均功率均不变。
 
 </details>
 
@@ -209,7 +281,7 @@ A sine wave appears twice as wide between matching peaks after a control is chan
 | 有效值 | $V_{\mathrm{rms}}=V_0/\sqrt2$；$I_{\mathrm{rms}}=I_0/\sqrt2$ |
 | 周期与频率 | $T=1/f$ |
 | 恒定纯电阻负载 | $\overline P=V_{\mathrm{rms}}^2/R$ |
-| 其他条件不变的匀速发电机 | $\varepsilon_0\propto f$ |
+| 匀强场中匀速转动，转轴在线圈平面内且垂直于场，其余条件不变 | $\varepsilon_0\propto f$ |
 
 [上一课：电磁感应](/zh/alevel/a2-physics/electromagnetic-induction/) · [课程目录](/zh/alevel/a2-physics/) · [下一课：变压器与输电](/zh/alevel/a2-physics/transformers-and-power-transmission/)
 

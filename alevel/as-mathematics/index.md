@@ -152,6 +152,45 @@ If the circle setup was wrong, revisit [centre and radius](/alevel/as-mathematic
 
 <div class="lesson-check" markdown="1">
 
+### Two readings (self-written) {#mixed-readings}
+
+**Question:** A display reads $R(t)=10+Ab^t$ at time $t$ hours, where $t\ge0$, $A>0$ and $b>0$. It reads 28 after 1 hour and 70 after 4 hours. Find the percentage increase per hour in the excess above 10. When will the display read 100? Could it ever read 8? Justify your answers and give numerical answers to 3 significant figures.
+
+<details markdown="1">
+<summary>Hint</summary>
+
+Which quantity is multiplied by the same factor each hour? How many hours separate the readings?
+
+</details>
+
+<details markdown="1">
+<summary>Solution and check</summary>
+
+The excesses are 18 and 60. Dividing cancels the unknown scale and leaves three hours of growth.
+
+$$\begin{aligned}
+Ab&=18,\qquad Ab^4=60,\\
+b^3&=60/18=10/3,\\
+b&=(10/3)^{1/3}.
+\end{aligned}$$
+
+The hourly increase is $100(b-1)\%\approx49.4\%$. Measure time from the first reading. The excess must rise from 18 to 90.
+
+$$\begin{aligned}
+18b^{t-1}&=90,\\
+t&=1+\frac{\log 5}{\log b}\approx5.01.
+\end{aligned}$$
+
+This is 5.01 hours from the start. The ratio 5 is positive and $b>1$, so the solution is valid and unique. At 4 hours the model gives $10+18b^3=70$, as required. A reading of 8 would require $Ab^t=-2$, impossible for positive $A,b$.
+
+If you divided the raw readings, rebuild the model from [repeated multiplication](/alevel/as-mathematics/exponentials-logarithms/#l17-concept). If you lost the first hour, review [solving for time](/alevel/as-mathematics/exponentials-logarithms/#l17-worked) and [retry](/alevel/as-mathematics/exponentials-logarithms/#l17-retry).
+
+</details>
+
+</div>
+
+<div class="lesson-check" markdown="1">
+
 ### Task C {#mixed-statistics}
 
 **Question:** In a constructed group of 60 equally likely records, 12 are in both A and B, 18 in A only, 8 in B only and 22 in neither. Find $P(A\mid B)$ and decide whether A and B are independent. Four records are then selected independently with replacement. Let X count those in B. Find its mean, variance and $P(X\ge1)$, stating why your model applies.
@@ -253,6 +292,38 @@ Use one trigonometric quantity, then return from its value to every allowed angl
 Put $c=\cos\theta$ and use $\sin^2\theta=1-c^2$. Then $2c^2+c-2=0$, so $c=(-1\pm\sqrt{17})/4$. The negative choice is below −1 and cannot be a cosine. The other is between 0 and 1. If $\alpha=\arccos((\sqrt{17}-1)/4)$, the two angles are $\alpha,2\pi-\alpha$, approximately $0.675,5.608$ radians. Neither endpoint solves the original equation.
 
 For the algebra revisit [the quadratic formula](/alevel/as-mathematics/algebra/#l02-concept); for missed angles revisit [the full cycle](/alevel/as-mathematics/trigonometry/#l16-concept). Close the old solution and then use [a new interval equation](/alevel/as-mathematics/trigonometry/#l16-retry).
+
+</details>
+
+</div>
+
+<div class="lesson-check" markdown="1">
+
+### Two scores (self-written) {#later-scores}
+
+**Question:** For a real setting $x$, two scores are $\log_2(9-x)$ and $\log_2(x-1)$. State the range of settings for which both scores exist. Find all settings giving a total score of 3. A student claims a total of 5 is also possible. Assess the claim.
+
+<details markdown="1">
+<summary>Hint</summary>
+
+Check each score separately before combining them. How large can the product of the two arguments be?
+
+</details>
+
+<details markdown="1">
+<summary>Solution and check</summary>
+
+Both $9-x>0$ and $x-1>0$ are required, so $1<x<9$. On this interval the total score is $\log_2((9-x)(x-1))$.
+
+$$\begin{aligned}
+(9-x)(x-1)&=16-(x-5)^2,\\
+16-(x-5)^2&=2^3=8,\\
+x&=5\pm2\sqrt2.
+\end{aligned}$$
+
+Both settings lie inside the interval, and each gives a product of 8. A total of 5 would need a product of $2^5=32$. The square is non-negative, so the product is at most 16, attained at $x=5$. The highest score is therefore 4.
+
+If you combined the arguments by addition, revisit [the product law](/alevel/as-mathematics/exponentials-logarithms/#l17-concept). If you checked only the product, redo [the domain task](/alevel/as-mathematics/exponentials-logarithms/#l17-retry-domain) with the answer closed.
 
 </details>
 

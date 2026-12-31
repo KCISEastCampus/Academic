@@ -151,6 +151,46 @@ $$\begin{aligned}
 
 <div class="lesson-check" markdown="1">
 
+### 两次读数（自拟题） {#mixed-readings}
+
+**Question:** A display reads $R(t)=10+Ab^t$ at time $t$ hours, where $t\ge0$, $A>0$ and $b>0$. It reads 28 after 1 hour and 70 after 4 hours. Find the percentage increase per hour in the excess above 10. When will the display read 100? Could it ever read 8? Justify your answers and give numerical answers to 3 significant figures.
+{: lang="en"}
+
+<details markdown="1">
+<summary>提示</summary>
+
+每小时都乘同一个因子的是哪一个量？两次读数相隔几小时？
+
+</details>
+
+<details markdown="1">
+<summary>解答与检查</summary>
+
+两次读数超过 10 的部分分别是 18 和 60。相除消去未知的初始倍数，剩下三小时的增长因子。
+
+$$\begin{aligned}
+Ab&=18,\qquad Ab^4=60,\\
+b^3&=60/18=10/3,\\
+b&=(10/3)^{1/3}.
+\end{aligned}$$
+
+每小时增长率为 $100(b-1)\%\approx49.4\%$。从第一次读数开始计时，超过 10 的部分需要从 18 增到 90。
+
+$$\begin{aligned}
+18b^{t-1}&=90,\\
+t&=1+\frac{\log 5}{\log b}\approx5.01.
+\end{aligned}$$
+
+即从开始算起约 5.01 小时。比值 5 为正，且 $b>1$，所以解有效且唯一。代回第 4 小时得 $10+18b^3=70$，与读数相符。若读数为 8，就要求 $Ab^t=-2$，而 $A,b$ 都为正，无法成立。
+
+若直接相除两个读数，回到[重复相乘](/zh/alevel/as-mathematics/exponentials-logarithms/#l17-concept)，重新找出变化的量。若漏算最初的一小时，回看[求时间](/zh/alevel/as-mathematics/exponentials-logarithms/#l17-worked)再做[重试](/zh/alevel/as-mathematics/exponentials-logarithms/#l17-retry)。
+
+</details>
+
+</div>
+
+<div class="lesson-check" markdown="1">
+
 ### 任务 C {#mixed-statistics}
 
 **Question:** In a constructed group of 60 equally likely records, 12 are in both A and B, 18 in A only, 8 in B only and 22 in neither. Find $P(A\mid B)$ and decide whether A and B are independent. Four records are then selected independently with replacement. Let X count those in B. Find its mean, variance and $P(X\ge1)$, stating why your model applies.
@@ -252,6 +292,39 @@ $$A=\int_0^4[1-(x^2-4x+1)]\,dx=\left[2x^2-\frac{x^3}3\right]_0^4=\frac{32}3.$$
 设 $c=\cos\theta$，并用 $\sin^2\theta=1-c^2$，得到 $2c^2+c-2=0$，所以 $c=(-1\pm\sqrt{17})/4$。负号对应的值小于 −1，不可能是余弦；另一个值介于 0 与 1 之间。令 $\alpha=\arccos((\sqrt{17}-1)/4)$，两个角为 $\alpha,2\pi-\alpha$，约为 $0.675,5.608$ 弧度。两个端点都不满足原方程。
 
 代数出错，回看[求根公式](/zh/alevel/as-mathematics/algebra/#l02-concept)；漏角，回看[完整周期](/zh/alevel/as-mathematics/trigonometry/#l16-concept)。关掉旧解答，再做[新区间方程](/zh/alevel/as-mathematics/trigonometry/#l16-retry)。
+
+</details>
+
+</div>
+
+<div class="lesson-check" markdown="1">
+
+### 两个得分（自拟题） {#later-scores}
+
+**Question:** For a real setting $x$, two scores are $\log_2(9-x)$ and $\log_2(x-1)$. State the range of settings for which both scores exist. Find all settings giving a total score of 3. A student claims a total of 5 is also possible. Assess the claim.
+{: lang="en"}
+
+<details markdown="1">
+<summary>提示</summary>
+
+先分别检查两个得分的条件，再合并。两个真数的乘积最大能达到多少？
+
+</details>
+
+<details markdown="1">
+<summary>解答与检查</summary>
+
+必须同时满足 $9-x>0$ 和 $x-1>0$，因此 $1<x<9$。在这个区间内，总分是 $\log_2((9-x)(x-1))$。
+
+$$\begin{aligned}
+(9-x)(x-1)&=16-(x-5)^2,\\
+16-(x-5)^2&=2^3=8,\\
+x&=5\pm2\sqrt2.
+\end{aligned}$$
+
+两解都在区间内，代入后乘积都等于 8。总分为 5 需要乘积等于 $2^5=32$。平方非负，乘积至多为 16，且在 $x=5$ 时取到，所以最高分为 4。
+
+若把真数直接相加，回看[对数乘法法则](/zh/alevel/as-mathematics/exponentials-logarithms/#l17-concept)。若只检查了乘积，收起答案重做[定义域任务](/zh/alevel/as-mathematics/exponentials-logarithms/#l17-retry-domain)。
 
 </details>
 

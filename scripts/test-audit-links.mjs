@@ -86,3 +86,14 @@ test('generated TOC targets require the generator, a real heading and the matchi
   s.write('no-script.html', body);
   assert.equal(s.check(1).summary.brokenFragmentInstances, 3);
 });
+
+test('image audit reads actual attributes, ignoring scripts, templates and quoted markup', t => {
+  const s = site(t);
+  s.write('index.html', `<script>let f = '<img src="not-an-image">'</script>
+    <!-- <img> --><template><img></template><p title='<img>'></p>
+    <img alt="" title=">"><img data-alt="not an alt"><IMG title=">" ALT='diagram'>`);
+  const { summary, pagesWithMissingAlt } = s.check(0);
+  assert.equal(summary.imagesMissingAlt, 1);
+  assert.equal(summary.imagesEmptyAlt, 1);
+  assert.deepEqual(pagesWithMissingAlt[0].samples, ['<img data-alt="not an alt">']);
+});

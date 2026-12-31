@@ -179,3 +179,27 @@ html[data-bs-theme="dark"] {
   --math-bg: rgba(var(--accent-ig-rgb), 0.08);
   --callout-bg: rgba(var(--accent-ig-rgb), 0.08);
 }
+
+/* Print on white paper even when the reader has selected the dark theme. */
+@media print {
+  :root, html[data-bs-theme] {
+    color-scheme: light;
+    --bg: #fff;
+    --surface: #fff;
+    --surface-hover: #fff;
+    --subtle-bg: #fff;
+    --code-bg-dark: #fff;
+    --code-bg-light: #fff;
+    --ink: #111;
+    --text: #111;
+    --link-text: #111;
+    --caption: #333;
+    --muted: #333;
+    --muted-strong: #222;
+    --border: #aaa;
+    --border-hover: #777;
+    --bs-body-bg-rgb: 255, 255, 255;
+    --bs-body-color-rgb: 17, 17, 17;
+    --bs-emphasis-color-rgb: 17, 17, 17;
+  }
+}

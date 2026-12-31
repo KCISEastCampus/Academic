@@ -267,9 +267,14 @@ Order (increasing frequency / decreasing wavelength):
 
 - **Angle of incidence = angle of reflection** (relative to the normal).
 - Plane mirror image: **virtual, upright, laterally inverted**.
-- **Refraction**: at oblique incidence, light entering a higher-refractive-index medium bends towards the normal; entering a lower-index medium bends away.
-- **Refractive index**: $$n = \frac{\text{speed in vacuum}}{\text{speed in medium}}$$ and Snell's law: $$n = \frac{\sin i}{\sin r}$$
-- **Total internal reflection** occurs for light travelling towards a lower-refractive-index medium when incidence exceeds the critical angle. Used in **optical fibres** (medicine, communication).
+- In **refraction**, measure both the angle of incidence $i$ and the angle of refraction $r$ from the normal to the boundary. At oblique incidence, a transmitted ray bends towards the normal on entering a higher-index medium and away on entering a lower-index one.
+- The **absolute refractive index** is $n=c/v$, where $c$ is the speed of light in vacuum and $v$ its speed in the material. For oblique incidence from vacuum the expression below gives the second medium's index. From air this is usually a good approximation because the index of air is close to 1.
+
+$$n = \frac{\sin i}{\sin r}$$
+
+At normal incidence both angles are zero, so the ratio is undefined. **Total internal reflection** occurs when light travels towards a lower-index medium and incidence exceeds the critical angle. Optical fibres use this effect in medicine and communication.
+
+**Required practical** (9203 §3.3.5) Investigate refraction in different substances. Predict which of two blocks, glass and clear plastic, bends light more. Use the same narrow, single-colour ray from air. Trace each block and ray path and draw the normal at entry. Repeat at several matching non-zero angles of incidence. Record material, $i$ and internal $r$ in degrees for each trial. At fixed $i$, compare $r$ and the sine ratio. Does the spread of repeats affect your conclusion? Keep the beam away from eyes.
 
 <h3 id="️-36-lenses-and-the-eye">👁️ 3.6 Lenses and the eye</h3>
 
@@ -302,12 +307,16 @@ Longitudinal
 Gamma rays
 
 </details>
-**3.** What is total internal reflection used for?
+**3.** (a) What is total internal reflection used for?
+
+(b) A ray passes from glass into a liquid. The measured sine ratio is 0.875. Can you report 0.875 as the absolute index of the liquid? Explain.
 
 <details markdown="1">
 <summary>Show answer</summary>
 
-Optical fibres
+(a) Optical fibres
+
+(b) No. The ratio compares the liquid with glass. An absolute index uses vacuum as its reference. For example, a liquid of index 1.40 and glass of index 1.60 give $1.40/1.60=0.875$. If you used the ratio as the liquid's index, label the incident side first and reconsider the reading for the same liquid viewed from air.
 
 </details>
 **4.** State the wave equation.

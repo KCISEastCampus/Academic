@@ -1,0 +1,16 @@
+{%- assign forum = site.data.council_portal.forum -%}
+{%- assign last_day = forum.dates | last -%}
+{%- assign recap_url = forum.recap[page.lang] | default: '' | strip -%}
+{%- assign now = site.time | date: '%s' | plus: 0 -%}
+{%- assign cutoff = last_day.until | date: '%s' | plus: 0 -%}
+{%- assign finish = last_day.ends_at | date: '%s' | plus: 0 -%}
+{%- assign forum_mode = 'unknown' -%}
+{%- if recap_url != '' -%}
+  {%- assign forum_mode = 'published' -%}
+{%- elsif now >= finish -%}
+  {%- assign forum_mode = 'ended' -%}
+{%- elsif now >= cutoff -%}
+  {%- assign forum_mode = 'closed' -%}
+{%- endif -%}
+{%- capture forum_attrs -%}data-forum data-mode="{{ forum_mode }}" data-end="{{ last_day.until }}" data-finish="{{ last_day.ends_at }}" data-mask="{{ last_day.mask }}" data-status-url="{{ forum.survey }}api/state"{%- endcapture -%}
+<script defer src="{{ '/assets/js/forum.js' | relative_url }}?v={{ site.data.frontend_asset_versions['assets/js/forum.js'] }}"></script>

@@ -395,7 +395,9 @@ Both transformations multiply by 1; neither denominator is zero.
 
 ## Use exact and approximate answers appropriately {#next-step}
 
-Continue to [accuracy and bounds](/igcse/mathematics/accuracy-and-bounds/#start). Return through [mixed number review](/igcse/mathematics/mixed-review/#number-review) after another topic; also use these index laws in [algebra review](/igcse/mathematics/mixed-review/#algebra-review).
+Continue to [{{ page.lesson_nav.next.title }}]({{ page.lesson_nav.next.url }}#start).
+
+After another topic, try [mixed number review](/igcse/mathematics/mixed-review/#number-review). For a refresher on applying index laws, use [algebra review](/igcse/mathematics/mixed-review/#algebra-review).
 
 ## Scope and sources {#sources}
 

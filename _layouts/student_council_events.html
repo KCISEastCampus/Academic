@@ -3,27 +3,40 @@ layout: student_council_base
 ---
 {% include student-council/context.html %}
 {% include student-council/feature.html detail=true %}
-<section class="sc-block sc-event-grid" id="schedule">
-  <div>
-    <div class="sc-prose">{{ content }}</div>
-    <a class="sc-link" href="{{ hub }}feedback/?topic=events">{% if zh %}提个活动建议{% else %}Suggest an event{% endif %} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-  </div>
-  <aside class="sc-schedule">
-    <h2><i class="bi bi-calendar3" aria-hidden="true"></i> {% if zh %}备选场次{% else %}Proposed sessions{% endif %}</h2>
-    <p>{% if zh %}活动安排将在 12 月 29 日进行。具体地点以班群通知为准。{% else %}The session will take place on 29 December. Check your class group for the confirmed venue.{% endif %}</p>
+<div class="sc-block sc-event-grid">
+  <aside class="sc-schedule" id="schedule" tabindex="-1" aria-labelledby="schedule-heading">
+    <h2 id="schedule-heading"><i class="bi bi-calendar3" aria-hidden="true"></i> {% if zh %}场次记录{% else %}Session times{% endif %}</h2>
     {% for day in forum.dates %}
       <div class="sc-day" data-until="{{ day.until }}" data-mask="{{ day.mask }}">
         <strong>{{ day[council_lang] }}</strong>
-        <span>11:30 – 11:40　/　11:42 – 11:52</span>
-        <small hidden>{% if zh %}该日征集已结束{% else %}Closed for this date{% endif %}</small>
+        {% for session in day.sessions %}
+          <div class="sc-slot">
+            <span>{% if zh %}第 {{ forloop.index }} 轮{% else %}Round {{ forloop.index }}{% endif %}</span>
+            <span><time>{{ session[0] }}</time> – <time>{{ session[1] }}</time></span>
+          </div>
+        {% endfor %}
+        <small hidden>{% if zh %}该日征题已结束{% else %}Questions closed for this date{% endif %}</small>
       </div>
     {% endfor %}
+    <p data-pagefind-ignore data-forum-show="available paused closed unknown"{% if forum_mode == 'ended' or forum_mode == 'published' %} hidden{% endif %}>{% if zh %}两轮内容相同，任选一轮即可。具体地点以班群通知为准。{% else %}Both rounds cover the same material. Choose one and check your class group for the venue.{% endif %}</p>
     <a class="sc-link" href="{{ council_prefix }}/timetable/">{{ ui.timetable }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
   </aside>
-</section>
-<section class="sc-block sc-past">
+  <div>
+    <div class="sc-prose" data-pagefind-ignore data-forum-show="available paused closed unknown"{% if forum_mode == 'ended' or forum_mode == 'published' %} hidden{% endif %}>{{ content }}</div>
+    <div class="sc-prose" data-forum-show="ended published"{% unless forum_mode == 'ended' or forum_mode == 'published' %} hidden{% endunless %}>
+      <h2>{{ sc.archive }}</h2>
+      <p>{% if zh %}本次午间答疑的征题和场次均已结束。以下资料可用于独立复习。{% else %}Question collection and both sessions have ended. Use the topic library to keep practising.{% endif %}</p>
+      {% if recap_url == '' %}<p>{% if zh %}本次活动尚无公开整理。{% else %}No public recap is available yet.{% endif %}</p>{% endif %}
+    </div>
+    <div class="sc-actions">
+      <a class="sc-link" href="{{ council_prefix }}/questions/">{{ ui.question_library }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      <a class="sc-link" href="{{ hub }}feedback/?topic=events">{% if zh %}提个活动建议{% else %}Suggest an event{% endif %} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</div>
+<section id="past-events" class="sc-block sc-past">
   <h2>{{ sc.archived }}</h2>
   {% for post in news_pages %}{% if post.tags contains 'Events' %}
-    <a href="{{ post.url }}">{{ post.title }} <time datetime="{{ post.date | date: '%F' }}">{{ post.date | date: '%Y.%m.%d' }}</time><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    <a href="{{ post.url }}?from=events">{{ post.title | escape }} <time datetime="{{ post.date | date: '%F' }}">{{ post.date | date: '%Y.%m.%d' }}</time><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
   {% endif %}{% endfor %}
 </section>

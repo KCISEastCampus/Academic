@@ -220,7 +220,7 @@ Consider the humid air layer, the water-vapour gradient and the continuity of th
 
 Air movement can remove humid air near the leaf, maintaining a steeper water-vapour gradient and increasing diffusion through open stomata. Increased water loss can increase uptake. Uptake need not equal transpiration exactly because some water is retained or used in the plant, and short-term tissue water stores can change. A leak permits movement unrelated to shoot uptake or breaks the continuous water pathway, so bubble displacement no longer measures only the intended process.
 
-Retry: calculate uptake when a capillary of radius 0.50 mm shows a displacement of 12 mm in 4 min, assuming a uniform circular bore and no leak. Explain why the bore **radius**, not its diameter, belongs in the area calculation. See [experimental design](/alevel/a2-biology/experimental-design/) for RP6.
+Retry: a bubble travels 12 mm in 4 min in a capillary of radius 0.50 mm. Assume a uniform circular bore and no leak. Calculate the volume of water taken up in mm³ and the mean volume uptake rate in mm³ min⁻¹. Give both to three significant figures. Explain why the area calculation uses the **radius**. See [experimental design](/alevel/a2-biology/experimental-design/) for RP6.
 
 </details>
 
@@ -261,7 +261,9 @@ Write the retry before opening the relevant check below.
 <summary>Retry checks: division, transport and the new protein</summary>
 
 - **Biological levels:** enzyme activity can change in one individual through inhibition or expression changes without altering DNA alleles. Allele frequency is a proportion of gene copies in a population; it can change across generations through processes such as selection or drift.
-- **Potometer:** the swept volume is the circular area multiplied by displacement. Using the diameter as the radius would make the area, and calculated rate, four times too large. The value is 2.36 mm³ min⁻¹; retain more digits until rounding the final result.
+- In the **potometer**, the volume taken up equals the cross-sectional area of the capillary multiplied by the distance the bubble travels. The area is πr², where r is half the diameter. Using the diameter for r would quadruple both results.
+  1. Volume taken up = π × (0.50 mm)² × 12 mm = 3π mm³ ≈ **9.42 mm³**.
+  2. Mean volume uptake rate = 3π mm³ ÷ 4 min ≈ **2.36 mm³ min⁻¹**. If you stopped at 9.42 mm³, you still need to divide the unrounded volume by the elapsed time.
 - **Photosynthetic-protein transfer:** reduced activity of an electron-transfer protein could reduce the formation of ATP and reduced NADP, limiting carbon fixation and organic synthesis. State the protein's role and whether that step is limiting; alternative pathways and environmental conditions can modify the whole-plant effect.
 
 </details>
