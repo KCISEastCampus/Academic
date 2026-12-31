@@ -106,6 +106,8 @@ html:has(.tmua-notes #panel:modal) { overflow: hidden; }
   .tmua-notes #panel-body { padding-inline: 20px; }
 }
 @media (scripting: none) {
+  /* Inline MathML has no scrolling wrapper until the notes script runs. */
+  .tmua-notes math[display="inline"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
   .tmua-notes #mode-toggle, .tmua-notes .prob-head, .tmua-notes .prob-list { display: none; }
 }
 @media print {

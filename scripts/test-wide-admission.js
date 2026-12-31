@@ -78,6 +78,14 @@ async function checkBrowser() {
     const firstImage = staticPage.locator('.ver-full figure.fig img').first();
     await firstImage.scrollIntoViewIfNeeded();
     assert(await firstImage.evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }));
+    const canReadEnd = await staticPage.locator('.ver-full').evaluate(root => {
+      const wide = [...root.querySelectorAll('math[display="inline"]')].filter(m => m.scrollWidth > m.clientWidth + 10);
+      return wide.length > 0 && wide.every(m => {
+        m.scrollLeft = m.scrollWidth;
+        return m.scrollLeft > 0 && m.lastElementChild.getBoundingClientRect().right <= document.documentElement.clientWidth + 2;
+      });
+    });
+    assert(canReadEnd, 'Wide formulas must scroll to their final term with scripting disabled');
     await noJS.close();
     const page = await context.newPage();
     page.setDefaultTimeout(7000);
