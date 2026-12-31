@@ -47,8 +47,8 @@ function checkMultiplierExample(file) {
 // Embedded subset fonts and a drawn fraction bar make a text search insufficient.
 // Recheck both the rendered branch and the author credit before accepting a new binary.
 const reviewed = {
-  3: 'fe66f986dbc88e1a23f53653be7848b2ebcbdfcec4286174d89c70417ce2a978',
-  7: '0a2b66791fb85a76f8eca35ce4f1a75f28fc339a9e55117dbff4a7dd5363c382'
+  3: '6399a19a81ae6e34161e9e7f44b06e584b0d049aa6e17dd88d577d6a436dd1c6',
+  7: '488bd22b066a6bf8f47bf51ac2c93d06f86edc7b9c6063e016168e63e9d5dfe5'
 };
 const changed = [];
 for (const [n] of maps) {
@@ -100,7 +100,7 @@ function checkIndex(content, zh, built) {
 const subjects = read(root, '_data/subjects.yml').split(/  - id: economics\r?\n/)[1]?.split(/\r?\n  - id:/)[0];
 assert(subjects && subjects.includes('path: ' + course));
 assert.match(subjects, /scope: .*2 AS units.*8 PDF maps.*§3\.2\.1 missing/);
-assert.match(subjects, /scope_zh: .*2 个考试单元.*8 份英文导图.*暂缺 §3\.2\.1/);
+assert.match(subjects, /scope_zh: .*2 个考试单元.*8 份英文 PDF 导图.*暂缺 §3\.2\.1/);
 assert.doesNotMatch(subjects, /Unit 6|English index|英文入口/);
 
 const sources = [];

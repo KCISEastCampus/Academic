@@ -415,7 +415,7 @@ The reduced equation is $kz=1$. For $k\ne0$ there is one solution $(1/k,3-2/k,1/
 
 Previous: [Lines and planes](/alevel/a2-further-mathematics/lines-and-planes/). Next: [Matrix algebra](/alevel/a2-further-mathematics/matrix-algebra/), where a third-order inverse is constructed and then used to solve a system.
 
-For a numerical check after the argument, use the [fx-CG50 matrix guide](/alevel/fx-cg50/further-mathematics/#fm-matrices). A numerical output or an error message does not prove the classification for all parameter values.
+For a numerical check after the argument, use the [fx-CG50 matrix guide (Chinese only)](/alevel/fx-cg50/further-mathematics/#fm-matrices). A numerical output or an error message does not prove the classification for all parameter values.
 
 ## Sources {#sources}
 

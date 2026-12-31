@@ -136,7 +136,7 @@ The generator peak emf is proportional to rotation frequency; do not change only
 
 $$T=20\,\mathrm{ms},\quad\varepsilon_0=1.27\sqrt2\approx1.80\,\mathrm V.$$
 
-Time base is $4\,\mathrm{ms/cm}$; vertical sensitivity is $0.5\,\mathrm{V/cm}$. At 25 Hz, peak height halves to 1.8 cm and period doubles to 10 cm. The screen may not show a whole new period. Any starting phase is acceptable unless specified.
+Time base is $4\,\mathrm{ms/cm}$; vertical sensitivity is $0.5\,\mathrm{V/cm}$. At 25 Hz, peak height halves to 1.8 cm and period doubles to 10 cm. The screen may not show a whole new period. With the stated $t=0$ and the positive loop direction set by the normal, flux linkage starts at a maximum. Sketch the emf crossing zero upwards at that instant for both speeds.
 
 </details>
 

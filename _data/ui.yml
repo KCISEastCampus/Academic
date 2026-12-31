@@ -23,6 +23,7 @@ en:
   dark_theme: Dark theme
   toggle_navigation: Toggle navigation menu
   switch_language: 中文
+  switch_interface: 中文界面
   switch_label: Read this page in Simplified Chinese
   back_home: Back to homepage
   pure_mathematics: A2 Pure Mathematics
@@ -188,6 +189,7 @@ zh-CN:
   dark_theme: 深色主题
   toggle_navigation: 展开或收起导航菜单
   switch_language: English
+  switch_interface: English UI
   switch_label: 阅读此页英文版
   back_home: 返回首页
   pure_mathematics: A2 纯数学

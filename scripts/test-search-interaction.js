@@ -322,6 +322,34 @@ function setup({ fallback = false, lang = 'en', state = null, current = '/', uni
   await (await phrase.start('time constant')).done;
   assert.equal(phrase.results.children.length,1);
   assert(phrase.results.children[0].href.endsWith('/capacitor/#tau'));
+  const catalog = setup({lang:'en'});
+  let fragmentLoads = 0;
+  catalog.window.pagefind = { async search() {
+    // Simulate Pagefind assigning the first 30 slots to the other language.
+    const results = Array.from({length:30}, (_, i) => ({
+      id:'zh-cn_' + i, data: async () => ({url:'/zh/methods-' + i + '/', meta:{title:'Statistics',section:'Statistics',language:'zh-CN'},
+        sub_results:[{anchor:{id:'practice'},title:'Study methods for statistics',plain_excerpt:'Study methods for statistics.'}]})
+    }));
+    results.push({id:'en_30', data:async () => ({url:'/study-methods/',meta:{title:'Study methods',language:'en'},
+      sub_results:[{anchor:{id:'ch3'},title:'Study methods',plain_excerpt:'More study methods.'}]})});
+    return { results:results.map(hit => ({id:hit.id, data:() => { fragmentLoads++; return hit.data(); }})) };
+  }};
+  await (await catalog.start('Study methods')).done;
+  assert.equal(fragmentLoads,20,'bilingual selection must not increase the fragment budget');
+  assert.equal(catalog.results.children[0].href,'https://academic.example/study-methods/');
+  assert.equal(catalog.results.children[1].children.length,2,'do not repeat the section including its full stop');
+  const acronyms = setup({lang:'en'});
+  acronyms.window.pagefind = {async search() {
+    return {results:[
+      {url:'/statistics/',meta:{title:'Mean tests',section:'Statistics'},excerpt:'Read the <mark>T</mark> table.'},
+      {url:'/admissions/tmua-esat/',meta:{title:'ESAT & TMUA',language:'zh-CN'}},
+      {url:'/revision/',meta:{title:'Revision'},excerpt:'Practice for <mark>TMUA</mark>.'}
+    ].map(hit => ({data:async () => hit}))};
+  }};
+  await (await acronyms.start('TMUA')).done;
+  assert.deepEqual(acronyms.results.children.map(row => row.href), [
+    'https://academic.example/admissions/tmua-esat/', 'https://academic.example/revision/'
+  ]);
   const original = setup({lang:'en'});
   original.window.pagefind = {async search() {
     return {results:[{data:async () => ({url:'/study-methods/',meta:{title:'Study methods', language:'en'}})}]};

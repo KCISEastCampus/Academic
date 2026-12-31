@@ -206,6 +206,25 @@ const server = http.createServer((req, res) => {
     await staticPage.locator('#languageSwitch').click();
     assert.equal(new URL(staticPage.url()).pathname, '/alevel/as-mathematics/algebra/');
     assert.equal(await staticPage.locator('html').getAttribute('lang'), 'en');
+    // A shared Chinese original offers a choice of interface, even without JS.
+    for (const width of [320, 390, 1366]) {
+      await staticPage.setViewportSize({ width, height: 780 });
+      await staticPage.goto(origin + '/study-methods/');
+      for (const [prefix, label, scope] of [['/zh', '中文界面', 'Chinese original'], ['', 'English UI', '正文为中文原文']]) {
+        const switcher = staticPage.locator('#languageSwitch');
+        assert((await switcher.innerText()).includes(label));
+        assert((await switcher.innerText()).includes(scope));
+        assert(await staticPage.locator('.site-language-settings').isHidden());
+        assert(await staticPage.locator('#siteNavLinks a').first().isVisible());
+        assert(await staticPage.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), 'No-JS interface fits ' + width);
+        await switcher.click();
+        assert.equal(new URL(staticPage.url()).pathname, prefix + '/study-methods/');
+      }
+      for (const path of ['/alevel/as-biology/', '/alevel/fx-cg50/', '/admissions/tmua-esat/']) {
+        await staticPage.goto(origin + path, { waitUntil: 'domcontentloaded' });
+        assert(await staticPage.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), path + ' at ' + width);
+      }
+    }
     await noScript.close();
 
     const tmuaPage = await context.newPage();

@@ -285,6 +285,9 @@
       return { heading: topic, excerpt: topic.summary || (topic.terms.length > 1 ? topic.terms.join(' · ') :
         bestSentence(same?.plain_excerpt || same?.excerpt)) };
     }
+    // A page-title search should open the resource, not an incidental example
+    // that repeats its name halfway down the page.
+    if (titleMatch) return { excerpt: cleanExcerpt(entry.description) || cleanExcerpt(entry.excerpt || entry.content) };
     let best, high = 0;
     for (const part of parts) {
       const excerpt = bestSentence(part.plain_excerpt || part.excerpt);
@@ -301,19 +304,20 @@
     const excerpt = bestSentence(raw) || bestSentence(entry.description);
     // A lone token ("constant" in "constant speed") does not establish the
     // requested concept. Never deep-link it as a match for "time constant".
-    if (!titleMatch && (indexedPhrase || words.length > 1) && (entry.excerpt || parts.length) &&
+    if ((indexedPhrase || words.length > 1) && (entry.excerpt || parts.length) &&
         matches(excerpt) < words.length) return null;
-    // Page titles can match without a matching sentence. Only in this case
-    // use the page's own general description (never another section's intro).
-    return { excerpt: titleMatch ? (cleanExcerpt(raw) || excerpt || entry.description) : excerpt };
+    return { excerpt };
   }
 
   // Prefer a definition or unit heading to an incidental mention in an exercise.
   function rankResults(entries, { text, unit }, questions) {
     const q = text.toLowerCase();
     const showSources = /来源|出处|大纲|参考资料|sources?|references?|specification/.test(q);
+    // A full resource title is one phrase. For named resources, reject
+    // suggestions that only match a fragment (such as "T" for "TMUA").
     const indexedPhrase = /^[a-z]+(?:\s+[a-z]+)+$/.test(q) &&
-      entries.some(entry => exactTopic(entry.topics, q));
+      entries.some(entry => normalized(entry.title) === normalized(q) || exactTopic(entry.topics, q));
+    const namedResource = !unit && q && entries.some(entry => entry.title.toLowerCase().includes(q));
     const candidates = [...questions];
     if (unit && !q) {
       const landing = units[unit];
@@ -336,11 +340,13 @@
       const matched = matchingSection(entry, q, topic, titleMatch, showSources, indexedPhrase);
       if (!matched) continue;
       const { heading, excerpt, exact } = matched;
+      if (namedResource && !titleMatch && !heading && !excerpt) continue;
       if (heading) url.hash = heading.id;
 
       const section = [entry.section, entry.unit, heading?.title]
         .filter(label => label && label !== entry.title).join(' · ');
-      const relevance = topic ? (topic.summary ? 3.5 : 4) : titleMatch ? 3 : exact ? 2 : heading ? 1 : 0;
+      const fullTitle = q && normalized(entry.title) === normalized(q);
+      const relevance = fullTitle ? 4.5 : topic ? (topic.summary ? 3.5 : 4) : titleMatch ? 3 : exact ? 2 : heading ? 1 : 0;
       candidates.push({
         key, lang, title: entry.title, url: url.href, section,
         excerpt,
@@ -350,7 +356,9 @@
     }
 
     // Stable sort preserves Pagefind's relevance among equally useful matches.
-    candidates.sort((a, b) => b.course - a.course || b.relevance - a.relevance ||
+    // A direct title or concept beats a lesson which only mentions the query.
+    const priority = item => item.relevance >= 3 ? item.relevance : 0;
+    candidates.sort((a, b) => priority(b) - priority(a) || b.course - a.course || b.relevance - a.relevance ||
       b.preferred - a.preferred || (unit && !q ? a.position - b.position : 0));
     const seen = new Set();
     return candidates.filter(item => {
@@ -369,7 +377,28 @@
         const search = await pf.search(text || null, unit ? { filters: { unit } } : {});
         // A code alone has no relevance order. Sort the whole unit (both languages)
         // by the lesson sequence before applying the display limit.
-        const hits = unit && !text ? search.results : search.results.slice(0, 2 * resultLimit);
+        // The merged language indexes have very different score scales. Keep
+        // the best hits from each one before fetching and ranking fragments.
+        // Unrecognised fragment IDs retain the ordinary bounded shortlist.
+        let hits = search.results;
+        if (text && hits.length > 2 * resultLimit) {
+          const limit = 2 * resultLimit;
+          const shortlist = new Set();
+          for (const prefix of ['en_', 'zh-cn_']) {
+            let count = 0;
+            for (const hit of hits) {
+              if (!hit.id?.startsWith(prefix)) continue;
+              shortlist.add(hit);
+              if (++count === resultLimit) break;
+            }
+          }
+          // Reuse any unfilled slots, keeping the same request budget and order.
+          for (const hit of hits) {
+            if (shortlist.size === limit) break;
+            shortlist.add(hit);
+          }
+          hits = hits.filter(hit => shortlist.has(hit));
+        }
         return await Promise.all(hits.map(async result => {
           const { meta, sub_results, url, excerpt } = await result.data();
           return {
@@ -480,7 +509,8 @@
       }
 
       const excerpt = cleanExcerpt(result.excerpt);
-      if (excerpt && excerpt !== result.title && !result.section?.endsWith(excerpt)) {
+      const label = excerpt.replace(/[.!?。！？]+$/u, '');
+      if (label && excerpt !== result.title && !result.section?.endsWith(label) && !result.section?.endsWith(excerpt)) {
         const snippet = document.createElement('small');
         snippet.classList.add('search-result-excerpt');
         snippet.textContent = excerpt;

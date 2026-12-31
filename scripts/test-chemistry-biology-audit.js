@@ -87,6 +87,11 @@ function checkNotes(read) {
     const ions = read(prefix + 'alevel/a2-chemistry/ions-in-solution');
     for (const [id, number, leak] of [['q3', '08.3', /amphoter|两性/i],
       ['q5', '08.6', /precipitate|bubbles|effervescence|沉淀|气泡/i]]) {
+      // A neutral title still leaks the answer if the previous example supplies it.
+      const before = ions.split('id="' + id + '"')[0].split(/<h[23]\b/).at(-2);
+      const visible = text(before.replace(/<details>[\s\S]*?<\/details>/g, ''));
+      assert.doesNotMatch(visible, id === 'q3' ? /amphoter|两性/i :
+        /Al³⁺ gives a white precipitate|Al³⁺ 时沉淀为白色/i);
       const question = section(ions, id).split('<details')[0];
       assert(question.includes('June 2024 · ' + number));
       assert.doesNotMatch(text(question), leak);
@@ -107,6 +112,11 @@ function checkNotes(read) {
     const energy = section(atoms, 'energy-check').split('<details>');
     assert.doesNotMatch(energy[0], /Mg (?:to|→) Al|P (?:to|→) S/);
     assert.match(energy[1], /Mg → Al.*P → S/);
+    const retry = section(atoms, 'retry-energy').split('<details>')[2];
+    assert.match(retry, /href="#ionisation-evidence"/);
+    for (const config of ['3s¹', '3s²', '4s²', '3p³', '3p⁴']) {
+      assert(text(retry).includes(config), 'Missing comparison evidence: ' + config);
+    }
     assert(section(atoms, 'retry-atoms').includes('63.5'));
 
     const later = section(read(prefix + 'alevel/as-chemistry/as-review'), 'later-a');

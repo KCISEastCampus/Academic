@@ -157,7 +157,7 @@ alevel:
     description_zh: AS 两个考试单元 · 8 份英文 PDF 导图 · 暂缺 §3.2.1 宏观经济表现的衡量
     icon: "📗"
     scope: 2 AS units · 8 PDF maps · §3.2.1 missing
-    scope_zh: 2 个考试单元 · 8 份英文导图 · 暂缺 §3.2.1
+    scope_zh: 2 个考试单元 · 8 份英文 PDF 导图 · 暂缺 §3.2.1
     path: /alevel/as-economics/
   - id: biology
     stage: AS

@@ -68,6 +68,7 @@ test('Forum opens for questions, follows live availability and hides elapsed dat
     {mode:'available', requests:1, closed:[true,false]});
   assert.equal((await forum({...open,mask:3})).mode,'closed', 'other sessions cannot reopen this event');
   assert.equal((await forum(open, {date:'2026-12-29T08:00:00+08:00'})).mode,'available');
+  assert.equal((await forum(open, {date:'2026-12-28T23:59:33+08:00', advance:27000})).mode, 'available');
   assert.deepEqual(await forum(open, {date:'2026-12-29T11:19:55+08:00',advance:5000}),
     {mode:'closed', requests:1, closed:[true,true]});
   assert.equal((await forum({...open, open:false, mask:0})).mode, 'closed');

@@ -195,7 +195,7 @@ for (const [page, lang, width] of [[zhHtml, 'zh-CN', 375], [html, 'en', 1360]]) 
   };
   const ui = JSON.parse(page.match(/<script id="exam-timetable-ui"[^>]*>([\s\S]*?)<\/script>/)[1]);
   const load = hash => vm.runInNewContext(script, {
-    window: { innerWidth: width, location: { hash } }, console, Intl, Date, URL, history: {},
+    window: { innerWidth: width, location: { hash }, addEventListener() {} }, console, Intl, Date, URL, history: {},
     document: {
       documentElement: { lang },
       body: { style: {} },
@@ -292,6 +292,10 @@ for (const [page, lang, width] of [[zhHtml, 'zh-CN', 375], [html, 'en', 1360]]) 
       filter(term, expected);
     }
   }
+  for (const query of ['Physics PH03', '物理 ＰＨ０３', 'PH03 Physics', 'ph03 物理']) filter(query, ['PH03']);
+  filter('Further Mathematics FM03', ['FM03']);
+  filter('FM03 高等数学', ['FM03']);
+  filter('物理 FM03', []);
   filter('ph03', ['PH03']);
   const physicsName = lang === 'en' ? 'Physics' : '物理';
   for (const view of [ledger, grid, cards]) assert(view.innerHTML.includes(physicsName));
@@ -313,6 +317,9 @@ for (const [page, lang, width] of [[zhHtml, 'zh-CN', 375], [html, 'en', 1360]]) 
   subjectSelect.change();
   cohortButtons[2].click();
   filter('物理', physics.slice(2));
+  filter('Physics PH01', []);
+  filter('物理 PH03', ['PH03']);
+  filter('进阶数学 FM03', []);
   filter('进阶数学', []);
   clearFilters.click();
   assert.equal(empty.hidden, true);

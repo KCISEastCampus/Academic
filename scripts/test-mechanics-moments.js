@@ -100,7 +100,7 @@ for(const P of [0,100,240,241]) {
 }
 // January 2025 Q5: all original forces, including wall friction and string height.
 const d=(40*11*Math.sin(rad(65))+16*11*Math.cos(rad(65))-120)/(245*Math.cos(rad(65)));
-close(d,3.410770837149281);
+assert.equal(d.toPrecision(10), '3.410770837');
 equilibrium([[0,0,0,229],[-11*Math.cos(rad(65)),11*Math.sin(rad(65)),40,16],[-3/Math.tan(rad(65)),3,-40,0],[-d*Math.cos(rad(65)),d*Math.sin(rad(65)),0,-245]],[[0,0],[-11*Math.cos(rad(65)),11*Math.sin(rad(65))]]);
 
 const sourceOnly=process.argv.includes('--source-only');

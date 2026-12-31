@@ -133,6 +133,8 @@ for (const prefix of ['', '/zh']) {
     const tag = html.match(/news\/#(tag-[\w-]+)/)[1];
     for (const [query, referrer, target] of [
       ['', '', null],
+      // Switching languages from a home-page story is not an archive visit.
+      ['', `https://academic.kcisec.site${prefix ? '' : '/zh'}/student-council/${route}`, null],
       ['?from=news_archive', '', 'news/'],
       ['', `https://academic.kcisec.site${prefix}/student-council/news/`, 'news/'],
       ['?from=news_archive&filter=' + tag, '', 'news/#' + tag],
@@ -142,7 +144,7 @@ for (const prefix of ['', '/zh']) {
       const attrs = {};
       const label = {};
       vm.runInNewContext(inline, {
-        URLSearchParams,
+        URL, URLSearchParams,
         window: { location: { search: query } },
         document: { referrer, getElementById: id => id === 'post-back-button' ? { setAttribute: (key, value) => { attrs[key] = value; } } : label }
       });

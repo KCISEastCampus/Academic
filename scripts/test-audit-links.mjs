@@ -16,8 +16,8 @@ function site(t) {
       mkdirSync(path.dirname(file), { recursive: true });
       writeFileSync(file, html);
     },
-    check(code) {
-      const run = spawnSync(process.execPath, [audit, '--site-dir=' + dir], { encoding: 'utf8' });
+    check(code, script = audit) {
+      const run = spawnSync(process.execPath, [script, '--site-dir=' + dir], { encoding: 'utf8' });
       assert.equal(run.status, code, run.stderr + run.stdout);
       return JSON.parse(run.stdout);
     },
@@ -96,4 +96,18 @@ test('image audit reads actual attributes, ignoring scripts, templates and quote
   assert.equal(summary.imagesMissingAlt, 1);
   assert.equal(summary.imagesEmptyAlt, 1);
   assert.deepEqual(pagesWithMissingAlt[0].samples, ['<img data-alt="not an alt">']);
+});
+
+test('dimension and alt audits parse the same image tags and actual attributes', t => {
+  const s = site(t);
+  s.write('index.html', `<script>const text = '<img>'</script>
+    <!-- <img> --><template><img></template><p title='<img>'></p>
+    <img title="> size" ALT="sized" WIDTH="20" HEIGHT="10">
+    <img data-width="20" height="10" alt="missing width">
+    <img width="20" title="height=30" alt="missing height">`);
+  const { summary, top } = s.check(0, fileURLToPath(new URL('./audit-images.mjs', import.meta.url)));
+  assert.equal(summary.totalNoDims, 2);
+  assert.equal(top[0].total, 3);
+  assert.match(top[0].samples[0], /missing width/);
+  assert.match(top[0].samples[1], /missing height/);
 });

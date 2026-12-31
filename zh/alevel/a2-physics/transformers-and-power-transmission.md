@@ -203,12 +203,12 @@ Explain how two distinct transformer loss mechanisms occur and how suitable desi
 
 </details>
 
-**再尝试（自拟题）** Suppose metal sheets touch electrically across their faces. How would that affect the purpose of laminating the core?
+**再尝试（自拟题）** After a repair, a transformer core runs hotter at the same frequency and flux amplitude. The metal and core dimensions are unchanged. Suggest a fault in the core construction that could explain this and describe the mechanism.
 
 <details markdown="1">
 <summary>再尝试反馈</summary>
 
-相邻金属片导通后，电流可跨片形成大回路。片间绝缘能把涡流限制在较小的回路中，减少涡流发热。
+例如，叠片间的绝缘层受损，使相邻金属片表面相互导通。电流可以跨片形成较大回路，涡流发热增加。完好的片间绝缘可把涡流限制在较小的回路中。
 
 </details>
 

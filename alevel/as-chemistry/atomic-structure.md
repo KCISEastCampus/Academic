@@ -142,7 +142,7 @@ $$\ce{Mg(g) -> Mg+(g) + e-},\qquad\ce{Mg+(g) -> Mg^2+(g) + e-}$$
 
 The second equation is the second ionisation energy, not removal of two electrons from neutral Mg. Successive energies rise as an increasingly positive ion attracts the remaining electrons more strongly; a particularly large jump indicates removal from an inner shell. A constructed sequence 600, 1200, 5000, 6600 kJ mol⁻¹ has its large jump between the second and third removals, supporting two outer electrons, not two shells. These numbers are a model record, not identification of an element.
 
-Across Period 3, increasing nuclear charge generally strengthens attraction as shielding changes little within the same shell. Two dips carry subshell evidence: Al loses a higher-energy 3p electron more easily than Mg loses 3s; S loses an electron from a paired 3p orbital, where electron repulsion makes removal easier than from P with three singly occupied 3p orbitals. Do not explain every dip as an extra shell. Down Group 2, the outer electron is in a higher shell and more shielded; increased distance and shielding outweigh increased nuclear charge, so first ionisation energy generally falls.
+Across Period 3, increasing nuclear charge generally strengthens attraction because shielding changes little within the same shell. When neighbouring values depart from the trend, compare the subshells first. A 3p electron is higher in energy and generally easier to remove than a 3s electron in the same atom. If both atoms lose a 3p electron, draw the orbital boxes. Repulsion within a pair can make one electron easier to remove than an electron from three singly occupied 3p orbitals. Down Group 2 the outer electron is in a higher shell. Increased distance and shielding outweigh the increase in nuclear charge.
 
 <div class="lesson-check" markdown="1">
 <h3 id="energy-check">Choose an explanation from evidence</h3>
@@ -155,7 +155,7 @@ A constructed successive-ionisation record for a Period-3 element X is 580, 1820
 Compare Mg → Al and P → S. Check the subshell being emptied and whether the electron is paired. In successive ionisations of one atom, a large jump indicates a change of shell.
 </details>
 <details markdown="1"><summary>Solution and check</summary>
-The definition needs one mole of gaseous atoms, each losing one electron to give one mole of gaseous 1+ ions; Al(g) → Al+(g) + e−. Across Period 3 the overall increase is interrupted by Mg → Al (740 → 580 kJ mol⁻¹) and P → S (1010 → 1000 kJ mol⁻¹). The values decrease down Group 2. Mg has a large jump after its second removal, consistent with removing its two outer 3s electrons before an inner-shell electron. The jump after the third electron supports three outer electrons; in Period 3 the outer configuration is 3s2 3p1. Third ionisation: X2+(g) → X3+(g) + e−. Mg→Al: removal changes from 3s to higher-energy 3p. P→S: pairing repulsion in one 3p orbital makes the paired electron easier to remove. Down Group 2: greater distance and inner-electron shielding outweigh rising nuclear charge. The sequence alone does not identify a unique element or occupied-shell count; combined with the stated Period-3 condition, X is Al. If one general phrase replaced all three explanations, return to [the distinct comparisons](#ionisation-evidence).
+The definition needs one mole of gaseous atoms, each losing one electron to give one mole of gaseous 1+ ions; Al(g) → Al+(g) + e−. Across Period 3 the overall increase is interrupted by Mg → Al (740 → 580 kJ mol⁻¹) and P → S (1010 → 1000 kJ mol⁻¹). The values decrease down Group 2. For Mg the jump from 1450 to 7700 kJ mol⁻¹ follows the second removal, consistent with removing both outer 3s electrons before an inner-shell electron. For X the jump from 2740 to 11600 kJ mol⁻¹ follows the third removal, supporting three outer electrons. In Period 3 the outer configuration is 3s² 3p¹. Third ionisation: X2+(g) → X3+(g) + e−. Mg→Al: removal changes from 3s to higher-energy 3p. P→S: pairing repulsion in one 3p orbital makes the paired electron easier to remove. Down Group 2: greater distance and inner-electron shielding outweigh rising nuclear charge. The position of the jump alone cannot establish the number of occupied shells. The given period identifies X as Al. If one general phrase replaced all three explanations, return to [the distinct comparisons](#ionisation-evidence).
 </details>
 </div>
 
@@ -183,7 +183,13 @@ A new Period-3 record has a large successive-ionisation jump after the first ele
 Name which electron is being removed in each comparison.
 </details>
 <details markdown="1"><summary>Solution and check</summary>
-The Period-3 outer configuration is 3s1; Y(g) → Y+(g) + e−. Mg exceeds Na because nuclear charge rises within the same main shell with similar shielding. Mg exceeds Ca because the Ca outer electron is in a higher, more shielded shell. S is below P because a paired 3p electron has additional electron repulsion. A jump after one electron does not indicate one occupied shell. Close this answer before retrying; if the distinctions remain unclear, return to ionisation-evidence.
+The jump after the first removal indicates one outer electron, giving 3s¹ in Period 3. Y(g) → Y⁺(g) + e⁻. The jump locates the end of the outer shell but does not count occupied shells.
+
+- Mg (3s²) exceeds Na (3s¹). Both lose a 3s electron with similar shielding, and Mg has the greater nuclear charge.
+- Mg (3s²) exceeds Ca (4s²). The 4s electron in Ca is farther from the nucleus and more shielded.
+- P (3s² 3p³) exceeds S (3s² 3p⁴). P has three singly occupied 3p orbitals. In S, repulsion within the pair in one 3p orbital makes one electron easier to remove.
+
+Close the answer and retry. If you still confuse the comparisons, revisit [ionisation energy and electron arrangement](#ionisation-evidence).
 </details>
 </div>
 

@@ -113,6 +113,23 @@ module.exports = async function checkCouncilRoutes(browser, origin) {
       await page.locator('.sc-jump a[href="#team-publicity"]').press('Enter');
       assert(await page.locator('#team-publicity').evaluate(el => el === document.activeElement));
       await fits();
+      // History restoration can change the draft without dispatching an input event.
+      await page.route(origin + '/student-council/api/feedback', route =>
+        route.request().method() === 'GET' ? route.fulfill({json:{open:true, preview:true}}) : route.abort());
+      const box = home + 'feedback/?topic=correction&study=FM03';
+      await page.goto(box);
+      await page.locator('[data-preview]').waitFor();
+      const draft = page.locator('#sc-message');
+      await draft.fill('x'.repeat(799));
+      assert.equal(await draft.getAttribute('aria-invalid'), 'true');
+      await page.locator('[data-lesson-read]').click();
+      await page.waitForURL(url => url.href !== box);
+      await page.goBack();
+      await page.locator('[data-preview]').waitFor();
+      const label = await page.locator('[data-label-preview]').innerText();
+      const length = (await draft.inputValue()).length + label.length + 1; // newline after the label
+      await page.waitForFunction(n => document.querySelector('[data-count]').textContent === n + ' / 800', length);
+      assert.equal(await draft.getAttribute('aria-invalid'), String(length > 800));
       if (!published) {
         await page.goto(home);
         const dates = await page.locator('[data-forum]').evaluate(el =>

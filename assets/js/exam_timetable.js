@@ -167,8 +167,11 @@
   function openExamModal(exam) {
     if (!modalBackdrop || !exam) return;
 
-    modalTrigger = document.activeElement;
-    previousBodyOverflow = document.body.style.overflow;
+    // Switching shared links in one tab must keep the original focus and scroll state.
+    if (modalBackdrop.getAttribute('aria-hidden') !== 'false') {
+      modalTrigger = document.activeElement;
+      previousBodyOverflow = document.body.style.overflow;
+    }
     var isA2 = exam.cohort === 'A2';
     if (modalExamCohort) {
       modalExamCohort.textContent = exam.cohort;
@@ -206,6 +209,9 @@
   // Close Exam Detail Modal
   function closeExamModal() {
     if (!modalBackdrop) return;
+    if (modalExamCode && window.location.hash.slice(1).toUpperCase() === modalExamCode.textContent) {
+      history.replaceState(history.state, '', window.location.pathname + window.location.search);
+    }
     modalBackdrop.classList.remove('is-open');
     modalBackdrop.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = previousBodyOverflow;
@@ -243,9 +249,14 @@
   // Filter matching exams
   function getMatchingExams() {
     var exactSubject = subjectTerms.get(searchTerm);
+    // A subject and entry code used to be adjacent in the English index.
+    // Match either order explicitly, including aliases such as 高等数学 FM03.
+    var pair = searchTerm.match(/^(.+) ([a-z]{2}\d{2})$|^([a-z]{2}\d{2}) (.+)$/);
+    var pairedSubject = pair && subjectTerms.get(pair[1] || pair[4]);
     return exams.filter(function (exam) {
       if (currentCohort !== 'ALL' && exam.cohort !== currentCohort) return false;
       if (currentSubject !== 'ALL' && exam.subjectId !== currentSubject) return false;
+      if (pairedSubject) return exam.subjectId === pairedSubject.id && exam.code.toLowerCase() === (pair[2] || pair[3]);
       return exactSubject ? exam.subjectId === exactSubject.id : exam.searchText.includes(searchTerm);
     });
   }
@@ -666,9 +677,12 @@
   render();
 
   // A shared timetable link can open a single published entry, e.g. /timetable/#PH03.
-  var initialCode = window.location?.hash.slice(1).toUpperCase();
-  if (initialCode && /^[A-Z]{2}\d{2}$/.test(initialCode)) {
-    var initialExam = findExamById(initialCode);
-    if (initialExam) openExamModal(initialExam);
+  function openSharedExam() {
+    var code = window.location.hash.slice(1).toUpperCase();
+    var exam = /^[A-Z]{2}\d{2}$/.test(code) && findExamById(code);
+    if (exam) openExamModal(exam);
+    else if (modalBackdrop?.getAttribute('aria-hidden') === 'false') closeExamModal();
   }
+  window.addEventListener('hashchange', openSharedExam);
+  openSharedExam();
 })();

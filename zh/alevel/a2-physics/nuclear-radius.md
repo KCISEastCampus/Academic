@@ -257,7 +257,7 @@ Sketch how the angular intensity pattern changes when the electron momentum rang
 
 *自拟题。*
 
-A radius instrument adds the same positive offset to all records. A student forces a radius-versus-cube-root graph through the origin and reports a higher scale constant and a lower density. Explain the direction of both biases and propose a diagnostic comparison.
+A radius instrument adds the same positive offset to all records. A student fits the linearised radius law with radius on the vertical axis and forces the line through the origin. Predict and explain the direction of any bias in the fitted scale constant and the inferred density. Propose a diagnostic comparison.
 
 <details markdown="1">
 <summary>提示</summary>

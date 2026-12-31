@@ -185,48 +185,6 @@ $$\begin{aligned}
 
 **独立检查：**酸式两侧各含 Al 1、O 6、H 12，电荷 +3；碱式各含 Al 1、O 7、H 10，电荷 −1。两个反应中 Al 都还在溶液，溶解不等于元素消失。
 
-<span id="真题两性及其两个方程式"></span>
-
-### Q3 · 真题 · 氢氧化铝的反应 {#q3}
-
-**OxfordAQA CH03 · June 2024 · 08.3 · 3 marks**
-
-> Aluminium hydroxide, Al(H₂O)₃(OH)₃, reacts with acids and with alkalis.
->
-> State the word that describes this property.
->
-> Give an equation to show aluminium hydroxide reacting with an acid.
->
-> Give an equation to show aluminium hydroxide reacting with an alkali.
-
-<details markdown="1">
-<summary>提示</summary>
-
-检查 $\ce{[Al(OH)4]^-}$ 的四个 OH 与 −1 电荷，配平剩余的水。
-
-</details>
-
-<details markdown="1">
-<summary>评分解析与自查</summary>
-
-MS 第 25 页。
-
-**Amphoteric**，1 分。
-
-$$\begin{aligned}
-&\ce{Al(H2O)3(OH)3 + 3H+}\\
-&\ce{-> [Al(H2O)6]^{3+}}.
-\end{aligned}$$
-
-$$\begin{aligned}
-&\ce{Al(H2O)3(OH)3 + OH^-}\\
-&\ce{-> [Al(OH)4]^- + 3H2O}.
-\end{aligned}$$
-
-两个方程式各 1 分。先按本题给定的含水配体表示作答，避免只背一条简化 Al(OH)₃ 式子后忘记配平水。
-
-</details>
-
 ## 过量氨水：从碱到配体 {#excess-ammonia}
 
 **NH₃ 过量时可能改作配体。**Cu 的蓝色沉淀溶解，是 NH₃ 配体取代形成深蓝色配合物。观察和机制要把少量与过量分开。
@@ -320,40 +278,6 @@ $$\begin{aligned}
 
 **独立检查：**两侧 Fe 2、C 3、O 21、H 24，总电荷 0。换成 Al³⁺ 时沉淀为白色；本课 Fe²⁺ 则用碳酸盐沉淀路线，不能机械沿用这条三价离子的酸碱式。
 
-<span id="真题沉淀与气泡必须都写"></span>
-
-### Q5 · 真题 · 两种溶液混合 {#q5}
-
-**OxfordAQA CH03 · June 2024 · 08.6 · 3 marks**
-
-> Aqueous sodium carbonate is added to aqueous aluminium sulfate in a test tube.
->
-> Describe what is observed in this reaction. Write an equation.
-
-<details markdown="1">
-<summary>提示</summary>
-
-沉淀来自羟基配合物，同时还会生成气体。总反应的电荷要守恒。
-
-</details>
-
-<details markdown="1">
-<summary>评分解析与自查</summary>
-
-MS 第 27 页。
-
-白色沉淀，1 分；气泡／effervescence，1 分；正确方程式，1 分：
-
-$$\begin{aligned}
-&\ce{2[Al(H2O)6]^{3+} + 3CO3^{2-}}\\
-&\ce{-> 2Al(H2O)3(OH)3(s)}\\
-&\ce{+ 3H2O + 3CO2}.
-\end{aligned}$$
-
-**复做：**把 Al³⁺ 改为 Fe³⁺，预测沉淀颜色；再改为 Fe²⁺，说明为什么不能保留同一条 CO₂ 生成式。
-
-</details>
-
 <span id="i2rp9-离子鉴别与未知样品"></span>
 
 ## I2：RP9 离子鉴别与未知样品 {#identification}
@@ -433,6 +357,82 @@ MS 第 22 页。
 | [Q4](#q4) | 给出少量／过量氨水的两阶段观察与方程式 |
 | [Q5](#q5) | 描述两种溶液混合时的现象，写出配平方程式 |
 | [Q6](#q6) | 选择检验试剂、阴性结果与阳性对照 |
+
+<span id="真题两性及其两个方程式"></span>
+
+### Q3 · 真题 · 氢氧化铝的反应 {#q3}
+
+**OxfordAQA CH03 · June 2024 · 08.3 · 3 marks**
+
+> Aluminium hydroxide, Al(H₂O)₃(OH)₃, reacts with acids and with alkalis.
+>
+> State the word that describes this property.
+>
+> Give an equation to show aluminium hydroxide reacting with an acid.
+>
+> Give an equation to show aluminium hydroxide reacting with an alkali.
+
+<details markdown="1">
+<summary>提示</summary>
+
+检查 $\ce{[Al(OH)4]^-}$ 的四个 OH 与 −1 电荷，配平剩余的水。
+
+</details>
+
+<details markdown="1">
+<summary>评分解析与自查</summary>
+
+MS 第 25 页。
+
+**Amphoteric**，1 分。
+
+$$\begin{aligned}
+&\ce{Al(H2O)3(OH)3 + 3H+}\\
+&\ce{-> [Al(H2O)6]^{3+}}.
+\end{aligned}$$
+
+$$\begin{aligned}
+&\ce{Al(H2O)3(OH)3 + OH^-}\\
+&\ce{-> [Al(OH)4]^- + 3H2O}.
+\end{aligned}$$
+
+两个方程式各 1 分。先按本题给定的含水配体表示作答，避免只背一条简化 Al(OH)₃ 式子后忘记配平水。
+
+</details>
+
+<span id="真题沉淀与气泡必须都写"></span>
+
+### Q5 · 真题 · 两种溶液混合 {#q5}
+
+**OxfordAQA CH03 · June 2024 · 08.6 · 3 marks**
+
+> Aqueous sodium carbonate is added to aqueous aluminium sulfate in a test tube.
+>
+> Describe what is observed in this reaction. Write an equation.
+
+<details markdown="1">
+<summary>提示</summary>
+
+沉淀来自羟基配合物，同时还会生成气体。总反应的电荷要守恒。
+
+</details>
+
+<details markdown="1">
+<summary>评分解析与自查</summary>
+
+MS 第 27 页。
+
+白色沉淀，1 分；气泡／effervescence，1 分；正确方程式，1 分：
+
+$$\begin{aligned}
+&\ce{2[Al(H2O)6]^{3+} + 3CO3^{2-}}\\
+&\ce{-> 2Al(H2O)3(OH)3(s)}\\
+&\ce{+ 3H2O + 3CO2}.
+\end{aligned}$$
+
+**复做：**把 Al³⁺ 改为 Fe³⁺，预测沉淀颜色；再改为 Fe²⁺，说明为什么不能保留同一条 CO₂ 生成式。
+
+</details>
 
 ### Q7（自拟）：用观察纠正反应分类 {#q7}
 

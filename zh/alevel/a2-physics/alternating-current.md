@@ -140,7 +140,7 @@ A coil turns uniformly in a steady uniform magnetic field about an axis in the c
 
 $$T=20\,\mathrm{ms},\quad\varepsilon_0=1.27\sqrt2\approx1.80\,\mathrm V.$$
 
-时间基准为 $4\,\mathrm{ms/cm}$，纵向灵敏度为 $0.5\,\mathrm{V/cm}$。25 Hz 时峰高减半为 1.8 cm，周期宽度加倍为 10 cm，屏幕未必容得下完整一周期。未指定时可选任意初相。
+时间基准为 $4\,\mathrm{ms/cm}$，纵向灵敏度为 $0.5\,\mathrm{V/cm}$。25 Hz 时峰高减半为 1.8 cm，周期宽度加倍为 10 cm，屏幕未必容得下完整一周期。按题设取 $t=0$，用正法线规定回路正向。此时磁通链最大，两种转速下的电动势曲线都从零开始向上过零。
 
 </details>
 

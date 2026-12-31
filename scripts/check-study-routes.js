@@ -184,25 +184,41 @@ module.exports = async function checkStudyRoutes(browser, origin) {
       assert.equal(await page.locator('.question-row').count(), questions.length);
       await checkDirectory(page, questions, lang);
       await page.locator('.site-nav [data-open-search]').click();
-      if (lang === 'zh') {
-        await search.fill('电容 37%');
+      for (const text of ['电容 37%', 'time constant']) {
+        await search.fill(text);
         await topResult.waitFor();
-        assert((await topResult.evaluate(a => a.hash)).startsWith('#time-constant'));
+        const first = new URL(await topResult.evaluate(a => a.href));
+        assert.equal(first.href, home + 'alevel/a2-physics/capacitor-charge-and-discharge/#time-constant-and-time-to-halve', text);
         const match = page.locator('#search-results a[href*="/quick-reference/#42-time-constant-capacitor"]');
         await match.waitFor();
+        assert.equal(await match.evaluate(a => a.href), home + 'alevel/a2-physics/quick-reference/#42-time-constant-capacitor');
         assert.match(await match.innerText(), /36\.8%/);
-        assert.doesNotMatch(await match.innerText(), /圆周运动/);
+        assert.doesNotMatch(await match.innerText(), /圆周运动|circular motion/i);
+        assert.doesNotMatch(await page.locator('#search-results').innerText(), /constant probability per unit time/i);
         for (const row of await page.locator('#search-results a').all()) {
           const parts = (await row.innerText()).split('\n').filter(Boolean);
           assert.equal(parts.length, new Set(parts).size, 'repeated question or heading in a search result');
         }
-        await search.fill('time constant');
-        await topResult.waitFor();
-        assert((await topResult.evaluate(a => a.hash)).startsWith('#time-constant'));
-        assert.doesNotMatch(await page.locator('#search-results').innerText(), /constant probability per unit time/i);
-        await search.fill('PH03');
-        await topResult.waitFor();
-        assert.equal(await topResult.evaluate(a => a.pathname), '/zh/alevel/a2-physics/');
+      }
+      await search.fill('PH03');
+      await topResult.waitFor();
+      assert.equal(await topResult.evaluate(a => a.href.split('#')[0]), home + 'alevel/a2-physics/');
+      assert.doesNotMatch(await page.locator('#search-results').innerText(), /\{%|\{\{/);
+      if (lang === 'en') {
+        for (const [query, route] of [['Study methods','study-methods/'], ['TMUA','admissions/tmua-esat/'],
+                                      ['ESAT','admissions/tmua-esat/'], ['fx-CG50','alevel/fx-cg50/']]) {
+          await search.fill(query);
+          await topResult.waitFor();
+          assert.equal(await topResult.evaluate(a => a.href), home + route, query);
+          assert.match(await topResult.innerText(), /Chinese original/);
+          // After another search the English index may suggest a single "T"
+          // or "E" instead of the full admissions acronym.
+          for (const row of await page.locator('#search-results a').all()) {
+            assert((await row.innerText()).toLowerCase().includes(query.toLowerCase()), query + ' unrelated result ' + await row.getAttribute('href'));
+          }
+          const chip = topResult.locator('.search-result-language');
+          assert.equal(await chip.evaluate(el => el.getClientRects().length), 1, 'Keep the language label together');
+        }
       }
       for (const q of questions) {
         await search.fill(q[lang === 'zh' ? 'zh-CN' : 'en'].question);

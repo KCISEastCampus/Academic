@@ -184,48 +184,6 @@ $$\begin{aligned}
 
 **Independent check:** the acid equation has Al 1, O 6, H 12 and charge +3 on both sides; the alkali equation has Al 1, O 7, H 10 and charge −1. Al remains in solution in both reactions: dissolution does not remove the element.
 
-<span id="真题两性及其两个方程式"></span>
-
-### Q3 — Authentic exam · Reactions of aluminium hydroxide {#q3}
-
-**OxfordAQA CH03 · June 2024 · 08.3 · 3 marks**
-
-> Aluminium hydroxide, Al(H₂O)₃(OH)₃, reacts with acids and with alkalis.
->
-> State the word that describes this property.
->
-> Give an equation to show aluminium hydroxide reacting with an acid.
->
-> Give an equation to show aluminium hydroxide reacting with an alkali.
-
-<details markdown="1">
-<summary>Hint</summary>
-
-Check the four OH groups and −1 charge in $\ce{[Al(OH)4]^-}$, then balance the remaining water.
-
-</details>
-
-<details markdown="1">
-<summary>Mark scheme and self-check</summary>
-
-MS pp. 25.
-
-**Amphoteric** (1 mark).
-
-$$\begin{aligned}
-&\ce{Al(H2O)3(OH)3 + 3H+}\\
-&\ce{-> [Al(H2O)6]^{3+}}.
-\end{aligned}$$
-
-$$\begin{aligned}
-&\ce{Al(H2O)3(OH)3 + OH^-}\\
-&\ce{-> [Al(OH)4]^- + 3H2O}.
-\end{aligned}$$
-
-Each equation earns 1 mark. Use the water-ligand notation given in this question; memorising only a simplified Al(OH)₃ equation may leave the water unbalanced.
-
-</details>
-
 ## Excess ammonia: from base to ligand {#excess-ammonia}
 
 **In excess, NH₃ may act as a ligand.** The blue copper precipitate dissolves through ligand substitution, forming a deep blue complex. Separate the observations and mechanisms for a small amount and an excess.
@@ -319,40 +277,6 @@ $$\begin{aligned}
 
 **Independent check:** both sides have Fe 2, C 3, O 21 and H 24, with total charge 0. Al³⁺ gives a white precipitate instead; Fe²⁺ in this lesson follows the carbonate-precipitation route, so do not reuse this trivalent acid–base equation mechanically.
 
-<span id="真题沉淀与气泡必须都写"></span>
-
-### Q5 — Authentic exam · Mixing two solutions {#q5}
-
-**OxfordAQA CH03 · June 2024 · 08.6 · 3 marks**
-
-> Aqueous sodium carbonate is added to aqueous aluminium sulfate in a test tube.
->
-> Describe what is observed in this reaction. Write an equation.
-
-<details markdown="1">
-<summary>Hint</summary>
-
-The precipitate is a hydroxo complex, and a gas is also produced. Check conservation of charge in the overall equation.
-
-</details>
-
-<details markdown="1">
-<summary>Mark scheme and self-check</summary>
-
-MS pp. 27.
-
-White precipitate (1 mark); bubbles/effervescence (1 mark); correct equation (1 mark):
-
-$$\begin{aligned}
-&\ce{2[Al(H2O)6]^{3+} + 3CO3^{2-}}\\
-&\ce{-> 2Al(H2O)3(OH)3(s)}\\
-&\ce{+ 3H2O + 3CO2}.
-\end{aligned}$$
-
-**Reattempt:** replace Al³⁺ with Fe³⁺ and predict the precipitate colour. Then replace it with Fe²⁺ and explain why the same CO₂-producing equation cannot be retained.
-
-</details>
-
 <span id="i2rp9-离子鉴别与未知样品"></span>
 
 ## I2: RP9 identification and unknown samples {#identification}
@@ -432,6 +356,82 @@ Keep solutions closed and write an independent answer. Open the hint, then the m
 | [Q4](#q4) | Describe and explain both stages with ammonia |
 | [Q5](#q5) | Describe what you observe on mixing and write a balanced equation |
 | [Q6](#q6) | Choose a reagent, negative result and positive control |
+
+<span id="真题两性及其两个方程式"></span>
+
+### Q3 — Authentic exam · Reactions of aluminium hydroxide {#q3}
+
+**OxfordAQA CH03 · June 2024 · 08.3 · 3 marks**
+
+> Aluminium hydroxide, Al(H₂O)₃(OH)₃, reacts with acids and with alkalis.
+>
+> State the word that describes this property.
+>
+> Give an equation to show aluminium hydroxide reacting with an acid.
+>
+> Give an equation to show aluminium hydroxide reacting with an alkali.
+
+<details markdown="1">
+<summary>Hint</summary>
+
+Check the four OH groups and −1 charge in $\ce{[Al(OH)4]^-}$, then balance the remaining water.
+
+</details>
+
+<details markdown="1">
+<summary>Mark scheme and self-check</summary>
+
+MS pp. 25.
+
+**Amphoteric** (1 mark).
+
+$$\begin{aligned}
+&\ce{Al(H2O)3(OH)3 + 3H+}\\
+&\ce{-> [Al(H2O)6]^{3+}}.
+\end{aligned}$$
+
+$$\begin{aligned}
+&\ce{Al(H2O)3(OH)3 + OH^-}\\
+&\ce{-> [Al(OH)4]^- + 3H2O}.
+\end{aligned}$$
+
+Each equation earns 1 mark. Use the water-ligand notation given in this question; memorising only a simplified Al(OH)₃ equation may leave the water unbalanced.
+
+</details>
+
+<span id="真题沉淀与气泡必须都写"></span>
+
+### Q5 — Authentic exam · Mixing two solutions {#q5}
+
+**OxfordAQA CH03 · June 2024 · 08.6 · 3 marks**
+
+> Aqueous sodium carbonate is added to aqueous aluminium sulfate in a test tube.
+>
+> Describe what is observed in this reaction. Write an equation.
+
+<details markdown="1">
+<summary>Hint</summary>
+
+The precipitate is a hydroxo complex, and a gas is also produced. Check conservation of charge in the overall equation.
+
+</details>
+
+<details markdown="1">
+<summary>Mark scheme and self-check</summary>
+
+MS pp. 27.
+
+White precipitate (1 mark); bubbles/effervescence (1 mark); correct equation (1 mark):
+
+$$\begin{aligned}
+&\ce{2[Al(H2O)6]^{3+} + 3CO3^{2-}}\\
+&\ce{-> 2Al(H2O)3(OH)3(s)}\\
+&\ce{+ 3H2O + 3CO2}.
+\end{aligned}$$
+
+**Reattempt:** replace Al³⁺ with Fe³⁺ and predict the precipitate colour. Then replace it with Fe²⁺ and explain why the same CO₂-producing equation cannot be retained.
+
+</details>
 
 ### Q7 (self-written): use observations to correct the reaction classification {#q7}
 

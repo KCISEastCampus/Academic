@@ -3,6 +3,7 @@
 // width/height attributes (CLS risk). Informational report; exit 0 unless
 // the site directory does not exist.
 import fs from 'node:fs';
+import fragments from './link-fragments.cjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -24,10 +25,9 @@ async function walk(dir) {
     if (e.isDirectory()) await walk(full);
     else if (e.isFile() && e.name.endsWith('.html')) {
       const rel = '/' + path.relative(site, full).replaceAll('\\', '/');
-      const html = (await fs.promises.readFile(full, 'utf8')).replace(/<script\b[\s\S]*?<\/script>/gi, ' ');
-      const tags = [...html.matchAll(/<img\b[^>]*>/gi)].map(m => m[0]);
-      const noDims = tags.filter(t => !/\bwidth\s*=/.test(t) || !/\bheight\s*=/.test(t));
-      if (noDims.length) stats.push({ rel, total: tags.length, noDims: noDims.length, samples: noDims.slice(0, 2) });
+      const { images } = fragments.indexHtml(await fs.promises.readFile(full, 'utf8'));
+      const noDims = images.filter(img => !img.width || !img.height);
+      if (noDims.length) stats.push({ rel, total: images.length, noDims: noDims.length, samples: noDims.slice(0, 2).map(img => img.tag) });
     }
   }
 }

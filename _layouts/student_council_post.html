@@ -24,7 +24,7 @@ layout: student_council_base
 
       var params = new URLSearchParams(window.location.search);
       var fromArchiveParam = params.get('from') === 'news_archive';
-      var fromArchiveReferrer = document.referrer && document.referrer.indexOf('/student-council/news/') !== -1;
+      var fromArchiveReferrer = document.referrer && new URL(document.referrer).pathname === '{{ hub }}news/';
 
       var fromEvents = params.get('from') === 'events';
       if (!fromEvents && !fromArchiveParam && !fromArchiveReferrer) return;

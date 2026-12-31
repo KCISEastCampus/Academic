@@ -523,12 +523,12 @@ This would mean that the effective pendulum length is about 1.9 cm greater than 
 
 </details>
 
-**Retry (self-written)** Measure from the pivot to the bottom of the same bob instead. Predict the effects on a single estimate of $g$ and on the intercept and gradient of a $T^2$ against measured length graph.
+**Retry (self-written)** In a fresh trial the only error is measuring from the pivot to the bottom of the same spherical bob. Predict the bias in a single estimate of $g$. State your axes and predict how the intercept and gradient of your straight-line graph change.
 
 <details markdown="1">
 <summary>Retry feedback</summary>
 
-Each length is too large by one bob radius. At fixed period a single length gives too large a value of $g$. Shifting every plotted point right gives a negative intercept. A free fit retains its gradient and hence the same ideal $g$.
+Each measured length exceeds the pivot-to-centre length by one bob radius. At fixed period, $g=4\pi^2 L/T^2$ gives too large a value. Plotting $T^2$ vertically against measured length shifts the points right, giving a negative vertical intercept. Swapping the axes shifts the points up, giving a positive intercept. In either orientation a free fit preserves the gradient and hence the estimate of $g$.
 
 </details>
 
@@ -628,14 +628,14 @@ At steady amplitude the driver supplies, on average, the energy dissipated each 
 
 *Self-written.*
 
-The mass is doubled while the spring and the 3.2 Hz driver are unchanged. Predict the new natural frequency and explain why the earlier near-resonance conclusion must be reconsidered.
+Double the mass, keeping the same spring and light damping. Predict the new natural frequency. For a drive at 3.2 Hz, compare the steady oscillation frequency and proximity to resonance before and after the change.
 
 <details markdown="1">
 <summary>Retry feedback</summary>
 
 $$f'_0=f_0/\sqrt2\approx\boxed{2.3\,\mathrm{Hz}}.$$
 
-The natural frequency is now lower while the driver remains at 3.2 Hz. Compare driver and system again rather than assuming they remain matched. The steady forced oscillation is still at the driving frequency; the response amplitude must be reconsidered.
+The steady oscillation follows the 3.2 Hz driver in both trials. Initially this is close to the natural frequency of 3.18 Hz. After the mass doubles, the same drive is well above the new natural frequency, so the lightly damped system responds with a smaller amplitude.
 
 </details>
 

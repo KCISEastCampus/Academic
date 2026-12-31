@@ -1,6 +1,10 @@
 const tocControllers = new WeakMap();
 const progressVisibility = new WeakMap();
-const readingOffset = 140;
+// A zoomed heading can land below the usual reading line after scrollIntoView.
+function readingOffset(heading) {
+  const margin = heading && window.getComputedStyle?.(heading).scrollMarginTop;
+  return Math.max(140, Math.ceil(parseFloat(margin) || 0) + 1);
+}
 
 // A resource can be indexed while closed. Help is only opened by the reader.
 function isOutlineTarget(target) {
@@ -39,8 +43,9 @@ function readingSectionIds() {
   const question = explicit && (explicit.closest(".lesson-check") ||
     /^(?:q(?:uestion)?-?\d|question-|task-|check-)/i.test(explicit.id));
   if (explicit && !explicit.matches("h1,h2,h3,h4,h5,h6")) return null;
-  const current = question ? explicit : findActiveHeading(headings);
-  if (!current || (!question && current.getBoundingClientRect().top > readingOffset)) return [];
+  const offset = readingOffset(headings[0]);
+  const current = question ? explicit : findActiveHeading(headings, offset);
+  if (!current || (!question && current.getBoundingClientRect().top > offset)) return [];
 
   const ids = [current.id];
   let level = Number(current.tagName[1]);
@@ -140,7 +145,13 @@ function generateTOC() {
     if (window.innerWidth <= 1024) toggleTOC(false);
     openOutlineDetails(target);
     if (scrollTimer) clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(() => { scrollTimer = null; }, 700);
+    scrollTimer = setTimeout(() => {
+      scrollTimer = null;
+      // A reader can move away during the jump. Replay the skipped scroll,
+      // keeping a final short section selected when it cannot reach the top.
+      const top = target.getBoundingClientRect().top;
+      if (!signal.aborted && (top < 0 || top >= window.innerHeight)) syncPosition();
+    }, 700);
     target.scrollIntoView({ behavior, block: "start" });
     if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
     target.focus({ preventScroll: true });
@@ -153,7 +164,7 @@ function generateTOC() {
       readable = visibleHeadings();
     }
     const active = tocLinkMap.get(target?.id) || tocLinkMap.get(findActiveHeading(readable)?.id);
-    if (active) setActiveLink(active, false);
+    if (active) setActiveLink(active, !!target);
   }
 
   // Keep the final scroll after fonts and equations settle at a deep link.
@@ -169,6 +180,7 @@ function generateTOC() {
     });
   }
   window.addEventListener("scroll", syncPosition, { passive: true, signal });
+  window.addEventListener("resize", syncPosition, { passive: true, signal });
   contentContainer.addEventListener?.("toggle", () => {
     readable = visibleHeadings();
     syncPosition();
@@ -199,7 +211,11 @@ function generateTOC() {
   }
 
   function syncLinkVisibility(link) {
-    const containerRect = tocContent.getBoundingClientRect();
+    // A short drawer scrolls as a whole. Never scroll the article to reveal
+    // the active outline entry.
+    const pane = tocContent.scrollHeight > tocContent.clientHeight ? tocContent :
+      tocContent.closest?.("#toc") || tocContent;
+    const containerRect = pane.getBoundingClientRect();
     const linkRect = link.getBoundingClientRect();
     const topPadding = 18;
     const bottomPadding = 22;
@@ -212,8 +228,8 @@ function generateTOC() {
     }
 
     const delta = linkRect.top - containerRect.top - containerRect.height * 0.35;
-    tocContent.scrollTo({
-      top: tocContent.scrollTop + delta,
+    pane.scrollTo({
+      top: pane.scrollTop + delta,
       behavior: "auto"
     });
   }
@@ -324,10 +340,10 @@ function renderTOCTree(nodes, compact = false) {
   return renderNodes(nodes);
 }
 
-function findActiveHeading(headings) {
+function findActiveHeading(headings, offset = readingOffset(headings[0])) {
   if (headings.length === 0) return null;
   // Headings can sit inside positioned reading and example containers.
-  if (headings[0].getBoundingClientRect().top > readingOffset) return headings[0];
+  if (headings[0].getBoundingClientRect().top > offset) return headings[0];
 
   let low = 0;
   let high = headings.length - 1;
@@ -335,7 +351,7 @@ function findActiveHeading(headings) {
 
   while (low <= high) {
     const mid = Math.floor((low + high) / 2);
-    if (headings[mid].getBoundingClientRect().top <= readingOffset) {
+    if (headings[mid].getBoundingClientRect().top <= offset) {
       activeIndex = mid;
       low = mid + 1;
     } else {
@@ -461,7 +477,7 @@ function toggleTOC(show, focusOnOpen = true) {
         const current = links.find(link => link.getAttribute("aria-current") === "location" && visibleLink(link));
         const target = current || links.find(visibleLink) || document.getElementById("tocSearch") || tocToggle;
         target.focus({ preventScroll: true });
-        current?.scrollIntoView({ block: "nearest", behavior: "instant" });
+        target.scrollIntoView?.({ block: "nearest", behavior: "instant" });
       }
     }
   } else {
@@ -563,6 +579,9 @@ function initTOCSearch(tocLinks, signal) {
       if (status.textContent !== next) status.textContent = next;
     }
     if (actions) actions.hidden = !searchTerm || visibleCount !== 0;
+    if (document.activeElement === searchInput && searchInput.closest("#toc.show")) {
+      searchInput.scrollIntoView({ block: "nearest", behavior: "instant" });
+    }
   }
 
   searchInput.addEventListener("input", updateFilter, { signal });

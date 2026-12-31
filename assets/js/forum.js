@@ -10,6 +10,7 @@
   const sessions = Number(feature.dataset.mask);
   const state = $('.sc-state');
   const firstNote = $('[data-first-note]');
+  const preferred = Date.parse(firstNote?.dataset.firstNote);
   let sequence = 0;
   let timer;
 
@@ -28,7 +29,7 @@
     const open = mode === 'available';
     $('[data-ask]').hidden = !open;
     $('[data-info]').hidden = !open;
-    if (firstNote) firstNote.hidden = !open || Date.now() >= Date.parse(firstNote.dataset.firstNote);
+    if (firstNote) firstNote.hidden = !open || !(Date.now() < preferred);
     $('[data-unavailable]').hidden = mode !== 'unknown';
     $('[data-details]').className = open || mode === 'published' ? 'sc-link' : 'sc-button';
   }
@@ -48,7 +49,10 @@
     }
     // A paused or closed survey must also update links on study pages.
     // Once the deadline passes no page requests live availability.
-    timer = setTimeout(refresh, Math.min(deadline - now, 60000));
+    // Hide the optional early reminder on time, even while a status request is pending.
+    if (firstNote && now >= preferred) firstNote.hidden = true;
+    const next = preferred > now ? Math.min(preferred, deadline) : deadline;
+    timer = setTimeout(refresh, Math.min(next - now, 60000));
     const controller = new AbortController();
     const limit = setTimeout(() => controller.abort(), 9000);
     try {

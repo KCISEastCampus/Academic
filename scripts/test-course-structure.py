@@ -1,4 +1,5 @@
 """Check learning routes in rendered HTML. Usage: python scripts/test-course-structure.py [SITE]"""
+import json
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -20,12 +21,15 @@ class Lesson(HTMLParser):
         self.escaped_closers = 0
         self.h1 = 0
         self.sections = set()
+        self.descriptions = []
         self.onward = []
         self.feed((SITE / route.lstrip("/") / "index.html").read_text(encoding="utf-8"))
         self.close()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "meta" and attrs.get("data-pagefind-meta") == "description[content]":
+            self.descriptions.append(attrs.get("content", ""))
         if tag == "h1":
             self.h1 += 1
         if tag == "main":
@@ -34,7 +38,7 @@ class Lesson(HTMLParser):
             return
         if tag == "details":
             self.hidden.append("open" not in attrs)
-        if tag in ("h2", "h3"):
+        if tag in ("h2", "h3", "h4", "h5", "h6"):
             section = attrs.get("id")
             self.sections.add(section)
             if any(self.hidden):
@@ -58,6 +62,19 @@ class Lesson(HTMLParser):
 
 
 def check():
+    entries = json.loads((SITE / "assets/search.json").read_text(encoding="utf-8"))
+    index = {entry["url"]: entry for entry in entries}
+    for route, entry in index.items():
+        if not entry.get("topics"):
+            continue
+        lesson = Lesson(route)
+        for anchor in entry["topics"]:
+            if anchor not in lesson.sections:
+                yield f"#23 {route} missing search target #{anchor}"
+            if route.startswith("/zh/") and route[3:] in index:
+                peer = index[route[3:]]
+                if anchor not in peer.get("topics", {}):
+                    yield f"#23 {route} missing English search topic #{anchor}"
     for lang in ("/", "/zh/"):
         lesson = Lesson(lang + "alevel/as-chemistry/atomic-structure/")
         required = {"electron-configurations", "ionisation-evidence", "sources"}
@@ -75,6 +92,8 @@ def check():
             if 'id="content-container"' not in file.read_text(encoding="utf-8"):
                 continue
             item = Lesson(file.parent.relative_to(SITE).as_posix())
+            if any("{%" in value or "{{" in value for value in item.descriptions):
+                yield f"#23 {item.route} unrendered template code in search description"
             if item.h1 != 1:
                 yield f"#40 {item.route} has {item.h1} h1 headings"
 
@@ -83,4 +102,4 @@ if __name__ == "__main__":
     problems = list(check())
     if problems:
         sys.exit("\n".join(problems))
-    print("Course structure passed: visible chemistry sections, bilingual number routes and single course titles.")
+    print("Course structure passed: visible chemistry sections, bilingual search targets and number routes, single course titles.")

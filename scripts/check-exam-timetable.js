@@ -43,6 +43,24 @@ module.exports = async function checkExamTimetable(browser, origin) {
         await modal.waitFor({ state: 'hidden' });
       }
 
+      // A fragment-only navigation keeps the current document and its dialog alive.
+      const timetable = origin + prefix + '/timetable/';
+      for (const code of ['PH03', 'CH05', 'AC01']) {
+        await page.goto(timetable + '#' + code);
+        await modal.locator('#modalExamCode').filter({ hasText: code }).waitFor();
+        assert.equal(await modal.locator('#paperpickPractice a[href]').count(), code === 'AC01' ? 0 : 2);
+        if (code === 'CH05') assert.match(await modal.locator('#paperpickQuestions').getAttribute('href'), /\/chemistry\/\?unit=U5&/);
+      }
+      await page.keyboard.press('Escape');
+      await modal.waitFor({ state: 'hidden' });
+      assert.equal(await page.evaluate(() => document.body.style.overflow), '');
+      assert.equal(new URL(page.url()).hash, '');
+      await page.goto(timetable + '#PH03');
+      await modal.waitFor({ state: 'visible' });
+      await page.goto(timetable + '#CS01');
+      await modal.waitFor({ state: 'hidden' });
+      assert.equal(new URL(page.url()).hash, '#CS01');
+
       await page.locator('[data-view-mode="list"]').click();
       const search = page.locator('[data-timetable-search]');
       for (const [cohort, numbers] of [['ALL', '12345'], ['AS', '12'], ['A2', '345']]) {

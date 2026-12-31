@@ -12,6 +12,10 @@ assert.match(read('index.html'), /TMUA &amp; ESAT · Chinese notes/);
 for (const file of ['index.html', 'alevel/index.html']) {
   assert.match(read(file), /Calculator guide · Chinese only/, file);
 }
+for (const file of ['zh/index.html', 'zh/alevel/index.html']) {
+  assert.match(read(file), /8 份英文 PDF 导图/, file);
+}
+assert.match(read('alevel/a2-further-mathematics/linear-equations/index.html'), /fx-CG50 matrix guide \(Chinese only\)/);
 for (const file of ['study-methods/index.html', 'zh/study-methods/index.html']) {
   assert.match(read(file), /aria-describedby="siteLanguageScope"/);
   assert.match(read(file), /id="siteLanguageScope" data-ui="original_language_note"/);

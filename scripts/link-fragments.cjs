@@ -36,11 +36,11 @@ function indexHtml(html) {
     const attrs = Object.create(null);
     for (const m of tag[3].matchAll(/([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g)) {
       const key = m[1].toLowerCase();
-      if (/^(?:id|name|class|src|href|alt|data-toc-headings)$/.test(key)) {
+      if (/^(?:id|name|class|src|href|alt|width|height|data-toc-headings)$/.test(key)) {
         attrs[key] ??= unescapeHtml(m[2] ?? m[3] ?? m[4] ?? '');
       }
     }
-    if (name === 'img') images.push({ alt: attrs.alt, tag: tag[0] });
+    if (name === 'img') images.push({ alt: attrs.alt, width: attrs.width, height: attrs.height, tag: tag[0] });
     if (attrs.id) anchors.add(attrs.id);
     if (name === 'a' && attrs.name) anchors.add(attrs.name);
     for (const href of [attrs.href, attrs.src]) if (href?.trim()) links.push(href.trim());

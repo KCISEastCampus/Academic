@@ -61,8 +61,7 @@
   gap: 0.15rem;
   justify-content: center;
   flex: 1;
-  /* Desktop keeps every link on one row; the narrowest desktop width is
-     handled by the compact link styles in the 1025–1199px query. */
+  /* The compact desktop links normally fit on one row. */
   min-width: 0;
   flex-wrap: nowrap;
 }
@@ -1585,12 +1584,39 @@ body.scheme-alevel {
   font-weight: 600;
 }
 
-.site-language-settings:has(select[hidden]) {
-  visibility: hidden;
+/* Keep the static language link available without allocating space for
+   the inactive selector next to it. */
+.site-language-settings:has(select[hidden]) { display: none; }
+
+#languageSwitch[data-interface-only] {
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 0.2rem;
+  line-height: 1.4;
 }
 
-.site-language-settings select[hidden] {
-  display: block;
+@media (scripting: none) {
+  .site-nav-actions :is(button, .site-nav-preference-label) { display: none; }
+}
+
+@media (max-width: 1024px) and (scripting: none) {
+  /* Without the disclosure script keep the links and the language fallback
+     reachable in normal flow, including at 320px. */
+  .site-nav { position: static; }
+  .site-nav-inner { flex-wrap: wrap; }
+  .site-nav-preferences { border: 0; padding: 0; margin: 0; }
+  .site-nav .site-nav-links {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    flex: 0 0 100%;
+    order: 1;
+    min-width: 0;
+    overflow-x: auto;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
 }
 
 @media (min-width: 1025px) {
@@ -1627,6 +1653,8 @@ body.scheme-alevel {
 
 .site-search-dialog { font-family: var(--font-heading); }
 .search-result-language {
+  display: inline-block;
+  max-width: 100%;
   margin-inline-start: 0.6rem;
   padding: 0.1rem 0.4rem;
   border-radius: 0.3rem;
@@ -1823,6 +1851,8 @@ body.scheme-alevel {
 .site-nav .site-language-select option { color: var(--ink); background: var(--surface); }
 @media (min-width: 1025px) {
   .site-nav-inner { padding: 0.65rem var(--page-gutter); gap: 0.75rem; }
+  /* Text zoom can leave less room than the combined link labels. */
+  .site-nav-links { flex-wrap: wrap; max-height: 40dvh; overflow-y: auto; }
   .site-nav-brand { flex: none; }
   .site-nav-actions { flex: none; }
   .site-nav .site-nav-theme-btn { flex-shrink: 0; }

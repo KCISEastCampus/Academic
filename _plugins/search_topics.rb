@@ -35,9 +35,18 @@ module AcademicSearch
       if line.start_with?("## ")
         heading = line.match(/^## (.+?)\s+\{#([\w-]+)\}\s*$/)
         current = nil
-        next unless heading
+        if heading
+          title, id = heading.captures
+        else
+          # Plain English ATX headings often rely on Kramdown GFM's automatic
+          # IDs. Match those against explicit translated IDs, but never infer
+          # an ID from inline maths, markup or non-ASCII text.
+          title = line.delete_prefix("## ").strip
+          next unless title.match?(/\A[A-Za-z0-9][A-Za-z0-9 ()'?,.:_&-]*\z/)
 
-        title, id = heading.captures
+          id = title.downcase.gsub(/[^a-z0-9 _-]/, "").tr(" ", "-")
+          next if sections.key?(id)
+        end
         current = sections[id] = { "title" => title, "terms" => [] }
         code = title[/\A[A-Z]{2}\d{2}\b/]
         current["terms"] << [code] if code
@@ -103,7 +112,8 @@ Jekyll::Hooks.register :site, :pre_render do |site|
 
         topics[id] = { "title" => heading["title"], "terms" => terms }
       end
-      page.data["search_topics"] = topics unless topics.empty?
+      # Preserve authored aliases and summaries on pages with inferred terms.
+      page.data["search_topics"] = topics.merge(page.data["search_topics"] || {}) unless topics.empty?
       page.data["search_unit"] ||= page.content.lines.first(6).join[/·\s*([A-Z]{2}\d{2})\s*·/, 1]
     end
   end

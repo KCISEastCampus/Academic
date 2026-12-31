@@ -16,6 +16,7 @@ const wallMoment = x * (40 * 0.4) - y * 40;
 const d = -(wallMoment + 3 * 40) / (25 * 9.8 * Math.cos(angle));
 close(d, 3.410770837);
 const rod = between(read('alevel/fx-cg50/advanced/mechanics/index.md'), '{#ma05-moments}', '{#ma05-centre-of-mass}');
+assert(rod.includes('d\\approx' + d.toPrecision(10) + '\\text{ m}'));
 assert(rod.includes('墙对杆的摩擦力沿墙向上') && !rod.includes('沿墙向下'));
 assert.match(rod, /<svg[\s\S]*?16 N 摩擦力[\s\S]*?顺时针[\s\S]*?<\/svg>/);
 assert(rod.includes(String.raw`+16(11\cos(65^\circ))`) && rod.includes('d=' + d.toPrecision(2)));

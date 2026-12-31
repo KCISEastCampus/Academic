@@ -68,7 +68,8 @@
     // 平滑滚动到元素
     smoothScrollTo: function(element, offset = CONFIG.SCROLL_OFFSET) {
       const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - offset;
+      const navHeight = document.querySelector('.site-nav')?.offsetHeight || 0;
+      const offsetPosition = elementPosition + window.pageYOffset - Math.max(offset, navHeight + 8);
 
       window.scrollTo({
         top: offsetPosition,

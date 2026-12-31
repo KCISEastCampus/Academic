@@ -133,7 +133,7 @@ html {
 
 /* Content heading spacing and style optimization */
 #content-container span[id] {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: max(5rem, var(--nav-height, 0px) + .5rem);
 }
 
 #content-container h1,
@@ -142,7 +142,7 @@ html {
 #content-container h4,
 #content-container h5,
 #content-container h6 {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: max(5rem, var(--nav-height, 0px) + .5rem);
   margin: 1.25rem 0 0.6rem 0 !important;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -1870,7 +1870,14 @@ body:not(.tmua-notes) #content-container img {
     border-left-color: var(--teal);
     border-radius: 0 var(--radius) var(--radius) 0;
   }
-  #main-container #toc.table-of-contents { background: var(--surface); color: var(--text); }
+  #main-container #toc.table-of-contents {
+    background: var(--surface);
+    color: var(--text);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+  #toc .toc-jumps, #toc .toc-title-row { flex-wrap: wrap; }
+  #toc .toc-content { min-height: min(7rem, 25dvh); }
   #toc .toc-header-fixed { color: var(--ink); }
   #main-container #toc .toc-search-input { color: var(--ink); background: var(--bg); border-color: var(--border); min-height: 2.65rem; }
   #main-container #toc .toc-item > .toc-row > a {
@@ -1934,9 +1941,14 @@ body:not(.tmua-notes) #content-container img {
     padding: .9rem;
     border-radius: var(--panel-radius);
     box-shadow: var(--card-shadow);
-    max-height: calc(100dvh - 6.5rem);
+    top: max(80px, var(--nav-height, 0px) + .5rem);
+    max-height: calc(100dvh - max(6.5rem, var(--nav-height, 0px) + 1.5rem));
   }
   #main-container:not(.reading-layout) #content-container > p:not([class]):lang(zh) { max-width: 46em; }
+}
+/* In short windows the filter and results must scroll together. */
+@media screen and (max-height: 600px) {
+  #toc .toc-content { flex: none; overflow: visible; min-height: 0; }
 }
 @media screen and (max-width: 1024px) {
   #main-container #toc.table-of-contents { padding: 1rem; }

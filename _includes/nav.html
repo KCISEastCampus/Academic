@@ -57,7 +57,12 @@
       </div>
       {% endunless %}
       {% if translation %}
-      <a class="site-nav-link" id="languageSwitch" href="{{ translation.url | relative_url }}" lang="{{ translation.lang | default: 'en' }}" hreflang="{{ translation.lang | default: 'en' }}" aria-label="{% if page.original_language %}{{ ui.interface_language }} · {{ ui.switch_language }}{% else %}{{ ui.switch_label }}{% endif %}">{{ ui.switch_language }}</a>
+      <a class="site-nav-link" id="languageSwitch" href="{{ translation.url | relative_url }}" lang="{{ translation.lang | default: 'en' }}" hreflang="{{ translation.lang | default: 'en' }}"{% if page.original_language %} data-interface-only{% else %} aria-label="{{ ui.switch_label }}"{% endif %}>
+        {% if page.original_language %}
+        {{ ui.switch_interface }}
+        <small lang="{{ page.lang | default: 'en' }}">{{ ui[content_language_note] }}</small>
+        {% else %}{{ ui.switch_language }}{% endif %}
+      </a>
       {% endif %}
       <button class="site-nav-theme-btn" id="navThemeBtn" type="button" data-ui-aria="dark_theme" aria-label="{{ ui.dark_theme }}" aria-pressed="false">
         <i class="bi bi-moon-fill theme-icon-nav-moon" aria-hidden="true"></i>

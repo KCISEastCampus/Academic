@@ -96,6 +96,19 @@ const capTask = lesson('', 'capacitance').split('### Question 3:')[1].split('###
 assert.doesNotMatch(capTask.split('<summary>Retry feedback')[0], /160\\,/);
 assert.match(capTask.split('<summary>Retry feedback')[1], /160\\,/);
 
+// A later visible task can give away a decision even with all answers closed.
+for (const prefix of ['', 'zh/']) {
+  const visibleTask = (slug, id) => {
+    const section = lesson(prefix, slug).split('{#' + id + '}')[1].split(/^#{2,4} /m)[0];
+    return section.replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, '');
+  };
+  const pendulum = visibleTask('simple-harmonic-motion', 'data-pendulum-records');
+  assert.doesNotMatch(pendulum, /T\^2.*against measured length|T².*对.*摆长/);
+  assert.doesNotMatch(visibleTask('simple-harmonic-motion', 'retry-resonance'), /earlier near-resonance|原先接近共振/);
+  assert.doesNotMatch(visibleTask('nuclear-radius', 'question-5'), /higher scale constant|lower density/);
+  assert.doesNotMatch(visibleTask('transformers-and-power-transmission', 'question-2'), /laminat|叠片/i);
+}
+
 // Hide every solution and figure. Reconstruct the graph values from the visible samples.
 function samples(slug, coverage) {
   const paired = ['', 'zh/'].map(prefix => {

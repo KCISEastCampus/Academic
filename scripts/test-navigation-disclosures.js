@@ -47,6 +47,29 @@ async function open(page, pathname, viewport) {
   });
 }
 
+// A balanced disclosure tree can still put the next section inside a hidden
+// wrapper. Check the actual layout, even for headings below the fold.
+async function visibleChemistry(page) {
+  for (const prefix of ['', '/zh']) {
+    for (const viewport of [desktop, mobile]) {
+      const path = prefix + '/alevel/as-chemistry/atomic-structure/';
+      await open(page, path, viewport);
+      const body = page.locator('#content-container');
+      assert.equal(await body.locator('details[open]').count(), 0, path + ' initial answers');
+      const headings = await body.locator('h2, h3, h4, h5, h6').evaluateAll(nodes => nodes.map(node => ({
+        id: node.id,
+        visible: !node.closest('[hidden], [inert], [aria-hidden="true"], details:not([open])') &&
+          node.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
+          node.getBoundingClientRect().height > 0 && node.getBoundingClientRect().width > 0
+      })));
+      assert.deepEqual(headings.filter(h => !h.visible).map(h => h.id), [], path + ' hidden lesson headings');
+      for (const id of ['electron-configurations', 'ionisation-evidence', 'retry', 'sources']) {
+        assert(headings.some(h => h.id === id), path + ' missing #' + id);
+      }
+    }
+  }
+}
+
 async function shortMenu(page) {
   for (const [width, height, font] of [[844, 390, 18], [667, 375, 18], [667, 375, 27]]) {
     await open(page, biology, { width, height });
@@ -107,6 +130,60 @@ async function checkDestination(page, id) {
     page.url() + ' ' + JSON.stringify(state));
 }
 
+async function zoomedNavigation(page) {
+  await open(page, methods, { width: 667, height: 375 });
+  await page.evaluate(() => { document.documentElement.style.fontSize = '27px'; });
+  await page.locator('#siteNavToggle').tap();
+  await page.locator('#navThemeBtn').focus();
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.keyboard.press('Escape');
+  assert(await page.locator('#siteNavToggle').evaluate(b => b === document.activeElement));
+  await page.setViewportSize({ width: 1025, height: 500 });
+  await page.waitForFunction(() => !document.querySelector('#siteNavLinks').contains(document.querySelector('#siteLanguage')));
+  assert(await page.locator('#siteNavLinks').evaluate(menu => {
+    const { left, right } = menu.getBoundingClientRect();
+    return [...menu.querySelectorAll('a')].every(a => {
+      const box = a.getBoundingClientRect();
+      return box.left >= left - 1 && box.right <= right + 1;
+    });
+  }), 'Enlarged desktop links must not overlap the brand or language control');
+  await page.locator('main a[href="#numerical-integration"]').first().click();
+  assert(await page.locator('#numerical-integration').evaluate(h =>
+    h.getBoundingClientRect().top >= document.querySelector('.site-nav').getBoundingClientRect().bottom),
+    'An inline link clears the wrapped sticky navigation');
+}
+
+async function shortFilter(page) {
+  await open(page, methods, { width: 667, height: 375 });
+  await page.evaluate(() => { document.documentElement.style.fontSize = '27px'; });
+  await page.locator('#tocToggle').tap();
+  const search = page.locator('#tocSearch');
+  await search.fill('root');
+  assert.equal(await page.locator('#toc [data-toc-link]:has(mark)').count(), 3);
+  assert(await page.locator('.toc-content').evaluate(el => el.clientHeight >= 44),
+    'A filter with results must leave room for a link');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  if (await page.locator('.toc-collapse:focus').count()) await page.keyboard.press('Tab');
+  assert(await page.evaluate(() => {
+    const link = document.activeElement;
+    const box = link.getBoundingClientRect();
+    return link.matches('[data-toc-link]') && link.contains(document.elementFromPoint(box.x + 8, box.y + box.height / 2));
+  }), 'The first matching link is reachable and uncovered by keyboard');
+  await page.keyboard.press('Enter');
+  await checkDestination(page, 'locating-roots');
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.locator('#tocToggle').tap();
+  await search.fill('no-such-section');
+  await page.locator('#tocFilterActions button').focus();
+  await page.keyboard.press('Shift+Tab');
+  assert(await page.locator('#tocSearchClear').evaluate(b => b === document.activeElement));
+  await page.keyboard.press('Enter');
+  assert(await search.evaluate(el => el.value === '' && document.activeElement === el));
+  assert(await page.locator('.toc-jumps').evaluate(el => el.scrollWidth <= el.clientWidth + 1),
+    'Shortcuts wrap within the zoomed drawer');
+}
+
 async function disclosures(page) {
   const pages = [
     [biology, 3], ['/zh' + biology, 3],
@@ -164,6 +241,26 @@ async function nestedDetails(page) {
   await page.locator('[data-toc-link][href="#nested"]').click();
   await checkDestination(page, 'nested');
   assert(await page.locator('#answer, #hint').evaluateAll(items => items.every(h => h.closest('details:not([open])'))));
+  await page.locator('#nested').evaluate(h => { h.closest('details').open = false; });
+  await page.locator('[data-toc-link][href="#nested"]').press('Enter');
+  await checkDestination(page, 'nested');
+  assert.equal(await page.locator('#answer, #hint').evaluateAll(items =>
+    items.filter(h => !h.closest('details:not([open])')).length), 0);
+}
+
+async function longOutline(page) {
+  await open(page, '/alevel/as-chemistry/#reactions-of-alcohols', desktop);
+  await checkDestination(page, 'reactions-of-alcohols');
+  await page.waitForFunction(() => {
+    const active = document.querySelector('[data-toc-link][aria-current]');
+    const box = active.getBoundingClientRect();
+    const pane = active.closest('.toc-content').getBoundingClientRect();
+    return box.top >= pane.top - 1 && box.bottom <= pane.bottom + 1;
+  });
+  await page.setViewportSize(mobile);
+  await page.locator('#tocToggle').tap();
+  assert(await page.locator('[data-toc-link][aria-current]').evaluate(link =>
+    link === document.activeElement && link.getBoundingClientRect().bottom <= innerHeight));
 }
 
 async function lessonControls(page) {
@@ -201,7 +298,32 @@ async function lessonControls(page) {
     }
   }
   await open(page, biology, desktop);
-  assert.equal(await page.locator('#content-container details').first().evaluate(el => getComputedStyle(el).borderTopWidth), '1px');
+  const resource = page.locator('#content-container details').first();
+  for (const theme of ['light', 'dark']) {
+    await page.evaluate(theme => { document.documentElement.dataset.bsTheme = theme; }, theme);
+    assert.equal(await resource.evaluate(el => getComputedStyle(el).borderTopWidth), '1px');
+    await resource.locator('summary').press('Space');
+    assert(await resource.evaluate(el => el.open));
+    await page.keyboard.press('Space');
+    assert(await resource.evaluate(el => !el.open));
+  }
+}
+
+async function zoomedReading(page) {
+  await open(page, methods + '?paper=MA03', desktop);
+  await page.locator('[data-toc-link][href="#locating-roots"]').click();
+  await page.locator('#numerical-integration').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+  await page.waitForFunction(() => document.querySelector('[data-toc-link][aria-current]')?.hash === '#numerical-integration');
+  assert.equal(new URL(page.url()).hash, '#locating-roots');
+  await page.setViewportSize(mobile);
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '36px';
+    document.getElementById('numerical-integration').scrollIntoView({ behavior: 'instant' });
+  });
+  await page.locator('#siteNavToggle').tap();
+  await page.selectOption('#siteLanguage', 'zh-CN');
+  await page.waitForURL(url => url.pathname === '/zh' + methods);
+  assert.equal(page.url(), origin + '/zh' + methods + '?paper=MA03#numerical-integration');
 }
 
 async function language(page) {
@@ -272,6 +394,14 @@ async function printStyles(page) {
     const pdf = await page.pdf({ format: 'A4', margin: { left: '15mm', right: '15mm', top: '15mm', bottom: '15mm' } });
     assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
   }
+  await page.emulateMedia({ media: 'screen' });
+  await open(page, biology, mobile);
+  await page.locator('#tocToggle').tap();
+  await page.emulateMedia({ media: 'print' });
+  assert(await page.locator('.subject-page-title').isVisible());
+  assert.equal(await page.locator('#toc:visible, #siteNavLinks:visible, #tocToggle:visible').count(), 0);
+  assert(await page.evaluate(() => getComputedStyle(document.body).overflowY !== 'hidden' &&
+    getComputedStyle(document.body, '::after').display === 'none'), 'An open drawer must not obscure print');
 }
 
 async function progress(page) {
@@ -297,15 +427,41 @@ async function progress(page) {
   }
 }
 
+async function ordinaryPage(page) {
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    await page.emulateMedia({ reducedMotion });
+    await page.setViewportSize(mobile);
+    await page.goto(origin + '/privacy/');
+    assert.equal(await page.locator('#toc, #readingProgress').count(), 0);
+    assert.equal(await page.locator('.scroll-progress').count(), reducedMotion === 'reduce' ? 0 : 1);
+    if (reducedMotion === 'reduce') continue;
+    await page.evaluate(() => window.scrollTo({ top: 480, behavior: 'instant' }));
+    await page.waitForFunction(() => {
+      const bar = document.querySelector('.scroll-progress-bar').getBoundingClientRect();
+      return bar.width > 0 && bar.top >= document.querySelector('.site-nav').getBoundingClientRect().bottom - 1;
+    });
+    await page.emulateMedia({ media: 'print' });
+    assert.equal(await page.locator('.scroll-progress:visible, .site-nav:visible, .back-to-top:visible').count(), 0);
+    assert(await page.locator('main h1').first().isVisible());
+    await page.emulateMedia({ media: 'screen' });
+  }
+}
+
 const cases = [
+  ['#01 visible lesson with all answers closed', visibleChemistry],
   ['#04 short mobile menu', shortMenu],
+  ['#04 rotate and enlarge navigation', zoomedNavigation],
   ['#05 collapsed resource headings', disclosures],
   ['#05 nested resources and closed answers', nestedDetails],
+  ['#05 late deep link in a long outline', longOutline],
   ['#22 lesson controls', lessonControls],
   ['#24 switch reading position', language],
+  ['#24 immediate scroll and enlarged text', zoomedReading],
   ['#25 filter Escape', escapeFilter],
+  ['#25 keyboard filter in a short drawer', shortFilter],
   ['#39 print from both themes', printStyles],
-  ['#42 single reading progress', progress]
+  ['#42 single reading progress', progress],
+  ['#42 ordinary page progress and print', ordinaryPage]
 ];
 
 (async () => {

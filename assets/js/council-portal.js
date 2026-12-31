@@ -161,6 +161,9 @@
     updateCount();
   }
   updateContext();
+  // History traversal can restore the textarea after pageshow without firing input.
+  window.addEventListener('pageshow', () => setTimeout(updateCount, 0));
+
   function changeLesson() {
     updateContext();
     // Keep a language switch on the selected lesson, even after removing a label.

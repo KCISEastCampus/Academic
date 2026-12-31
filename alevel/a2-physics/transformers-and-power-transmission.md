@@ -201,12 +201,12 @@ One valid pair is eddy-current heating and copper loss. Changing core flux induc
 
 </details>
 
-**Retry (self-written)** Suppose metal sheets touch electrically across their faces. How would that affect the purpose of laminating the core?
+**Retry (self-written)** After a repair, a transformer core runs hotter at the same frequency and flux amplitude. The metal and core dimensions are unchanged. Suggest a fault in the core construction that could explain this and describe the mechanism.
 
 <details markdown="1">
 <summary>Retry feedback</summary>
 
-Electrical contact lets currents cross between sheets and form larger loops. Insulation confines the currents to much smaller paths and reduces eddy-current heating.
+For example, damage to the insulation between laminations could let adjacent sheets touch electrically across their faces. Currents can then cross between sheets and form larger loops, increasing eddy-current heating. Intact insulation confines the currents to smaller paths.
 
 </details>
 

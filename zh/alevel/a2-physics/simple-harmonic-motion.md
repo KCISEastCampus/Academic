@@ -527,12 +527,12 @@ $$\delta L\approx\frac{0.0777}{4.032}\,\mathrm m\approx0.019\,\mathrm m.$$
 
 </details>
 
-**再尝试（自拟题）** Measure from the pivot to the bottom of the same bob instead. Predict the effects on a single estimate of $g$ and on the intercept and gradient of a $T^2$ against measured length graph.
+**再尝试（自拟题）** In a fresh trial the only error is measuring from the pivot to the bottom of the same spherical bob. Predict the bias in a single estimate of $g$. State your axes and predict how the intercept and gradient of your straight-line graph change.
 
 <details markdown="1">
 <summary>再尝试反馈</summary>
 
-各次测量的长度都多了一个球半径。同一周期下，单次算出的 $g$ 偏大。各点等量右移，纵截距变负。允许截距自由变化时，斜率不变，由此估计的理想 $g$ 不变。
+每次测得的摆长都比支点到球心的距离多一个球半径。周期相同时，单次用 $g=4\pi^2 L/T^2$ 算出的值偏大。以 $T^2$ 为纵坐标、测得的摆长为横坐标，各点等量右移，纵截距为负。若交换两轴，各点等量上移，纵截距为正。两种画法中，允许截距自由变化时斜率都不变，由此估计的 $g$ 也不变。
 
 </details>
 
@@ -632,14 +632,14 @@ $$f_0=\frac{1}{2\pi}\sqrt{\frac{k}{m}}=\frac{1}{2\pi}\sqrt{\frac{100}{0.25}}\app
 
 *自拟题。*
 
-The mass is doubled while the spring and the 3.2 Hz driver are unchanged. Predict the new natural frequency and explain why the earlier near-resonance conclusion must be reconsidered.
+Double the mass, keeping the same spring and light damping. Predict the new natural frequency. For a drive at 3.2 Hz, compare the steady oscillation frequency and proximity to resonance before and after the change.
 
 <details markdown="1">
 <summary>再尝试反馈</summary>
 
 $$f'_0=f_0/\sqrt2\approx\boxed{2.3\,\mathrm{Hz}}.$$
 
-固有频率已降低，驱动频率仍为 3.2 Hz。应重新比较系统与驱动频率，不能假定二者仍然匹配。稳定受迫振动仍以驱动频率进行，但需要重新判断响应振幅。
+两次稳定受迫振动的频率都跟随驱动频率，为 3.2 Hz。起初它接近 3.18 Hz 的固有频率。质量加倍后，驱动频率明显高于新的固有频率，轻阻尼系统的响应振幅减小。
 
 </details>
 

@@ -907,9 +907,9 @@ Two key factors drive water upward from roots to leaves: **cohesion-tension** (m
 
 ##### Role of transpiration
 
-Transpiration is called a **"necessary evil"**: unavoidable in flowering plants due to leaf adaptations for photosynthesis (large surface area for light absorption, stomata for CO₂ intake), causing huge water loss (up to 700 dm³ daily in large trees). It is not essential for water delivery to leaves (osmosis could do this), and < 1% of transported water is used by the plant.
+When stomata open to admit CO₂ for photosynthesis, water vapour can diffuse out. Evaporation from moist cell walls in the leaf creates tension in the xylem. This pressure difference drives the bulk flow of water and dissolved mineral ions from roots towards leaves.
 
-> **Benefit**: Transpiration pull carries water containing dissolved mineral ions, sugars, and hormones throughout the plant, enabling rapid movement of materials.
+> Water enters root hairs by osmosis across a partially permeable membrane. Long-distance flow along a xylem vessel does not require water to cross a membrane at each step. Sugars such as sucrose travel mainly in the phloem from sources to sinks.
 
 A **potometer** measures the rate of water uptake by a shoot. This estimates the rate of transpiration only when changes in tissue water stores and water use by the shoot are negligible over the measurement period. For example, a shoot replenishing its water stores can take up water faster than it loses water by transpiration.
 
@@ -1025,8 +1025,8 @@ Like animal viruses, plant viruses consist of **nucleic acid and a protein coat*
     - **G₁**: proteins synthesised, new organelles formed
     - **S**: DNA replicated
     - **G₂**: organelles grow and divide, energy stores increased
-2. **Nuclear division**: nucleus divides into two (mitosis) or four (meiosis)
-3. **Cell division**: whole cell divides into two (mitosis) or four (meiosis)
+2. **Mitosis** separates the replicated chromosomes into two daughter nuclei.
+3. **Cytokinesis** divides the cytoplasm, forming two daughter cells in this cycle.
 
 ![Graph showing variations in cell mass and DNA mass during the cell cycle, with DNA doubling during S phase and cell mass increasing then halving at division](../../assets/img/as-biology/as-biology-C17-img1.png)
 
@@ -1061,7 +1061,7 @@ The nuclear membrane has disappeared. Spindle fibres have attached to the **cent
 
 **3. Anaphase**
 
-The spindle fibres contract. The centromere of each chromosome splits in half so that one chromatid from each chromosome can be pulled to **opposite poles** of the cell. This stage ensures that each half of the cell receives one chromatid from each chromosome. This stage can be recognised by the **V-shape** of the chromatids as they are dragged across.
+The sister chromatids separate at their centromeres. Each is now counted as a daughter chromosome. Spindle fibres pull them towards **opposite poles**, so each pole receives one copy of every chromosome. The cell still contains 4C of DNA in total, with 2C moving towards each pole.
 
 ![Anaphase — chromatids pulled to opposite poles, V-shape visible](../../assets/img/as-biology/as-biology-C17-img5.png)
 
@@ -1077,9 +1077,9 @@ Read the sequence **2C → 4C → 2C** as DNA per cell in G₁, in G₂ and in e
 
 ##### The importance of mitosis
 
-> **1. Growth**: When two haploid cells (sperm and ovum) fuse to form a diploid cell with full genetic information. Mitosis produces genetically identical cells for the new organism to grow and resemble parents.
+> **1. Growth**: Fertilisation produces a diploid zygote. Repeated mitotic divisions increase the number of cells while maintaining the chromosome number in each daughter cell.
 
-> **2. Differentiation**: Cells differentiate into specialised cells (e.g. epithelium, xylem). These cells divide by mitosis to form efficient tissues with identical structure and function.
+> **2. Differentiation**: Mitosis produces cells that can then specialise. For example, dividing cells in a plant meristem give rise to cells that can develop into xylem vessel elements. Mature vessel elements are dead and cannot divide.
 
 > **3. Repair**: Damaged or dead cells are replaced by new identical cells produced by mitosis. This maintains effective tissue function.
 

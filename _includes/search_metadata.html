@@ -18,7 +18,7 @@
     {%- unless paragraph contains '<p>' -%}{%- continue -%}{%- endunless -%}
     {%- assign candidate = paragraph | split: '<p>' | last | strip_html | strip_newlines | strip -%}
     {%- if candidate.size >= 40 and candidate.size <= 240 -%}
-      {%- unless candidate contains '$' or candidate contains '\' -%}
+      {%- unless candidate contains '$' or candidate contains '\' or candidate contains '{' -%}
         {%- assign search_description = candidate -%}
         {%- break -%}
       {%- endunless -%}
