@@ -223,7 +223,7 @@ These are revision summaries. Some quick checks show answers beside the question
 
 
 1. In a cyclic quadrilateral, what do opposite angles sum to? **(180°)**
-2. Find the volume of a cone with radius 3 cm and height 4 cm (π = 3.14). **(⅓ × π × 3² × 4 = 37.7 cm³)**
+2. Find the volume of a cone with radius 3 cm and perpendicular height 4 cm. Use 3.14 for π and give your answer to 1 decimal place. **(⅓ × 3.14 × 3² × 4 = 37.68 cm³ ≈ 37.7 cm³)**
 3. State the cosine rule. **(a² = b² + c² − 2bc cos A)**
 
 ---

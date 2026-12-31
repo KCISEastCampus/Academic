@@ -20,7 +20,7 @@ function initImageModal() {
   let opener;
   let previousOverflow;
 
-  document.getElementById('content-container')?.querySelectorAll('img').forEach(img => {
+  function addZoomButton(img) {
     // Keep existing image links and picture/source relationships intact.
     if (img.closest('a, button')) return;
     const target = img.closest('picture') || img;
@@ -33,8 +33,12 @@ function initImageModal() {
     button.appendChild(target);
     button.addEventListener('click', () => {
       if (overlay.open) return;
+      // Escape restores native focus before the queued close event. A quick
+      // Enter can already be opening another image under the same scroll lock.
+      if (opener) resetZoom();
+      else previousOverflow = document.body.style.overflow;
       opener = button;
-      previousOverflow = document.body.style.overflow;
+      zoomBtn.disabled = true;
       modalImg.src = img.dataset.lazyPending === 'true' ? img.dataset.src : (img.currentSrc || img.src);
       modalImg.alt = img.alt;
       overlay.classList.add('active');
@@ -42,11 +46,28 @@ function initImageModal() {
       document.body.style.overflow = 'hidden';
       closeBtn.focus();
     });
-  });
+  }
 
+  const content = document.getElementById('content-container');
+  content?.querySelectorAll('img').forEach(addZoomButton);
+
+  // TMUA replaces the problem body each time a question opens. Observe just
+  // that replacement, without scanning the lesson on every MathJax update.
+  const panelBody = document.getElementById('panel-body');
+  if (panelBody && content?.contains(panelBody)) {
+    new MutationObserver(() => panelBody.querySelectorAll('img').forEach(addZoomButton))
+      .observe(panelBody, { childList: true });
+  }
+
+  modalImg.addEventListener('load', () => { zoomBtn.disabled = false; });
   closeBtn.addEventListener('click', () => overlay.close());
   zoomBtn.addEventListener('click', () => {
-    const width = modalImg.getBoundingClientRect().width;
+    // object-fit: contain can leave wide empty margins around a portrait.
+    // Scale the visible image, excluding those margins.
+    const box = modalImg.getBoundingClientRect();
+    const width = modalImg.naturalHeight
+      ? Math.min(box.width, box.height * modalImg.naturalWidth / modalImg.naturalHeight)
+      : box.width;
     if (!width) return;
     zoomed = !zoomed;
     modalImg.style.width = zoomed ? `${width * 4}px` : '';
@@ -57,19 +78,25 @@ function initImageModal() {
   overlay.addEventListener('click', event => {
     if (event.target === overlay) overlay.close();
   });
-  // Native dialog keeps focus inside, makes the background inert and handles Escape.
-  overlay.addEventListener('close', () => {
-    overlay.classList.remove('active');
+  function resetZoom() {
     overlay.classList.remove('is-zoomed');
     zoomed = false;
     zoomBtn.setAttribute('aria-pressed', 'false');
     zoomBtn.textContent = chinese ? '放大 4 倍' : 'Zoom 4×';
     modalImg.style.width = '';
+  }
+
+  // Ignore a previous opening's delayed close event after a rapid reopen.
+  overlay.addEventListener('close', () => {
+    if (overlay.open || !opener) return;
+    overlay.classList.remove('active');
+    resetZoom();
     modalImg.removeAttribute('src');
     document.body.style.overflow = previousOverflow;
-    if (opener?.isConnected) opener.focus();
+    const trigger = opener;
+    opener = null;
+    if (trigger.isConnected) trigger.focus();
   });
-
 }
 
-document.addEventListener('DOMContentLoaded', () => setTimeout(initImageModal, 300));
+document.addEventListener('DOMContentLoaded', initImageModal);

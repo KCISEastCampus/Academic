@@ -41,11 +41,28 @@
         apply();
       });
     }
+    // A skip link should move focus without replacing the active filter fragment.
+    $('.skip-link')?.addEventListener('click', event => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+      if (tabs[0].getAttribute('aria-pressed') === 'true') return;
+      event.preventDefault();
+      const main = $('#main-content');
+      main.focus({ preventScroll: true });
+      main.scrollIntoView();
+    });
     filters.hidden = false;
     apply();
     window.addEventListener('hashchange', apply);
     window.addEventListener('popstate', apply);
   }
+
+  // A deadline or a status refresh can remove the link being used by the keyboard.
+  const actions = $('.sc-event-actions');
+  actions?.addEventListener('focusout', event => {
+    if (event.relatedTarget || !event.target.closest('[hidden]')) return;
+    const next = [...actions.querySelectorAll('a[href]')].find(link => !link.closest('[hidden]'));
+    next?.focus();
+  });
 
   // Keep the original file links usable without dialog support. Only load
   // the lightweight previews here, even when paging through the full set.
@@ -53,14 +70,20 @@
     const viewer = gallery.querySelector('dialog');
     if (!viewer?.showModal) continue;
     const photos = [...gallery.querySelectorAll('figure a')];
+    const preview = viewer.querySelector('img');
+    const caption = viewer.querySelector('[role="status"]');
     let current = 0;
+    preview.addEventListener('error', () => {
+      if (!preview.complete || preview.naturalWidth) return;
+      caption.textContent += t(' · 预览加载失败，可打开原图。', ' · Preview unavailable. Try opening the original.');
+    });
     function show(index) {
       current = (index + photos.length) % photos.length;
       const link = photos[current];
       const image = link.querySelector('img');
-      viewer.querySelector('img').src = image.src;
+      preview.src = image.src;
       viewer.querySelector('[data-original]').href = link.href;
-      viewer.querySelector('[role="status"]').textContent = (current + 1) + ' / ' + photos.length + ' · ' + image.alt;
+      caption.textContent = (current + 1) + ' / ' + photos.length + ' · ' + image.alt;
     }
     photos.forEach((link, index) => {
       link.setAttribute('aria-haspopup', 'dialog');
@@ -75,6 +98,7 @@
     viewer.querySelector('[data-prev]').addEventListener('click', () => show(current - 1));
     viewer.querySelector('[data-next]').addEventListener('click', () => show(current + 1));
     viewer.addEventListener('keydown', event => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       if (event.key === 'ArrowLeft') show(current - 1);
       if (event.key === 'ArrowRight') show(current + 1);
     });
@@ -112,15 +136,11 @@
   const button = form.querySelector('button');
   const fresh = () => Array.from(crypto.getRandomValues(new Uint8Array(32)), n => n.toString(16).padStart(2,'0')).join('');
   let receipt = fresh();
-  const params = new URLSearchParams(location.search);
-  const topic = params.get('topic');
-  if ([...kind.options].some(o => o.value === topic)) kind.value = topic;
   const study = $('#sc-study');
   const context = $('[data-context]');
   const counter = $('[data-count]');
   const defaultPrompt = input.placeholder;
-  // Accept only a key from the rendered lesson list. No free text or return URL in the query.
-  if ([...study.options].some(option => option.value === params.get('study'))) study.value = params.get('study');
+  const limitMessage = t('请缩短建议或取消附带讲义，合计最多 800 字。', 'Shorten your message or remove the lesson label. The combined limit is 800 characters.');
 
   function selectedLesson() {
     return (kind.value === 'academic' || kind.value === 'correction') && study.value
@@ -137,6 +157,9 @@
     counter.textContent = total + ' / 800';
     counter.classList.toggle('over-limit', total > 800);
     input.setAttribute('aria-invalid', String(total > 800));
+    // Announce crossing the combined limit once, without reading out every keystroke.
+    if (total > 800 && !form.hidden && !note.textContent) note.textContent = limitMessage;
+    if (total <= 800 && note.textContent === limitMessage) note.textContent = '';
   }
 
   function updateContext() {
@@ -146,9 +169,12 @@
     $('#sc-study-note').hidden = !lesson;
     $('[data-label-preview]').textContent = lessonLabel().trim();
     if (lesson) {
+      study.setAttribute('aria-describedby', 'sc-study-note');
       $('[data-lesson-title]').textContent = lesson.dataset.title;
       $('[data-lesson-read]').href = lesson.dataset.read;
       $('[data-lesson-check]').href = lesson.dataset.check;
+    } else {
+      study.removeAttribute('aria-describedby');
     }
     input.placeholder = kind.value === 'academic'
       ? t('我试过……，但从这一步开始不明白……', 'I tried … and got stuck at …')
@@ -157,12 +183,28 @@
         : kind.value === 'other'
           ? t('你遇到了什么？希望学生会怎样改进？', 'What happened, and what would you like us to change?')
           : defaultPrompt;
-    note.textContent = '';
     updateCount();
   }
-  updateContext();
-  // History traversal can restore the textarea after pageshow without firing input.
-  window.addEventListener('pageshow', () => setTimeout(updateCount, 0));
+
+  // Each history entry owns its topic and lesson. The browser can restore controls
+  // after traversal without firing input. Leave the draft itself to the browser.
+  function restoreContext() {
+    const params = new URLSearchParams(location.search);
+    const choice = (select, key) => [...select.options].find(o => o.value === params.get(key)) || select.options[0];
+    const topic = choice(kind, 'topic').value;
+    const lesson = choice(study, 'study').value;
+    if (kind.value !== topic || study.value !== lesson) {
+      kind.value = topic;
+      study.value = lesson;
+      receipt = fresh();
+      if (!form.hidden && !button.disabled) note.textContent = '';
+    }
+    updateContext();
+  }
+  restoreContext();
+  for (const event of ['pageshow', 'popstate']) {
+    window.addEventListener(event, () => setTimeout(restoreContext, 0));
+  }
 
   function changeLesson() {
     updateContext();
@@ -190,12 +232,13 @@
       if (retrying) $('[data-retry]').focus();
     }
     note.textContent = '';
+    updateCount();
   }
   $('[data-retry]').addEventListener('click', () => connect(true));
   connect();
   form.addEventListener('input', () => {
     receipt = fresh();
-    note.textContent = '';
+    if (note.textContent !== limitMessage) note.textContent = '';
     updateCount();
   });
   form.addEventListener('submit', async e => {
@@ -208,7 +251,7 @@
       return;
     }
     if (lessonLabel().length + input.value.length > 800) {
-      note.textContent = t('请缩短建议或取消附带讲义，合计最多 800 字。','Shorten your message or remove the lesson label. The combined limit is 800 characters.');
+      note.textContent = limitMessage;
       input.focus();
       return;
     }

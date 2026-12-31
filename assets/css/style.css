@@ -1964,6 +1964,8 @@ body.scheme-alevel {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  /* The global progress bar may predate a live change of preference. */
+  .scroll-progress { display: none; }
   *, *::before, *::after {
     scroll-behavior: auto !important;
     transition: none !important;

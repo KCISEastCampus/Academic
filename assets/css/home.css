@@ -516,6 +516,43 @@
   .course-directory .modern-subject-card { gap: .45rem; }
   .course-directory .unit-codes { white-space: normal; max-width: 38%; text-align: end; }
 }
+/* Each column can be narrow even when the viewport is wide or text is enlarged. */
+.course-directory .directory-column,
+.revision-units .directory-column { container-type: inline-size; }
+
+@container (max-width: 20rem) {
+  .course-directory .modern-subject-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    row-gap: .15rem;
+  }
+  .course-directory .modern-subject-card .resource-symbol { grid-area: 1 / 1 / 3; }
+  .course-directory .card-copy { grid-area: 1 / 2; overflow-wrap: anywhere; }
+  .course-directory .modern-subject-card .unit-codes {
+    grid-area: 2 / 2;
+    max-width: none;
+    text-align: start;
+    white-space: normal;
+  }
+  .course-directory a.modern-subject-card::after { grid-area: 1 / 3 / 3; }
+}
+@container (max-width: 24rem) {
+  .revision-row { grid-template-columns: minmax(0, 1fr); }
+  .revision-material {
+    grid-template-columns: 3.3rem minmax(0, 1fr);
+    gap: .12rem .4rem;
+    padding-inline: .35rem;
+    overflow-wrap: anywhere;
+  }
+  .revision-material strong { grid-row: 1 / 3; }
+  .revision-material time { grid-column: 2; }
+  .revision-check { justify-self: start; margin-inline-start: 3.7rem; }
+}
+@container (max-width: 12rem) {
+  .revision-material { grid-template-columns: minmax(0, 1fr); }
+  .revision-material strong, .revision-material time { grid-area: auto; }
+  .revision-check { margin-inline-start: 0; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .course-directory a, .course-shortcuts a { transition: background-color var(--quick) ease, color var(--quick) ease; }
   .course-directory a::after { transition: translate 150ms var(--ease); }

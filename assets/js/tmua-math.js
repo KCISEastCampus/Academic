@@ -40,7 +40,10 @@ function scheduleNotesMath() {
 }
 function renderNotesMath(update) {
   if (!window.MathJax?.typesetPromise) {
-    if (update) update();
+    if (update) {
+      update();
+      document.querySelectorAll('#panel.open #panel-body').forEach(watchNotesMath);
+    }
     return notesMathQueue;
   }
   if (update) {
@@ -68,10 +71,25 @@ function renderNotesMath(update) {
   }
   return notesMathQueue;
 }
+// Native MathML also needs a local scroll area while MathJax is pending
+// or unavailable. Observe hidden versions too so switching modes refits them.
+document.addEventListener('DOMContentLoaded', () => {
+  if (!window.MathJax?.typesetPromise) {
+    document.querySelectorAll('main .notes-inline-math').forEach(watchNotesMath);
+  }
+}, { once: true });
+document.addEventListener('toggle', event => {
+  if (event.target.matches('#panel-body details[open]')) fitNotesMathRoot(event.target);
+}, true);
 document.addEventListener('mathjaxLoaded', () => {
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => renderNotesMath(), {once: true});
-  } else {
+  const start = () => {
     renderNotesMath();
+    // A reader may have opened a problem before the engine was ready.
+    if (document.querySelector?.('#panel.open math')) renderNotesMath(() => {});
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, {once: true});
+  } else {
+    start();
   }
 });

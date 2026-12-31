@@ -36,7 +36,7 @@ A 10 V supply feeds a 3.0 kΩ upper resistor and a 2.0 kΩ lower resistor. A 2.0
 The finite-resistance meter is a parallel load on the lower arm.
 </details>
 <details markdown="1"><summary>Solution and repair</summary>
-Loaded lower resistance = 2.0 || 2.0 = 1.0 kΩ; reading = 10(1)/(3+1) = 2.5 V. Unloaded = 10(2)/(3+2) = 4.0 V. Warming lowers NTC resistance, so the parallel lower resistance and its output voltage fall. An ideal infinite-resistance voltmeter would behave differently.
+Two equal 2.0 kΩ resistances in parallel give 1.0 kΩ, so the reading is 10(1)/(3+1) = 2.5 V. An ideal voltmeter draws no current and initially reads the unloaded value of 10(2)/(3+2) = 4.0 V. After the substitution, warming reduces the NTC resistance. With either meter the effective lower resistance falls, so both readings decrease.
 
 Repair: [specific lesson](/alevel/as-physics/dc-circuits-and-potential-dividers/#retry). Retry with its changed data before returning here.
 </details>

@@ -249,7 +249,7 @@ After studying another topic, close the old solutions and attempt these tasks. R
 
 #### Later task 1
 
-**Task (self-written):** For integer $n\ge1$, let $X$ be uniform on $\{1,\ldots,n\}$ and let $Y=2X-1$. Derive $E(X)$ and $\operatorname{Var}(X)$ using finite sums, then find $E(Y)$ and $\operatorname{Var}(Y)$. Is $Y$ uniform on $\{1,2,\ldots,2n-1\}$? Explain.
+**Task (self-written):** For integer $n\ge1$, let $X$ be uniform on $\lbrace 1,\ldots,n\rbrace$ and let $Y=2X-1$. Derive $E(X)$ and $\operatorname{Var}(X)$ using finite sums, then find $E(Y)$ and $\operatorname{Var}(Y)$. Is $Y$ uniform on $\lbrace 1,2,\ldots,2n-1\rbrace$? Explain.
 
 <details markdown="1"><summary>Hint</summary>
 
@@ -289,7 +289,7 @@ Draw the signed velocities before and after; check system and units separately.
 
 $$J=m(-eu-u)=-(1+e)mu.$$
 
-$$\begin{aligned}[km/u]&=MTL^{-1}\ne T,\\{}[J]&=MLT^{-1}.\end{aligned}$$
+$$\begin{aligned}{}[km/u]&=MTL^{-1}\ne T,\\{}[J]&=MLT^{-1}.\end{aligned}$$
 
 The wall supplies an external impulse, so momentum of the ball alone is not conserved. The duration has wrong dimensions and must be rejected; even matching dimensions would not determine a contact model or dimensionless constant. Recover [impulse and system choice](/alevel/as-further-mathematics/impulse-and-collisions/#wall-model) and [dimensional model limits](/alevel/as-further-mathematics/dimensions/#model-limits), then close this solution and attempt [recovery retry 2](#later-retry-2).
 
@@ -301,7 +301,7 @@ The wall supplies an external impulse, so momentum of the ball alone is not cons
 
 #### Recovery retry 1 {#later-retry-1}
 
-**Task (self-written):** For integer $r\ge1$, $U$ is uniform on $\{0,\ldots,r-1\}$ and $V=3U+2$. Derive $E(U)$ and $\operatorname{Var}(U)$ from finite sums, then find $E(V)$ and $\operatorname{Var}(V)$. Is $V$ uniform on all integers from 2 to $3r-1$? Include the single-point case.
+**Task (self-written):** For integer $r\ge1$, $U$ is uniform on $\lbrace 0,\ldots,r-1\rbrace$ and $V=3U+2$. Derive $E(U)$ and $\operatorname{Var}(U)$ from finite sums, then find $E(V)$ and $\operatorname{Var}(V)$. Is $V$ uniform on all integers from 2 to $3r-1$? Include the single-point case.
 
 <details markdown="1"><summary>Hint</summary>
 
@@ -463,7 +463,7 @@ $$x^2 + 2 = k(x^2 - 4x)$$
 $$x^2 + 2 = kx^2 - 4kx$$
 $$(1-k)x^2 + 4kx + 2 = 0$$
 
-For real solutions, discriminant ≥ 0:
+At $k=1$ the equation is linear and gives $x=-1/2$, an admissible input. For $k\ne1$ the equation is quadratic. Neither excluded input $0$ nor $4$ can satisfy it, so a real input exists exactly when the discriminant is non-negative.
 $$(4k)^2 - 4(1-k)(2) ≥ 0$$
 $$16k^2 - 8(1-k) ≥ 0$$
 $$16k^2 - 8 + 8k ≥ 0$$
@@ -472,7 +472,7 @@ $$(2k-1)(k+1) ≥ 0$$
 
 Therefore: $k ≤ -1$ or $k ≥ \frac{1}{2}$
 
-Stationary points occur at boundaries: $(1, -1)$ and $(-2, \frac{1}{2})$
+At $k=-1$ and $k=1/2$ the equation reduces to $2(x-1)^2=0$ and $(x+2)^2/2=0$ respectively. These repeated roots give the stationary points $(1,-1)$ and $(-2,1/2)$.
 
 <h5 id="12-conic-sections---deep-understanding">1.2 Conic Sections - Deep Understanding</h5>
 
@@ -732,7 +732,7 @@ $$\sum_{r=1}^n r^3 = \left[\frac{n(n+1)}{2}\right]^2$$
 
 1. Look for pattern: $u_r = f(r) - f(r+1)$ or $u_r = f(r+1) - f(r)$
 2. Write out terms to see the cancellation pattern
-3. Sum telescopes to first minus last term
+3. Keep the signs of the surviving terms. Summing from $r=1$ to $n$ gives $f(1)-f(n+1)$ in the first case and $f(n+1)-f(1)$ in the second.
 
 **Classic Example:**
 
@@ -1131,9 +1131,9 @@ Take logs:
 |---------|---|---|---|---|---|
 | $\ln y$ | 0.916 | 2.303 | 3.114 | 3.689 | 4.135 |
 
-Calculate gradient: $n = \frac{4.135 - 0.916}{1.609 - 0} = \frac{3.219}{1.609} = 2.00$
-Intercept: $\ln k = 0.916$, so $k = e^{0.916} = 2.5$
-Thus $y = 2.5x^2$.
+Using the rounded logarithms, $n \approx \frac{4.135 - 0.916}{1.609 - 0} = \frac{3.219}{1.609} \approx 2.00$.
+The rounded intercept gives $\ln k \approx 0.916$, so $k \approx e^{0.916} \approx 2.5$.
+The original data confirm $y = 2.5x^2$ exactly since $y/x^2=2.5$ in each column.
 
 ---
 
@@ -1177,7 +1177,7 @@ $$c = a - \frac{f(a)(b-a)}{f(b)-f(a)}$$
 **Example**: For $f(x) = x^3 - x - 1$ on $[1,2]$:
 
 $f(1) = -1$, $f(2) = 5$
-$$c = 1 - \frac{(-1)(2-1)}{5 - (-1)} = 1 - \frac{-1}{6} = 1 + \frac{1}{6} = 1.1667$$
+$$c = 1 - \frac{(-1)(2-1)}{5 - (-1)} = 1 - \frac{-1}{6} = 1 + \frac{1}{6} \approx 1.1667$$
 
 This is often faster than bisection but less reliable.
 
@@ -1279,7 +1279,7 @@ $P(D \mid A) = 0.02$, $P(D \mid B) = 0.03$, $P(D \mid C) = 0.04$
 
 $P(D) = 0.4\times0.02 + 0.35\times0.03 + 0.25\times0.04 = 0.008 + 0.0105 + 0.01 = 0.0285$
 
-$P(A \mid D) = \frac{0.4 \times 0.02}{0.0285} = \frac{0.008}{0.0285} = 0.2807$
+$P(A \mid D) = \frac{0.4 \times 0.02}{0.0285} = \frac{0.008}{0.0285} \approx 0.2807$
 
 <h5 id="14-tree-diagrams">1.4 Tree Diagrams</h5>
 
@@ -1332,7 +1332,7 @@ $$\text{Var}(X)=\text{Var}(Y)=\frac{(N-1)(2N-1)}{6}-\left(\frac{N-1}{2}\right)^2
 
 $$P(c\leq X\leq d)=\frac{d-c+1}{N}\quad\text{for integers }a\leq c\leq d\leq b$$
 
-**Example (self-written)**: $X$ is uniform on $\{2,3,4,5,6,7,8\}$. Find $P(X>5)$.
+**Example (self-written)**: $X$ is uniform on $\lbrace 2,3,4,5,6,7,8\rbrace$. Find $P(X>5)$.
 
 The favourable values are $6,7,8$, so $P(X>5)=3/7$. Also, $E(X)=5$ and $\text{Var}(X)=(7^2-1)/12=4$.
 
@@ -1407,13 +1407,13 @@ $t$ is a dummy variable; the series converges for $\lvert t \rvert \leq 1$.
 
 **Property 3**: $E(X) = G_X'(1)$
 
-**Property 4**: $E(X(X-1)) = G_X''(1)$
+**Property 4**: $E(X(X-1)) = G_X^{\prime\prime}(1)$
 
-**Property 5**: $\text{Var}(X) = G_X''(1) + G_X'(1) - [G_X'(1)]^2$
+**Property 5**: $\text{Var}(X) = G_X^{\prime\prime}(1) + G_X'(1) - [G_X'(1)]^2$
 
 **Derivation**:
 $G_X'(t) = \sum_{x=0}^\infty x t^{x-1} P(X = x)$, so $G_X'(1) = \sum x P(X = x) = E(X)$
-$G_X''(t) = \sum_{x=0}^\infty x(x-1) t^{x-2} P(X = x)$, so $G_X''(1) = E(X(X-1))$
+$G_X^{\prime\prime}(t) = \sum_{x=0}^\infty x(x-1) t^{x-2} P(X = x)$, so $G_X^{\prime\prime}(1) = E(X(X-1))$
 Then $\text{Var}(X) = E(X^2) - [E(X)]^2 = E(X(X-1)) + E(X) - [E(X)]^2$
 
 <h5 id="43-pgfs-for-common-distributions">4.3 PGFs for Common Distributions</h5>
@@ -1425,7 +1425,7 @@ Then $\text{Var}(X) = E(X^2) - [E(X)]^2 = E(X(X-1)) + E(X) - [E(X)]^2$
 | Binomial$(n,p)$ | $(1-p + pt)^n$ |
 | Geometric$(p)$ | $\frac{pt}{1-(1-p)t}$ |
 | Poisson$(\lambda)$ | $e^{\lambda(t-1)}$ |
-| Uniform on $\{1,2,\dots,n\}$ | $\frac{t+t^2+\cdots+t^n}{n}$ (including $t=1$) |
+| Uniform on $\lbrace 1,2,\dots,n\rbrace$ | $\frac{t+t^2+\cdots+t^n}{n}$ (including $t=1$) |
 
 **Derivation for Poisson**:
 $$G_X(t) = \sum_{x=0}^\infty t^x \frac{e^{-\lambda}\lambda^x}{x!} = e^{-\lambda} \sum_{x=0}^\infty \frac{(\lambda t)^x}{x!} = e^{-\lambda} e^{\lambda t} = e^{\lambda(t-1)}$$
@@ -1776,7 +1776,7 @@ Both move in original direction.
 | Geometric variance | $\text{Var}(X) = \frac{1-p}{p^2}$ |
 | PGF | $G_X(t) = E(t^X)$ |
 | PGF mean | $E(X) = G_X'(1)$ |
-| PGF variance | $\text{Var}(X) = G_X''(1) + G_X'(1) - [G_X'(1)]^2$ |
+| PGF variance | $\text{Var}(X) = G_X^{\prime\prime}(1) + G_X'(1) - [G_X'(1)]^2$ |
 | Covariance | $\text{Cov}(X,Y) = E(XY) - E(X)E(Y)$ |
 | Correlation | $\rho = \frac{\text{Cov}(X,Y)}{\sqrt{\text{Var}(X)\text{Var}(Y)}}$ |
 

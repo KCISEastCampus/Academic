@@ -51,7 +51,11 @@ Applied work is $\tfrac12(3)(8)=12\,\mathrm{J}$; resistance work is −3 J. Init
 
 <h2 id="power-check">How fast is useful energy transferred?</h2>
 
-Average power is energy transferred divided by elapsed time; instantaneous mechanical power is $P=Fv\cos\theta$, or $Fv$ for aligned force and velocity. For varying power, energy is the power–time area. Efficiency is useful output divided by total input for the same process, using energies or powers consistently. One kW h is $1000\times3600=3.6\times10^6$ J; it is energy, not power.
+Average power is energy transferred divided by elapsed time; instantaneous mechanical power is $P=Fv\cos\theta$, or $Fv$ for aligned force and velocity. For varying power, energy is the power–time area. Efficiency is useful output divided by total input for the same process, using energies or powers consistently.
+
+A kilowatt-hour is a unit of energy. Convert both the power to watts and the time to seconds to obtain joules.
+
+$$1\,\mathrm{kW\,h}=1000\,\mathrm{W}\times3600\,\mathrm{s}=3.6\times10^6\,\mathrm{J}$$
 
 <div class="lesson-check" markdown="1">
 <!-- task:energy-power -->

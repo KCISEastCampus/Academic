@@ -94,7 +94,7 @@ For N=1 the support is a single constant a=b: the mean is a and variance zero, a
 
 <section class="worked-example" markdown="1">
 
-**Demonstration (self-written):** X is uniform on $\{-2,-1,0,1,2,3,4\}$. Find $P(X>1.5)$ and its moments.
+**Demonstration (self-written):** X is uniform on $\lbrace -2,-1,0,1,2,3,4\rbrace$. Find $P(X>1.5)$ and its moments.
 
 The admissible values above 1.5 are 2, 3, 4. There are seven support points, including both endpoints.
 
@@ -158,7 +158,7 @@ The difference is exactly the mass at 2.
 
 <section class="lesson-check" id="practice-1" markdown="1">
 
-**Independent task (self-written):** U is uniform on $\{1,\ldots,n\}$ with variance 4. Find integer n and $P(2.5<U\le6.2)$. Another student reports variance 3 for such a model: is any positive integer n possible? Justify.
+**Independent task (self-written):** U is uniform on $\lbrace 1,\ldots,n\rbrace$ with variance 4. Find integer n and $P(2.5<U\le6.2)$. Another student reports variance 3 for such a model: is any positive integer n possible? Justify.
 
 <details markdown="1"><summary>Hint</summary>
 
@@ -257,7 +257,7 @@ If endpoints caused the error, list values in retry 1. If a formula was quoted w
 
 <section class="lesson-check" id="retry-1" markdown="1">
 
-**Retry (self-written):** Y is uniform on $\{-3,-2,-1,0,1,2,3\}$. Find $P(\lvert Y\rvert<2)$, mean and variance.
+**Retry (self-written):** Y is uniform on $\lbrace -3,-2,-1,0,1,2,3\rbrace$. Find $P(\lvert Y\rvert<2)$, mean and variance.
 
 <details markdown="1"><summary>Hint</summary>
 

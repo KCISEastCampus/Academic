@@ -271,7 +271,7 @@ $$\boxed{\mathbf r=(1+t^2)\mathbf i+(2+t^3)\mathbf j}.$$
 
 $$\boxed{y=2+(x-1)^{3/2},\quad x\geq1}.$$
 
-**核对：**$\mathbf r'(t)=2t\mathbf i+3t^2\mathbf j$，且 $2\mathbf r''(t)=4\mathbf i+12t\mathbf j$。代入 $t=0$，两个条件都成立。取正平方根的理由是 $t\geq0$。
+**核对：**$\mathbf r'(t)=2t\mathbf i+3t^2\mathbf j$，且 $2\mathbf r^{\prime\prime}(t)=4\mathbf i+12t\mathbf j$。代入 $t=0$，两个条件都成立。取正平方根的理由是 $t\geq0$。
 
 </div>
 
@@ -325,7 +325,7 @@ $$\mathbf r=\left(\frac{t^3}{3}+D_1\right)\mathbf i+
 
 $$\boxed{\mathbf r=\frac{t^3}{3}\mathbf i+\frac{1-\cos(2t)}{2}\mathbf j+(t+e^{-t}-1)\mathbf k}.$$
 
-**核对：**$\mathbf r(0)=\mathbf0$、$\mathbf r'(0)=\mathbf0$，且 $3\mathbf r''=\mathbf F$。“初始位置或速度为零”限制的是整个表达式的值，不一定让积分常量为零。先做[Q6–Q7](#q6-integrate-a-variable-force)，再关闭帮助尝试[空间记录](#retry-use-a-force-record-in-space)。
+**核对：**$\mathbf r(0)=\mathbf0$、$\mathbf r'(0)=\mathbf0$，且 $3\mathbf r^{\prime\prime}=\mathbf F$。“初始位置或速度为零”限制的是整个表达式的值，不一定让积分常量为零。先做[Q6–Q7](#q6-integrate-a-variable-force)，再关闭帮助尝试[空间记录](#retry-use-a-force-record-in-space)。
 
 </div>
 
@@ -544,7 +544,7 @@ $$\boxed{\mathbf r=(2t+t^2)\mathbf i+\frac23t^3\mathbf j}.$$
 
 $$\boxed{\mathbf r(3)=15\mathbf i+18\mathbf j\,\mathrm m}.$$
 
-**核对：**$3\mathbf r''=6\mathbf i+12t\mathbf j$、$\mathbf r(0)=\mathbf0$、$\mathbf v(0)=2\mathbf i$。加速度随时间变化，不能把末加速度代入常加速度公式。
+**核对：**$3\mathbf r^{\prime\prime}=6\mathbf i+12t\mathbf j$、$\mathbf r(0)=\mathbf0$、$\mathbf v(0)=2\mathbf i$。加速度随时间变化，不能把末加速度代入常加速度公式。
 
 如果模型、符号或核对不成立，先回看[对应讲解](#motion-with-variable-acceleration)，收起答案，再做[同目标新题](#retry-use-a-force-record-in-space)。
 
@@ -795,7 +795,7 @@ $$\mathbf a=2\mathbf j-\mathbf k,\qquad \mathbf v=2\mathbf i+2t\mathbf j+(1-t)\m
 
 $$\mathbf r=(1+2t)\mathbf i+(2+t^2)\mathbf j+\left(-1+t-\frac12t^2\right)\mathbf k.$$
 
-一秒时，速度为 $(2\mathbf i+2\mathbf j)\,\mathrm{m\,s^{-1}}$，速率为 $\sqrt8\approx2.83\,\mathrm{m\,s^{-1}}$，位置为 $(3\mathbf i+3\mathbf j-\tfrac12\mathbf k)\,\mathrm m$，位移为 $(2\mathbf i+\mathbf j+\tfrac12\mathbf k)\,\mathrm m$。即使 $\mathbf k$ 方向速度为零，该方向加速度仍为 $-1\,\mathrm{m\,s^{-2}}$。核对 $2\mathbf r''=\mathbf F$ 和两个初始向量。回补[向量量的区别](#motion-in-two-or-three-dimensions)，再独立做[Q5](#q5-add-forces-before-finding-acceleration)。
+一秒时，速度为 $(2\mathbf i+2\mathbf j)\,\mathrm{m\,s^{-1}}$，速率为 $\sqrt8\approx2.83\,\mathrm{m\,s^{-1}}$，位置为 $(3\mathbf i+3\mathbf j-\tfrac12\mathbf k)\,\mathrm m$，位移为 $(2\mathbf i+\mathbf j+\tfrac12\mathbf k)\,\mathrm m$。即使 $\mathbf k$ 方向速度为零，该方向加速度仍为 $-1\,\mathrm{m\,s^{-2}}$。核对 $2\mathbf r^{\prime\prime}=\mathbf F$ 和两个初始向量。回补[向量量的区别](#motion-in-two-or-three-dimensions)，再独立做[Q5](#q5-add-forces-before-finding-acceleration)。
 
 </details>
 

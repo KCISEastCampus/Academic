@@ -248,7 +248,7 @@ $$y=4e^{-x}+3e^{2x}+3\cos x+\sin x-2xe^{-x}.$$
 <figure><img src="{{ '/assets/img/fx-cg50/fm/fm-ode-constants.png' | relative_url }}" width="384" height="216" loading="lazy" data-lazy-ignore alt="初始条件给出的常数为4和3"><figcaption>屏幕X、Y依次对应本题的A、B；输入前先移项。</figcaption></figure>
 </div>
 
-最后检查 $y(0)=4+3+3=10$、$y'(0)=-4+6+1-2=1$。在 $x=0$，$y''(0)=17$，所以左侧 $17-1-2\times10=-4$ 与右侧 $6-10=-4$ 一致。
+最后检查 $y(0)=4+3+3=10$、$y'(0)=-4+6+1-2=1$。在 $x=0$，$y^{\prime\prime}(0)=17$，所以左侧 $17-1-2\times10=-4$ 与右侧 $6-10=-4$ 一致。
 
 这些检查能发现常数和符号错误，但一个点的相等不能证明整个解满足方程；答卷须保留辅助方程、共振处理、特解代入和初始条件过程。fx-CG50 原生菜单的数值导数与多项式求解不提供这套符号解。
 

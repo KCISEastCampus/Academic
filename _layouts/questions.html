@@ -9,6 +9,10 @@ layout: none
 <head>
   {% include head.html system_mono=true %}
   <link rel="stylesheet" href="/assets/css/home.css?v={{ site.data.frontend_asset_versions['assets/css/home.css'] }}">
+  <style>
+    /* Keep keyboard focus below the sticky bar when tabbing back up the list. */
+    .question-page main :is(a, input, select, button) { scroll-margin-top: calc(var(--nav-height, 5rem) + .5rem); }
+  </style>
 </head>
 <body class="home-page question-page">
   <a class="skip-link" href="#main-content">{{ ui.skip_content }}</a>
@@ -22,6 +26,7 @@ layout: none
       <span class="study-kicker" lang="en">OxfordAQA <span>·</span> A-level &amp; IGCSE</span>
       <h1>{{ ui.question_library }}</h1>
       <p>{{ ui.question_intro }}</p>
+      <p data-pagefind-ignore>PaperPick · {{ ui.exam_topic_scope }}</p>
       <div id="question-filter" role="search" aria-label="{{ ui.question_library }}" data-pagefind-ignore hidden>
         <div class="question-controls">
           <label>

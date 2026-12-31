@@ -227,13 +227,13 @@ The parent chain has **four carbons**, numbered from the carboxyl carbon (C1): t
 
 A type of bond fission where the bond pair of electrons is split equally between the two atoms. Each fragment retains one electron, forming free radicals.
 
-![IMG](<../../assets/img/as-chem/C11-img (16).png>)
+![Homolysis of A–B. Each atom takes one bonding electron, giving radicals A• and B•.](<../../assets/img/as-chem/C11-img (16).png>)
 
 #### Heterolytic Fission
 
 A type of bond fission where the bond pair of electrons is retained entirely by one of the two atoms, forming positive and negative ions.
 
-![IMG](<../../assets/img/as-chem/C11-img (17).png>)
+![Heterolysis of A–B. Moving the electron pair to B gives A⁺ and B⁻. Moving it to A gives A⁻ and B⁺.](<../../assets/img/as-chem/C11-img (17).png>)
 
 ### 11.3 Isomerism
 
@@ -244,13 +244,13 @@ A type of bond fission where the bond pair of electrons is retained entirely by 
 **Structural isomers** have the same molecular formula but different structural formulae. There are three main types:
 
 1. **Positional isomerism**: Same functional group attached to different positions on the main chain
-![IMG](<../../assets/img/as-chem/C11-img (18).png>)
+![Butan-1-ol and butan-2-ol both have formula C₄H₁₀O. The OH group is on carbon 1 or carbon 2.](<../../assets/img/as-chem/C11-img (18).png>)
 
 2. **Functional group isomerism**: Different functional groups present
-![IMG](<../../assets/img/as-chem/C11-img (19).png>)
+![Butan-1-ol and ethoxyethane both have formula C₄H₁₀O. The alcohol has an O–H bond and the ether has a C–O–C link.](<../../assets/img/as-chem/C11-img (19).png>)
 
 3. **Chain isomerism**: Different arrangement of the hydrocarbon chain (e.g., branching)
-![IMG](<../../assets/img/as-chem/C11-img (20).png>)
+![Pentane has a five-carbon chain. In 2,2-dimethylpropane a central carbon bonds to four methyl groups. Both are C₅H₁₂.](<../../assets/img/as-chem/C11-img (20).png>)
 
 #### 11.3.2 Stereoisomerism
 
@@ -266,7 +266,7 @@ E/Z isomerism about a C=C double bond requires **restricted rotation** and **two
 
 Ring compounds may show **cis/trans** isomerism because rotation is restricted by the ring. Do not apply C=C E/Z rules directly to a ring. In the 1,2-dichloroethene example below, Cl has higher priority than H, so cis is Z and trans is E; this correspondence is not a general rule for every alkene.
 
-![IMG](<../../assets/img/as-chem/C11-img (21).png>)
+![In 1,2-dichloroethene, the two chlorine atoms are on the same side of C=C in Z and on opposite sides in E.](<../../assets/img/as-chem/C11-img (21).png>)
 
 Rotation about an ordinary C-C single bond generally interconverts conformations. Rotation about C=C would disrupt the π overlap, so E and Z isomers cannot readily interconvert under ordinary conditions.
 
@@ -421,25 +421,32 @@ The halogen molecule absorbs UV light, causing homolytic fission of the halogen-
 $$\mathrm{Cl_2 \xrightarrow{UV} 2Cl \cdot}$$
 $$\mathrm{Br_2 \xrightarrow{UV} 2Br \cdot}$$
 
-The C–H bond in alkanes requires more energy to break than is available in a single quantum of UV radiation, so it does not break during initiation.
+In this chain, initiation splits the halogen molecule. The first propagation step breaks a C–H bond when a halogen radical removes a hydrogen atom.
 
-![IMG](<../../assets/img/as-chem/C12-img (3).png>)
+![UV light splits Cl₂ into two Cl• radicals or Br₂ into two Br• radicals.](<../../assets/img/as-chem/C12-img (3).png>)
 
 #### Propagation
 
-Free radicals react with alkane molecules to form new free radicals, continuing the chain reaction:
+For methane and chlorine, the first step forms a methyl radical. The second regenerates a chlorine radical that can start another cycle.
 
-![IMG](<../../assets/img/as-chem/C12-img (4).png>)
+- CH₄ + Cl• → •CH₃ + HCl
+- •CH₃ + Cl₂ → CH₃Cl + Cl•
+
+The diagram applies the same two steps to **ethane**. Follow the two-carbon fragment through both equations.
+
+![For X = Cl or Br, CH₃CH₃ + X• → •CH₂CH₃ + HX, then •CH₂CH₃ + X₂ → CH₃CH₂X + X•. The halogen radical is regenerated.](<../../assets/img/as-chem/C12-img (4).png>)
 
 
 #### Termination
 
-Two free radicals react together to form a stable molecule, ending the chain reaction:
+Two radicals combine without producing another radical. For **methane chlorination**, the possible pairs give the following equations.
 $$\mathrm{CH_3 \cdot + Cl \cdot \rightarrow CH_3Cl}$$
 $$\mathrm{CH_3 \cdot + CH_3 \cdot \rightarrow CH_3CH_3}$$
 $$\mathrm{Cl \cdot + Cl \cdot \rightarrow Cl_2}$$
 
-![IMG](<../../assets/img/as-chem/C12-img (5).png>)
+The diagram returns to **ethane**. Check why joining two ethyl radicals gives four carbons, then try the [chain reaction question](/alevel/as-chemistry/alkanes/#chain-check).
+
+![Ethyl and chlorine radicals combine to form chloroethane. Two ethyl radicals form butane and two chlorine radicals form Cl₂.](<../../assets/img/as-chem/C12-img (5).png>)
 
 #### 12.5.2 Other Products and Importance
 

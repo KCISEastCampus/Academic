@@ -1,4 +1,5 @@
 ---
+description: "进入 FM03 高等纯数学和 FM04 高等统计课程。本站暂未提供 FM05 高等力学。"
 title: "A2 高等数学"
 layout: subjects
 grade: a2

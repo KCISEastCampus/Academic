@@ -447,7 +447,26 @@ async function ordinaryPage(page) {
   }
 }
 
+async function outlineFallback(page) {
+  for (const viewport of [desktop, { width: 320, height: 660 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto(origin + methods);
+    assert.equal(await page.locator('#tocToggle:visible, #toc:visible, #tocSearch:visible').count(), 0,
+      'Do not show an empty outline, a dead toggle or progress without its script');
+    assert(await page.locator('.lesson-home').isVisible());
+    assert(await page.locator('#content-container h2').first().isVisible());
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
+  }
+}
+
+async function unavailableOutline(page) {
+  await page.route('**/assets/js/toc_generator.js*', route => route.abort());
+  await outlineFallback(page);
+}
+
 const cases = [
+  ['Offline reading with JavaScript disabled', outlineFallback],
+  ['Reading when just the outline fails', unavailableOutline],
   ['#01 visible lesson with all answers closed', visibleChemistry],
   ['#04 short mobile menu', shortMenu],
   ['#04 rotate and enlarge navigation', zoomedNavigation],
@@ -470,7 +489,7 @@ const cases = [
     const only = process.argv.find(arg => arg.startsWith('--only='))?.slice(7).split(',');
     for (const [name, run] of cases) {
       if (only && !only.includes(name.slice(1, 3))) continue;
-      const page = await browser.newPage({ reducedMotion: 'reduce', hasTouch: true });
+      const page = await browser.newPage({ reducedMotion: 'reduce', hasTouch: true, javaScriptEnabled: run !== outlineFallback });
       page.setDefaultTimeout(5000);
       await page.route('**/*', localFiles);
       const errors = [];

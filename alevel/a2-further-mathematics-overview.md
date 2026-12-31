@@ -1,4 +1,5 @@
 ---
+description: "Find FM03 Further Pure Mathematics and FM04 Further Statistics. FM05 Further Mechanics is not yet available."
 title: "A2 Further Mathematics"
 layout: subjects
 grade: a2

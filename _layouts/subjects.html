@@ -9,15 +9,15 @@ layout: none
   {% include head.html %}
   {% unless page.tmua_landing %}{% include mathjax.html mathml=page.tmua_notes full=page.mathjax_full %}{% endunless %}
   {% if page.tmua_notes %}
-  <script src="/assets/js/tmua-math.js"></script>
+  <script src="/assets/js/tmua-math.js?v={{ site.data.frontend_asset_versions['assets/js/tmua-math.js'] }}"></script>
   <link rel="stylesheet" href="/assets/css/tmua-notes.css?v={{ site.data.frontend_asset_versions['assets/css/tmua-notes.css'] }}">
   {% endif %}
   <link rel="stylesheet" href="/assets/css/subject.css?v={{ site.data.frontend_asset_versions['assets/css/subject.css'] }}">
   {% if page.reading_layout %}<link rel="stylesheet" href="/assets/css/reading.css?v={{ site.data.frontend_asset_versions['assets/css/reading.css'] }}">{% endif %}
   {% if page.course_index or page.lesson_nav %}<link rel="stylesheet" href="/assets/css/course-navigation.css?v={{ site.data.frontend_asset_versions['assets/css/course-navigation.css'] }}">{% endif %}
   <script defer src="/assets/js/toc_generator.js?v={{ site.data.frontend_asset_versions['assets/js/toc_generator.js'] }}"></script>
-  <script defer src="/assets/js/image_modal.js"></script>
-  <script defer src="/assets/js/table_wrapper.js"></script>
+  <script defer src="/assets/js/image_modal.js?v={{ site.data.frontend_asset_versions['assets/js/image_modal.js'] }}"></script>
+  <script defer src="/assets/js/table_wrapper.js?v={{ site.data.frontend_asset_versions['assets/js/table_wrapper.js'] }}"></script>
   {% if page.ph03_practice %}<link rel="stylesheet" href="/assets/css/ph03-practice.css?v={{ site.data.frontend_asset_versions['assets/css/ph03-practice.css'] }}">{% endif %}
 </head>
 
@@ -58,6 +58,9 @@ layout: none
     {% unless page.tmua_notes %}{{ subject_header }}{% endunless %}
     {% if page.tmua_notes %}{% assign content_tag = 'div' %}{% else %}{% assign content_tag = 'main' %}{% endif %}
     <{{ content_tag }} id="content-container" tabindex="-1" data-pagefind-body data-toc-headings="{{ page.toc_headings | default: 'h1, h2, h3, h4' }}"{% if page.reading_layout or page.lesson_nav or page.course_index %} data-toc-compact="true"{% endif %}>
+      {% if page.mathjax and page.tmua_landing != true %}
+      <noscript><p class="text-body-secondary" data-pagefind-ignore>{% if page.lang == 'zh-CN' %}启用 JavaScript 后可查看排版后的公式。{% else %}Enable JavaScript to see typeset formulas.{% endif %}</p></noscript>
+      {% endif %}
       {% if page.course_index %}{% include course_entry.html %}{% endif %}
       {% if page.course_questions %}{% include course_questions.html %}{% endif %}
       {% include lazy_content.html content=content %}

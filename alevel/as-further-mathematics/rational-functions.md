@@ -321,7 +321,7 @@ $$\begin{aligned}
 &k\ne1:\quad x=\frac{-k-2}{k-1}.
 \end{aligned}$$
 
-The domain excludes $1,-1$. There is a hole at $(1,-1/2)$ and a pole at $x=-1$. Height 1 is impossible. For every other height there is exactly one candidate input. It never equals $-1$ (that would require $-2=1$), and equals 1 exactly when $k=-1/2$. Thus the range is $\mathbb R\setminus\{1,-1/2\}$; no other input restores the hole height. If you kept the hole but not the missing height, revisit [the admissible-input argument](#range).
+The domain excludes $1,-1$. There is a hole at $(1,-1/2)$ and a pole at $x=-1$. Height 1 is impossible. For every other height there is exactly one candidate input. It never equals $-1$ (that would require $-2=1$), and equals 1 exactly when $k=-1/2$. Thus the range is $\mathbb R\setminus\lbrace 1,-1/2\rbrace$; no other input restores the hole height. If you kept the hole but not the missing height, revisit [the admissible-input argument](#range).
 
 </details>
 

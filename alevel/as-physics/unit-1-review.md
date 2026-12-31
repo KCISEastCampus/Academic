@@ -30,13 +30,13 @@ Repair: [return to the specific lesson](/alevel/as-physics/measurements-and-unce
 
 <div class="lesson-check" markdown="1">
 <!-- task:unit1-2 -->
-A uniform 4.0 m beam weighs 80 N. It rests on ordinary supports at x = 0 and 3.0 m. A 100 N load is at x = 2.4 m. Find both support reactions and the greatest load position x for which both contacts can remain. Explain what a negative calculated reaction would mean.
+A uniform 4.0 m beam weighs 80 N. It rests horizontally on supports A at x = 0 and B at x = 3.0 m, measured from the left end. Each support can push upwards only. A 100 N load is at x = 2.4 m. Find both support reactions and the greatest load position x for which both contacts can remain. Explain what a negative calculated reaction would mean.
 <!-- /task:unit1-2 -->
 <details markdown="1"><summary>Hint</summary>
-Take moments about x=0; the contact limit occurs when the other reaction reaches zero.
+Take moments about A, then use vertical equilibrium to find the remaining reaction. As the load moves right, which reaction decreases? Check that both stay non-negative.
 </details>
 <details markdown="1"><summary>Solution and repair</summary>
-About x = 0: R_B(3.0) = 80(2.0) + 100(2.4), so R_B = 133.3 N, R_A = 46.7 N. At loss of left contact R_A = 0, so 180(3.0) = 160 + 100x; x = 3.8 m. Beyond that a negative R_A would require the unfastened support to pull down, outside the contact model.
+About x = 0: R_B(3.0) = 80(2.0) + 100(2.4), so R_B = 133.3 N, R_A = 46.7 N. Moving the load right increases its clockwise moment about A, so the reaction at B increases. The reactions still sum to 180 N, so the reaction at A decreases. At the limit R_A = 0, so 180(3.0) = 160 + 100x; x = 3.8 m. Beyond that a negative R_A would require the unfastened support to pull down, outside the contact model.
 
 Repair: [return to the specific lesson](/alevel/as-physics/vectors-and-moments/#practice-beam), then close the answer and try its changed-condition retry.
 </details>

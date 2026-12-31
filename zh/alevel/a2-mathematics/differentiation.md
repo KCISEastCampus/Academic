@@ -1,5 +1,6 @@
 ---
-title: 求导与导数
+title: "求导与导数（A2 数学）"
+description: "选择乘积法则、商法则或链式法则，练习隐函数求导，求切线、法线与驻点。"
 layout: subjects
 mathjax: true
 grade: a2

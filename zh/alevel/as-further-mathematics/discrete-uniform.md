@@ -95,7 +95,7 @@ N=1 时仅取常量 a=b，均值为 a、方差为零，符合两个公式。上�
 
 <section class="worked-example" markdown="1">
 
-**Demonstration (self-written):** X is uniform on $\{-2,-1,0,1,2,3,4\}$. Find $P(X>1.5)$ and its moments.
+**Demonstration (self-written):** X is uniform on $\lbrace -2,-1,0,1,2,3,4\rbrace$. Find $P(X>1.5)$ and its moments.
 
 大于 1.5 的可取值为 2、3、4；支持集包含两端点，共七点。
 
@@ -161,7 +161,7 @@ $$
 
 <section class="lesson-check" id="practice-1" markdown="1">
 
-**Independent task (self-written):** U is uniform on $\{1,\ldots,n\}$ with variance 4. Find integer n and $P(2.5<U\le6.2)$. Another student reports variance 3 for such a model: is any positive integer n possible? Justify.
+**Independent task (self-written):** U is uniform on $\lbrace 1,\ldots,n\rbrace$ with variance 4. Find integer n and $P(2.5<U\le6.2)$. Another student reports variance 3 for such a model: is any positive integer n possible? Justify.
 
 反求整数 n 后再数区间内的整数，另判断方差报告能否成立。
 
@@ -266,7 +266,7 @@ $$
 
 <section class="lesson-check" id="retry-1" markdown="1">
 
-**Retry (self-written):** Y is uniform on $\{-3,-2,-1,0,1,2,3\}$. Find $P(\lvert Y\rvert<2)$, mean and variance.
+**Retry (self-written):** Y is uniform on $\lbrace -3,-2,-1,0,1,2,3\rbrace$. Find $P(\lvert Y\rvert<2)$, mean and variance.
 
 先把绝对值不等式转成取值范围，再计算两个矩。
 

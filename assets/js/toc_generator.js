@@ -30,6 +30,16 @@ function fragmentTarget() {
   return id ? document.getElementById(id) : null;
 }
 
+// A short final section cannot reach the reading line. Prefer its explicit
+// fragment only while the page is at the bottom and that section is visible.
+function clampedFragment(headings, offset) {
+  if (!window.location.hash || window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 1) return null;
+  const target = fragmentTarget();
+  if (!target || !headings.includes(target)) return null;
+  const top = target.getBoundingClientRect().top;
+  return top > offset && top < window.innerHeight ? target : null;
+}
+
 // Only sample the reading position when the reader switches language.
 // A question link takes priority over the coarser outline section.
 function readingSectionIds() {
@@ -44,8 +54,9 @@ function readingSectionIds() {
     /^(?:q(?:uestion)?-?\d|question-|task-|check-)/i.test(explicit.id));
   if (explicit && !explicit.matches("h1,h2,h3,h4,h5,h6")) return null;
   const offset = readingOffset(headings[0]);
-  const current = question ? explicit : findActiveHeading(headings, offset);
-  if (!current || (!question && current.getBoundingClientRect().top > offset)) return [];
+  const preferred = question ? explicit : clampedFragment(headings, offset);
+  const current = preferred || findActiveHeading(headings, offset);
+  if (!current || (!preferred && current.getBoundingClientRect().top > offset)) return [];
 
   const ids = [current.id];
   let level = Number(current.tagName[1]);
@@ -147,10 +158,11 @@ function generateTOC() {
     if (scrollTimer) clearTimeout(scrollTimer);
     scrollTimer = setTimeout(() => {
       scrollTimer = null;
-      // A reader can move away during the jump. Replay the skipped scroll,
-      // keeping a final short section selected when it cannot reach the top.
+      if (signal.aborted) return;
+      // Scrolling back can leave the target visible below the reading line.
+      // Recheck even then. clampedFragment handles the end of the article.
       const top = target.getBoundingClientRect().top;
-      if (!signal.aborted && (top < 0 || top >= window.innerHeight)) syncPosition();
+      if (top < 0 || top > readingOffset(target)) syncPosition();
     }, 700);
     target.scrollIntoView({ behavior, block: "start" });
     if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
@@ -174,15 +186,22 @@ function generateTOC() {
     window.requestAnimationFrame(() => {
       syncPending = false;
       if (signal.aborted || scrollTimer) return;
-      const activeHeading = findActiveHeading(readable);
-      const activeLink = tocLinkMap.get(activeHeading?.id);
-      if (activeLink) setActiveLink(activeLink, true);
+      const offset = readingOffset(readable[0]);
+      const activeHeading = clampedFragment(readable, offset) || findActiveHeading(readable, offset);
+      setActiveLink(tocLinkMap.get(activeHeading?.id), true);
     });
   }
   window.addEventListener("scroll", syncPosition, { passive: true, signal });
   window.addEventListener("resize", syncPosition, { passive: true, signal });
-  contentContainer.addEventListener?.("toggle", () => {
+  contentContainer.addEventListener?.("toggle", event => {
+    if (event.target.tagName !== "DETAILS") return;
     readable = visibleHeadings();
+    // A disclosure can be closed before a jump's scroll guard expires.
+    // Its hidden headings can still report in-viewport rectangles.
+    if (scrollTimer && !event.target.open && event.target.contains(document.getElementById(currentActiveId))) {
+      clearTimeout(scrollTimer);
+      scrollTimer = null;
+    }
     syncPosition();
   }, { capture: true, signal });
   window.addEventListener("hashchange", restoreFragment, { signal });
@@ -191,7 +210,7 @@ function generateTOC() {
   initTOCSearch(tocLinks, signal);
 
   function setActiveLink(link, autoScrollInToc) {
-    const nextActiveId = link.getAttribute("href").slice(1);
+    const nextActiveId = link?.getAttribute("href").slice(1) || null;
     if (nextActiveId === currentActiveId) {
       return;
     }
@@ -201,6 +220,7 @@ function generateTOC() {
       item.classList.remove("active");
       item.removeAttribute("aria-current");
     });
+    if (!link) return;
     link.classList.add("active");
     link.setAttribute("aria-current", "location");
     expandAncestors(link.closest("li.toc-item"));

@@ -11,15 +11,12 @@ layout: none
 <html lang="{{ page.lang | default: 'en' }}">
 <head>
   {% include head.html %}
-  <title>{{ page.title | default: "Exam Timetable" }} | A-level Platform</title>
-  <meta name="description" content="{{ t.description | escape }}">
   <link rel="stylesheet" href="/assets/css/exam-timetable.css?v={{ site.data.frontend_asset_versions['assets/css/exam-timetable.css'] }}">
 </head>
 <body>
+  <a class="skip-link" href="#main-content" data-ui="skip_content">{{ t.skip_content }}</a>
   {% include nav.html %}
-
-  <a class="skip-link sr-only-focusable" href="#main-content">{{ t.skip_content }}</a>
-  <main id="main-content" class="container exam-timetable-page mt-4" role="main" data-exam-timetable>
+  <main id="main-content" tabindex="-1" class="container exam-timetable-page mt-4" role="main" data-exam-timetable>
 
     <!-- Top Navigation / Breadcrumb -->
     <nav class="timetable-breadcrumb mb-3" aria-label="{{ t.breadcrumb }}">
@@ -63,7 +60,7 @@ layout: none
       </aside>
 
       <!-- Control Toolbar: Cohort Tabs, Subject Filter, Search -->
-      <section class="timetable-toolbar" aria-label="{{ t.filters }}">
+      <section class="timetable-toolbar" aria-label="{{ t.filters }}" data-timetable-controls hidden>
         <!-- Cohort Switcher (Segmented Control) -->
         <div class="timetable-cohort-control" role="group" aria-label="{{ t.cohort_filter }}">
           <button type="button" class="cohort-seg-btn active" data-cohort-filter data-cohort="ALL" aria-pressed="true">
@@ -103,7 +100,7 @@ layout: none
         </div>
 
         <!-- View Mode Switcher: Calendar vs List -->
-        <div class="timetable-view-control" role="group" aria-label="{{ t.view_label }}">
+        <div class="timetable-view-control" role="group" aria-label="{{ t.view_label }}" data-timetable-controls hidden>
           <button type="button" class="view-seg-btn active" data-view-mode="calendar" aria-pressed="true">
             <i class="bi bi-calendar3" aria-hidden="true"></i>
             <span>{{ t.calendar }}</span>
@@ -125,14 +122,9 @@ layout: none
         </div>
       </section>
 
-      <!-- Calendar View (Default) -->
-      <div class="timetable-calendar-container" data-timetable-calendar>
-        <div data-calendar-grid>
-          <div class="timetable-loading">
-            <div class="spinner-border spinner-border-sm text-secondary me-2" role="status"></div>
-            <span>{{ t.loading_calendar }}</span>
-          </div>
-        </div>
+      <!-- Show the calendar only once the interactive views are ready. -->
+      <div class="timetable-calendar-container" data-timetable-calendar style="display: none;">
+        <div data-calendar-grid></div>
         <div class="cal-mobile-view" data-calendar-mobile hidden>
           <div class="cal-mobile-selection">
             <p role="status" aria-atomic="true" data-calendar-day-status></p>
@@ -149,12 +141,40 @@ layout: none
         </div>
       </div>
 
-      <!-- Schedule Ledger Stream (List View) -->
-      <div class="timetable-ledger" data-timetable-days style="display: none;">
-        <div class="timetable-loading">
-          <div class="spinner-border spinner-border-sm text-secondary me-2" role="status"></div>
-          <span>{{ t.loading_schedule }}</span>
-        </div>
+      <!-- Also works if the timetable script fails to load. The interactive list replaces these rows. -->
+      <div class="timetable-ledger" data-timetable-days data-pagefind-ignore>
+        {% assign exam_days = exams | group_by: 'date' | sort: 'name' %}
+        <p class="fw-semibold">{{ t.school_times }}</p>
+        {% for day in exam_days %}
+          <section class="ledger-day-section">
+            <h2 class="ledger-date-title mb-2">
+              <time datetime="{{ day.name }}">
+                {% if page.lang == 'zh-CN' %}
+                  {% assign weekday = day.name | date: '%w' | minus: 1 %}
+                  {{ day.name | date: '%Y 年 %-m 月 %-d 日' }} {{ t.weekdays[weekday] }}
+                {% else %}
+                  {{ day.items.first.day }}, {{ day.items.first.date_formatted }}
+                {% endif %}
+              </time>
+            </h2>
+            <ul class="list-group list-group-flush">
+              {% for exam in day.items %}
+                {% assign subject = subjects | where: 'name', exam.subject | first %}
+                <li class="list-group-item px-0" id="{{ exam.code | escape }}">
+                  <strong>{{ exam.code }} · {% if page.lang == 'zh-CN' %}{{ subject.name_zh | escape }}{% else %}{{ exam.subject | escape }}{% endif %}</strong>
+                  <span lang="en">· {{ exam.cohort }} · {{ exam.paper | escape }}</span>
+                  {% if exam.title != exam.paper %}<div lang="en">{{ exam.title | escape }}</div>{% endif %}
+                  <small class="d-block">
+                    <time datetime="{{ exam.date }}">{{ exam.date }} · </time>{{ t.duration }} <span lang="en">{{ exam.duration }}</span>
+                  </small>
+                  {% include exam_times.html exam=exam %}
+                  {% assign flagged = exam.school_sessions | where: 'verify', true %}
+                  {% if flagged.size > 0 %}<small>{{ t.time_conflict }}</small>{% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </section>
+        {% endfor %}
       </div>
 
       <!-- Document Footer -->

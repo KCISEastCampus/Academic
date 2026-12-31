@@ -11,6 +11,10 @@ layout: none
 <head>
   {% include head.html system_mono=true %}
   <link rel="stylesheet" href="/assets/css/home.css?v={{ site.data.frontend_asset_versions['assets/css/home.css'] }}">
+  <style>
+    /* Keep keyboard focus below the sticky bar when tabbing back up the list. */
+    .revision-page main a { scroll-margin-top: calc(var(--nav-height, 5rem) + .5rem); }
+  </style>
 </head>
 <body class="home-page revision-page">
   <a class="skip-link" href="#main-content">{{ ui.skip_content }}</a>
@@ -23,7 +27,7 @@ layout: none
     <header>
       <span class="study-kicker">OxfordAQA <span>·</span> {{ ui.exam_session }}</span>
       <h1>{{ ui.revision_title }}</h1>
-      <p>{{ ui.revision_intro }}</p>
+      <p>{{ ui.revision_intro }} {{ ui.exam_topic_scope }}</p>
       <p>{{ site.data.timetable_ui[page.lang].notice_title }} · {{ ui.exam_start_notice }}</p>
       <nav class="study-actions" aria-label="{{ ui.jump_to }}">
         {% for stage in stages %}<a href="#stage-{{ stage }}">{{ stage }} ↓</a>{% endfor %}

@@ -14,16 +14,22 @@
     return window.siteLanguage?.text?.(key) || status?.getAttribute('data-' + key) || '';
   }
 
+  let statusKey;
   function announce(key, count) {
+    statusKey = key;
     if (status) status.textContent = message(key).replace('%count%', count);
   }
 
   const units = JSON.parse(document.getElementById('study-units')?.textContent || '{}');
   const resultLimit = 10;
   const unitCode = /(?<![a-z0-9])[a-z]{2}\d{2}(?![a-z0-9])/i;
+  const unitPrefixes = new Set(Object.keys(units).map(code => code.slice(0, 2)));
 
   function splitQuery(query) {
-    query = query.normalize('NFKC').replace(/^([a-z]{2})[ -](\d{2})$/i, '$1$2');
+    query = query.normalize('NFKC');
+    // Accept "PH-04 热学" and "热学 PH 04" without turning "is 37%" into a code.
+    query = query.replace(/(?<![a-z0-9])([a-z]{2})(?:\s+|\s*[-‐]\s*)(\d{2})(?![a-z0-9])/gi,
+      (match, prefix, number) => match === query || unitPrefixes.has(prefix.toUpperCase()) ? prefix + number : match);
     const code = query.match(unitCode)?.[0];
     const unit = code?.toUpperCase();
     if (!units[unit]) return { text: query };
@@ -38,7 +44,8 @@
 
   function loadPracticeIndex() {
     if (!practiceSource || !practiceBase) return null;
-    return practiceReady ||= fetch(practiceSource)
+    // A stalled optional download must not hold all subsequent searches open.
+    return practiceReady ||= fetch(practiceSource, { signal: globalThis.AbortSignal?.timeout?.(2500) })
       .then(response => {
         if (!response.ok) throw new Error('Practice index unavailable');
         return response.json();
@@ -53,8 +60,10 @@
     const term = normalize(text);
     let code = unit || term.toUpperCase(), topic;
     if (term && (unit || !Object.hasOwn(index.units, code))) {
+      const bilingual = bilingualTerms(term);
       const found = index.topics.filter(t => (!unit || t.code === unit) &&
-        [t.zh, t.en, ...t.aliases].some(name => normalize(name) === term));
+        ([t.zh, t.en, ...t.aliases].some(name => normalize(name) === term) ||
+          bilingual?.every(part => part === normalize(t.zh) || part === normalize(t.en))));
       // Ambiguous or partial text stays an ordinary Academic search.
       if (found.length !== 1) return;
       topic = found[0];
@@ -143,9 +152,20 @@
       });
   }
 
+  // Definitions in lessons are written as 中文（English）. Both halves must
+  // belong to the same indexed pair, not just the same section or page.
+  function bilingualTerms(query) {
+    const parts = query.replace(/\(([^()]+)\)$/, ' $1')
+      .split(/(?<=\p{Script=Han})\s*(?=[a-z])|(?<=[a-z])\s*(?=\p{Script=Han})/iu);
+    return parts.length === 2 ? parts.map(part => part.trim().toLowerCase()) : null;
+  }
+
   function exactTopic(topics, query) {
-    for (const [id, topic] of Object.entries(topics || {})) {
-      const terms = topic.terms.find(pair => pair.some(term => term.toLowerCase() === query));
+    if (!topics) return;
+    const bilingual = bilingualTerms(query);
+    for (const [id, topic] of Object.entries(topics)) {
+      const terms = topic.terms.find(pair => pair.some(term => term.toLowerCase() === query) ||
+        bilingual?.every(part => pair.some(term => term.toLowerCase() === part)));
       if (terms) return { id, title: topic.title, terms, summary: topic.summary };
     }
   }
@@ -319,6 +339,19 @@
       entries.some(entry => normalized(entry.title) === normalized(q) || exactTopic(entry.topics, q));
     const namedResource = !unit && q && entries.some(entry => entry.title.toLowerCase().includes(q));
     const candidates = [...questions];
+    // A single-language article may have two interface titles but only one
+    // indexed language. Resolve either exact title to the current interface.
+    if (q && !unit) {
+      for (const pair of window.siteLanguage?.originals || []) {
+        if (!Object.values(pair).some(item => normalized(item.title) === normalized(q))) continue;
+        const item = pair[pageLanguage];
+        const url = resultUrl(item.url);
+        if (url) candidates.push({
+          key: new URL(url).pathname.replace(/^\/zh\//, '/'), lang: pageLanguage, url,
+          title: item.title, excerpt: item.description, course: false, relevance: 4.5, preferred: true
+        });
+      }
+    }
     if (unit && !q) {
       const landing = units[unit];
       const url = new URL(landing.url, location.origin);
@@ -340,7 +373,12 @@
       const matched = matchingSection(entry, q, topic, titleMatch, showSources, indexedPhrase);
       if (!matched) continue;
       const { heading, excerpt, exact } = matched;
-      if (namedResource && !titleMatch && !heading && !excerpt) continue;
+      if (!titleMatch && !heading && !excerpt) {
+        // Pagefind can fall back to a single variable such as "z" for an
+        // unknown word. Keep word stems and prefixes, not these empty hits.
+        if (namedResource || (/^[a-z]{4,}$/.test(q) && entry.excerpt?.includes('<mark>') &&
+            !entry.excerpt.toLowerCase().includes(q.slice(0, 3)))) continue;
+      }
       if (heading) url.hash = heading.id;
 
       const section = [entry.section, entry.unit, heading?.title]
@@ -374,7 +412,8 @@
       try {
         // Filter before selecting the top matches, so other units cannot crowd
         // out a lesson whose title does not repeat the examination code.
-        const search = await pf.search(text || null, unit ? { filters: { unit } } : {});
+        const words = bilingualTerms(text)?.join(' ') || text;
+        const search = await pf.search(words || null, unit ? { filters: { unit } } : {});
         // A code alone has no relevance order. Sort the whole unit (both languages)
         // by the lesson sequence before applying the display limit.
         // The merged language indexes have very different score scales. Keep
@@ -399,14 +438,21 @@
           }
           hits = hits.filter(hit => shortlist.has(hit));
         }
-        return await Promise.all(hits.map(async result => {
-          const { meta, sub_results, url, excerpt } = await result.data();
+        // A code left in the query has no local unit filter. Pagefind can
+        // suggest PH03 for PH99 or the expression EC for EC01. Require an
+        // actual mention, including on overview pages with no unit metadata.
+        const code = text.match(unitCode)?.[0];
+        const literalCode = code && new RegExp('(?<![a-z0-9])' + code + '(?![a-z0-9])', 'i');
+        const pages = await Promise.all(hits.map(async result => {
+          const { meta, sub_results, url, excerpt, content } = await result.data();
+          if (literalCode && ![meta.unit, meta.title, content, excerpt].some(value => value && literalCode.test(value))) return null;
           return {
             title: meta.title, url, lang: meta.language, section: meta.section,
             unit: meta.unit, position: meta.position, topics: meta.topics && JSON.parse(meta.topics),
             parts: sub_results, description: meta.description, excerpt
           };
         }));
+        return pages.filter(Boolean);
       } catch (error) {
         console.error('Pagefind search failed:', error);
       }
@@ -552,6 +598,7 @@
 
     clearTimeout(debounceTimer);
     renderedQuery = '';
+    statusKey = '';
     searchResults.style.display = 'none';
     if (status) status.textContent = '';
 
@@ -626,28 +673,47 @@
       dialog.close();
       return;
     }
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    if (e.key === 'Enter' && statusKey === 'search_error') {
+      e.preventDefault();
+      runSearch(searchInput.value.trim());
+      return;
+    }
     const items = searchResults.querySelectorAll('a.list-group-item');
     if (!items.length || searchResults.style.display === 'none') return;
-    if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
+    // Empty-state links are suggestions. They need an explicit selection.
+    if (e.key === 'Enter' && statusKey !== 'no_matches') {
       e.preventDefault();
       items[0].click();
-    } else if (e.key === 'ArrowDown') {
+    } else if (e.key === 'ArrowDown' || e.key === 'PageDown') {
       e.preventDefault();
       items[0].focus();
-    } else if (e.key === 'ArrowUp') {
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
       e.preventDefault();
       items[items.length - 1].focus();
     }
   });
   searchResults.addEventListener('keydown', function(e) {
-    if (imeKey(e)) return;
-    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    if (imeKey(e) || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    if (!['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key)) return;
     const items = Array.from(searchResults.querySelectorAll('a.list-group-item'));
     const index = items.indexOf(document.activeElement);
     if (index < 0) return;
     e.preventDefault();
-    const next = items[index + (e.key === 'ArrowDown' ? 1 : -1)];
-    (next || searchInput).focus();
+    const step = e.key.endsWith('Down') ? 1 : -1;
+    if (e.key.startsWith('Arrow')) {
+      (items[index + step] || searchInput).focus();
+    } else if (e.key.startsWith('Page')) {
+      // Native scrolling leaves Enter bound to a link above/below the viewport.
+      const start = items[index].getBoundingClientRect().top;
+      let next = index;
+      while (items[next + step] && Math.abs(items[next].getBoundingClientRect().top - start) < searchResults.clientHeight) {
+        next += step;
+      }
+      items[next].focus();
+    } else {
+      items[e.key === 'Home' ? 0 : items.length - 1].focus();
+    }
   });
 
   let opener;
@@ -755,7 +821,9 @@
     // Open shared unit links without writing typed queries to the URL.
     function openUnitSearch() {
       const code = /^#search=([a-z]{2}\d{2})$/i.exec(location.hash)?.[1];
-      if (!code) return;
+      // Back fires popstate before hashchange. A restored query may differ
+      // from the shared unit code that originally opened the dialog.
+      if (!code || (dialog.open && history.state?.academicSearch)) return;
       openSearch(fallbackLauncher());
       searchInput.value = code.toUpperCase();
       runSearch(searchInput.value);
@@ -783,6 +851,7 @@
       clearTimeout(debounceTimer);
       ++currentSearchId;
       renderedQuery = '';
+      statusKey = '';
       if (history.state?.academicSearch) {
         const state = { ...history.state };
         delete state.academicSearch;

@@ -80,6 +80,8 @@ html:has(.tmua-notes #panel:modal) { overflow: hidden; }
 .tmua-notes #panel-body:focus-visible { outline: 2px solid var(--accent-al); outline-offset: -3px; }
 .tmua-notes #panel .pq-title { font-size: 1.15rem; line-height: 1.6; margin: 0 0 24px; }
 .tmua-notes .pblock { margin-bottom: 24px; }
+.tmua-notes #panel .image-zoom-trigger { overflow: auto; max-height: 60dvh; margin-block: 12px; }
+.tmua-notes #panel .image-zoom-trigger img.qfig { max-width: 100%; margin: 0 auto; box-shadow: none; }
 .tmua-notes .plabel { display: block; font-weight: 600; color: var(--accent-al-text); margin-bottom: 8px; }
 .tmua-notes .pcontent { font-size: 1rem; overflow-wrap: anywhere; }
 .notes-credit { padding-block: 0 32px; color: var(--muted); font-size: 0.875rem; }

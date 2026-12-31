@@ -273,7 +273,7 @@ $$
 \det(A-\lambda I)=(2-\lambda)^2(3-\lambda)=0.
 $$
 
-当 $\lambda=2$，方程化为 $y=0,z=0$，特征空间是 $\{t(1,0,0)^{\mathsf T}:t\in\mathbb R\}$。当 $\lambda=3$，方程化为 $y=x,y=0$，特征空间是 $\{t(0,0,1)^{\mathsf T}:t\in\mathbb R\}$。每个空间中只有非零向量才是特征向量。
+当 $\lambda=2$，方程化为 $y=0,z=0$，特征空间是 $\lbrace t(1,0,0)^{\mathsf T}:t\in\mathbb R\rbrace$。当 $\lambda=3$，方程化为 $y=x,y=0$，特征空间是 $\lbrace t(0,0,1)^{\mathsf T}:t\in\mathbb R\rbrace$。每个空间中只有非零向量才是特征向量。
 
 $$
 A(1,1,0)^{\mathsf T}=(3,2,0)^{\mathsf T}\ne\lambda(1,1,0)^{\mathsf T}
@@ -382,7 +382,7 @@ $$
 \det(M-\lambda I)=(1-\lambda)(\lambda^2-1).
 $$
 
-特征值 $1$ 对应的特征空间为 $\{(s,s,t)^{\mathsf T}:s,t\in\mathbb R\}$；特征值 $-1$ 对应的特征空间为 $\{s(1,-1,0)^{\mathsf T}:s\in\mathbb R\}$。任意向量都能分成平面内与沿法线的两个部分：
+特征值 $1$ 对应的特征空间为 $\lbrace (s,s,t)^{\mathsf T}:s,t\in\mathbb R\rbrace$；特征值 $-1$ 对应的特征空间为 $\lbrace s(1,-1,0)^{\mathsf T}:s\in\mathbb R\rbrace$。任意向量都能分成平面内与沿法线的两个部分：
 
 $$
 (x,y,z)^{\mathsf T}

@@ -40,7 +40,13 @@ $$V_{\mathrm{out}}=V_{\mathrm{in}}\frac{R_2}{R_1+R_2}$$
 A 9.0 V ideal supply feeds a 3.0 kΩ upper resistor and 6.0 kΩ lower resistor in series. Output is across the lower resistor. Find the unloaded output. Then connect a 6.0 kΩ load across that output and calculate the new output and the currents through the upper resistor and load.
 <!-- /task:divider-worked -->
 
-空载输出 $9(6)/(3+6)=6.0$ V。接负载后下部等效 $6\parallel6=3$ kΩ，输出 4.5 V。上部电流 $(9-4.5)/3000=1.5$ mA；负载电流 $4.5/6000=0.75$ mA，另 0.75 mA 通过下部分压电阻。节点检查能防止把电源电流当作负载电流。
+空载输出 $9(6)/(3+6)=6.0$ V。接负载后下部等效 $6\parallel6=3$ kΩ，输出 4.5 V。用 V 除以 Ω，所得电流单位为 A。上部电阻两端电压为 9.0 V − 4.5 V，负载两端电压为 4.5 V。
+
+$$I_1=\frac{4.5\,\mathrm{V}}{3000\,\Omega}=0.0015\,\mathrm{A}=1.5\,\mathrm{mA}$$
+
+$$I_{\mathrm{load}}=\frac{4.5\,\mathrm{V}}{6000\,\Omega}=0.00075\,\mathrm{A}=0.75\,\mathrm{mA}$$
+
+另有 0.75 mA 通过下部分压电阻。节点检查能防止把电源电流当作负载电流。
 </div>
 
 {% include study_step.html %}

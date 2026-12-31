@@ -4,6 +4,15 @@ permalink: /404.html
 lang: en
 title: Page not found
 description: The page you are looking for could not be found.
+error_ui:
+  en:
+    missing_title: Page not found
+    missing_help: Check the address, search for a topic, or browse the courses below.
+    missing_report: Report an issue
+  zh-CN:
+    missing_title: 找不到这个页面
+    missing_help: 请检查网址，也可以搜索主题或从下方的课程目录继续学习。
+    missing_report: 反馈问题
 ---
 
 {% assign ui = site.data.ui[page.lang] | default: site.data.ui.en %}
@@ -15,41 +24,41 @@ description: The page you are looking for could not be found.
 </head>
 
 <body class="error-page">
+  <script id="error-page-ui" type="application/json">{{ page.error_ui | jsonify }}</script>
   <a class="skip-link" href="#main-content" data-ui="skip_content">{{ ui.skip_content }}</a>
   {% include nav.html %}
 
-  <main id="main-content" class="container error-page-main" tabindex="-1">
+  <main id="main-content" class="container error-page-main" tabindex="-1" data-site-ui>
     <div class="error-page-card">
       <div class="error-page-visual" aria-hidden="true">
         <i class="bi bi-compass"></i>
         <span class="error-page-code">404</span>
       </div>
 
-      <p class="error-page-eyebrow">Error 404</p>
-      <h1>Page not found</h1>
-      <p class="error-page-lead">
-        The page you requested may have been moved, renamed, or may not exist.
-        Check the address, or use one of the links below to get back on track.
-      </p>
+      <p class="error-page-eyebrow">404</p>
+      <h1 data-ui="missing_title">{{ page.error_ui.en.missing_title }}</h1>
+      <p class="error-page-lead" data-ui="missing_help">{{ page.error_ui.en.missing_help }}</p>
 
       <div class="error-page-actions">
         <a class="error-page-btn error-page-btn-primary" href="{{ '/' | relative_url }}">
           <i class="bi bi-house-door-fill" aria-hidden="true"></i>
-          <span>Back to home</span>
+          <span data-ui="back_home">{{ ui.back_home }}</span>
         </a>
-        <button type="button" class="error-page-btn" data-open-search data-ui-aria="search">
+        <button type="button" class="error-page-btn" data-open-search data-ui-aria="search"
+                aria-label="{{ ui.search }}" aria-controls="siteSearchDialog" aria-haspopup="dialog" hidden>
           <i class="bi bi-search" aria-hidden="true"></i>
-          <span>{{ ui.search }}</span>
+          <span data-ui="search">{{ ui.search }}</span>
         </button>
         <a class="error-page-btn" href="https://github.com/KCISEastCampus/Academic/issues">
           <i class="bi bi-github" aria-hidden="true"></i>
-          <span>Report an issue</span>
+          <span data-ui="missing_report">{{ page.error_ui.en.missing_report }}</span>
         </a>
       </div>
 
       <p class="error-page-hint">
-        You can also browse <a href="{{ '/alevel/' | relative_url }}">A-Level</a>
-        or <a href="{{ '/igcse/' | relative_url }}">IGCSE</a> study resources.
+        <span data-ui="browse_courses">{{ ui.browse_courses }}</span>
+        <a href="{{ '/alevel/' | relative_url }}">A-level</a> ·
+        <a href="{{ '/igcse/' | relative_url }}">IGCSE</a>
       </p>
     </div>
   </main>

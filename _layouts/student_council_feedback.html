@@ -31,7 +31,7 @@ layout: student_council_base
       </select>
       <div data-study-choice hidden data-pagefind-ignore>
         <label for="sc-study">{% if zh %}相关讲义（选填）{% else %}Related lesson (optional){% endif %}</label>
-        <select id="sc-study" aria-describedby="sc-study-note">
+        <select id="sc-study">
           <option value="">{% if zh %}不附带讲义{% else %}No lesson attached{% endif %}</option>
           {% assign stages = 'AS,A2,IGCSE' | split: ',' %}
           {% for stage in stages %}

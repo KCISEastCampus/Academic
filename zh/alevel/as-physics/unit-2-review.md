@@ -38,7 +38,7 @@ A 10 V supply feeds a 3.0 kΩ upper resistor and a 2.0 kΩ lower resistor. A 2.0
 有限电阻电压表并联在下臂，构成负载。
 </details>
 <details markdown="1"><summary>解答与修复</summary>
-负载后下臂 2.0 || 2.0 = 1.0 kΩ，读数 10(1)/(3+1) = 2.5 V；无负载为 4.0 V。升温使 NTC 电阻减小，下臂并联等效电阻及输出电压都下降。无限电阻理想电压表不同。
+两个 2.0 kΩ 电阻并联，下臂等效电阻为 1.0 kΩ，读数为 10(1)/(3+1) = 2.5 V。理想电压表不分流，初始读数等于空载电压 10(2)/(3+2) = 4.0 V。换成 NTC 后，升温使它的电阻减小。无论用哪种电表，下臂等效电阻都减小，读数都下降。
 
 修复：[对应课](/zh/alevel/as-physics/dc-circuits-and-potential-dividers/#retry)。先用该课新数据重试，再回来。
 </details>

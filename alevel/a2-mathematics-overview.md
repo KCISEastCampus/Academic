@@ -1,4 +1,5 @@
 ---
+description: "Choose MA03 Pure Mathematics, MA04 Statistics or MA05 Mechanics and find the starting lesson and review tasks for your unit."
 title: "A2 Mathematics"
 layout: subjects
 grade: a2

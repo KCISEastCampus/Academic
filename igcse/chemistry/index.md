@@ -1,4 +1,5 @@
 ---
+description: "OxfordAQA International GCSE Chemistry 9202 revision notes with topic links, equations and quick checks."
 layout: subjects
 grade: igcse
 title: IG Chemistry
@@ -66,7 +67,7 @@ For each Quick Check, answer the whole set before opening any answers. Close the
 - **Atomic number** = number of protons. **Mass number** = protons + neutrons.
 - **Isotopes**: atoms of the same element with different numbers of neutrons.
 - Electrons occupy particular **energy levels (shells)**, innermost first (e.g. sodium = 2,8,1).
-- **Relative atomic mass (Aᵣ)**: average mass of isotopes compared with the ¹²C isotope.
+- **Relative atomic mass (Aᵣ)**: the mean mass of an atom of the element, weighted by isotope abundance, divided by one twelfth of the mass of a carbon-12 atom. This ratio has no unit.
 
 ### 1.3 The Periodic Table
 {: id="-13-the-periodic-table"}
@@ -130,7 +131,7 @@ Number of protons.
 | Substance | Melting/boiling point | Conductivity |
 |---|---|---|
 | **Ionic compounds** | high (strong bonds in lattice) | conduct when melted/dissolved (ions free to move) |
-| **Simple molecules** | low (weak intermolecular forces) | do not conduct (no overall charge) |
+| **Simple molecules** | low (weak intermolecular forces) | do not normally conduct in the pure substance (no mobile ions or delocalised electrons) |
 | **Giant covalent (diamond, SiO₂)** | very high | diamond doesn't conduct; graphite does |
 | **Metals** | high | conduct (delocalised electrons) |
 
@@ -164,7 +165,7 @@ Ionic.
 <details markdown="1">
 <summary>Unit 2 · Answer 2</summary>
 
-Delocalised electrons can move along the layers and carry charge.
+Delocalised electrons can move along the layers and carry charge. Graphite is electrically neutral overall. What matters for conduction is whether charged particles can move.
 
 </details>
 
@@ -386,14 +387,14 @@ Neutral.
 ### 6.3 The mole concept & 6.4 Molar concentrations
 {: id="-63-the-mole-concept--64-molar-concentrations"}
 
-- **One mole** of a substance = its relative formula mass in grams.
-- One mole contains **6.02 × 10²³** atoms or molecules (**Avogadro's constant**).
+- **One mole** is an amount of substance. Its mass in grams is numerically equal to the relative formula mass at this precision.
+- One mole contains approximately **6.02 × 10²³** specified particles. State what you are counting, e.g. atoms, molecules, ions or formula units. **Avogadro's constant** is approximately 6.02 × 10²³ mol⁻¹.
 - **Concentration**:
 
 $$\text{Concentration (mol/dm}^3\text{)} = \frac{\text{number of moles}}{\text{volume (dm}^3\text{)}}$$
 
 - **Titration**: volumes of acid and alkali that react are measured using an indicator; concentration of one reactant can be found if the other is known.
-- **Molar gas volume** at room temperature and pressure = **24 dm³**.
+- **Molar gas volume** at room temperature and pressure is approximately **24 dm³ mol⁻¹**.
 
 **Required practical**: Establish the concentration of an unknown strong acid through titration with a strong base.
 
@@ -434,11 +435,11 @@ Approximately 24 dm³ mol⁻¹ at room temperature and pressure.
 {: id="-71-group-properties"}
 
 **Group 1 (alkali metals)**:
-- Low density (first three float on water); react with non-metals to form +1 ionic compounds (white solids, colourless solutions); react with water releasing hydrogen; form alkaline hydroxides.
+- Low density (first three float on water); form ions with charge +1 in ionic compounds (white solids, colourless solutions); react with water releasing hydrogen; form alkaline hydroxides.
 - **Further down the group → more reactive** (outer electron more easily lost).
 
 **Group 7 (halogens)**:
-- React with metals to form −1 ionic compounds.
+- React with metals to form ionic compounds containing halide ions of charge −1. The charges balance in the compound as a whole.
 - **Further down the group → less reactive**, higher melting/boiling point.
 - A more reactive halogen **displaces** a less reactive one from its salt solution.
 
@@ -485,7 +486,11 @@ Form coloured compounds / act as catalysts.
 ### 8.1 Rate of reaction
 {: id="-81-rate-of-reaction"}
 
-$$\text{Rate of reaction} = \frac{\text{amount of reactant used}}{\text{time}} = \frac{\text{amount of product formed}}{\text{time}}$$
+Choose a substance to follow. For a reactant use the amount consumed over the interval. For a product use the amount formed.
+
+$$\text{Mean rate for that substance}=\frac{\text{amount consumed or formed}}{\text{time taken}}$$
+
+For example, in $\mathrm{2SO_2 + O_2 \rightleftharpoons 2SO_3}$ (section 8.3), a net gain of 2 mol of SO₃ corresponds to a net loss of 1 mol of O₂. Over the same interval, the molar rate of SO₃ formation is twice the molar rate of O₂ consumption.
 
 - Reactions occur only when particles **collide** with sufficient energy (≥ **activation energy**).
 
@@ -687,7 +692,7 @@ An alkene decolourises orange bromine water at room temperature without UV light
 |---|---|
 | Concentration | $$\text{Concentration} = \frac{\text{moles}}{\text{volume (dm}^3)}$$ |
 | Moles | $$\text{moles} = \frac{\text{mass}}{\text{molar mass}}$$ |
-| Rate of reaction | $$\frac{\text{amount}}{\text{time}}$$ |
+| Mean rate for one substance | $$\frac{\text{amount consumed or formed}}{\text{time taken}}$$ |
 | Energy change | $$Q = mc\Delta T$$ |
 | Neutralisation | $$H^+ + OH^- \rightarrow H_2O$$ |
 
@@ -695,6 +700,6 @@ An alkene decolourises orange bromine water at room temperature without UV light
 
 ## Topic Test Revision Guide (Archived)
 
-> The previous topic-test revision guide (molar concentrations, rate & extent of change, energy changes) has been superseded by the full syllabus guide above.
+> The previous topic-test revision guide (molar concentrations, rate & extent of change, energy changes) has been superseded by the revision notes above.
 
 *OxfordAQA International GCSE Chemistry (9202). Latest spec: [oxfordaqa.com/9202](https://oxfordaqa.com/9202).*

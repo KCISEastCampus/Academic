@@ -79,7 +79,12 @@ An intact singly charged molecular ion has m/z 60.0573. Candidate formulae are C
 每项观察缩小一种结构问题；分子式不等于连接方式。
 </details>
 <details markdown="1"><summary>解答与检查</summary>
-C₃H₈O=**60.0573**，C₂H₄O₂=**60.0210**。IR支持醇、排除醚；氧化为 Tollens 阴性羰基物支持二级 propan-2-ol→propanone，非在不同条件下会形成醛／酸的一级醇。精确质量不能分同分异构；候选集与有效氧化观察均重要。CH₃CH(OH)CH₃+[O]→CH₃COCH₃ + H₂O；前体2-bromopropane，温热水相NaOH有利取代。脱水：酸催化加热，O孤对→H⁺形成 O⁺H₂；C–O键→O脱水成二级碳正离子；水／碱孤对→邻H，C–H对→C–C成propene并再生H⁺。必须画中间体电荷与箭尾。失效试剂可假阴性，已知醛阳性参考检验方法有效；Tollens新鲜配用、依批准监督、不储存。分别回[分析](/zh/alevel/as-chemistry/organic-analysis/)、[条件](/zh/alevel/as-chemistry/halogenoalkanes/)或[醇机理](/zh/alevel/as-chemistry/alcohols/)，延后B换物质。
+按下标分别累加各原子的相对同位素质量。
+
+- C₃H₈O 的计算值为 3 × 12.0000 + 8 × 1.0078 + 15.9949 = **60.0573**。
+- C₂H₄O₂ 的计算值为 2 × 12.0000 + 4 × 1.0078 + 2 × 15.9949 = **60.0210**。
+
+题中分子离子带一个单位的正电荷，只有 C₃H₈O 与给出的 m/z 60.0573 相符。IR 支持醇、排除醚；氧化为 Tollens 阴性羰基物支持二级 propan-2-ol→propanone，非在不同条件下会形成醛／酸的一级醇。精确质量不能分同分异构；候选集与有效氧化观察均重要。CH₃CH(OH)CH₃+[O]→CH₃COCH₃ + H₂O；前体2-bromopropane，温热水相NaOH有利取代。脱水：酸催化加热，O孤对→H⁺形成 O⁺H₂；C–O键→O脱水成二级碳正离子；水／碱孤对→邻H，C–H对→C–C成propene并再生H⁺。必须画中间体电荷与箭尾。失效试剂可假阴性，已知醛阳性参考检验方法有效；Tollens新鲜配用、依批准监督、不储存。分别回[分析](/zh/alevel/as-chemistry/organic-analysis/)、[条件](/zh/alevel/as-chemistry/halogenoalkanes/)或[醇机理](/zh/alevel/as-chemistry/alcohols/)，延后B换物质。
 </details>
 </div>
 
@@ -113,7 +118,14 @@ A 0.3980 g hydrated salt loses 0.1800 g water on complete heating without decomp
 <details markdown="1"><summary>解答与检查</summary>
 设质量为 71.0 的同位素所占比例为 $x$，则另一种占 $1-x$。由 $69.0(1-x)+71.0x=69.8$ 得 $2x=0.8$，所以 $x=0.40$。按质量从小到大，丰度为 **60% 和 40%**，比例为 **3∶2**。代回核对，$(69.0\times3+71.0\times2)/5=69.8$。若比例写反，均值会更靠近 71.0，与题意不符。
 
-n水=.0100mol，n盐=.00100mol，n=**10**；残水使失重偏小、表观无水盐偏多，水合数偏小。直接溶解等于先水合再溶解水合物：ΔH₁=−45+12=**−33 kJ mol−1**，必须最终溶液状态及水量记账相同。按错误回[加权](/zh/alevel/as-chemistry/atomic-structure/#isotope-evidence)、[化学式](/zh/alevel/as-chemistry/formulae-and-gases/)或[Hess](/zh/alevel/as-chemistry/hess-and-bond-enthalpies/)，合上解答，将平均相对原子质量改为 70.2，再求一次丰度，用新均值核对。也可以反向重做能量循环。
+每个化学式单位所含的水分子数等于水与无水盐的物质的量之比。先分别用质量除以摩尔质量。
+
+- 水为 0.1800 ÷ 18.0 = 0.0100 mol。
+- 无水盐为 0.2180 ÷ 218.0 = 0.001000 mol。
+
+两者相除，0.0100 ÷ 0.001000 = **10**。若仍有水残留，失去的水偏少，称得的无水盐质量又偏大，算出的水合数就会偏小。
+
+直接溶解等于先水合再溶解水合物：ΔH₁=−45+12=**−33 kJ mol−1**，必须最终溶液状态及水量记账相同。按错误回[加权](/zh/alevel/as-chemistry/atomic-structure/#isotope-evidence)、[化学式](/zh/alevel/as-chemistry/formulae-and-gases/)或[Hess](/zh/alevel/as-chemistry/hess-and-bond-enthalpies/)，合上解答，将平均相对原子质量改为 70.2，再求一次丰度，用新均值核对。也可以反向重做能量循环。
 </details>
 </div>
 

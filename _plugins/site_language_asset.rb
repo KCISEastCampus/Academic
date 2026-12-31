@@ -23,6 +23,10 @@ Jekyll::Hooks.register :site, :pre_render do |site, payload|
     assets/js/search.js
     assets/js/interactive_effects.js
     assets/js/toc_generator.js
+    assets/js/image_modal.js
+    assets/js/table_wrapper.js
+    assets/js/image_lazy_load.js
+    assets/js/tmua-math.js
     assets/js/exam_timetable.js
   ]
   site.data["frontend_asset_versions"] = frontend_paths.to_h do |path|

@@ -299,7 +299,7 @@ The conditions are $t<4$ and $-2t<4$, not simply nonzero denominators.
 
 ### A combined estimate {#later-a}
 
-**Question:** Independent $X_1,\ldots,X_n$ each have MGF $\exp\{\lambda(e^t-1)\}$, with $\lambda>0$. Obtain the MGF of $\bar X$, and decide whether $\bar X$ is unbiased and consistent for $\lambda$. Justify the last claim.
+**Question:** Independent $X_1,\ldots,X_n$ each have MGF $\exp\lbrace \lambda(e^t-1)\rbrace$, with $\lambda>0$. Obtain the MGF of $\bar X$, and decide whether $\bar X$ is unbiased and consistent for $\lambda$. Justify the last claim.
 
 <details markdown="1"><summary>Hint</summary>
 
@@ -321,6 +321,6 @@ Thus $E(\bar X)=\lambda$ and $\operatorname{Var}(\bar X)=\lambda/n$. It is unbia
 
 ## Next step {#next-step}
 
-[Estimators: compare rules](/alevel/a2-further-mathematics/statistics/estimators/) 路 [Course route](/alevel/a2-further-mathematics/statistics/)
+[Estimators: compare rules](/alevel/a2-further-mathematics/statistics/estimators/) · [Course route](/alevel/a2-further-mathematics/statistics/)
 
 {% include exam_topic_practice.html %}

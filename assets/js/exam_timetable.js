@@ -42,13 +42,28 @@
     });
   });
 
+  // Match complete labels copied from the cards, including "Physics · Paper 3"
+  // and "物理 · PH03". Keep ordinary title searches and exact subject aliases separate.
+  function compactLabel(value) {
+    return normalize(value).replace(/[\s·]+/g, '');
+  }
+
   var exams = timetableData.exams.map(function (exam) {
     var subject = subjectTerms.get(normalize(exam.subject));
-    var fields = [exam.code, exam.paper, exam.title, exam.cohort, exam.grade, subject.name, subject.name_zh];
+    var names = [subject.name, subject.name_zh].concat(subject.aliases || []).filter(Boolean);
+    var fields = [exam.code, exam.paper, exam.title, exam.cohort, exam.grade];
+    var labels = new Set([compactLabel(exam.code)]);
+    names.forEach(function (name) {
+      [exam.code, exam.paper, exam.cohort].forEach(function (part) {
+        labels.add(compactLabel(name + part));
+        labels.add(compactLabel(part + name));
+      });
+    });
     return Object.assign({}, exam, {
       subjectId: subject.id,
       subject: locale === 'zh-CN' && subject.name_zh ? subject.name_zh : subject.name,
-      searchText: normalize(fields.concat(subject.aliases || []).join(' '))
+      labels: labels,
+      searchText: normalize(fields.concat(names).join(' '))
     });
   });
   var currentCohort = 'ALL';
@@ -164,12 +179,12 @@
   var previousBodyOverflow = "";
 
   // Open Exam Detail Modal
-  function openExamModal(exam) {
+  function openExamModal(exam, trigger) {
     if (!modalBackdrop || !exam) return;
 
     // Switching shared links in one tab must keep the original focus and scroll state.
     if (modalBackdrop.getAttribute('aria-hidden') !== 'false') {
-      modalTrigger = document.activeElement;
+      modalTrigger = trigger || document.activeElement;
       previousBodyOverflow = document.body.style.overflow;
     }
     var isA2 = exam.cohort === 'A2';
@@ -213,9 +228,18 @@
       history.replaceState(history.state, '', window.location.pathname + window.location.search);
     }
     modalBackdrop.classList.remove('is-open');
-    modalBackdrop.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = previousBodyOverflow;
+    // A shared link may have no trigger. Resizing can also hide the original chip.
+    if (!modalTrigger || modalTrigger === document.body || !modalTrigger.getClientRects().length) {
+      var exam = findExamById(modalExamCode.textContent);
+      var paper = Array.from(root.querySelectorAll('[data-exam-id]')).find(function (item) {
+        return item.getAttribute('data-exam-id') === exam.id && item.getClientRects().length;
+      });
+      modalTrigger = paper?.querySelector('.exam-details-trigger') || paper ||
+        root.querySelector('[data-view-mode][aria-pressed="true"]');
+    }
     if (modalTrigger && modalTrigger.isConnected) modalTrigger.focus();
+    modalBackdrop.setAttribute('aria-hidden', 'true');
   }
 
   if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeExamModal);
@@ -230,6 +254,8 @@
 
   document.addEventListener('keydown', function (e) {
     if (!modalBackdrop || !modalBackdrop.classList.contains('is-open')) return;
+    // Ctrl+K can open the site's native search dialog on top of this one.
+    if (e.defaultPrevented || e.target.closest?.('dialog')) return;
     if (e.key === 'Escape') {
       closeExamModal();
     } else if (e.key === 'Tab') {
@@ -249,15 +275,12 @@
   // Filter matching exams
   function getMatchingExams() {
     var exactSubject = subjectTerms.get(searchTerm);
-    // A subject and entry code used to be adjacent in the English index.
-    // Match either order explicitly, including aliases such as 高等数学 FM03.
-    var pair = searchTerm.match(/^(.+) ([a-z]{2}\d{2})$|^([a-z]{2}\d{2}) (.+)$/);
-    var pairedSubject = pair && subjectTerms.get(pair[1] || pair[4]);
+    var label = compactLabel(searchTerm);
     return exams.filter(function (exam) {
       if (currentCohort !== 'ALL' && exam.cohort !== currentCohort) return false;
       if (currentSubject !== 'ALL' && exam.subjectId !== currentSubject) return false;
-      if (pairedSubject) return exam.subjectId === pairedSubject.id && exam.code.toLowerCase() === (pair[2] || pair[3]);
-      return exactSubject ? exam.subjectId === exactSubject.id : exam.searchText.includes(searchTerm);
+      if (exactSubject) return exam.subjectId === exactSubject.id;
+      return exam.labels.has(label) || exam.searchText.includes(searchTerm);
     });
   }
 
@@ -346,7 +369,7 @@
       row.addEventListener('click', function () {
         var examId = row.getAttribute('data-exam-id');
         var exam = findExamById(examId);
-        if (exam) openExamModal(exam);
+        if (exam) openExamModal(exam, row.querySelector('.exam-details-trigger'));
       });
     });
   }
@@ -572,7 +595,7 @@
       if (!chip) return;
 
       var exam = findExamById(chip.getAttribute('data-exam-id'));
-      if (exam) openExamModal(exam);
+      if (exam) openExamModal(exam, chip);
     });
     agendaJump.addEventListener('click', function () {
       agendaHeading.focus({ preventScroll: true });
@@ -648,33 +671,37 @@
     searchInput.focus();
   });
 
-  // Keep filters on this history entry only. Back may restore a live page
-  // from the browser cache or run this script again from scratch.
-  if (studyLink) {
-    studyLink.addEventListener('click', function (event) {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      var filters = {
-        cohort: currentCohort, subject: currentSubject, query: searchInput.value,
-        mode: currentViewMode, date: selectedMobileDate, chosen: mobileDateChosen
-      };
-      history.replaceState(Object.assign({}, history.state, { timetable: filters }), '');
-      closeExamModal();
-    });
+  studyLink?.addEventListener('click', function (event) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    closeExamModal();
+  });
 
-    var saved = history.state?.timetable;
-    if (saved) {
-      currentCohort = saved.cohort;
-      // Earlier history entries stored the English name instead of the ID.
-      subjectSelect.value = subjectTerms.get(normalize(saved.subject))?.id || saved.subject;
-      currentSubject = subjectSelect.value || 'ALL';
-      searchInput.value = saved.query;
-      searchTerm = normalize(saved.query);
-      currentViewMode = saved.mode;
-      selectedMobileDate = saved.date;
-      mobileDateChosen = saved.chosen;
-    }
+  // Back may restore only the form fields, leaving the unfiltered calendar
+  // behind them. Save the whole view on this history entry for every exit.
+  window.addEventListener('pagehide', function () {
+    var filters = {
+      cohort: currentCohort, subject: currentSubject, query: searchInput.value,
+      mode: currentViewMode, date: selectedMobileDate, chosen: mobileDateChosen
+    };
+    history.replaceState(Object.assign({}, history.state, { timetable: filters }), '');
+  });
+
+  var saved = history.state?.timetable;
+  if (saved) {
+    currentCohort = saved.cohort;
+    // Earlier history entries stored the English name instead of the ID.
+    subjectSelect.value = subjectTerms.get(normalize(saved.subject))?.id || saved.subject;
+    currentSubject = subjectSelect.value || 'ALL';
+    searchInput.value = saved.query;
+    searchTerm = normalize(saved.query);
+    currentViewMode = saved.mode;
+    selectedMobileDate = saved.date;
+    mobileDateChosen = saved.chosen;
   }
   render();
+  root.querySelectorAll('[data-timetable-controls]').forEach(function (control) {
+    control.hidden = false;
+  });
 
   // A shared timetable link can open a single published entry, e.g. /timetable/#PH03.
   function openSharedExam() {

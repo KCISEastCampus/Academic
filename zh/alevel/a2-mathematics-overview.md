@@ -1,4 +1,5 @@
 ---
+description: "选择 MA03 纯数学、MA04 统计或 MA05 力学，查找对应单元的起点、练习与回顾。"
 title: "A2 数学"
 layout: subjects
 grade: a2

@@ -1,5 +1,6 @@
 ---
-title: Differentiation
+title: "Differentiation (A2 Mathematics)"
+description: "Choose between the product, quotient and chain rules, differentiate implicitly, and find tangents, normals and stationary points."
 layout: subjects
 mathjax: true
 grade: a2

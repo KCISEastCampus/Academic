@@ -38,7 +38,13 @@ Both resistors share current, so the larger one has the larger pd. “Unloaded�
 A 9.0 V ideal supply feeds a 3.0 kΩ upper resistor and 6.0 kΩ lower resistor in series. Output is across the lower resistor. Find the unloaded output. Then connect a 6.0 kΩ load across that output and calculate the new output and the currents through the upper resistor and load.
 <!-- /task:divider-worked -->
 
-Unloaded output is $9(6)/(3+6)=6.0$ V. With the load, lower equivalent resistance is $6\parallel6=3$ kΩ, so output is 4.5 V. Upper current is $(9-4.5)/3000=1.5$ mA; load current is $4.5/6000=0.75$ mA. The other 0.75 mA passes through the lower divider resistor. The junction check prevents calling source current “load current”.
+Unloaded output is $9(6)/(3+6)=6.0$ V. With the load, lower equivalent resistance is $6\parallel6=3$ kΩ, so output is 4.5 V. Dividing volts by ohms gives amperes. The upper resistor has a drop of 9.0 V − 4.5 V and the load has 4.5 V across it.
+
+$$I_1=\frac{4.5\,\mathrm{V}}{3000\,\Omega}=0.0015\,\mathrm{A}=1.5\,\mathrm{mA}$$
+
+$$I_{\mathrm{load}}=\frac{4.5\,\mathrm{V}}{6000\,\Omega}=0.00075\,\mathrm{A}=0.75\,\mathrm{mA}$$
+
+The other 0.75 mA passes through the lower divider resistor. The junction check prevents calling source current “load current”.
 </div>
 
 {% include study_step.html %}

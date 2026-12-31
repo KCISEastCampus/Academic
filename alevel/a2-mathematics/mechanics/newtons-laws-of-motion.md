@@ -269,7 +269,7 @@ For $t\geq0$, $t=\sqrt{x-1}$. Thus:
 
 $$\boxed{y=2+(x-1)^{3/2},\quad x\geq1}.$$
 
-**Check:** $\mathbf r'(t)=2t\mathbf i+3t^2\mathbf j$ and $2\mathbf r''(t)=4\mathbf i+12t\mathbf j$. At $t=0$, both conditions hold. Choosing the positive square root is justified by $t\geq0$.
+**Check:** $\mathbf r'(t)=2t\mathbf i+3t^2\mathbf j$ and $2\mathbf r^{\prime\prime}(t)=4\mathbf i+12t\mathbf j$. At $t=0$, both conditions hold. Choosing the positive square root is justified by $t\geq0$.
 
 </div>
 
@@ -323,7 +323,7 @@ The origin condition gives $D_1=0$, $D_2=1/2$ and $D_3=-1$. Hence
 
 $$\boxed{\mathbf r=\frac{t^3}{3}\mathbf i+\frac{1-\cos(2t)}{2}\mathbf j+(t+e^{-t}-1)\mathbf k}.$$
 
-**Check:** $\mathbf r(0)=\mathbf0$, $\mathbf r'(0)=\mathbf0$ and $3\mathbf r''=\mathbf F$. A zero initial position or velocity specifies the value of the whole expression, not necessarily a zero integration constant. Try [Q6–Q7](#q6-integrate-a-variable-force), then the [space record](#retry-use-a-force-record-in-space) with its help closed.
+**Check:** $\mathbf r(0)=\mathbf0$, $\mathbf r'(0)=\mathbf0$ and $3\mathbf r^{\prime\prime}=\mathbf F$. A zero initial position or velocity specifies the value of the whole expression, not necessarily a zero integration constant. Try [Q6–Q7](#q6-integrate-a-variable-force), then the [space record](#retry-use-a-force-record-in-space) with its help closed.
 
 </div>
 
@@ -542,7 +542,7 @@ $$\boxed{\mathbf r=(2t+t^2)\mathbf i+\frac23t^3\mathbf j}.$$
 
 $$\boxed{\mathbf r(3)=15\mathbf i+18\mathbf j\,\mathrm m}.$$
 
-**Check:** $3\mathbf r''=6\mathbf i+12t\mathbf j$, $\mathbf r(0)=\mathbf0$ and $\mathbf v(0)=2\mathbf i$. Acceleration varies, so the constant-acceleration formula cannot be used with its final value.
+**Check:** $3\mathbf r^{\prime\prime}=6\mathbf i+12t\mathbf j$, $\mathbf r(0)=\mathbf0$ and $\mathbf v(0)=2\mathbf i$. Acceleration varies, so the constant-acceleration formula cannot be used with its final value.
 
 If your model, signs or check failed, return to [the explanation](#motion-with-variable-acceleration), close the answer, then try [a new task](#retry-use-a-force-record-in-space).
 
@@ -793,7 +793,7 @@ $$\mathbf a=2\mathbf j-\mathbf k,\qquad \mathbf v=2\mathbf i+2t\mathbf j+(1-t)\m
 
 $$\mathbf r=(1+2t)\mathbf i+(2+t^2)\mathbf j+\left(-1+t-\frac12t^2\right)\mathbf k.$$
 
-At one second the velocity is $(2\mathbf i+2\mathbf j)\,\mathrm{m\,s^{-1}}$, speed $\sqrt8\approx2.83\,\mathrm{m\,s^{-1}}$, position $(3\mathbf i+3\mathbf j-\tfrac12\mathbf k)\,\mathrm m$ and displacement $(2\mathbf i+\mathbf j+\tfrac12\mathbf k)\,\mathrm m$. The $\mathbf k$-acceleration is still $-1\,\mathrm{m\,s^{-2}}$ even when that velocity component is zero. Check $2\mathbf r''=\mathbf F$ and both starting vectors. Repair [vector quantities](#motion-in-two-or-three-dimensions), then try [Q5](#q5-add-forces-before-finding-acceleration) without help.
+At one second the velocity is $(2\mathbf i+2\mathbf j)\,\mathrm{m\,s^{-1}}$, speed $\sqrt8\approx2.83\,\mathrm{m\,s^{-1}}$, position $(3\mathbf i+3\mathbf j-\tfrac12\mathbf k)\,\mathrm m$ and displacement $(2\mathbf i+\mathbf j+\tfrac12\mathbf k)\,\mathrm m$. The $\mathbf k$-acceleration is still $-1\,\mathrm{m\,s^{-2}}$ even when that velocity component is zero. Check $2\mathbf r^{\prime\prime}=\mathbf F$ and both starting vectors. Repair [vector quantities](#motion-in-two-or-three-dimensions), then try [Q5](#q5-add-forces-before-finding-acceleration) without help.
 
 </details>
 

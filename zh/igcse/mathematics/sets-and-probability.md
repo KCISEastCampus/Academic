@@ -20,11 +20,11 @@ toc_headings: "h2"
 
 ## 先看具体成员，再写符号 {#sets}
 
-**集合（set）**是一组归属规则明确的成员，写在花括号里，例如 $A=\{2,4,6\}$。顺序不影响集合，重复写也只算一个成员。$2\in A$ 表示 2 属于 A；$3\notin A$ 表示不属于。$n(A)=3$ 是成员个数。
+**集合（set）**是一组归属规则明确的成员，写在花括号里，例如 $A=\lbrace 2,4,6\rbrace$。顺序不影响集合，重复写也只算一个成员。$2\in A$ 表示 2 属于 A；$3\notin A$ 表示不属于。$n(A)=3$ 是成员个数。
 
 **全集（universal set）** $\xi$ 是本题考虑的所有对象。**补集（complement）** $A'$ 包含 $\xi$ 内不在 A 中的成员，换全集就可能换补集。**交集（intersection）** $A\cap B$ 是两边都在；**并集（union）** $A\cup B$ 是在 A 或 B，也包括两边都在。除非题目另说，“or”通常包含“both”。
 
-**空集（empty set）** $\varnothing$ 没有成员：$n(\varnothing)=0$。它不同于 $\{0\}$，后者有一个成员 0。求补集之前必须知道全集。
+**空集（empty set）** $\varnothing$ 没有成员：$n(\varnothing)=0$。它不同于 $\lbrace 0\rbrace$，后者有一个成员 0。求补集之前必须知道全集。
 
 <div class="worked-example" markdown="1">
 
@@ -32,7 +32,7 @@ toc_headings: "h2"
 
 **Question:** Let ξ = {1,2,3,4,5,6,7,8,9,10,11,12}. A is the set of even numbers and B is the set of multiples of 3. Draw a Venn diagram and find P(A ∪ B) when one number is chosen with equal chance.
 
-列出 $A=\{2,4,6,8,10,12\}$ 和 $B=\{3,6,9,12\}$。共同的 6、12 先放重叠区，再放只在 A、只在 B 的成员。剩下的放在两圆之外、全集框之内。
+列出 $A=\lbrace 2,4,6,8,10,12\rbrace$ 和 $B=\lbrace 3,6,9,12\rbrace$。共同的 6、12 先放重叠区，再放只在 A、只在 B 的成员。剩下的放在两圆之外、全集框之内。
 
 ![1 至 12 的 Venn 图：只在 A 为 2、4、8、10；交集 6、12；只在 B 为 3、9；都不在为 1、5、7、11。](/assets/img/igcse-statistics-venn.svg)
 
@@ -40,7 +40,7 @@ toc_headings: "h2"
 
 $$n(A\cup B)=4+2+2=8=6+4-2,\qquad P(A\cup B)=\frac8{12}=\frac23.$$
 
-直接加 6 和 4 而不减 2，会把共同成员数两遍。$A'=\{1,3,5,7,9,11\}$ 也包括“只在 B”的区域。每个数被选机会相同，才可以用成员数相除。
+直接加 6 和 4 而不减 2，会把共同成员数两遍。$A'=\lbrace 1,3,5,7,9,11\rbrace$ 也包括“只在 B”的区域。每个数被选机会相同，才可以用成员数相除。
 
 </div>
 
@@ -60,7 +60,7 @@ $$n(A\cup B)=4+2+2=8=6+4-2,\qquad P(A\cup B)=\frac8{12}=\frac23.$$
 <details markdown="1">
 <summary>解答与检查</summary>
 
-$A\cap B=\{2\}$，$A\cup B=\{2,3,4,5,6,7,8,10\}$，$A'=\{1,3,5,7,9\}$，$A\cap A'=\varnothing$。所以 $n(A\cap B)=1$。空集没有成员，$\{0\}$ 有一个；2 虽是偶数，仍是质数。
+$A\cap B=\lbrace 2\rbrace$，$A\cup B=\lbrace 2,3,4,5,6,7,8,10\rbrace$，$A'=\lbrace 1,3,5,7,9\rbrace$，$A\cap A'=\varnothing$。所以 $n(A\cap B)=1$。空集没有成员，$\lbrace 0\rbrace$ 有一个；2 虽是偶数，仍是质数。
 
 </details>
 
@@ -140,7 +140,7 @@ $P(R)=3/8$（unlikely），$P(G)=4/8=1/2$（even chance），$P(\text{not B})=7/
 
 ## 列齐每一种可能 {#sample-spaces}
 
-**样本空间（sample space）**列出全部可能结果。一次骰子为 $\{1,2,3,4,5,6\}$。连续两次要保留次序：（第一次，第二次）。用表格把每种第一次结果与每种第二次结果配齐。
+**样本空间（sample space）**列出全部可能结果。一次骰子为 $\lbrace 1,2,3,4,5,6\rbrace$。连续两次要保留次序：（第一次，第二次）。用表格把每种第一次结果与每种第二次结果配齐。
 
 公平硬币之后独立转公平的 1、2、3 转盘：
 
@@ -201,7 +201,7 @@ $$P(A\cup B)=P(A)+P(B).$$
 <details markdown="1">
 <summary>解答与检查</summary>
 
-$A=\{2,4,6\}$ 与 $B=\{5,6\}$ 共享 6，不互斥；并集 $\{2,4,5,6\}$ 漏掉 1、3，不穷尽。$P(A\cup B)=4/6=2/3$。奇数与 6 互斥，所以 $P(\text{odd or 6})=3/6+1/6=2/3$。数值相同，区域计数的依据却不同。
+$A=\lbrace 2,4,6\rbrace$ 与 $B=\lbrace 5,6\rbrace$ 共享 6，不互斥；并集 $\lbrace 2,4,5,6\rbrace$ 漏掉 1、3，不穷尽。$P(A\cup B)=4/6=2/3$。奇数与 6 互斥，所以 $P(\text{odd or 6})=3/6+1/6=2/3$。数值相同，区域计数的依据却不同。
 
 </details>
 
@@ -267,7 +267,7 @@ $12/20=0.6$，$36/80=0.45$。合并估计 $(12+36)/(20+80)=0.48$，不是 $(0.6+
 <details markdown="1">
 <summary>解答与检查</summary>
 
-$A'=B$，有 3 个；$A\cap B=\varnothing$，有 0 个；$A\cup B=\xi$，有 7 个。$\{0\}$ 不空，有一个成员。
+$A'=B$，有 3 个；$A\cap B=\varnothing$，有 0 个；$A\cup B=\xi$，有 7 个。$\lbrace 0\rbrace$ 不空，有一个成员。
 
 </details>
 
@@ -311,7 +311,7 @@ HT 与 TH 是不同的有序结果。
 <details markdown="1">
 <summary>解答与检查</summary>
 
-样本空间 $\{HH,HT,TH,TT\}$。恰一次正面有 HT、TH，概率 $2/4=1/2$。两个事件都含 HT、TH，不互斥；并集覆盖全部空间，所以穷尽。
+样本空间 $\lbrace HH,HT,TH,TT\rbrace$。恰一次正面有 HT、TH，概率 $2/4=1/2$。两个事件都含 HT、TH，不互斥；并集覆盖全部空间，所以穷尽。
 
 </details>
 
@@ -359,7 +359,7 @@ HT 与 TH 是不同的有序结果。
 <details markdown="1">
 <summary>解答与检查</summary>
 
-只在 A 为 $\{4,6\}$，交集 $\{2\}$，只在 B 为 $\{3,5\}$，都不在 $\{1\}$。所求概率为 $1/6$、$5/6$、$1/6$，期望次数 $60\times1/6=10$。12 次可能来自随机波动；一次不一致不能单独证明模型错或对。
+只在 A 为 $\lbrace 4,6\rbrace$，交集 $\lbrace 2\rbrace$，只在 B 为 $\lbrace 3,5\rbrace$，都不在 $\lbrace 1\rbrace$。所求概率为 $1/6$、$5/6$、$1/6$，期望次数 $60\times1/6=10$。12 次可能来自随机波动；一次不一致不能单独证明模型错或对。
 
 </details>
 

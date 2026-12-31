@@ -18,11 +18,11 @@ You need [fractions and shares](/igcse/mathematics/fractions-decimals-and-percen
 
 ## Start with actual members {#sets}
 
-A **set** is a collection with a clear membership rule. Write its members in braces: $A=\{2,4,6\}$. Order does not matter and repeated members count once. $2\in A$ means 2 belongs to A; $3\notin A$ means it does not. $n(A)=3$ counts the members.
+A **set** is a collection with a clear membership rule. Write its members in braces: $A=\lbrace 2,4,6\rbrace$. Order does not matter and repeated members count once. $2\in A$ means 2 belongs to A; $3\notin A$ means it does not. $n(A)=3$ counts the members.
 
 The **universal set** $\xi$ is everything under consideration. A **complement** $A'$ contains the members of $\xi$ that are not in A, so it changes if the universe changes. The **intersection** $A\cap B$ contains members in both; the **union** $A\cup B$ contains members in A or B or both. “Or” includes both unless the question says otherwise.
 
-The **empty set** $\varnothing$ has no members: $n(\varnothing)=0$. It is not $\{0\}$, which has the one member 0. State the universe before taking a complement.
+The **empty set** $\varnothing$ has no members: $n(\varnothing)=0$. It is not $\lbrace 0\rbrace$, which has the one member 0. State the universe before taking a complement.
 
 <div class="worked-example" markdown="1">
 
@@ -30,7 +30,7 @@ The **empty set** $\varnothing$ has no members: $n(\varnothing)=0$. It is not $\
 
 **Question:** Let ξ = {1,2,3,4,5,6,7,8,9,10,11,12}. A is the set of even numbers and B is the set of multiples of 3. Draw a Venn diagram and find P(A ∪ B) when one number is chosen with equal chance.
 
-List $A=\{2,4,6,8,10,12\}$ and $B=\{3,6,9,12\}$. Put shared members 6 and 12 in the overlap first, then fill the A-only and B-only regions. Every leftover member goes outside both circles but inside the universe rectangle.
+List $A=\lbrace 2,4,6,8,10,12\rbrace$ and $B=\lbrace 3,6,9,12\rbrace$. Put shared members 6 and 12 in the overlap first, then fill the A-only and B-only regions. Every leftover member goes outside both circles but inside the universe rectangle.
 
 ![Venn diagram for 1 to 12. A only 2,4,8,10; both 6,12; B only 3,9; neither 1,5,7,11.](/assets/img/igcse-statistics-venn.svg)
 
@@ -38,7 +38,7 @@ The four regions contain 4, 2, 2 and 4 members, totalling 12. Union counts every
 
 $$n(A\cup B)=4+2+2=8=6+4-2,\qquad P(A\cup B)=\frac8{12}=\frac23.$$
 
-Adding 6 and 4 without subtracting 2 would count the shared members twice. Also $A'=\{1,3,5,7,9,11\}$ includes the B-only region. Equal selection chances justify dividing member counts.
+Adding 6 and 4 without subtracting 2 would count the shared members twice. Also $A'=\lbrace 1,3,5,7,9,11\rbrace$ includes the B-only region. Equal selection chances justify dividing member counts.
 
 </div>
 
@@ -58,7 +58,7 @@ Adding 6 and 4 without subtracting 2 would count the shared members twice. Also 
 <details markdown="1">
 <summary>Solution and check</summary>
 
-$A\cap B=\{2\}$, $A\cup B=\{2,3,4,5,6,7,8,10\}$, $A'=\{1,3,5,7,9\}$ and $A\cap A'=\varnothing$. Thus $n(A\cap B)=1$. The empty set has no members but $\{0\}$ has one. Being even does not stop 2 being prime.
+$A\cap B=\lbrace 2\rbrace$, $A\cup B=\lbrace 2,3,4,5,6,7,8,10\rbrace$, $A'=\lbrace 1,3,5,7,9\rbrace$ and $A\cap A'=\varnothing$. Thus $n(A\cap B)=1$. The empty set has no members but $\lbrace 0\rbrace$ has one. Being even does not stop 2 being prime.
 
 </details>
 
@@ -138,7 +138,7 @@ $P(R)=3/8$ (unlikely), $P(G)=4/8=1/2$ (even chance), $P(\text{not B})=7/8$ (like
 
 ## List every possibility {#sample-spaces}
 
-A **sample space** lists every possible outcome. For one die roll it is $\{1,2,3,4,5,6\}$. For two successive events keep the order: (first, second). Use a table to pair every first result with every second result.
+A **sample space** lists every possible outcome. For one die roll it is $\lbrace 1,2,3,4,5,6\rbrace$. For two successive events keep the order: (first, second). Use a table to pair every first result with every second result.
 
 For a fair coin followed independently by a fair 1,2,3 spinner:
 
@@ -199,7 +199,7 @@ List the actual faces before choosing a rule.
 <details markdown="1">
 <summary>Solution and check</summary>
 
-$A=\{2,4,6\}$ and $B=\{5,6\}$ share 6, so not mutually exclusive. Their union $\{2,4,5,6\}$ omits 1,3, so not exhaustive. $P(A\cup B)=4/6=2/3$. Odd and 6 are mutually exclusive, so $P(\text{odd or 6})=3/6+1/6=2/3$. The identical numerical answers come from different region counts.
+$A=\lbrace 2,4,6\rbrace$ and $B=\lbrace 5,6\rbrace$ share 6, so not mutually exclusive. Their union $\lbrace 2,4,5,6\rbrace$ omits 1,3, so not exhaustive. $P(A\cup B)=4/6=2/3$. Odd and 6 are mutually exclusive, so $P(\text{odd or 6})=3/6+1/6=2/3$. The identical numerical answers come from different region counts.
 
 </details>
 
@@ -265,7 +265,7 @@ Zero can be a member.
 <details markdown="1">
 <summary>Solution and check</summary>
 
-$A'=B$, size 3; $A\cap B=\varnothing$, size 0; $A\cup B=\xi$, size 7. $\{0\}$ is not empty: it has one member.
+$A'=B$, size 3; $A\cap B=\varnothing$, size 0; $A\cup B=\xi$, size 7. $\lbrace 0\rbrace$ is not empty: it has one member.
 
 </details>
 
@@ -309,7 +309,7 @@ HT and TH are distinct ordered results.
 <details markdown="1">
 <summary>Solution and check</summary>
 
-Space $\{HH,HT,TH,TT\}$. Exactly one head uses HT,TH, so $2/4=1/2$. Both events contain HT,TH: not mutually exclusive. Their union is the full space: exhaustive.
+Space $\lbrace HH,HT,TH,TT\rbrace$. Exactly one head uses HT,TH, so $2/4=1/2$. Both events contain HT,TH: not mutually exclusive. Their union is the full space: exhaustive.
 
 </details>
 
@@ -357,7 +357,7 @@ Partition all six labels first.
 <details markdown="1">
 <summary>Solution and check</summary>
 
-A-only $\{4,6\}$; both $\{2\}$; B-only $\{3,5\}$; neither $\{1\}$. Probabilities are $1/6$, $5/6$, $1/6$. Expected intersection count $60\times1/6=10$. Twelve can occur by chance; a discrepancy alone neither disproves nor proves the model.
+A-only $\lbrace 4,6\rbrace$; both $\lbrace 2\rbrace$; B-only $\lbrace 3,5\rbrace$; neither $\lbrace 1\rbrace$. Probabilities are $1/6$, $5/6$, $1/6$. Expected intersection count $60\times1/6=10$. Twelve can occur by chance; a discrepancy alone neither disproves nor proves the model.
 
 </details>
 

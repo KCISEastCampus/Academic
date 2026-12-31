@@ -8,9 +8,9 @@ layout: none
   <link rel="stylesheet" href="/assets/css/contributors.css?v={{ site.data.frontend_asset_versions['assets/css/contributors.css'] }}">
 </head>
 <body>
+  <a class="skip-link" href="#main-content" data-ui="skip_content">Skip to main content</a>
   {% include nav.html %}
-  <a class="skip-link sr-only-focusable" href="#main-content">Skip to main content</a>
-  <main id="main-content" class="container contributors-container" role="main">
+  <main id="main-content" tabindex="-1" class="container contributors-container" role="main">
     <a href="/" class="btn btn-outline-info btn-back fade-in" aria-label="Return to homepage">
       <i class="bi bi-arrow-left"></i>
       <span>Back to Home</span>

@@ -271,7 +271,7 @@ $$
 \det(A-\lambda I)=(2-\lambda)^2(3-\lambda)=0.
 $$
 
-For $\lambda=2$, the equations reduce to $y=0,z=0$; the eigenspace is $\{t(1,0,0)^{\mathsf T}:t\in\mathbb R\}$. For $\lambda=3$, they reduce to $y=x,y=0$; its eigenspace is $\{t(0,0,1)^{\mathsf T}:t\in\mathbb R\}$. In either space only nonzero vectors are eigenvectors.
+For $\lambda=2$, the equations reduce to $y=0,z=0$; the eigenspace is $\lbrace t(1,0,0)^{\mathsf T}:t\in\mathbb R\rbrace$. For $\lambda=3$, they reduce to $y=x,y=0$; its eigenspace is $\lbrace t(0,0,1)^{\mathsf T}:t\in\mathbb R\rbrace$. In either space only nonzero vectors are eigenvectors.
 
 $$
 A(1,1,0)^{\mathsf T}=(3,2,0)^{\mathsf T}\ne\lambda(1,1,0)^{\mathsf T}
@@ -380,7 +380,7 @@ $$
 \det(M-\lambda I)=(1-\lambda)(\lambda^2-1).
 $$
 
-The eigenspace for $1$ is $\{(s,s,t)^{\mathsf T}:s,t\in\mathbb R\}$; the eigenspace for $-1$ is $\{s(1,-1,0)^{\mathsf T}:s\in\mathbb R\}$. Every vector splits into a part in the fixed plane and a part parallel to its normal:
+The eigenspace for $1$ is $\lbrace (s,s,t)^{\mathsf T}:s,t\in\mathbb R\rbrace$; the eigenspace for $-1$ is $\lbrace s(1,-1,0)^{\mathsf T}:s\in\mathbb R\rbrace$. Every vector splits into a part in the fixed plane and a part parallel to its normal:
 
 $$
 (x,y,z)^{\mathsf T}

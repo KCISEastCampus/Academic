@@ -22,8 +22,11 @@ for (const file of ['study-methods/index.html', 'zh/study-methods/index.html']) 
 }
 
 for (const file of ['index.html', 'zh/index.html', 'alevel/index.html', 'igcse/index.html',
+  'timetable/index.html', 'zh/timetable/index.html', 'contributors/index.html',
   'zh/alevel/a2-physics/capacitance/index.html', 'alevel/fx-cg50/index.html', 'admissions/tmua-esat/index.html']) {
   const html = read(file);
+  assert.equal((html.split('</head>')[0].match(/<title>/g) || []).length, 1, file + ': one document title');
+  assert.equal((html.match(/<meta name="description"/g) || []).length, 1, file + ': one page summary');
   if (html.includes('subject-page-title')) assert.match(html, /<h1\b[^>]*class="subject-page-title"[^>]*data-pagefind-body/, `${file}: full lesson title is searchable`);
   for (const id of ['search-input', 'search-results', 'siteSearchDialog']) {
     assert.equal(html.split(`id="${id}"`).length - 1, 1, `${file}: exactly one ${id}`);
@@ -94,6 +97,23 @@ for (const file of ['index.html', 'zh/index.html', 'alevel/index.html', 'igcse/i
   });
 }
 const index = JSON.parse(read('assets/search.json'));
+// Sharing a course should identify that lesson, not a generic site or textbook citation.
+for (const item of index.filter(row => /^\/(?:zh\/)?(?:alevel|igcse)\//.test(row.url))) {
+  const summary = item.description || '';
+  assert(summary.trim(), item.url + ': a meaningful summary');
+  assert.doesNotMatch(summary, /^(?:Textbook:|Read the explanation and complete example|先读懂解释和完整示范|Attempt each task before opening)|printed pp\. \d/i, item.url);
+}
+for (const [stage, word] of [['as', 'tangents'], ['a2', 'chain']]) {
+  const url = '/alevel/' + stage + '-mathematics/differentiation/';
+  const entry = index.find(row => row.url === url);
+  assert(entry.title.includes(stage.toUpperCase()), url + ': distinguish the level in search and tabs');
+  assert(entry.description.includes(word));
+  const head = read(url.slice(1) + 'index.html').split('</head>')[0];
+  assert(head.includes('<title>' + entry.title + ' |'));
+  assert(head.includes('name="description" content="' + entry.description + '"'));
+  assert(head.includes('data-pagefind-meta="description[content]" content="' + entry.description + '"'));
+}
+
 assert(index.every(item => ['en', 'zh-CN'].includes(item.lang)), 'Fallback language metadata is explicit');
 assert(!index.some(item => /^\/(?:tests|docs|admin)\//.test(item.url)), 'Keep internal material out of fallback results');
 for (const file of ['docs/universal_math_guide.html', 'tests/test.html']) {

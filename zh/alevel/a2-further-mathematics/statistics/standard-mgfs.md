@@ -300,7 +300,7 @@ $$
 
 ### 组合估计 {#later-a}
 
-**Question:** Independent $X_1,\ldots,X_n$ each have MGF $\exp\{\lambda(e^t-1)\}$, with $\lambda>0$. Obtain the MGF of $\bar X$, and decide whether $\bar X$ is unbiased and consistent for $\lambda$. Justify the last claim.
+**Question:** Independent $X_1,\ldots,X_n$ each have MGF $\exp\lbrace \lambda(e^t-1)\rbrace$, with $\lambda>0$. Obtain the MGF of $\bar X$, and decide whether $\bar X$ is unbiased and consistent for $\lambda$. Justify the last claim.
 
 <details markdown="1"><summary>提示</summary>
 

@@ -225,4 +225,4 @@ $X_1+X_2$ 的均值为 $2+2=4$，期望相加无需独立。本题中 $X_1$ 和 
 
 对应 OxfordAQA 9660 v5.2，Unit S2（MA04）的 S2.1–S2.6。讲解与任务分布在上方七课；计算器按键不是本课程已实机验证的内容。 [Official specification](https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf).
 
-[旧英文速查笔记](/alevel/a2-mathematics/statistics/#legacy-reference)保留用于查找原链接，不代替上方学习路线。
+[旧英文速查笔记](/alevel/a2-mathematics/statistics/#legacy-reference){: hreflang="en"}保留用于查找原链接，不代替上方学习路线。

@@ -23,7 +23,7 @@
   color: var(--text);
   overflow-wrap: anywhere;
 }
-.sc-main { padding: 0 0 3.5rem; min-height: 60vh; }
+.sc-main { padding: 0 0 3.5rem; min-height: 60vh; scroll-margin-top: calc(var(--nav-height, 4rem) + .5rem); }
 .sc-width [hidden] { display: none !important; }
 .sc-width :is(h1,h2,h3,p,ul) {
   margin: 0;
@@ -263,6 +263,9 @@
 }
 .sc-filters button:hover { border-color: var(--link-text); }
 .sc-filters button[aria-pressed="true"] { background: var(--link-text); border-color: var(--link-text); color: var(--on-accent); }
+@media (forced-colors: active) {
+  .sc-filters button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: .2em; }
+}
 .sc-filters [data-results] { margin-left: auto; font-size: .9rem; color: var(--muted); }
 .sc-archive { display: grid; gap: 1rem; }
 .sc-item {
@@ -313,8 +316,16 @@
 }
 .sc-viewer::backdrop { background: rgba(6,15,34,.78); }
 html:has(.sc-viewer[open]) { overflow: hidden; }
-.sc-viewer img { height: min(62dvh, 63vw); object-fit: contain; background: var(--bg); }
-.sc-viewer-bar { gap: .5rem; flex-wrap: nowrap; padding-block: .25rem; }
+/* In a short landscape viewport, shrink the preview before pushing controls off screen. */
+.sc-viewer[open] { display: flex; flex-direction: column; }
+.sc-article .sc-viewer img {
+  margin: .25rem auto;
+  height: min(62dvh, 63vw);
+  min-height: min(8rem, 30dvh);
+  object-fit: contain;
+  background: var(--bg);
+}
+.sc-viewer-bar { flex-shrink: 0; gap: .5rem; flex-wrap: nowrap; padding-block: .25rem; }
 .sc-viewer-bar button { border-radius: 50%; background: var(--surface-hover); color: var(--link-text); min-width: 44px; min-height: 44px; }
 .sc-viewer-bar button:hover { background: var(--link-text); color: var(--on-accent); }
 .sc-article .sc-viewer p { font-size: .95rem; text-align: center; margin: .25rem 0; }

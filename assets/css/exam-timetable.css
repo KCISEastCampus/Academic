@@ -546,11 +546,14 @@ html[data-bs-theme="dark"] .view-seg-btn.active {
   margin: 0 auto;
 }
 
-.timetable-loading {
-  text-align: center;
-  padding: 3rem 1rem;
-  font-size: 0.86rem;
-  color: var(--tt-muted);
+/* Shared paper links also target the static list when scripting is unavailable. */
+.timetable-ledger li[id] {
+  scroll-margin-top: calc(var(--nav-height, 4rem) + .5rem);
+  overflow-wrap: anywhere;
+}
+
+.timetable-ledger li:not(:target) time {
+  display: none;
 }
 
 /* Document Footer */

@@ -2065,6 +2065,21 @@ body:not(.tmua-notes) #content-container img {
 @media (max-width: 540px) {
   .exam-topic-action { width: 100%; }
 }
+/* The outline is generated in the browser. An empty filter cannot navigate. */
+body:not(:has(#toc [data-toc-link])) :is(#toc, #tocToggle) {
+  display: none !important;
+}
+
+@media screen and (scripting: none) {
+  #main-container, .subject-header .subject-header-inner {
+    display: block;
+    max-width: 800px;
+  }
+  #main-container > .subject-header .subject-header-inner { padding-inline: 0; }
+  #content-container { overflow-wrap: anywhere; }
+  #content-container table { display: block; max-width: 100%; overflow-x: auto; }
+}
+
 @media print {
   #toc, .toc-open::after, .image-modal-overlay, .subject-header .site-breadcrumb,
   .subject-header .lesson-nav, .lesson-continue, .notes-controls button,

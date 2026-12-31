@@ -64,7 +64,7 @@ $$\begin{aligned}
 \lim_{n\to\infty}(1-q^n)&=1\qquad(0<q<1).
 \end{aligned}$$
 
-There is no fixed last trial, but the probability of never succeeding is zero. If $p=0$, a first success never occurs, so this finite-valued waiting-time model does not apply. If $p=1$, $X=1$ with certainty: the support reduces to $\{1\}$, and all other masses are zero. A product of no failure factors is one; use this directly at the boundary rather than trying to interpret $0^0$.
+There is no fixed last trial, but the probability of never succeeding is zero. If $p=0$, a first success never occurs, so this finite-valued waiting-time model does not apply. If $p=1$, $X=1$ with certainty: the support reduces to $\lbrace 1\rbrace$, and all other masses are zero. A product of no failure factors is one; use this directly at the boundary rather than trying to interpret $0^0$.
 
 Sampling without replacement generally changes the probability and makes trials dependent. A geometric model needs an explicit independent, constant-probability mechanism, not merely the instruction “stop at the first success”.
 
@@ -192,7 +192,7 @@ Y-E(Y)&=(X-1)-(E(X)-1)\\
 \operatorname{Var}(Y)&=\operatorname{Var}(X)=\frac{q}{p^2}.
 \end{aligned}$$
 
-At $p=1$, $Y=0$ with certainty, so its support is $\{0\}$. A shift changes the mean, not the variance; do not subtract one from both.
+At $p=1$, $Y=0$ with certainty, so its support is $\lbrace 0\rbrace$. A shift changes the mean, not the variance; do not subtract one from both.
 
 <section class="lesson-check" markdown="1">
 
@@ -268,7 +268,7 @@ Find a sum whose derivatives supply the weights in the moment definitions. Check
 
 <details markdown="1"><summary>Solution and check</summary>
 
-Write $q=1-p$. For $0<p<1$, use $S(t)=(1-t)^{-1}$ on $\lvert t\rvert<1$, where it represents the geometric power series. Its termwise derivatives are valid there; $S'(t)=(1-t)^{-2}$ and $S''(t)=2(1-t)^{-3}$. Then
+Write $q=1-p$. For $0<p<1$, use $S(t)=(1-t)^{-1}$ on $\lvert t\rvert<1$, where it represents the geometric power series. Its termwise derivatives are valid there; $S'(t)=(1-t)^{-2}$ and $S^{\prime\prime}(t)=2(1-t)^{-3}$. Then
 
 $$\begin{aligned}
 E(T)&=pS'(q)=\frac{p}{(1-q)^2}=\frac1p,\\
@@ -279,7 +279,7 @@ E(T^2)&=E[T(T-1)]+E(T)\\
 &=\frac{2q+p-1}{p^2}=\frac{q}{p^2}.
 \end{aligned}$$
 
-Each step must be tied to a weighted probability sum: $S''$ supplies $k(k-1)q^{k-2}$, so the factor is $pq$, not just $p$. The sums are finite in value because their term ratios tend to $q<1$. At $p=1$, $T=1$ with certainty, giving mean one and variance zero.
+Each step must be tied to a weighted probability sum: $S^{\prime\prime}$ supplies $k(k-1)q^{k-2}$, so the factor is $pq$, not just $p$. The sums are finite in value because their term ratios tend to $q<1$. At $p=1$, $T=1$ with certainty, giving mean one and variance zero.
 
 If you used the second derivative as $E(T^2)$, expand $T(T-1)$ before continuing. If your variance lacks $q$, compare the exponents in [the derivation](#demonstration). Repair that step, close this solution, and do [retry 2](#retry-2); a numerical example alone does not establish the result for all $p$.
 
@@ -309,7 +309,7 @@ P(B=1)&=3(0.2)(0.8)^2=0.384,\\
 E(N-1)&=5-1=4.
 \end{aligned}$$
 
-$B$ has support $\{0,1,2,3\}$ and counts successes in a fixed number of trials; it is binomial, not geometric. At response probability one, $N=1$ and $B=3$, with supports $\{1\}$ and $\{3\}$. The event $N>2$ has probability zero, so the requested conditional probability is undefined, not zero. For count errors revisit [the model](#model); for tails and impossible conditions revisit [the event definitions](#tails), then do [retry 3](#retry-3).
+$B$ has support $\lbrace 0,1,2,3\rbrace$ and counts successes in a fixed number of trials; it is binomial, not geometric. At response probability one, $N=1$ and $B=3$, with supports $\lbrace 1\rbrace$ and $\lbrace 3\rbrace$. The event $N>2$ has probability zero, so the requested conditional probability is undefined, not zero. For count errors revisit [the model](#model); for tails and impossible conditions revisit [the event definitions](#tails), then do [retry 3](#retry-3).
 
 </details>
 

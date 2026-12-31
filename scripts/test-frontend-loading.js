@@ -79,6 +79,10 @@ for (const [asset, pages] of [
   ['assets/js/forum.js', [home, read('zh/revision/index.html'), read('student-council/events/index.html')]],
   ['assets/js/interactive_effects.js', [home, lesson, tmuaChapter, timetable]],
   ['assets/js/toc_generator.js', [lesson, tmuaLanding, tmuaChapter]],
+  ['assets/js/image_modal.js', [lesson, tmuaLanding, tmuaChapter]],
+  ['assets/js/table_wrapper.js', [lesson, tmuaLanding, tmuaChapter]],
+  ['assets/js/image_lazy_load.js', [lesson, tmuaLanding, tmuaChapter]],
+  ['assets/js/tmua-math.js', [tmuaChapter, tmuaLanding]],
   ['assets/js/exam_timetable.js', [timetable]]
 ]) {
   const hash = createHash('sha256').update(fs.readFileSync(path.join(root, '_site', asset))).digest('hex').slice(0, 16);

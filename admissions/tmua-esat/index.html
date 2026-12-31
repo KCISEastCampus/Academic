@@ -8069,6 +8069,14 @@ function resolveProblemImages(html, label) {
   });
   return withAlt.replace(/IMGREF:([^"'>\s]+)/g, (_, key) => IMGMAP[key] || '');
 }
+function problemFeedback(p, field, label) {
+  const content = '<div class="pcontent">' + resolveProblemImages(p[field], p.title_clean) + '</div>';
+  if (p.kind === 'exercise') {
+    return '<details class="pblock"><summary>查看' + label + '</summary>' + content + '</details>';
+  }
+  return '<div class="pblock"><span class="plabel' + (field === 'answer' ? ' pl-a' : '') +
+    '">' + label + '</span>' + content + '</div>';
+}
 function showProblem(button) {
   const pid = button.dataset.pid;
   const p = PROBLEMS[pid];
@@ -8082,8 +8090,7 @@ function showProblem(button) {
     panelBody.innerHTML =
       '<h3 id="panel-title" class="pq-title">' + kindTag + ' ' + p.title_clean + '</h3>' +
       '<div class="pblock"><span class="plabel pl-q">题目</span><div class="pcontent">' + resolveProblemImages(p.question, p.title_clean) + '</div></div>' +
-      '<div class="pblock"><span class="plabel">过程</span><div class="pcontent">' + resolveProblemImages(p.solution, p.title_clean) + '</div></div>' +
-      '<div class="pblock"><span class="plabel pl-a">答案</span><div class="pcontent">' + resolveProblemImages(p.answer, p.title_clean) + '</div></div>';
+      problemFeedback(p, 'solution', '过程') + problemFeedback(p, 'answer', '答案');
     document.querySelectorAll('.prob-btn.active').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.prob-btn[data-pid="' + pid + '"]').forEach(b => b.classList.add('active'));
     hydrateImgs(panelBody, p.title_clean);
@@ -8124,7 +8131,8 @@ panel.addEventListener('keydown', event => {
   if (event.key !== 'Tab' || event.defaultPrevented || !panel.matches(':modal')) return;
   // Native modality makes the page inert. Wrap the endpoints before Tab reaches browser controls.
   const tabbable = [...panel.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]')]
-    .filter(element => element.tabIndex >= 0 && !element.matches(':disabled') && element.getClientRects().length);
+    .filter(element => element.tabIndex >= 0 && !element.matches(':disabled') && element.getClientRects().length &&
+      (element.matches('summary') || !element.closest('details:not([open])')));
   const first = tabbable[0];
   const last = tabbable[tabbable.length - 1];
   if ((event.shiftKey ? first : last) !== document.activeElement) return;
@@ -8149,8 +8157,29 @@ function refreshModeBtn() {
   const concise = document.body.classList.contains('mode-concise');
   modeBtn.textContent = concise ? '当前：简洁版 ｜ 切换到详细版' : '当前：详细版 ｜ 切换到简洁版';
 }
+function notesFragment() {
+  let id = location.hash.slice(1);
+  try { id = decodeURIComponent(id); } catch { return null; }
+  return id ? document.getElementById(id) : null;
+}
+// A shared heading may belong to the other version. Honour it just for this
+// visit, leaving the reader's preference intact for unlinked chapters.
+function revealNotesFragment() {
+  const target = notesFragment();
+  const section = target?.closest('.ver-full, .ver-concise');
+  if (!section) return;
+  const concise = section.classList.contains('ver-concise');
+  if (document.body.classList.contains('mode-concise') === concise) return;
+  document.body.classList.toggle('mode-concise', concise);
+  refreshModeBtn();
+  return target;
+}
 modeBtn.addEventListener('click', () => {
   const cid = currentChapterId();
+  // Sections in the two versions need not correspond one to one.
+  if (notesFragment()?.closest('.ver-full, .ver-concise')) {
+    history.replaceState(history.state, '', location.pathname + location.search);
+  }
   document.body.classList.toggle('mode-concise');
   try { localStorage.setItem('tmua-mode', document.body.classList.contains('mode-concise') ? 'concise' : 'full'); } catch (e) {}
   refreshModeBtn();
@@ -8166,14 +8195,46 @@ refreshModeBtn();
 
 hydrateImgs(document);
 
+// Capture a linear reading of the MathML used in these headings before
+// lazy typesetting. textContent alone changes 1/2 to 12 and a^x to ax.
+function notesHeadingText(heading) {
+  const copy = heading.cloneNode(true);
+  for (const node of [...copy.querySelectorAll('msqrt, msub, msup, mfrac')].reverse()) {
+    const [a, b] = Array.from(node.children, part => part.textContent);
+    if (node.localName === 'msqrt') node.replaceWith('√' + a);
+    if (node.localName === 'msub') node.replaceWith(a + '_' + (b.length > 1 ? '(' + b + ')' : b));
+    if (node.localName === 'msup') node.replaceWith(a + (b === '∘' ? '°' : '^' + b));
+    if (node.localName === 'mfrac') {
+      if (node.getAttribute('linethickness') === '0') node.replaceWith(a + ' 选 ' + b);
+      else node.replaceWith(a === '1' && b === '2' ? '½' : a + '/' + b);
+    }
+  }
+  return copy.textContent.trim();
+}
 document.querySelectorAll('main h2, main h3, main h4').forEach((heading, index) => {
   if (!heading.id) heading.id = 'notes-heading-' + index;
+  if (heading.matches('h3') && heading.querySelector('math')) {
+    heading.dataset.tocTitle = notesHeadingText(heading);
+  }
+});
+revealNotesFragment();
+window.addEventListener('hashchange', () => {
+  const target = revealNotesFragment();
+  if (!target) return;
+  refreshNotesTOC();
+  target.scrollIntoView({ behavior: 'instant', block: 'start' });
 });
 function refreshNotesTOC() {
   const version = document.body.classList.contains('mode-concise') ? '.ver-concise' : '.ver-full';
   document.getElementById('content-container').dataset.tocHeadings =
     ['h2', 'h3'].flatMap(tag => [version + ' ' + tag, '.ver-both ' + tag]).join(', ');
   generateTOC();
+  // The labels above are complete. Do not append flattened math in the
+  // tooltip or the accessible name as for abbreviated navigation labels.
+  document.getElementById('toc')?.querySelectorAll?.('a[data-toc-link][title]').forEach(link => {
+    link.removeAttribute('title');
+    link.removeAttribute('aria-label');
+  });
   document.getElementById('tocSearch').dispatchEvent(new Event('input'));
 }
 modeBtn.addEventListener('click', refreshNotesTOC);

@@ -1,6 +1,7 @@
 ---
 layout: subjects
-title: "Differentiation"
+title: "Differentiation (AS Mathematics)"
+description: "Differentiate powers of x, find tangents and normals, and decide where a function has a maximum or minimum."
 mathjax: true
 grade: as
 subject: as-mathematics
@@ -196,7 +197,7 @@ In a practical problem first choose a variable and its allowed range. Write the 
 
 **Question:** A rectangle has perimeter 20 m. Find its greatest area, justifying the result.
 
-Let the sides be $x$ and $10-x$ metres, with $0<x<10$. Then $A=10x-x^2$, $A'=10-2x$, and $A''=-2$. The derivative is positive before $x=5$ and negative after it. Thus the global maximum on this interval is $25\,\mathrm{m^2}$, attained by a square. The limiting endpoint areas are zero, so they do not improve it.
+Let the sides be $x$ and $10-x$ metres, with $0<x<10$. Then $A=10x-x^2$, $A'=10-2x$, and $A^{\prime\prime}=-2$. The derivative is positive before $x=5$ and negative after it. Thus the global maximum on this interval is $25\,\mathrm{m^2}$, attained by a square. The limiting endpoint areas are zero, so they do not improve it.
 
 </div>
 
@@ -216,7 +217,7 @@ Factor the derivative and make a sign chart.
 <details markdown="1">
 <summary>Solution and check</summary>
 
-$f'=3(x-1)(x+1)$, with signs +, −, + across $-1,1$. There is a maximum $(-1,2)$ and minimum $(1,-2)$. It increases on $x<-1$ and $x>1$. Also $f''=6x$ confirms both classifications.
+$f'=3(x-1)(x+1)$, with signs +, −, + across $-1,1$. There is a maximum $(-1,2)$ and minimum $(1,-2)$. It increases on $x<-1$ and $x>1$. Also $f^{\prime\prime}=6x$ confirms both classifications.
 
 </details>
 

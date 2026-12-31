@@ -53,7 +53,11 @@ A 1.0 kg trolley starts at 2.0 m/s on a horizontal track. Its forward applied fo
 
 <h2 id="power-check">有用能量转移得多快？</h2>
 
-平均功率是能量变化除以对应时段；瞬时机械功率 $P=Fv\cos\theta$，同向时为 $Fv$。功率变化时，能量为功率—时间面积。效率是同一过程中有用输出除以总输入，可以一致地用能量比或功率比。$1\,\mathrm{kW\,h}=1000\times3600=3.6\times10^6\,\mathrm{J}$，是能量，不是功率。
+平均功率是能量变化除以对应时段；瞬时机械功率 $P=Fv\cos\theta$，同向时为 $Fv$。功率变化时，能量为功率—时间面积。效率是同一过程中有用输出除以总输入，可以一致地用能量比或功率比。
+
+千瓦时（kW h）是能量单位。把千瓦换成瓦、小时换成秒，就能得到焦耳。
+
+$$1\,\mathrm{kW\,h}=1000\,\mathrm{W}\times3600\,\mathrm{s}=3.6\times10^6\,\mathrm{J}$$
 
 <div class="lesson-check" markdown="1">
 <!-- task:energy-power -->

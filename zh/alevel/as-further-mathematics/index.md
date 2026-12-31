@@ -248,7 +248,7 @@ $$d^2=(t-4)^2+9.$$
 
 #### 回顾题 1
 
-**Task (self-written):** For integer $n\ge1$, let $X$ be uniform on $\{1,\ldots,n\}$ and let $Y=2X-1$. Derive $E(X)$ and $\operatorname{Var}(X)$ using finite sums, then find $E(Y)$ and $\operatorname{Var}(Y)$. Is $Y$ uniform on $\{1,2,\ldots,2n-1\}$? Explain.
+**Task (self-written):** For integer $n\ge1$, let $X$ be uniform on $\lbrace 1,\ldots,n\rbrace$ and let $Y=2X-1$. Derive $E(X)$ and $\operatorname{Var}(X)$ using finite sums, then find $E(Y)$ and $\operatorname{Var}(Y)$. Is $Y$ uniform on $\lbrace 1,2,\ldots,2n-1\rbrace$? Explain.
 
 <details markdown="1"><summary>提示</summary>
 
@@ -288,7 +288,7 @@ Y只取奇数1、3、…、2n−1，每个概率1/n。n>1时不是题述全体�
 
 $$J=m(-eu-u)=-(1+e)mu.$$
 
-$$\begin{aligned}[km/u]&=MTL^{-1}\ne T,\\{}[J]&=MLT^{-1}.\end{aligned}$$
+$$\begin{aligned}{}[km/u]&=MTL^{-1}\ne T,\\{}[J]&=MLT^{-1}.\end{aligned}$$
 
 墙给球外冲量，不能对球单独用动量守恒。时间式量纲不符，必错；量纲即使相符也不能确定接触模型或无量纲常数。回看[冲量与系统](/zh/alevel/as-further-mathematics/impulse-and-collisions/#wall-model)及[量纲与模型限制](/zh/alevel/as-further-mathematics/dimensions/#model-limits)，然后关闭答案做下方[回补重试2](#later-retry-2)。
 
@@ -300,7 +300,7 @@ $$\begin{aligned}[km/u]&=MTL^{-1}\ne T,\\{}[J]&=MLT^{-1}.\end{aligned}$$
 
 #### 回补重试1 {#later-retry-1}
 
-**Task (self-written):** For integer $r\ge1$, $U$ is uniform on $\{0,\ldots,r-1\}$ and $V=3U+2$. Derive $E(U)$ and $\operatorname{Var}(U)$ from finite sums, then find $E(V)$ and $\operatorname{Var}(V)$. Is $V$ uniform on all integers from 2 to $3r-1$? Include the single-point case.
+**Task (self-written):** For integer $r\ge1$, $U$ is uniform on $\lbrace 0,\ldots,r-1\rbrace$ and $V=3U+2$. Derive $E(U)$ and $\operatorname{Var}(U)$ from finite sums, then find $E(V)$ and $\operatorname{Var}(V)$. Is $V$ uniform on all integers from 2 to $3r-1$? Include the single-point case.
 
 <details markdown="1"><summary>提示</summary>
 

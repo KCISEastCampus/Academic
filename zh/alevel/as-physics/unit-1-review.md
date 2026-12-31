@@ -32,13 +32,13 @@ Choose plausible dimensions for a classroom and justify them. Using air density 
 
 <div class="lesson-check" markdown="1">
 <!-- task:unit1-2 -->
-A uniform 4.0 m beam weighs 80 N. It rests on ordinary supports at x = 0 and 3.0 m. A 100 N load is at x = 2.4 m. Find both support reactions and the greatest load position x for which both contacts can remain. Explain what a negative calculated reaction would mean.
+A uniform 4.0 m beam weighs 80 N. It rests horizontally on supports A at x = 0 and B at x = 3.0 m, measured from the left end. Each support can push upwards only. A 100 N load is at x = 2.4 m. Find both support reactions and the greatest load position x for which both contacts can remain. Explain what a negative calculated reaction would mean.
 <!-- /task:unit1-2 -->
 <details markdown="1"><summary>提示</summary>
-绕 x=0 取矩，另一支持力降到零是接触极限。
+绕 A 取矩，再用竖直方向受力平衡求另一支持力。载荷向右移时，哪个支持力逐渐减小？检查两者都不能为负。
 </details>
 <details markdown="1"><summary>解答与修复</summary>
-绕 x = 0：R_B(3.0) = 80(2.0) + 100(2.4)，得 R_B = 133.3 N，R_A = 46.7 N。左端失去接触时 R_A = 0，180(3.0) = 160 + 100x，x = 3.8 m。更远要求 R_A 负，即普通未固定支座向下拉，超出模型。
+绕 x = 0：R_B(3.0) = 80(2.0) + 100(2.4)，得 R_B = 133.3 N，R_A = 46.7 N。载荷右移使绕 A 的顺时针力矩增大，B 的支持力随之增大。两支持力之和仍为 180 N，因此 A 的支持力减小。临界时 R_A = 0，180(3.0) = 160 + 100x，x = 3.8 m。更远要求 R_A 负，即普通未固定支座向下拉，超出模型。
 
 修复：[回到对应课](/zh/alevel/as-physics/vectors-and-moments/#practice-beam)，然后关解答，完成该课改变条件的重试。
 </details>

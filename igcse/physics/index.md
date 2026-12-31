@@ -489,7 +489,7 @@ A current-carrying solenoid with an iron core is a common construction
 - **Motor effect**: a magnetic field exerts a force on a current-carrying conductor. For perpendicular placement, force increases with field strength, current and effective conductor length. Direction follows **Fleming's left-hand rule**.
 - A current-carrying coil in a magnetic field can experience a torque, used in an **electric motor**.
 - Power: $$P = \frac{E}{t} = I \times V$$
-- Energy: $$E = P \times t \quad \text{(kWh)}$$
+- **Electrical energy** $E = P \times t$ at constant power. Multiply W by s for J, or kW by h for the kWh used on an electricity bill.
 - Cost of electricity = energy (kWh) × cost per kWh.
 
 <h3 id="-unit-6-quick-check">✅ Unit 6 Quick Check</h3>
